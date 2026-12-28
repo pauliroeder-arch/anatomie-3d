@@ -30,4 +30,4 @@ Solange die Runde läuft, bleibt der Bildschirm an (`wakeLock`, wo es das gibt).
 - **Laden:** Pakete von etwa einer halben Million Byte, nach Muskeln geordnet, erst beim Hören. Das Paket der Antwort und der nächsten Frage lädt schon während der Frage. Die Webseite behält gehörte Pakete für ohne Netz, lädt sie aber nie ungefragt.
 - **Rückfall:** Kommt ein Paket nicht in 6 Sekunden, liest die Stimme des Geräts, und eine Minute lang wird es nicht neu versucht. Die Kachel gibt es damit auch ohne deutsche Stimme auf dem Gerät.
 - **iPhone:** Der erste Ton beginnt noch im Tipp (kurze Stille), danach spielt dasselbe Tonelement weiter. Zieht man die Kopfhörer ab, hält die Runde an.
-- **Artifact:** Die Pakete liegen als Assets, Adressen in `scripts/stimme-assets.json`.
+- **Artifact:** Die Pakete liegen als eigene Dateien neben der Seite (`dist/stimme/`), denn Ton ist als Asset nicht vorgesehen (MP3 wird abgelehnt). In Safari auf dem iPhone gibt claude.ai eigene Dateien nicht heraus (403): Dort liest die Stimme des Geräts vor, und es wird nicht wieder versucht. Auf der Webseite spielt Stimme A überall.

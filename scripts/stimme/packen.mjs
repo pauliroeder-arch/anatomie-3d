@@ -12,11 +12,19 @@ const PAKET = 500_000; // Bytes, ab da beginnt ein neues Paket
 const starte = promisify(execFile);
 // Stille am Rand weg, ein hartes Ende weich ausgeblendet, gleiche Lautheit, 32 kbit/s mono; ohne Kopfdaten, damit jedes Stück aus dem Paket für sich abspielbar ist
 const RAND = "silenceremove=start_periods=1:start_threshold=-50dB:start_silence=0.08";
-const FILTER = `${RAND},areverse,${RAND},afade=t=in:d=0.04,areverse,loudnorm=I=-18:TP=-2:LRA=7,aresample=24000`;
+const filter = (nachlauf) => `${RAND},areverse,${RAND},afade=t=in:d=0.04,areverse,apad=pad_dur=${nachlauf},loudnorm=I=-18:TP=-2:LRA=7,aresample=24000`;
 
 export async function alsMp3(wav) {
-  const { stdout } = await starte("ffmpeg", ["-v", "error", "-i", wav, "-af", FILTER, "-ac", "1", "-c:a", "libmp3lame", "-b:a", "32k", "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", "-"], { encoding: "buffer", maxBuffer: 2 ** 24 });
-  return stdout;
+  // loudnorm (ffmpeg 6.1) hängt bei einzelnen Satzlängen für immer: Dann hilft ein anderer Nachlauf
+  for (const nachlauf of [0.05, 0.08, 0.11]) {
+    const args = ["-nostdin", "-v", "error", "-i", wav, "-af", filter(nachlauf), "-ac", "1", "-c:a", "libmp3lame", "-b:a", "32k", "-write_xing", "0", "-id3v2_version", "0", "-f", "mp3", "-"];
+    const { stdout } = await starte("ffmpeg", args, { encoding: "buffer", maxBuffer: 1e8, timeout: 15_000 }).catch((fehler) => {
+      if (!fehler.killed) throw fehler;
+      return { stdout: null };
+    });
+    if (stdout?.length) return stdout;
+  }
+  throw new Error(`${wav} lässt sich nicht umwandeln`);
 }
 
 /** [{ kennung, mp3 }] in Reihenfolge → { dateien: [{ name, bytes }], verzeichnis }. */

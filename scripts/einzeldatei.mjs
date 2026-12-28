@@ -2,10 +2,12 @@
 // Artifact-Assets (URLs in scripts/modell-assets.json), die Seite trägt nur ihre Adressen.
 // Grund: Im Abfrage-Modus von claude.ai (Safari auf dem iPhone) trägt nur die Seite selbst den Zugangsschlüssel;
 // jede weitere eigene Datei antwortet mit 403. three.js und die Schrift kommen weiter von ihren CDNs.
+// Die Aufnahmen der Hör-Runde liegen als eigene Dateien daneben (dist/stimme/), Ton ist als Asset nicht vorgesehen. Wo sie nicht
+// zu bekommen sind, liest die Stimme des Geräts vor.
 // Aufruf: npm run einzeldatei
 import { createHash } from "node:crypto";
 import { execFileSync } from "node:child_process";
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
 import { MODELLE } from "../app/js/modell.js";
@@ -102,21 +104,6 @@ export async function pruefeModellAssets(assets, ordner = APP) {
   return urls;
 }
 
-/** Verzeichnis der Aufnahmen (app/data/stimme.json) mit den Asset-Adressen aus scripts/stimme-assets.json; prüft wie
- *  pruefeModellAssets, dass jedes Paket so hochgeladen ist, wie es in app/stimme/ liegt. */
-export async function stimmeMitAssets(stimme, assets, ordner = APP) {
-  const offen = [];
-  const pakete = [];
-  for (const { url, klips } of stimme.pakete) {
-    const name = url.split("/").pop();
-    const summe = createHash("sha256").update(await readFile(new URL(url, ordner))).digest("hex");
-    if (!assets[name]?.url || assets[name].sha256 !== summe) offen.push(`${url}: neu als Asset hochladen und scripts/stimme-assets.json aktualisieren`);
-    else pakete.push({ url: assets[name].url, klips });
-  }
-  if (offen.length) throw new Error(offen.join("\n"));
-  return { pakete };
-}
-
 /** Kurz-ID des aktuellen Commits (mit „-geaendert“ bei ungesicherten Änderungen); ohne git „unbekannt“. */
 export function gitKurz() {
   try {
@@ -130,7 +117,7 @@ export function gitKurz() {
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map).
  *  `modellUrls`: Platzhalter statt der geprüften Assets, nur zum Messen der Seite (Tests), solange ein Modell nicht hochgeladen ist. */
 export async function baueEinzeldatei({ modellUrls } = {}) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, stimmAssets, assets, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
@@ -143,7 +130,6 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
     readFile(new URL("data/weiblich.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/stimme.json", APP), "utf8").then(JSON.parse),
-    readFile(new URL("stimme-assets.json", import.meta.url), "utf8").then(JSON.parse),
     readFile(new URL("modell-assets.json", import.meta.url), "utf8").then(JSON.parse),
     build({
       entryPoints: [fileURLToPath(new URL("js/main.js", APP))],
@@ -156,9 +142,8 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
       logLevel: "silent",
     }),
   ]);
-  const messen = Boolean(modellUrls); // Platzhalter: nur die Größe zählt
   modellUrls ??= await pruefeModellAssets(assets);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme: messen ? stimme : await stimmeMitAssets(stimme, stimmAssets), modellUrls, version: gitKurz() });
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;
@@ -169,5 +154,10 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const ziel = new URL("../dist/index.html", import.meta.url);
   await mkdir(new URL(".", ziel), { recursive: true });
   await writeFile(ziel, seite);
-  console.log(`dist/index.html geschrieben: ${(Buffer.byteLength(seite) / 2 ** 20).toFixed(1)} MiB`);
+  const ton = new URL("stimme/", ziel);
+  await rm(ton, { recursive: true, force: true });
+  const { pakete } = JSON.parse(await readFile(new URL("data/stimme.json", APP), "utf8"));
+  if (pakete.length) await mkdir(ton, { recursive: true });
+  for (const { url } of pakete) await copyFile(new URL(url, APP), new URL(url, ziel));
+  console.log(`dist/index.html geschrieben: ${(Buffer.byteLength(seite) / 2 ** 20).toFixed(1)} MiB, dazu ${pakete.length} Aufnahme-Pakete in dist/stimme/`);
 }

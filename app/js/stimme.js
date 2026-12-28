@@ -64,6 +64,7 @@ export function erstelleStimme({ fenster = window, holen = (url) => fenster.fetc
       paket = { bytes: null, laedt: null };
       pakete.set(url, paket);
       paket.laedt = Promise.resolve(holen(url)).then(async (antwort) => {
+        if (antwort.status >= 400 && antwort.status < 500) ausfall = Infinity; // hier gibt es die Aufnahmen nicht (Artifact in Safari): nicht wieder versuchen
         if (!antwort.ok) throw new Error(`${url}: HTTP ${antwort.status}`);
         return (paket.bytes = await antwort.arrayBuffer());
       });
@@ -128,7 +129,7 @@ export function erstelleStimme({ fenster = window, holen = (url) => fenster.fetc
       ton.src = STILLE;
       ton.play()?.catch(() => {});
       const aus = ende(() => {
-        ausfall = Date.now();
+        ausfall = Math.max(ausfall, Date.now());
         fehlt();
       });
       uhr = fenster.setTimeout(aus, LADEFRIST);

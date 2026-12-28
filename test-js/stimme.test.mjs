@@ -4,7 +4,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { vorratAus } from "../app/js/hoerrunde.js";
 import { erstelleStimme, kennung, ladeVerzeichnis, liesVerzeichnis } from "../app/js/stimme.js";
-import { stimmeMitAssets } from "../scripts/einzeldatei.mjs";
 import { packe } from "../scripts/stimme/packen.mjs";
 import { alleTexte, ausgeschrieben, zahlwort } from "../scripts/stimme/texte.mjs";
 
@@ -57,14 +56,6 @@ test("Das Verzeichnis der App passt zu ihren Paketen", () => {
   const ende = new Map();
   for (const { url, bis } of liesVerzeichnis(verzeichnis).values()) ende.set(url, Math.max(bis, ende.get(url) ?? 0));
   for (const [url, bytes] of ende) assert.equal(readFileSync(new URL(`../app/${url}`, import.meta.url)).length, bytes, url);
-});
-
-test("Einzeldatei: Adressen der Assets statt der Pakete; ein geändertes Paket bricht den Bau ab", async () => {
-  const ordner = new URL("../test-js/", import.meta.url);
-  const stimme = { pakete: [{ url: "stimme.test.mjs", klips: "abcdef1" }] };
-  await assert.rejects(stimmeMitAssets(stimme, {}, ordner), /neu als Asset hochladen/);
-  await assert.rejects(stimmeMitAssets(stimme, { "stimme.test.mjs": { url: "/_blob/x", sha256: "0" } }, ordner), /neu als Asset hochladen/);
-  assert.deepEqual(await stimmeMitAssets({ pakete: [] }, {}, ordner), { pakete: [] });
 });
 
 test("Verzeichnis laden: aus der Seite, sonst aus der Datei, sonst keins", async () => {
@@ -123,6 +114,15 @@ test("Kommt nichts aus dem Netz, springt die andere Stimme ein, und eine Weile w
   h.stimme.spiele("a", h.hoere);
   [...h.uhren.values()][0].f();
   assert.deepEqual(h.meldungen, ["laedt", "fehlt"], "zu langsam");
+});
+
+test("Gibt der Server die Aufnahmen nicht heraus (403), wird es nicht wieder versucht", async (t) => {
+  const g = buehne({ holen: async () => ({ ok: false, status: 403 }) });
+  g.stimme.spiele("a", g.hoere);
+  await gleich();
+  assert.deepEqual(g.meldungen, ["laedt", "fehlt"]);
+  t.mock.timers.enable({ apis: ["Date"], now: Date.now() + 3_600_000 });
+  assert.equal(g.stimme.hat("a"), false, "auch eine Stunde später nicht");
 });
 
 test("Verlangt das Gerät einen Tipp oder hält etwas den Ton an, wird das gemeldet; Überholtes bleibt still", async () => {
