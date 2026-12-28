@@ -28,6 +28,8 @@ export const OPTIONALE_MODELLE = new Set(["organe"]);
 const packeStil = (html) =>
   html.replace(/(<style>)([\s\S]*?)(<\/style>)/g, (_, auf, stil, zu) => auf + transformSync(stil, { loader: "css", minifyWhitespace: true, charset: "utf8" }).code.trim() + zu);
 
+const gepackt = (daten) => (daten?.strukturen ? packeZwillinge(daten) : daten);
+
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
  *  etwas davon nicht sicher in die Seite passt. */
@@ -50,15 +52,15 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
     .replace(
       "</body>",
       () =>
-        `<script type="application/json" id="daten">${JSON.stringify(daten?.strukturen ? packeZwillinge(daten) : daten).replaceAll("<", "\\u003c")}</script>\n` +
+        `<script type="application/json" id="daten">${JSON.stringify(gepackt(daten)).replaceAll("<", "\\u003c")}</script>\n` +
         (touren ? `<script type="application/json" id="daten-touren">${JSON.stringify(touren).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (engstellen ? `<script type="application/json" id="daten-engstellen">${JSON.stringify(engstellen).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (bewegungen ? `<script type="application/json" id="daten-bewegungen">${JSON.stringify(bewegungen).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (tasten ? `<script type="application/json" id="daten-tasten">${JSON.stringify(tasten).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (faelle ? `<script type="application/json" id="daten-faelle">${JSON.stringify(faelle).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (gefaesse ? `<script type="application/json" id="daten-gefaesse">${JSON.stringify(gefaesse).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (faszien ? `<script type="application/json" id="daten-faszien">${JSON.stringify(faszien).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (weiblich ? `<script type="application/json" id="daten-weiblich">${JSON.stringify(weiblich).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (gefaesse ? `<script type="application/json" id="daten-gefaesse">${JSON.stringify(gepackt(gefaesse)).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (faszien ? `<script type="application/json" id="daten-faszien">${JSON.stringify(gepackt(faszien)).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (weiblich ? `<script type="application/json" id="daten-weiblich">${JSON.stringify(gepackt(weiblich)).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (stimme ? `<script type="application/json" id="daten-stimme">${JSON.stringify(stimme).replaceAll("<", "\\u003c")}</script>\n` : "") +
         `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +

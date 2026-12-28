@@ -7,6 +7,7 @@ import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { entpackeZwillinge } from "../app/js/zwillinge.js";
 import { baueSeite, eigeneAdressen, baueEinzeldatei, pruefeModellAssets, MODUL_SKRIPT, GRENZE, GROESSEN_GRENZE } from "../scripts/einzeldatei.mjs";
+import { ladeZusatz } from "../app/js/gefaesse.js";
 import { MODELLE } from "../app/js/modell.js";
 
 const HTML = `<!doctype html><html><head>${MODUL_SKRIPT}</head><body><p>x</p></body></html>`;
@@ -103,8 +104,14 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
 test("Seitengröße und Gefäßdaten, auch solange ein Modell noch nicht hochgeladen ist", async () => {
   const modellUrls = Object.fromEntries(Object.keys(MODELLE).map((name) => [name, `/_blob/${"0".repeat(32)}`]));
   const seite = await baueEinzeldatei({ modellUrls });
-  const gefaesse = JSON.parse(await readFile(new URL("../app/data/gefaesse.json", import.meta.url), "utf8"));
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten-gefaesse")), gefaesse, "Gefäße eingebettet");
+  for (const name of ["gefaesse", "faszien", "weiblich"]) {
+    const ganz = JSON.parse(await readFile(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
+    const gepackt = inhalt(seite, `daten-${name}`);
+    assert.deepEqual(entpackeZwillinge(JSON.parse(gepackt)), ganz, `${name} eingebettet`);
+    assert.ok(gepackt.length < JSON.stringify(ganz).length * 0.7, `${name}: linke Seite nur als Abweichung`);
+    const dokument = { getElementById: (id) => (id === `daten-${name}` ? { textContent: gepackt } : null) };
+    assert.deepEqual(await ladeZusatz(name, dokument), ganz.strukturen, `${name}: die App liest es wieder ganz`);
+  }
   assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
   assert.ok(Buffer.byteLength(seite) < 2 * 2 ** 20, `${Buffer.byteLength(seite)} Bytes: Ziel unter 2 MB`);
 });

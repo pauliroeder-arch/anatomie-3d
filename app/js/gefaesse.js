@@ -7,6 +7,7 @@ import { GEFAESS_BEGRIFFE } from "./gefaessbegriffe.js";
 import { karteModell } from "./karte.js";
 import { baueIndex } from "./suche.js";
 import { meldeZubehoer } from "./zubehoer.js";
+import { entpackeZwillinge } from "./zwillinge.js";
 
 export const FARBEN = { arterie: 0xd8323a, vene: 0x3f74c8 };
 const GRUPPE = { Rumpf: "rumpf", Hals: "kopf", Arm: "obere", "Becken und Bein": "untere" }; // Region → Gruppe des Filters
@@ -19,7 +20,7 @@ const LADEHINWEIS_MS = 250; // erst nach so langem Laden: sonst blitzte der Hinw
 /** Inhalte einer Zusatzebene („gefaesse“, „faszien“): eingebettet (Einzeldatei, Web-Ausgabe) oder als Datei (Entwicklungsfassung). */
 export async function ladeZusatz(name, dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById(`daten-${name}`);
-  if (eingebettet) return JSON.parse(eingebettet.textContent).strukturen;
+  if (eingebettet) return entpackeZwillinge(JSON.parse(eingebettet.textContent)).strukturen;
   const antwort = await holen(`data/${name}.json`);
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return (await antwort.json()).strukturen;
