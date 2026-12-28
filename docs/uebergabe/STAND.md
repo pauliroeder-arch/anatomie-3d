@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 28.12.2026, 8 Uhr (live ist `45baff0`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 28.12.2026, 20:40 Uhr (live ist `d97feaa`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,15 +19,15 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `45baff0`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `5798b7a`, aus `45baff0`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798399445-2c4e`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `d97feaa`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `8e7c6a7`, aus `d97feaa`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798486511-7901`, dazu 35 Tondateien `stimme/NN.mp3`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Nächstes Paket (im Branch, nicht live, **wartet auf ein Ja**)
-**Fertig und geprüft auf `d97feaa`** (28.12., 8:30 Uhr): npm 935, Python 621, Browser 889, alle grün. Die Frage steht im Chat und im Widget. Nach dem Ja genau diesen Stand live stellen, dann den Eintrag `ja-paket-2812` aus dem Widget nehmen.
+### Zuletzt live: Paket vom 28.12.2026 (`d97feaa`, 20:35 Uhr)
+Geprüft vor dem Live-Stellen: npm 935, Python 621, Browser 889, alle grün. Danach auf der Webseite: alle 57 Dateien identisch, Tipp aufs Modell und eine echte Hör-Runde mit Stimme A im Handy-Browser in Ordnung. **Jede weitere Änderung braucht ein neues Ja.** Am echten iPhone nicht geprüft; im Artifact liest dort in Safari wahrscheinlich die Stimme des Geräts.
 - **Zoom ins Modell vereinfacht** (`0e0af00`, Rückmeldung vom 27.12.): nur noch ruhig herauszoomen, bis das Skelett in der Mitte steht.
 - **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Browserlauf auf `9eb5d1f`: 888 von 889 grün; der rote Test (`teilfragen`, mündliche Prüfung) zeigte einen echten Fehler, siehe nächster Punkt.
 - **Mündliche Prüfung immer mit Muskel** (`d4aca6e`): Rund ums Schulterblatt kamen in etwa jeder fünften Prüfung nur Nerven und Knochenpunkte dran. Hat das Thema Muskeln, ist jetzt immer mindestens einer dabei (`planeGespraech`). Danach grün: npm 935, Python 621, im Browser `pruefung` 76, `teilfragen`, `fall-tasten`, `pruefungstermin`, `kennmuskeln`, `lernauswahl`, `ueberblick`.
@@ -37,7 +37,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
   - „schlanker Muskel“ meint im Puzzle den M. gracilis (`ab4f481`).
   - Karpalband: Verlauf steht auf der Karte, dazu der Hinweis, dass es im 3D-Modell zu weit oben sitzt (`3ae79ef`). Nachgemessen: Es liegt als breites Band vor Radius und Ulna, Verschieben hilft nicht, eine bessere freie Form gibt es in den vorhandenen Quellen nicht.
   - Kachel „Hör-Runde“ im Blatt „Quiz und Üben“ war auf ganz kleinen Handys unten angeschnitten, behoben (`990b3c8`). Vorher liefen auf `4f1bd8a` 881 von 889 Browsertests grün, die acht roten gehörten alle zu dieser Kachel.
-- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., fertig, nicht live; Entwurf: Nachtrag in `2026-12-26-hoerrunde-design.md`): **Stimme A, ruhig.** 941 Sätze in 35 Paketen (`app/stimme/`, 17 MB, 72 Minuten Ton), Verzeichnis `app/data/stimme.json`.
+- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12.; Entwurf: Nachtrag in `2026-12-26-hoerrunde-design.md`): **Stimme A, ruhig.** 941 Sätze in 35 Paketen (`app/stimme/`, 17 MB, 72 Minuten Ton), Verzeichnis `app/data/stimme.json`.
   - **Geprüft:** Jede Aufnahme ist mit einer Spracherkennung gegengehört, Schwaches bis zu siebenmal neu gesprochen. Alle gesprochenen Zahlen (Segmente, Rippen, Grade) stimmen. Jedes Stück ist aus dem fertigen Paket abgespielt: keins defekt, keins abgeschnitten, gleich laut.
   - **Erster Laut:** Chatterbox blendet die ersten 40 ms aus, dadurch fehlte oft der Anlaut („Tibia“ wie „Pibia“). `sprechen.py` setzt jetzt Stille davor. 401 Sätze sind so erneuert (gleicher Zufall, also gleiche Fassung): Der Anlaut fehlt laut Spracherkennung noch bei 44 statt 79 dieser Sätze, schwach sind 15 statt 48. Ein Teil davon ist nur falsch mitgeschrieben („Crista“ als „Christa“). Bei den übrigen 540 Sätzen, fast nur Fragen („Wo …“, „Welche …“), blieb der alte Anfang.
   - **Artifact:** Ton geht nicht als Asset (MP3 wird abgelehnt). Die Pakete liegen als eigene Dateien daneben (`dist/stimme/`). Beim Live-Stellen `index.html` **und** `stimme/01.mp3` bis `35.mp3` senden. In Safari auf dem iPhone kommen eigene Dateien nicht an, dort liest die Stimme des Geräts. Auf der Webseite spielt Stimme A überall.
