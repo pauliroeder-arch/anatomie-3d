@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 27.12.2026, 20:30 Uhr (live ist `45baff0`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 28.12.2026, 8 Uhr (live ist `45baff0`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -35,10 +35,11 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
   - Ein Tipp, der den Zoom beim Öffnen überspringt, wählt nichts mehr aus (`54021c7`).
   - „schlanker Muskel“ meint im Puzzle den M. gracilis (`ab4f481`).
   - Karpalband: Verlauf steht auf der Karte, dazu der Hinweis, dass es im 3D-Modell zu weit oben sitzt (`3ae79ef`). Nachgemessen: Es liegt als breites Band vor Radius und Ulna, Verschieben hilft nicht, eine bessere freie Form gibt es in den vorhandenen Quellen nicht.
-  - Danach muss der volle Lauf (Browser und Python) auf dem Endstand noch einmal sein.
-- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., fertig, nicht live; Entwurf: Nachtrag in `2026-12-26-hoerrunde-design.md`): **Stimme A, ruhig.** 941 Sätze in 34 Paketen (`app/stimme/`, 17 MB, 72 Minuten Ton), Verzeichnis `app/data/stimme.json` (`4f1bd8a`).
+  - Kachel „Hör-Runde“ im Blatt „Quiz und Üben“ war auf ganz kleinen Handys unten angeschnitten, behoben (`990b3c8`). Vorher liefen auf `4f1bd8a` 881 von 889 Browsertests grün, die acht roten gehörten alle zu dieser Kachel.
+- **Menschlichere Stimme für die Hör-Runde** (Wunsch vom 27.12., fertig, nicht live; Entwurf: Nachtrag in `2026-12-26-hoerrunde-design.md`): **Stimme A, ruhig.** 941 Sätze in 35 Paketen (`app/stimme/`, 17 MB, 72 Minuten Ton), Verzeichnis `app/data/stimme.json`.
   - **Geprüft:** Jede Aufnahme ist mit einer Spracherkennung gegengehört, Schwaches bis zu siebenmal neu gesprochen. Alle gesprochenen Zahlen (Segmente, Rippen, Grade) stimmen. Jedes Stück ist aus dem fertigen Paket abgespielt: keins defekt, keins abgeschnitten, gleich laut.
-  - **Artifact:** Ton geht nicht als Asset (MP3 wird abgelehnt). Die Pakete liegen als eigene Dateien daneben (`dist/stimme/`). Beim Live-Stellen `index.html` **und** `stimme/01.mp3` bis `34.mp3` senden. In Safari auf dem iPhone kommen eigene Dateien nicht an, dort liest die Stimme des Geräts. Auf der Webseite spielt Stimme A überall.
+  - **Erster Laut:** Chatterbox blendet die ersten 40 ms aus, dadurch fehlte oft der Anlaut („Tibia“ wie „Pibia“). `sprechen.py` setzt jetzt Stille davor. 401 Sätze sind so erneuert (gleicher Zufall, also gleiche Fassung): Der Anlaut fehlt laut Spracherkennung noch bei 44 statt 79 dieser Sätze, schwach sind 15 statt 48. Ein Teil davon ist nur falsch mitgeschrieben („Crista“ als „Christa“). Bei den übrigen 540 Sätzen, fast nur Fragen („Wo …“, „Welche …“), blieb der alte Anfang.
+  - **Artifact:** Ton geht nicht als Asset (MP3 wird abgelehnt). Die Pakete liegen als eigene Dateien daneben (`dist/stimme/`). Beim Live-Stellen `index.html` **und** `stimme/01.mp3` bis `35.mp3` senden. In Safari auf dem iPhone kommen eigene Dateien nicht an, dort liest die Stimme des Geräts. Auf der Webseite spielt Stimme A überall.
   - **Texte geändert?** `node scripts/stimme/texte.mjs`, `sprechen.py`, `pruefen.py`, bei Bedarf `sprechen.py --versuch N` und wieder `pruefen.py`, dann `packen.mjs`. Ein Sprecher braucht 6,7 GB Speicher. Umgebung und Modell: Scratchpad `stimme/` (`venv`, `modell`, `venvasr`, `asr`).
   - **Eigene Stimme:** Der Nutzer möchte sie eventuell nachbilden lassen und schickt dafür rund 20 Sekunden Aufnahme. Dass die Webseite öffentlich ist, wurde gesagt.
 - Dazu ein Test nachgezogen (`3931f40`, wartet auf den eingeglittenen Chip).
