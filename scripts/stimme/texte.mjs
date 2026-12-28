@@ -25,13 +25,13 @@ function ordnungswort(n, endung) {
 /** Zahlen als Wörter, in der Form, die der Satz verlangt. */
 export function ausgeschrieben(text) {
   return text
+    // Wirbelsäulen-Segmente buchstabiert, „L 5“ verschluckte die Stimme sonst; zuerst, denn „TH 1. Caput“ ist keine Ordnungszahl
+    .replace(/\b(TH|C|L|S) (\d+)/g, (_, teil, zahl) => `${{ TH: "T H", L: "El", S: "Es" }[teil] ?? teil} ${zahlwort(Number(zahl))}`)
     // „der 3. bis 6. Rippe“, „4. Sehnenfach“: eine Kette von Ordnungszahlen und das Wort danach
     .replace(/(\b(?:der|den|dem|des|die) )?((?:\d+\.(?: bis | oder ))*\d+\.)( \p{L}+)?/gu, (_, artikel = "", kette, danach = "") => {
       const endung = artikel ? "en" : /^ (?:Rippenknorpel|Rippenbogen)/.test(danach) ? "er" : /fach$/.test(danach) ? "es" : "e";
       return artikel + kette.replace(/(\d+)\./g, (__, zahl) => ordnungswort(Number(zahl), endung)) + danach;
     })
-    // Wirbelsäulen-Segmente buchstabiert: „L 5“ verschluckte die Stimme sonst
-    .replace(/\b(TH|L|S) (?=\d)/g, (_, teil) => `${{ TH: "T H", L: "El", S: "Es" }[teil]} `)
     .replace(/\d+/g, (zahl) => zahlwort(Number(zahl)))
     .replace(/(^|[.?] )(\p{Ll})/gu, (_, davor, erster) => davor + erster.toUpperCase());
 }

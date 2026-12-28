@@ -16,16 +16,32 @@ import numpy as np
 from faster_whisper import WhisperModel
 
 GUT = 0.80  # Ähnlichkeit von Mitschrift und Text, ab der ein Satz als richtig gesprochen gilt
+SPRUNG = 4  # so viele Laute dürfen an keiner Stelle fehlen oder dazukommen: „Innenrotation“ ist nicht „Rotation“
 
 
 def klang(text: str) -> str:
     """Grob, wie es klingt: Die Mitschrift schreibt lateinische Namen nach Gehör, Zahlen als Ziffern."""
     zahlen = "null eins zwei drei vier fünf sechs sieben acht neun zehn elf zwölf".split()
+    text = re.sub(r"(?<=\d)\s*[-–]\s*(?=[A-Z]*\s?\d)", " bis ", text)  # „L5-S2“
+    text = re.sub(r"\b([LS])(?=\d)", lambda m: {"L": "el ", "S": "es "}[m[1]], text)
     t = re.sub(r"\d+", lambda m: zahlen[int(m[0])] if int(m[0]) < 13 else m[0], text.lower())
     for alt, neu in [("ae", "e"), ("ä", "e"), ("oe", "ö"), ("ph", "f"), ("th", "t"), ("rh", "r"), ("ß", "ss"), ("y", "i"), ("ü", "i"), ("ck", "k"), ("qu", "kw"), ("x", "ks"), ("v", "f"), ("z", "ts")]:
         t = t.replace(alt, neu)
     t = re.sub(r"c(?=[eiö])", "ts", t).replace("c", "k")
     return re.sub(r"(.)\1", r"\1", re.sub(r"[^a-zö]", "", t))
+
+
+def sprung(soll: str, ist: str) -> int:
+    """Größte Stelle, an der etwas verschluckt oder dazuerfunden ist, in Lauten. Die Ähnlichkeit allein übersieht das in langen Sätzen."""
+    a, b = klang(soll), klang(ist)
+    vorher = (0, 0)
+    groesster = 0
+    for x in difflib.SequenceMatcher(None, a, b, autojunk=False).get_matching_blocks():
+        if 0 < x.size < 3:
+            continue
+        groesster = max(groesster, abs((x.a - vorher[0]) - (x.b - vorher[1])))
+        vorher = (x.a + x.size, x.b + x.size)
+    return groesster
 
 
 def main() -> None:
@@ -49,7 +65,10 @@ def main() -> None:
             stand.write_text(json.dumps(urteile, ensure_ascii=False, indent=0), "utf-8")
     tempi = np.array([u["tempo"] for u in urteile.values()])
     mitte = float(np.median(tempi))
-    guete = lambda u: u["punkte"] - (0.3 if not 0.55 < u["tempo"] / mitte < 1.6 else 0)
+    gesprochen = {s["kennung"]: s["gesprochen"] for s in saetze}
+    for n, u in urteile.items():
+        u["sprung"] = sprung(gesprochen.get(n[-10:-4], ""), u["mitschrift"])
+    guete = lambda u: u["punkte"] - (0.3 if not 0.55 < u["tempo"] / mitte < 1.6 else 0) - (0.3 if u["sprung"] >= SPRUNG else 0)
     nochmal = []
     for s in saetze:
         fassungen = {n: u for n, u in urteile.items() if n.endswith(f"/{s['kennung']}.wav")}
