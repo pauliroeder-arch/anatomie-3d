@@ -904,6 +904,7 @@ body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100
 .quellen h3 { margin: 22px 0 6px; font: 600 14px/1.3 var(--ui); color: var(--leise); }
 .quellen p { margin: 0 0 10px; }
 .quellen a { color: var(--an); text-underline-offset: 3px; text-decoration-thickness: 1px; }
+@media not all and (any-pointer: fine) { .maus { display: none; } } /* Maus-Hinweise nur, wo eine Maus dran ist */
 .tasten, .gesten-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 kbd {
   display: inline-block; min-width: 1.6em; padding: 1px 6px; text-align: center; border-radius: 6px; font: 600 12.5px/1.5 var(--ui);
@@ -2095,15 +2096,15 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
     </button>
   </div>
   <ul class="gesten-liste">
-    <li><strong>Drehen:</strong> einen Finger ziehen (Maus: ziehen).</li>
-    <li><strong>Zoomen:</strong> zwei Finger spreizen (Mausrad).</li>
-    <li><strong>Verschieben:</strong> zwei Finger zusammen bewegen (rechte Maustaste).</li>
+    <li><strong>Drehen:</strong> einen Finger ziehen<span class="maus"> (Maus: ziehen)</span>.</li>
+    <li><strong>Zoomen:</strong> zwei Finger spreizen<span class="maus"> (Mausrad)</span>.</li>
+    <li><strong>Verschieben:</strong> zwei Finger zusammen bewegen<span class="maus"> (rechte Maustaste)</span>.</li>
     <li><strong>Karte öffnen:</strong> eine Struktur antippen.</li>
     <li><strong>Wegnehmen:</strong> doppelt auf eine Struktur tippen. „Zurück“ oder „Alle zeigen“ holt sie wieder.</li>
     <li><strong>Ganze Ansicht:</strong> doppelt neben das Modell tippen.</li>
-    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange auf Knochen, Bänder, Nerven, Muskeln oder Organe drücken. Dort stehen Durchsicht, „Isolieren“ und die Region, auch ein einzelnes Gelenk wie das Knie.</li>
+    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange darauf drücken. Dort stehen Durchsicht, „Isolieren“ und der Filter für eine Region oder ein Gelenk.</li>
     <li><strong>Noch mehr zeigen:</strong> Ist eine Ebene an, erscheint darüber, was dazugehört: Kapseln bei den Bändern, Gefäße und Lymphknoten bei den Nerven, Faszien und Haut bei den Muskeln.</li>
-    <li><strong>Männlich oder weiblich:</strong> ♂ und ♀ oben rechts am Modell wechseln den ganzen Körper. Karten, Übungen und dein Lernstand bleiben gleich, die Einstellung merkt sich die App.</li>
+    <li><strong>Männlich oder weiblich:</strong> ♂ und ♀ oben rechts am Modell wechseln den ganzen Körper. Karten, Übungen und dein Lernstand bleiben gleich.</li>
   </ul>
   <details class="info-klapp" id="info-quellen"><summary><h3>Quellen und Lizenzen</h3><span>3D-Modell: Z-Anatomy, CC BY-SA 4.0</span></summary>
   <h3>3D-Modell</h3>

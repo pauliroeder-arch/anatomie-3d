@@ -137,7 +137,9 @@ test("Info: oben „So geht’s“ mit den Gesten, darunter Quellen und Lizenzen
   assert.doesNotMatch(zu, /BodyParts3D/);
   const klappe = dialog.locator("#info-quellen summary");
   const k = await kasten(klappe);
-  assert.ok(k.h >= 44 && k.u <= 852, `Quellen ohne Rollen erreichbar: ${JSON.stringify(k)}`);
+  const blatt = await kasten(dialog);
+  assert.ok(k.h >= 44 && k.u <= blatt.u, `Quellen ohne Rollen erreichbar: ${JSON.stringify([k, blatt])}`);
+  assert.doesNotMatch(zu, /Maus/, "am Handy keine Maus-Hinweise");
   await klappe.tap();
   const auf = await dialog.locator("#info-quellen").innerText();
   for (const wort of ["BodyParts3D, © The Database Center for Life Science", "CC BY-SA 2.1 JP", "three.js"]) assert.ok(auf.includes(wort), `„${wort}“ fehlt`);
