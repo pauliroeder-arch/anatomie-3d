@@ -30,6 +30,17 @@ const MUSKELN = {
   "M. gastrocnemius": [[["gastrocnem", "gastroknem"]], [["triceps", "trizeps"], ["sura"]]],
   "M. soleus": [[["soleus"]]],
 };
+// „Weitere Kennmuskeln“ der Tabelle, die in der Umgangssprache anders heißen; die übrigen erkennt ihr lateinischer Name.
+const GRUPPEN = [[/^adductor-(longus|brevis|magnus)/, "Adduktoren"], [/^(rectus-femoris|vastus)/, "M. quadriceps femoris"], [/^(psoas-major|iliacus)/, "M. iliopsoas"]];
+const AUCH = {
+  "M. quadriceps femoris": [[["quadriceps", "quadrizeps"]], [["rectus"], ["femoris"]], [["vastus", "vasti"]]],
+  Diaphragma: [[["diaphragma", "zwerchfell"]]],
+  "M. trapezius": [[["trapez"]]],
+  "M. biceps femoris": [[["biceps", "bizeps"], ["femoris"]], [["ischiokrural", "ischiocrural"]]],
+  Adduktoren: [[["adduktoren", "adductoren", "adduktorengruppe"]], [["adductor", "adduktor"], ["longus", "brevis", "magnus"]]],
+  "M. gluteus medius": [[["glute", "glutae"], ["medius"]]],
+  "M. gluteus maximus": [[["glute", "glutae"], ["maximus"]]],
+};
 const REFLEXWORTE = {
   BSR: [[["bsr", "bizepssehn", "bicepssehn", "bizepsreflex", "bicepsreflex"]], [["bizeps", "biceps"], ["reflex"]]],
   RPR: [[["rpr", "radiusperiost", "brachioradialisreflex", "radiusreflex"]], [["brachioradialis"], ["reflex"]]],
@@ -60,6 +71,19 @@ function muskelnVon(w, nachId) {
   return [[w.name, w.haupt], ...dazu].map(([name, ids]) => ({ name, ids, woerter: MUSKELN[name] }));
 }
 
+/** Muskeln, die auch zur Wurzel gehören, aber nicht der gesuchte sind: Darauf fragt die Prüfung nach. */
+function auchVon(w, nachId) {
+  const namen = new Map();
+  for (const id of w.auch) {
+    const s = nachId.get(id);
+    if (!s) continue;
+    const name = GRUPPEN.find(([muster]) => muster.test(id))?.[1] ?? s.latein.split(",")[0];
+    namen.set(name, [...(namen.get(name) ?? []), id]);
+  }
+  const stamm = (wort) => [...new Set([wort, wort.replace("ductor", "duktor")])];
+  return [...namen].map(([name, ids]) => ({ name, ids, woerter: AUCH[name] ?? MUSKELN[name] ?? [name.toLowerCase().replace(/^mm?\. /, "").split(" ").map(stamm)] }));
+}
+
 /** Gespräch zu einer Wurzel; null ohne Reflex (Zwerchfell) oder wenn im Modell etwas fehlt. */
 export function kennGespraech(w, strukturen, nachId) {
   const alle = [...w.haupt, ...(w.dazu ?? [])];
@@ -70,7 +94,7 @@ export function kennGespraech(w, strukturen, nachId) {
     key: `raum:kenn-${w.id}`,
     struktur: { id: `kenn-${w.id}`, typ: "raum", alsTyp: "muskel", latein: `Nervenwurzel ${w.id}`, deutsch: "", region: nachId.get(w.haupt[0]).region, kern: [], mehr: [], quellen: w.quellen },
     schritte: [
-      { ...schritt, id: "kennmuskel", feld: "kennmuskel", erwartet: muskelnVon(w, nachId), notiz: w.hinweis, frage: `Nennen Sie den Kennmuskel für ${w.id}.` },
+      { ...schritt, id: "kennmuskel", feld: "kennmuskel", erwartet: muskelnVon(w, nachId), auch: { zu: w.id, muskeln: auchVon(w, nachId) }, notiz: w.hinweis, frage: `Nennen Sie den Kennmuskel für ${w.id}.` },
       { ...schritt, id: "reflex", feld: "reflex", erwartet: [...REFLEXE.filter((r) => w.reflexe.includes(r.id)).map((r) => ({ name: r.name, ids: r.ziele, woerter: REFLEXWORTE[r.id] })), ...(WEITERE[w.id] ?? [])], frage: `Welchen Reflex prüfen Sie bei Verdacht auf eine Schädigung von ${w.id}?` },
     ],
   };

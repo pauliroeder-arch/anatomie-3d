@@ -147,7 +147,9 @@ const IM_FELD = { U: "beim Ursprung", A: "beim Ansatz", I: "bei der Innervation"
 const UND_DAS = { U: "Und der Ursprung?", A: "Und der Ansatz?", I: "Und die Innervation?", funktion: "Und die Funktion?", klinik: "Und die Klinik?" };
 const ZAHL = ["", "einen", "zwei", "drei", "vier", "fünf", "sechs"];
 const und = (liste) => liste.join(", ").replace(/, ([^,]*)$/, " und $1");
-const etwasDa = (r) => r.getroffen.some((g) => g.pflicht !== false);
+const etwasDa = (r) => r.getroffen.some((g) => g.pflicht !== false) || Boolean(r.auch?.namen.length);
+/** „M. supinator gehört auch zu C5“: genannt ist ein weiterer Kennmuskel, gesucht der wichtigste. */
+const auchDabei = ({ namen, zu }) => `${und(namen)} ${namen.length === 1 && namen[0] !== "Adduktoren" ? "gehört" : "gehören"} auch zu ${zu}`;
 
 /** Zweite Antwort zu derselben Frage: Getroffenes beider Versuche zählt zusammen, vertauscht ist nur, was auch der zweite vertauscht. */
 export function verschmelze(a, b) {
@@ -166,6 +168,7 @@ export function nachhakFrage(schritt, ergebnisse) {
     return n === 1 ? "Einer fehlt noch. Welcher?" : `Es fehlen noch ${ZAHL[n] ?? n}. Welche?`;
   }
   if (schritt.art === "liste") {
+    if (ergebnisse[0].r.auch?.namen.length) return `${auchDabei(ergebnisse[0].r.auch)}. Welcher Muskel ist der wichtigste?`;
     const offen = schritt.erwartet.find((e) => e.rueckfrage && ergebnisse[0].r.fehlt.some((f) => f.begriff === e.name));
     if (offen) return `Richtig. ${offen.rueckfrage}`;
     const n = schritt.mindestens - ergebnisse[0].r.getroffen.length;
@@ -441,6 +444,7 @@ export function zeilenAus(r, feld) {
   if (["kennmuskel", "reflex"].includes(feld)) {
     const auch = r.sicher ? r.rest : r.fehlt.slice(1);
     z.push(r.sicher ? { art: "getroffen", text: r.getroffen.map((g) => g.begriff).join(", ") } : { art: "luecke", text: `Richtig ist: ${r.fehlt[0].begriff}` });
+    if (r.auch?.namen.length) z.push({ art: "weitere", text: `${auchDabei(r.auch)}, gesucht ist der wichtigste.` });
     if (auch.length) z.push({ art: "weitere", text: `Möglich auch: ${auch.map((x) => x.begriff).join(", ")}` });
     if (r.notiz) z.push({ art: "weitere", text: r.notiz });
     return z;
@@ -618,6 +622,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const werte = s.formen ? bewerteForm : ({ abschnitt: bewerteAbschnitt, merkmale: bewerteMerkmale, achse: bewerteEbeneAchse, wahl: bewerteWahl }[s.wertung] ?? bewerteListe);
       const r = werte({ antwort: t, erwartet: s.erwartet, dazu: s.dazu, mindestens: s.mindestens, zusammen: s.zusammen, formen: s.formen, bekannt: kontext.fachwoerter });
       if (s.notiz) r.notiz = s.notiz;
+      if (s.auch && !r.sicher) r.auch = { zu: s.auch.zu, namen: bewerteMerkmale({ antwort: t, erwartet: s.auch.muskeln, mindestens: 1 }).getroffen.map((g) => g.begriff) };
       ergebnisse.push({ feld: s.feld, r });
     } else if (s.art === "gruppe") {
       ergebnisse.push({ feld: s.feld, r: bewerteGruppe(s.erkenne(t), Boolean(s.gruppe.mit)) });

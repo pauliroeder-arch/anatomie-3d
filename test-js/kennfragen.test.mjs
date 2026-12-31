@@ -7,6 +7,7 @@ import { WURZELN } from "../app/js/kennmuskeln.js";
 import { bewerteMerkmale } from "../app/js/wirbelfragen.js";
 import { karteModell } from "../app/js/karte.js";
 import { schluessel } from "../app/js/pruefen.js";
+import { erstellePruefung } from "../app/js/pruefung.js";
 
 const { strukturen } = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
 const nachId = new Map(strukturen.map((s) => [s.id, s]));
@@ -73,4 +74,34 @@ test("Muskelkarte: Kennmuskel und Reflex stehen unter „mehr“, sonst nichts N
   assert.deepEqual(mehr("iliacus-r"), ["Kennmuskel: L1 und L2"]);
   assert.deepEqual(mehr("brachioradialis-r"), ["Reflex: Radiusperiostreflex, C5–C6"]);
   assert.deepEqual(mehr("sartorius-r"), []);
+});
+
+test("Ein weiterer Kennmuskel ist nicht einfach falsch: Die Prüfung fragt nach dem wichtigsten", () => {
+  const pruefung = (id, nachhaken = true) => erstellePruefung({ plan: [g(id)], dauer: 5, uhr: () => 0, kontext: {}, nachhaken });
+  const p = pruefung("C5");
+  assert.equal(p.antworte("Supinator").nachhaken, true);
+  assert.equal(p.aktuell().schritt.frage, "M. supinator gehört auch zu C5. Welcher Muskel ist der wichtigste?");
+  const r = p.antworte("Deltamuskel").felder[0];
+  assert.equal(r.sicher && r.nachgehakt, true);
+  const q = pruefung("L2");
+  assert.equal(q.antworte("Quadriceps und Adduktoren").nachhaken, true);
+  assert.match(q.aktuell().schritt.frage, /^M\. quadriceps femoris und Adduktoren gehören auch zu L2\./);
+  const f = q.weissNicht().felder[0];
+  assert.equal(f.sicher, false);
+  assert.ok(f.zeilen.some((z) => z.text === "Richtig ist: M. iliopsoas"), JSON.stringify(f.zeilen));
+  // zu zweit gibt es kein Nachhaken, die Auflösung sagt es trotzdem
+  const z = pruefung("L5", false).antworte("Gluteus medius").felder[0];
+  assert.equal(z.sicher, false);
+  assert.ok(z.zeilen.some((x) => x.text === "M. gluteus medius gehört auch zu L5, gesucht ist der wichtigste."), JSON.stringify(z.zeilen));
+  assert.equal(pruefung("C5").antworte("Gastrocnemius").nachhaken, undefined, "ein fremder Muskel bleibt falsch");
+});
+
+test("Weitere Kennmuskeln: jeder wird an seinem Namen erkannt und ist keiner der gesuchten", () => {
+  for (const w of WURZELN.filter((x) => x.reflexe.length)) {
+    const s = g(w.id).schritte[0];
+    for (const m of s.auch.muskeln) {
+      assert.ok(bewerteMerkmale({ antwort: m.name, erwartet: [m], mindestens: 1 }).sicher, `${w.id}: ${m.name}`);
+      assert.ok(!s.erwartet.some((e) => e.name === m.name), `${w.id}: ${m.name} ist gesucht`);
+    }
+  }
 });
