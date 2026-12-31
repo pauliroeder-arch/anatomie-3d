@@ -413,12 +413,18 @@ test("Bereich: Selbst gedreht bleibt der Blick, auch wenn das Blatt zugeht", { t
   await seite.mouse.down();
   await seite.mouse.move(220, 300, { steps: 5 });
   await seite.mouse.up();
-  await seite.waitForTimeout(900); // Schwung der Drehung läuft aus
   const ort = () => seite.evaluate(() => window.__atlas.viewer.kameraZustand().position);
-  const vorher = await ort();
+  const strecke = (a, b) => Math.hypot(...a.map((x, i) => x - b[i]));
+  let vorher = await ort();
+  for (let still = 0; still < 3; ) { // der Schwung der Drehung läuft aus, bis die Kamera steht
+    await seite.waitForTimeout(200);
+    const jetzt = await ort();
+    still = strecke(jetzt, vorher) < 1e-5 ? still + 1 : 0;
+    vorher = jetzt;
+  }
   await seite.locator("#ebenen-knopf").click();
   await seite.waitForTimeout(400);
-  const weg = Math.hypot(...(await ort()).map((x, i) => x - vorher[i]));
+  const weg = strecke(await ort(), vorher);
   assert.ok(weg < 0.01, `Kamera um ${weg} m gewandert`);
 });
 
