@@ -40,13 +40,16 @@ test("Lähmungsbilder: Fallhand (Radialis), Fallfuß (Fibularis), Krallenhand (U
   const radialis = engstellenFuer(liste, "n-radialis-r").find((e) => e.id.startsWith("sulcus"));
   assert.equal(radialis.bild.titel, "Fallhand");
   assert.ok(radialis.bild.ausfall.includes("extensor-digitorum-r") && !radialis.bild.ausfall.includes("triceps-brachii-caput-longum-r"));
-  assert.ok(radialis.bild.schwach.includes("triceps-brachii-caput-longum-r"));
+  // DocCheck „Fallhand“: Die Ellenbogenstreckung fehlt nur bei proximaler Schädigung, im Sulcus also gar nicht.
+  assert.deepEqual(radialis.bild.schwach, []);
   const fib = engstellenFuer(liste, "n-fibularis-communis-r")[0];
   assert.equal(fib.bild.titel, "Fallfuß / Steppergang");
-  assert.deepEqual([...fib.bild.ausfall].sort(), ["extensor-digitorum-longus-r", "extensor-hallucis-longus-r", "fibularis-brevis-r", "fibularis-longus-r", "tibialis-anterior-r"]);
+  assert.deepEqual([...fib.bild.ausfall].sort(), ["extensor-digitorum-brevis-r", "extensor-digitorum-longus-r", "extensor-hallucis-brevis-r", "extensor-hallucis-longus-r", "fibularis-brevis-r", "fibularis-longus-r", "fibularis-tertius-r", "tibialis-anterior-r"]);
   const ulnaris = engstellenFuer(liste, "n-ulnaris-r").find((e) => e.id.startsWith("sulcus"));
   assert.equal(ulnaris.bild.titel, "Krallenhand");
   assert.ok(ulnaris.bild.ausfall.includes("flexor-carpi-ulnaris-r"));
+  // Zwei Nerven versorgen sie, also nur teilweise gelähmt.
+  assert.deepEqual([...ulnaris.bild.schwach].sort(), ["flexor-digitorum-profundus-r", "flexor-pollicis-brevis-r", "lumbricales-manus-r"]);
 });
 
 test("Unbrauchbare Einträge fallen weg, ohne Liste kommt []", () => {

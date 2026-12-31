@@ -1,6 +1,7 @@
 # Bewegungsdaten (Neutral-Null-Methode) für den Bewegungs-Modus. Stand 18.12.2026.
 # Erzeugt aus docs/inhalte/bewegungen.md (Muskeln) und je Bewegung gesammelten Normwerten.
 # Normwert = arithmetisches Mittel aller Werte, gerundet auf 5° (kaufmännisch). Prüfung: scripts/pruefe_bewegungen.py
+# Nennt eine Quelle selbst eine Spanne, stehen `von`/`bis` dabei und zählen für `spanne`; `nur_spanne` = zählt nicht fürs Mittel.
 # „nur über Websuche belegt“ (bei den Werten) = „nur Suchauszug gelesen“ (in `quellen`): Zahl stammt aus einem Such-Auszug, die Seite war nicht abrufbar.
 # quellen = genau so in der App sichtbar, deshalb ohne interne Kürzel und Dateipfade (test-js/interne-reste.test.mjs).
 #   „M. …: Link Link“ = Seiten zu den Hauptmuskeln (Agonisten); am 23.12.2026 geprüft: jede nennt diese Bewegung für den Muskel.
@@ -239,12 +240,13 @@ gelenk = "Hüftgelenk (Art. coxae)"
 bewegung = "Innenrotation"
 ausgangsstellung = "RL mit gestrecktem Bein oder Hüfte + Knie 90° gebeugt; alternativ BL mit Knie 90°"
 normwert_grad = 40
-spanne = [40, 40]
+spanne = [25, 40]
 werte = [
   { wert = 40, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
   { wert = 40, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei 90° gebeugtem Hüftgelenk; bei gestrecktem ebenfalls 40°" },
   { wert = 40, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
   { wert = 40, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+  { wert = 25, nur_spanne = true, quelle = "https://flexikon.doccheck.com/de/H%C3%BCftgelenk – 40/0/25; zählt nur für die Spanne, vier Quellen nennen übereinstimmend 40°" },
 ]
 gegenbewegung = ["huefte-aussenrotation"]
 agonisten = [
@@ -276,7 +278,7 @@ antagonisten = [
 ]
 teilweise_gegenlaeufig = ["adductor-magnus-r", "gluteus-medius-r", "gluteus-minimus-r"]
 rang = { "1" = ["gluteus-medius-r", "gluteus-minimus-r"], "2" = ["tensor-fasciae-latae-r"] }
-hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC); Gracilis dreht nach innen (WP)"
+hinweis = "Wikipedia (Hüftgelenk) nennt 40° sowohl bei gestrecktem als auch bei 90° gebeugtem Hüftgelenk. DocCheck (Hüftgelenk) nennt nur 25°, die übrigen Quellen 40°. Arbeitsweise: Piriformis wird ab etwa 80° Hüftflexion Innenrotator (DC); Gracilis dreht nach innen (WP)"
 herkunft_muskeln = "A4; A3 (DC)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
@@ -287,6 +289,7 @@ quellen = [
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/H%C3%BCftgelenk",
 ]
 
 [[bewegung]]
@@ -295,12 +298,13 @@ gelenk = "Hüftgelenk (Art. coxae)"
 bewegung = "Außenrotation"
 ausgangsstellung = "wie Innenrotation"
 normwert_grad = 50
-spanne = [50, 50]
+spanne = [30, 50]
 werte = [
   { wert = 50, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
-  { wert = 50, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei 90° gebeugtem Hüftgelenk; bei gestrecktem nur 30°" },
+  { wert = 50, von = 30, bis = 50, quelle = "https://de.wikipedia.org/wiki/H%C3%BCftgelenk – bei 90° gebeugtem Hüftgelenk; bei gestrecktem nur 30°" },
   { wert = 50, quelle = "https://de.wikipedia.org/wiki/Neutral-Null-Methode" },
   { wert = 50, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode" },
+  { wert = 40, quelle = "https://flexikon.doccheck.com/de/H%C3%BCftgelenk – 40/0/25" },
 ]
 gegenbewegung = ["huefte-innenrotation"]
 agonisten = [
@@ -345,6 +349,7 @@ quellen = [
   "https://de.wikipedia.org/wiki/H%C3%BCftgelenk",
   "https://de.wikipedia.org/wiki/Neutral-Null-Methode",
   "https://flexikon.doccheck.com/de/Neutral-Null-Methode",
+  "https://flexikon.doccheck.com/de/H%C3%BCftgelenk",
 ]
 
 [[bewegung]]
@@ -375,14 +380,16 @@ agonisten = [
   "gastrocnemius-r",
   "popliteus-r",
 ]
-synergisten = []
+synergisten = [
+  "plantaris-r",
+]
 antagonisten = [
   "rectus-femoris-r",
   "vastus-medialis-r",
   "vastus-lateralis-r",
   "vastus-intermedius-r",
 ]
-hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 150° und 130°. A4 nennt Synergisten nicht getrennt; Plantaris (schwache Knieflexion, A3) bleibt draußen. WP „bis etwa 160°“ ist eine Obergrenze (passiv nahe). Arbeitsweise: Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen)"
+hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 150° und 130°. Der Plantaris beugt nur schwach mit (DC). WP „bis etwa 160°“ ist eine Obergrenze (passiv nahe). Arbeitsweise: Popliteus beugt das bereits gebeugte Knie und hebt die Schlussrotation auf; Sartorius: Schneidersitz (Hüfte + Knie beugen)"
 herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
@@ -399,6 +406,7 @@ quellen = [
   "https://flexikon.doccheck.com/de/Knee_joint",
   "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
   "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
+  "M. plantaris (schwach): https://flexikon.doccheck.com/de/Musculus_plantaris",
 ]
 
 [[bewegung]]
@@ -410,8 +418,8 @@ drehpunkt = "lateraler Kniegelenkspalt"
 normwert_grad = 5
 spanne = [0, 10]
 werte = [
-  { wert = 2.5, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – 0–5°" },
-  { wert = 7.5, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – 5–10°" },
+  { wert = 2.5, von = 0, bis = 5, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – 0–5°" },
+  { wert = 7.5, von = 5, bis = 10, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – 5–10°" },
   { wert = 7.5, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – (5-10)-0-130" },
   { wert = 10, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – Streckung „bis etwa 10°“" },
   { wert = 0, quelle = "https://flexikon.doccheck.com/de/Knee_joint – aktive Streckung bis 0°; passive Überstreckung 5–10° nicht mitgezählt" },
@@ -435,6 +443,7 @@ antagonisten = [
   "gracilis-r",
   "gastrocnemius-r",
   "popliteus-r",
+  "plantaris-r",
 ]
 hinweis = "Widerspruch aufgelöst: Abschnitt 4 der Zusammenfassung nennt 0–5° und 5–10°. Überstreckung (passiv) bis 5–10° laut DC-Knie nicht mitgezählt, dort nur die aktive Streckung bis 0°. Arbeitsweise: Vastus medialis (distaler Anteil) zentriert die Patella gegen den Seitwärtszug. Rectus femoris: zweigelenkig, wirkt auch als Hüftbeuger. Ischiokrurale helfen bei fixiertem Unterschenkel mit (Lombardsches Paradoxon, WP)"
 herkunft_muskeln = "A4; A3 (DC, WP); Hinweis in Abschnitt 3 (WP)"
@@ -500,10 +509,10 @@ bewegung = "Außenrotation (Exorotation, Knie gebeugt)"
 ausgangsstellung = "Knie 90° gebeugt"
 drehpunkt = "lateraler Kniegelenkspalt"
 normwert_grad = 35
-spanne = [30, 35]
+spanne = [30, 40]
 werte = [
-  { wert = 35, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – 30–40°" },
-  { wert = 35, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – 30–40° bei 90° Beugung" },
+  { wert = 35, von = 30, bis = 40, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4) – 30–40°" },
+  { wert = 35, von = 30, bis = 40, quelle = "https://de.wikipedia.org/wiki/Kniegelenk – 30–40° bei 90° Beugung" },
   { wert = 35, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – (30-40)" },
   { wert = 30, quelle = "https://flexikon.doccheck.com/de/Knee_joint – ca. 30°" },
 ]
@@ -522,7 +531,7 @@ antagonisten = [
   "gracilis-r",
   "popliteus-r",
 ]
-hinweis = "Wikipedia nennt außerdem „in Beugehaltung 10–20° nach außen“ (anderer Messansatz, nicht mitgezählt). Arbeitsweise: Biceps femoris Caput longum = als einziger Muskel Außenrotation im gebeugten Knie (DC, WP). Rotation geht nur gebeugt, weil die Kollateralbänder dann entspannt sind (A4)"
+hinweis = "Wikipedia nennt außerdem „in Beugehaltung 10–20° nach außen“ (anderer Messansatz, nicht mitgezählt). Arbeitsweise: Biceps femoris (beide Köpfe) = als einziger Muskel Außenrotation im gebeugten Knie (DC, WP). Rotation geht nur gebeugt, weil die Kollateralbänder dann entspannt sind (A4)"
 herkunft_muskeln = "A4; A3 (DC, WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 4 (Bewegungstabellen) und Abschnitt 3 (Funktion der Beinmuskeln)",
@@ -545,7 +554,7 @@ werte = [
   { wert = 30, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
   { wert = 25, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – 20 bis 30°" },
   { wert = 30, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk – 50°–0°–30°" },
-  { wert = 25, quelle = "https://flexikon.doccheck.com/de/Articulatio_talocruralis – 20–30°" },
+  { wert = 25, von = 20, bis = 30, quelle = "https://flexikon.doccheck.com/de/Articulatio_talocruralis – 20–30°" },
   { wert = 20, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 20°-0°-40°" },
   { wert = 30, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Dorsalflexion 30°" },
 ]
@@ -566,6 +575,7 @@ antagonisten = [
   "flexor-hallucis-longus-r",
   "fibularis-longus-r",
   "fibularis-brevis-r",
+  "plantaris-r",
 ]
 rang = { "1" = ["tibialis-anterior-r"] }
 hinweis = "Streuung 20–30°. Gumpert (20°) ist der niedrigste Wert. Arbeitsweise: Tibialis anterior stabilisiert beim Gehen das Sprunggelenk und bildet mit dem Fibularis longus den „Steigbügel“ (DC, WP)"
@@ -593,7 +603,7 @@ werte = [
   { wert = 50, quelle = "Skript A4 (content/zusammenfassung.md, Abschnitt 4)" },
   { wert = 45, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – 40 bis 50°" },
   { wert = 50, quelle = "https://de.wikipedia.org/wiki/Fu%C3%9Fgelenk" },
-  { wert = 45, quelle = "https://flexikon.doccheck.com/de/Articulatio_talocruralis – 40–50°" },
+  { wert = 45, von = 40, bis = 50, quelle = "https://flexikon.doccheck.com/de/Articulatio_talocruralis – 40–50°" },
   { wert = 40, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 40, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Plantarflexion 40°" },
 ]
@@ -608,6 +618,7 @@ synergisten = [
   "flexor-hallucis-longus-r",
   "fibularis-longus-r",
   "fibularis-brevis-r",
+  "plantaris-r",
 ]
 antagonisten = [
   "tibialis-anterior-r",
@@ -628,6 +639,7 @@ quellen = [
   "https://flexikon.doccheck.com/de/Articulatio_talocruralis",
   "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur Suchauszug gelesen)",
   "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur Suchauszug gelesen)",
+  "M. plantaris (schwach): https://flexikon.doccheck.com/de/Musculus_plantaris",
 ]
 
 [[bewegung]]
@@ -637,9 +649,9 @@ bewegung = "Supination (ganzer Fuß)"
 ausgangsstellung = "Fuß steht am Bankende auf"
 drehpunkt = "5. Strahl"
 normwert_grad = 45
-spanne = [25, 60]
+spanne = [20, 60]
 werte = [
-  { wert = 25, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Supination 20–30°" },
+  { wert = 25, von = 20, bis = 30, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Supination 20–30°" },
   { wert = 60, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – ganzer Fuß Supination 60° (A4-Abgleich nennt dieselbe Zahl: 60°, zählt einmal)" },
   { wert = 50, quelle = "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk – Supination 50° (gesamter Fuß, OSG fixiert)" },
 ]
@@ -726,9 +738,9 @@ bewegung = "Pronation (ganzer Fuß)"
 ausgangsstellung = "Fuß steht am Bankende auf"
 drehpunkt = "1. Strahl"
 normwert_grad = 25
-spanne = [15, 30]
+spanne = [10, 30]
 werte = [
-  { wert = 15, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Pronation 10–20°" },
+  { wert = 15, von = 10, bis = 20, quelle = "Skript A4, NNM-Skript (content/zusammenfassung.md, Abschnitt 4) – Pronation 10–20°" },
   { wert = 30, quelle = "Skript A4, Anatomie-Skript (content/zusammenfassung.md, Abschnitt 4) – ganzer Fuß Pronation 30° (A4-Abgleich nennt dieselbe Zahl: 30°, zählt einmal)" },
   { wert = 25, quelle = "https://flexikon.doccheck.com/de/Unteres_Sprunggelenk – Pronation 25° (gesamter Fuß, OSG fixiert)" },
 ]
@@ -808,10 +820,10 @@ gelenk = "Zehengelenke"
 bewegung = "Großzehe, Grundgelenk (MTP I): Extension"
 ausgangsstellung = "Zehe in 0°"
 normwert_grad = 75
-spanne = [70, 80]
+spanne = [70, 90]
 werte = [
   { wert = 70, quelle = "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur über Websuche belegt, Seite nicht abrufbar) – MTP-Extension 70°" },
-  { wert = 80, quelle = "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar) – typisch 70–90°" },
+  { wert = 80, von = 70, bis = 90, quelle = "https://podiatry-anatomy-app.qut.edu.au/content/joints/1st-mtp-joint-rom.html (nur über Websuche belegt, Seite nicht abrufbar) – typisch 70–90°" },
 ]
 gegenbewegung = ["zehe1-mtp-flexion"]
 agonisten = [
@@ -918,6 +930,8 @@ antagonisten = [
   "interossei-dorsales-r",
   "flexor-digitorum-brevis-r",
   "quadratus-plantae-r",
+  "flexor-digiti-minimi-brevis-r",
+  "abductor-digiti-minimi-r",
 ]
 hinweis = "Zusammenfassung und Norkin stimmen überein (40°)."
 herkunft_muskeln = "A4; A3 (DC, WP)"
@@ -950,6 +964,8 @@ agonisten = [
 synergisten = [
   "flexor-digitorum-brevis-r",
   "quadratus-plantae-r",
+  "flexor-digiti-minimi-brevis-r",
+  "abductor-digiti-minimi-r",
 ]
 antagonisten = [
   "extensor-digitorum-longus-r",
@@ -965,6 +981,8 @@ quellen = [
   "Mm. interossei dorsales: https://flexikon.doccheck.com/de/Musculi_interossei_dorsales_pedis",
   "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://highered.mheducation.com/sites/0071474013/student_view0/chapter8/goniometry.html (Norkin & White, Measurement of Joint Motion) (nur Suchauszug gelesen)",
+  "M. flexor digiti minimi brevis: https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis_pedis",
+  "M. abductor digiti minimi: https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi_pedis",
 ]
 
 [[bewegung]]
@@ -984,7 +1002,9 @@ agonisten = [
   "flexor-digitorum-longus-r",
   "flexor-digitorum-brevis-r",
 ]
-synergisten = []
+synergisten = [
+  "quadratus-plantae-r",
+]
 antagonisten = []
 hinweis = "OrthopaedicsOne-Wert kommt nur über den A4-Abgleich (passiv gemessen)."
 herkunft_muskeln = "A4"
@@ -994,6 +1014,7 @@ quellen = [
   "M. flexor digitorum brevis: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_brevis https://de.wikipedia.org/wiki/Musculus_flexor_digitorum_brevis",
   "Normwert: Zusammenfassung, Abschnitt 4 (Bewegungstabellen)",
   "https://www.orthopaedicsone.com/orthopaedicsone-articles-lesser-toe-joints-passive-range-of-motion/ (passiv gemessen; Seite nicht gelesen, Wert aus Zusammenfassung, Abschnitt 4)",
+  "M. quadratus plantae (verstärkt den M. flexor digitorum longus): https://flexikon.doccheck.com/de/Musculus_quadratus_plantae",
 ]
 
 [[bewegung]]
@@ -1045,7 +1066,9 @@ gegenbewegung = ["zehen2-5-adduktion"]
 agonisten = [
   "interossei-dorsales-r",
 ]
-synergisten = []
+synergisten = [
+  "abductor-digiti-minimi-r",
+]
 antagonisten = [
   "interossei-plantares-r",
   "lumbricales-r",
@@ -1055,6 +1078,7 @@ herkunft_muskeln = "A3 (DC)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3 (Funktion der Beinmuskeln)",
   "Mm. interossei dorsales: https://flexikon.doccheck.com/de/Musculi_interossei_dorsales_pedis",
+  "M. abductor digiti minimi (nur Kleinzehe): https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi_pedis",
 ]
 
 [[bewegung]]
@@ -1071,6 +1095,7 @@ synergisten = [
 ]
 antagonisten = [
   "interossei-dorsales-r",
+  "abductor-digiti-minimi-r",
 ]
 hinweis = "Nur Sichtbefund, kein Normwert in den Quellen."
 herkunft_muskeln = "A3 (DC)"
@@ -1103,10 +1128,10 @@ id = "schulter-anteversion"
 gelenk = "Schultergelenk (Art. humeri)"
 bewegung = "Anteversion (Vorheben)"
 normwert_grad = 170
-spanne = [160, 180]
+spanne = [150, 180]
 werte = [
   { wert = 170, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – Elevation „bis maximal 170°“" },
-  { wert = 160, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Elevation 150–170°" },
+  { wert = 160, von = 150, bis = 170, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Elevation 150–170°" },
   { wert = 160, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Extension/Flexion 40/0/160" },
   { wert = 170, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 40°-0°-170°" },
   { wert = 180, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Schulterflexion 180°" },
@@ -1190,10 +1215,10 @@ id = "schulter-abduktion"
 gelenk = "Schultergelenk (Art. humeri)"
 bewegung = "Abduktion (Abspreizen)"
 normwert_grad = 175
-spanne = [160, 180]
+spanne = [150, 180]
 werte = [
   { wert = 180, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – bis 90° im Schultergelenk, mit Schultergürtel und Wirbelsäule bis 180°" },
-  { wert = 160, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Elevation 150–170°, volle 180° nur mit Wirbelsäule" },
+  { wert = 160, von = 150, bis = 170, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – Elevation 150–170°, volle 180° nur mit Wirbelsäule" },
   { wert = 180, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – Abduktion/Adduktion 180-0-20 bis 40" },
   { wert = 180, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – Abduktion/Adduktion 180/0/40" },
   { wert = 180, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Schulterabduktion 180°" },
@@ -1237,11 +1262,11 @@ id = "schulter-adduktion"
 gelenk = "Schultergelenk (Art. humeri)"
 bewegung = "Adduktion (Heranführen)"
 normwert_grad = 35
-spanne = [30, 45]
+spanne = [20, 45]
 werte = [
   { wert = 30, quelle = "https://flexikon.doccheck.com/de/Neutral-Null-Methode – 20 bis 40°" },
   { wert = 45, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – „bis 45°“" },
-  { wert = 30, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – 20–40°" },
+  { wert = 30, von = 20, bis = 40, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – 20–40°" },
   { wert = 40, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 180/0/40" },
 ]
 gegenbewegung = ["schulter-abduktion"]
@@ -1257,13 +1282,15 @@ synergisten = [
   "triceps-brachii-caput-longum-r",
   "biceps-brachii-caput-breve-r",
   "infraspinatus-r",
+  "deltoideus-clavicularis-r",
+  "deltoideus-spinalis-r",
 ]
 antagonisten = [
   "deltoideus-acromialis-r",
   "supraspinatus-r",
   "biceps-brachii-caput-longum-r",
 ]
-hinweis = "Spanne 30–45°. AMBOSS nennt für das Schultergelenk isoliert 20° (nicht gezählt). Arbeitsweise: Latissimus dorsi zieht bei fixiertem Arm den Rumpf heran (Klettern). Pectoralis major ist bei fixierten Armen Atemhilfsmuskel"
+hinweis = "Spanne 20–45°. AMBOSS nennt für das Schultergelenk isoliert 20° (nicht gezählt). Arbeitsweise: Deltoideus, Pars clavicularis und Pars spinalis helfen unter 60° Abduktion mit, darüber abduzieren sie (DC). Latissimus dorsi zieht bei fixiertem Arm den Rumpf heran (Klettern). Pectoralis major ist bei fixierten Armen Atemhilfsmuskel"
 herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
@@ -1274,6 +1301,7 @@ quellen = [
   "https://flexikon.doccheck.com/de/Schultergelenk",
   "https://de.wikipedia.org/wiki/Schultergelenk",
   "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur Suchauszug gelesen)",
+  "M. deltoideus: https://flexikon.doccheck.com/de/Musculus_deltoideus",
 ]
 
 [[bewegung]]
@@ -1325,10 +1353,10 @@ id = "schulter-aussenrotation"
 gelenk = "Schultergelenk (Art. humeri)"
 bewegung = "Außenrotation"
 normwert_grad = 65
-spanne = [50, 90]
+spanne = [40, 90]
 werte = [
   { wert = 60, quelle = "https://flexikon.doccheck.com/de/Schultergelenk – Oberarm anliegend" },
-  { wert = 50, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – 40–60° Oberarm anliegend; bei 90° Abduktion 70°" },
+  { wert = 50, von = 40, bis = 60, quelle = "https://de.wikipedia.org/wiki/Schultergelenk – 40–60° Oberarm anliegend; bei 90° Abduktion 70°" },
   { wert = 60, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 60/0/90" },
   { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90° (höchster Wert)" },
 ]
@@ -1590,8 +1618,8 @@ ausgangsstellung = "Mittelstellung des Unterarms (Daumen zeigt nach vorn)"
 normwert_grad = 85
 spanne = [80, 90]
 werte = [
-  { wert = 85, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – 80–90°" },
-  { wert = 85, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – 80–90°" },
+  { wert = 85, von = 80, bis = 90, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – 80–90°" },
+  { wert = 85, von = 80, bis = 90, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – 80–90°" },
   { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90°" },
   { wert = 90, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 90/0/90" },
   { wert = 80, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – 80°" },
@@ -1635,8 +1663,8 @@ ausgangsstellung = "Mittelstellung des Unterarms (Daumen zeigt nach vorn)"
 normwert_grad = 85
 spanne = [80, 90]
 werte = [
-  { wert = 85, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – 80–90°" },
-  { wert = 85, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – 80–90°" },
+  { wert = 85, von = 80, bis = 90, quelle = "https://flexikon.doccheck.com/de/Ellenbogengelenk – 80–90°" },
+  { wert = 85, von = 80, bis = 90, quelle = "https://de.wikipedia.org/wiki/Ellenbogengelenk – 80–90°" },
   { wert = 90, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar) – 90°-0°-90°" },
   { wert = 90, quelle = "https://www.amboss.com/de/wissen/orthopadische-untersuchungszeichen (nur über Websuche belegt, Seite nicht abrufbar) – 90/0/90" },
   { wert = 80, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – 80°" },
@@ -1677,10 +1705,10 @@ id = "handgelenk-palmarflexion"
 gelenk = "Handgelenk (Articulationes radiocarpalis + mediocarpalis)"
 bewegung = "Palmarflexion"
 normwert_grad = 65
-spanne = [55, 80]
+spanne = [50, 80]
 werte = [
   { wert = 80, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 80°“" },
-  { wert = 55, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 50–60°" },
+  { wert = 55, von = 50, bis = 60, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 50–60°" },
   { wert = 60, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 60, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 60, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)" },
@@ -1702,7 +1730,7 @@ antagonisten = [
   "extensor-carpi-ulnaris-r",
   "extensor-digitorum-r",
 ]
-hinweis = "Spanne 55–80°; WP (80°) ist der höchste Wert. Arbeitsweise: Palmaris longus spannt die Palmaraponeurose und fehlt in etwa 20 % (DC) bzw. 9–13 % (WP) der Fälle"
+hinweis = "Spanne 50–80°; WP (80°) ist der höchste Wert. Arbeitsweise: Palmaris longus spannt die Palmaraponeurose und fehlt in etwa 20 % (DC) bzw. 9–13 % (WP) der Fälle"
 herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
@@ -1724,7 +1752,7 @@ normwert_grad = 55
 spanne = [40, 70]
 werte = [
   { wert = 70, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 70°“" },
-  { wert = 50, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 40–60°" },
+  { wert = 50, von = 40, bis = 60, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 40–60°" },
   { wert = 40, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 60, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 60, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar)" },
@@ -1765,10 +1793,10 @@ id = "handgelenk-radialabduktion"
 gelenk = "Handgelenk (Articulationes radiocarpalis + mediocarpalis)"
 bewegung = "Radialabduktion"
 normwert_grad = 20
-spanne = [20, 25]
+spanne = [20, 30]
 werte = [
   { wert = 20, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 20°“" },
-  { wert = 25, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 20–30°" },
+  { wert = 25, von = 20, bis = 30, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 20–30°" },
   { wert = 20, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 20, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Radialduktion 20°" },
 ]
@@ -1787,7 +1815,7 @@ antagonisten = [
   "extensor-digitorum-r",
   "extensor-digiti-minimi-r",
 ]
-hinweis = "Spanne 20–25°."
+hinweis = "Spanne 20–30°."
 herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
@@ -1807,7 +1835,7 @@ normwert_grad = 30
 spanne = [20, 40]
 werte = [
   { wert = 40, quelle = "https://de.wikipedia.org/wiki/Handgelenk – „bis zu circa 40°“" },
-  { wert = 35, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 30–40°" },
+  { wert = 35, von = 30, bis = 40, quelle = "https://flexikon.doccheck.com/de/Handgelenk – 30–40°" },
   { wert = 25, quelle = "https://www.dr-gumpert.de/html/normalwerte_gelenke.html (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 30, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar)" },
   { wert = 20, quelle = "https://www.physio-pedia.com/Range_of_Motion_Normative_Values (nur über Websuche belegt, Seite nicht abrufbar) – Ulnarduktion 20°" },
@@ -2064,7 +2092,12 @@ gegenbewegung_hinweis = "Gegenbewegung ist die Extension des Kleinfingers (Exten
 agonisten = [
   "flexor-digiti-minimi-brevis-manus-r",
 ]
-synergisten = []
+synergisten = [
+  "flexor-digitorum-profundus-r",
+  "flexor-digitorum-superficialis-r",
+  "lumbricales-manus-r",
+  "interossei-palmares-r",
+]
 antagonisten = [
   "extensor-digiti-minimi-r",
 ]
@@ -2073,6 +2106,10 @@ herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
   "M. flexor digiti minimi brevis: https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis https://de.wikipedia.org/wiki/Musculus_flexor_digiti_minimi_brevis_(Hand)",
+  "M. flexor digitorum profundus: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_profundus",
+  "M. flexor digitorum superficialis: https://flexikon.doccheck.com/de/Musculus_flexor_digitorum_superficialis",
+  "Mm. lumbricales: https://flexikon.doccheck.com/de/Musculi_lumbricales_manus",
+  "Mm. interossei palmares: https://flexikon.doccheck.com/de/Musculi_interossei_palmares",
 ]
 
 [[bewegung]]
@@ -2216,7 +2253,7 @@ bewegung = "Flexion (Rumpfbeugung), beidseitig"
 normwert_grad = 50
 spanne = [45, 50]
 werte = [
-  { wert = 47.5, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal 45–50°" },
+  { wert = 47.5, von = 45, bis = 50, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal 45–50°" },
   { wert = 50, quelle = "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar) – Lumbal 50°" },
   { wert = 45, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – BWS 45° vorwärts" },
 ]
@@ -2312,6 +2349,8 @@ agonisten = [
 synergisten = [
   "sternocleidomastoideus-r",
   "multifidi-r",
+  "semispinalis-cervicis-r",
+  "trapezius-descendens-r",
 ]
 antagonisten = [
   "longus-colli-r",
@@ -2319,7 +2358,7 @@ antagonisten = [
   "scalenus-anterior-r",
   "scalenus-medius-r",
 ]
-hinweis = "Nur zwei Quellen mit großem Abstand (AMBOSS 45°, WikEM 75°). Dünne Datenlage. Sternocleidomastoideus: Dorsalextension des Kopfes bei beidseitiger Kontraktion (DC), in der unteren HWS wirkt er in Neutral-Null-Stellung beugend (WP). Mm. scaleni anterior (bei fixiertem Thorax) und medius beugen die HWS bei beidseitiger Kontraktion (DC)."
+hinweis = "Nur zwei Quellen mit großem Abstand (AMBOSS 45°, WikEM 75°). Dünne Datenlage. Sternocleidomastoideus: Dorsalextension des Kopfes bei beidseitiger Kontraktion (DC), in der unteren HWS wirkt er in Neutral-Null-Stellung beugend (WP). Trapezius: beidseitig bei fixiertem Schultergürtel (DC). Mm. scaleni anterior (bei fixiertem Thorax) und medius beugen die HWS bei beidseitiger Kontraktion (DC)."
 herkunft_muskeln = "A3b (WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
@@ -2337,6 +2376,8 @@ quellen = [
   "https://de.wikipedia.org/wiki/Musculus_sternocleidomastoideus",
   "https://www.amboss.com/de/wissen/Orthopädische_Untersuchung_der_Wirbelsäule (nur Suchauszug gelesen)",
   "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
+  "M. semispinalis cervicis: https://flexikon.doccheck.com/de/Musculus_semispinalis",
+  "M. trapezius: https://flexikon.doccheck.com/de/Musculus_trapezius",
 ]
 
 [[bewegung]]
@@ -2344,11 +2385,11 @@ id = "ws-seitneigung-bws-lws"
 gelenk = "Wirbelsäule (BWS, LWS)"
 bewegung = "Seitneigung BWS + LWS (einseitig)"
 normwert_grad = 25
-spanne = [20, 29]
+spanne = [20, 33]
 werte = [
   { wert = 25, quelle = "https://wikem.org/wiki/Range_of_motion_by_joint (nur über Websuche belegt, Seite nicht abrufbar) – Thorakolumbal 25°" },
   { wert = 20, quelle = "https://www.physio-pedia.com/Lumbar_Spine_Range_Of_Motion (nur über Websuche belegt, Seite nicht abrufbar) – Lumbal 20° je Seite" },
-  { wert = 29, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – BWS 25–33°, Mitte 29°" },
+  { wert = 29, von = 25, bis = 33, quelle = "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule – BWS 25–33°, Mitte 29°" },
 ]
 gegenbewegung = []
 gegenbewegung_hinweis = "Gegenbewegung = Seitneigung zur anderen Seite (gleiche Muskeln der Gegenseite)."
@@ -2424,7 +2465,7 @@ quellen = [
 
 [[bewegung]]
 id = "ws-rotation"
-gelenk = "Wirbelsäule (HWS, BWS, LWS)"
+gelenk = "Wirbelsäule (BWS, LWS)"
 bewegung = "Rotation nach rechts (Rumpf)"
 normwert_grad = 30
 spanne = [30, 33]
@@ -2438,10 +2479,14 @@ agonisten = [
   "obliquus-externus-abdominis-l",
   "obliquus-internus-abdominis-r",
   "multifidi-l",
+  "rotatores-l",
 ]
-synergisten = []
+synergisten = [
+  "semispinalis-thoracis-l",
+  "transversus-abdominis-r",
+]
 antagonisten = []
-hinweis = "Rumpfrotation (BWS+LWS) nach rechts: Obliquus externus und Multifidi drehen zur Gegenseite, deshalb arbeiten hier die linken; der Obliquus internus dreht zur eigenen Seite (DC). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
+hinweis = "Rumpfrotation (BWS+LWS) nach rechts: Obliquus externus, Multifidi, Rotatores und Semispinalis thoracis drehen zur Gegenseite, deshalb arbeiten hier die linken; Obliquus internus und Transversus abdominis drehen zur eigenen Seite (DC; beim Transversus laut WP umstritten). Die HWS-Rotation liegt deutlich höher: 80° je Seite (AMBOSS, WikEM); sie ist hier nicht in den Mittelwert gemischt. Rotation im Atlantoaxialgelenk allein etwa 30° je Seite (DC-HWS)."
 herkunft_muskeln = "A3b (DC/WP)"
 quellen = [
   "Muskeln: Zusammenfassung, Abschnitt 3b (Funktion der Arm- und Rumpfmuskeln)",
@@ -2450,5 +2495,8 @@ quellen = [
   "Mm. multifidi: https://flexikon.doccheck.com/de/Musculi_multifidi",
   "https://wikem.org/wiki/Range_of_motion_by_joint (nur Suchauszug gelesen)",
   "https://flexikon.doccheck.com/de/Brustwirbels%C3%A4ule",
+  "Mm. rotatores: https://flexikon.doccheck.com/de/Musculi_rotatores",
+  "M. semispinalis thoracis: https://flexikon.doccheck.com/de/Musculus_semispinalis",
+  "M. transversus abdominis: https://flexikon.doccheck.com/de/Musculus_transversus_abdominis",
 ]
 

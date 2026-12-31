@@ -54,7 +54,7 @@ const SYNDESMOSE = { ebenen: ["knochen", "baender"], sicht: rechts("tibia", "fib
 const allein = (id) => ({ ebenen: ["knochen"], sicht: [id], rahmen: [id] });
 const OBERSCHENKEL = {
   ebenen: ["knochen", "muskeln"], blick: [0.8, 0, 1],
-  sicht: ["os-sacrum", ...rechts("os-coxae", "femur", "tibia", "fibula", "patella", "rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius", "sartorius", "gracilis", "adductor-longus", "adductor-magnus",
+  sicht: ["os-sacrum", ...rechts("os-coxae", "femur", "tibia", "fibula", "patella", "tensor-fasciae-latae", "rectus-femoris", "vastus-lateralis", "vastus-medialis", "vastus-intermedius", "sartorius", "gracilis", "adductor-longus", "adductor-magnus",
     "biceps-femoris-caput-longum", "biceps-femoris-caput-breve", "semitendinosus", "semimembranosus")],
   rahmen: rechts("sartorius", "patella"),
 };
@@ -85,6 +85,9 @@ export const ZWEIGELENKIG = [
   { ids: ["semitendinosus-r"], name: "M. semitendinosus", mehrzahl: ISCHIO }, { ids: ["semimembranosus-r"], name: "M. semimembranosus", mehrzahl: ISCHIO },
   { ids: ["biceps-femoris-caput-longum-r"], name: "M. biceps femoris, Caput longum", auch: ["Biceps femoris", "Bizeps femoris"], mehrzahl: ISCHIO },
 ];
+
+/** Zählt mit, wenn er genannt wird: Am Knie wirkt er nur über den Tractus, bei der Flexion, nach anderen auch bei der Extension (DocCheck). */
+const TENSOR = { ids: ["tensor-fasciae-latae-r"], name: "M. tensor fasciae latae", zusatz: "über den Tractus iliotibialis", auch: ["Tensor", "Schenkelbindenspanner"] };
 
 const FORMEN = [
   { id: "scapula-r", die: "die Scapula", form: "platt", name: "platter Knochen (Os planum)", notiz: "Ebenso das Sternum und die Rippen." },
@@ -129,19 +132,21 @@ export const GRUNDLAGEN = [
     id: "gelenk-unecht", titel: "Unechtes Gelenk", region: "Sprunggelenke", als: "band", anker: [["band:Syndesmosis tibiofibularis"], ["knochen:Tibia", "knochen:Fibula"]],
     schritte: () => [
       wahl(SYNDESMOSE, { id: "gelenkart", feld: "gelenkart", moeglich: GELENKART, richtig: "unecht", name: "unechtes Gelenk (Synarthrose)", ids: ["syndesmosis-tibiofibularis-r"], frage: "Die Syndesmosis tibiofibularis verbindet unten Tibia und Fibula. Ist das ein echtes oder ein unechtes Gelenk?" }),
-      liste(SYNDESMOSE, { id: "zeichen", feld: "zeichen", nachfrage: false, sekunden: 20, frage: "Was fehlt hier zwischen den Knochen, das jedes echte Gelenk hat?", notiz: "Die Knochen sind durchgehend verbunden, hier durch Bindegewebe.", erwartet: [{ name: "Gelenkspalt", auch: ["Spalt", "Spaltraum", "Gelenkhöhle"] }] }),
+      liste(SYNDESMOSE, { id: "zeichen", feld: "zeichen", nachfrage: false, sekunden: 20, frage: "Was fehlt hier zwischen den Knochen, das jedes echte Gelenk hat?", notiz: "Die Knochen sind durchgehend verbunden, hier durch Bindegewebe.", erwartet: [{ name: "Gelenkspalt", auch: ["Spalt", "Spaltraum", "Gelenkhöhle", "Hohlraum", "Höhle", "Cavitas articularis"] }] }),
       liste(SYNDESMOSE, {
         id: "arten", feld: "arten", mindestens: 3, einer: "eine weitere", frage: "Welche Arten unechter Gelenke gibt es? Nennen Sie drei.",
         erwartet: [
-          { name: "Syndesmose", zusatz: "Bindegewebe", ids: ["syndesmosis-tibiofibularis-r"], auch: ["Syndesmosen", "Bandhaft"] },
-          { name: "Synchondrose", zusatz: "hyaliner Knorpel", auch: ["Synchondrosen"] },
+          { name: "Syndesmose", zusatz: "Bindegewebe", ids: ["syndesmosis-tibiofibularis-r"], auch: ["Syndesmosen", "Bandhaft", "Junctura fibrosa", "Articulatio fibrosa", "fibröse Verbindung", "bindegewebige Verbindung", "bindegewebig", "bindegewebige"] },
+          { name: "Synchondrose", zusatz: "hyaliner Knorpel", auch: ["Synchondrosen", "Knorpelhaft", "Junctura cartilaginea", "Articulatio cartilaginea", "knorpelige Verbindung", "knorpelig", "knorpelige"] },
           { name: "Symphyse", zusatz: "Faserknorpel", auch: ["Symphysen", "Symphysis"] },
-          { name: "Synostose", zusatz: "Knochen", auch: ["Synostosen"] },
+          { name: "Synostose", zusatz: "Knochen", auch: ["Synostosen", "Knochenhaft", "Junctura ossea", "knöcherne Verbindung", "knöchern", "knöcherne"] },
           { name: "Sutur", zusatz: "Schädelnaht", auch: ["Suturen", "Schädelnähte", "Naht"] },
+          { name: "Gomphose", zusatz: "Zahn im Kiefer", auch: ["Gomphosis", "Einzapfung", "Einkeilung"] },
+          { name: "Schindylese", zusatz: "Nut", auch: ["Schindylesis", "Nutennaht"] },
         ],
       }),
     ],
-    quellen: [seite("Synarthrose", "Synarthrose"), seite("Gelenk", "Gelenk")],
+    quellen: [seite("Synarthrose", "Synarthrose"), seite("Gomphosis", "Gomphose"), seite("Gelenk", "Gelenk")],
   },
   {
     id: "knochenbau", titel: "Knochenbau", region: "Femur", als: "knochen", anker: [["knochen:Femur"]],
@@ -157,12 +162,12 @@ export const GRUNDLAGEN = [
           id: "schichten", feld: "schichten", mindestens: 3, einer: "eine weitere", frage: "Wie ist er von außen nach innen aufgebaut? Nennen Sie drei Schichten.",
           erwartet: [
             { name: "Periost", zusatz: "Knochenhaut", auch: ["Knochenhaut"] }, { name: "Compacta", zusatz: "fest", auch: ["Kompakta", "Kortikalis", "Corticalis"] },
-            { name: "Spongiosa", zusatz: "Knochenbälkchen", auch: ["Knochenbälkchen", "Trabekel"] }, { name: "Markhöhle", zusatz: "mit Knochenmark", auch: ["Knochenmark", "Mark"] },
+            { name: "Spongiosa", zusatz: "Knochenbälkchen", auch: ["Knochenbälkchen", "Trabekel"] }, { name: "Endost", zusatz: "innere Knochenhaut", auch: ["Endosteum"] }, { name: "Markhöhle", zusatz: "mit Knochenmark", auch: ["Knochenmark", "Mark"] },
           ],
         }),
       ];
     },
-    quellen: [seite("Knochen", "Knochen"), seite("Röhrenknochen", "R%C3%B6hrenknochen"), seite("Sesambein", "Sesambein")],
+    quellen: [seite("Knochen", "Knochen"), seite("Röhrenknochen", "R%C3%B6hrenknochen"), seite("Endost", "Endost"), seite("Sesambein", "Sesambein")],
   },
   {
     id: "muskelschlingen", titel: "Muskelschlingen der Scapula", region: "Schultergürtelmuskeln", als: "muskel", anker: [["muskel:M. serratus anterior"]],
@@ -181,14 +186,14 @@ export const GRUNDLAGEN = [
   {
     id: "zweigelenkig", titel: "Zweigelenkige Muskeln", region: "Kniegelenkmuskeln", als: "muskel", anker: [["muskel:M. semitendinosus", "muskel:M. semimembranosus"]],
     schritte: () => [
-      liste(OBERSCHENKEL, { id: "muskeln", feld: "muskeln", mindestens: 3, einer: "einen weiteren", frage: "Welche Muskeln am Oberschenkel bewegen Hüfte und Knie? Nennen Sie drei zweigelenkige.", erwartet: ZWEIGELENKIG }),
+      liste(OBERSCHENKEL, { id: "muskeln", feld: "muskeln", mindestens: 3, einer: "einen weiteren", frage: "Welche Muskeln am Oberschenkel bewegen Hüfte und Knie? Nennen Sie drei zweigelenkige.", erwartet: [...ZWEIGELENKIG, TENSOR] }),
       wahl(OBERSCHENKEL, { id: "insuffizienz", feld: "insuffizienz", moeglich: INSUFFIZIENZ, richtig: "aktiv", name: "aktive Insuffizienz", frage: "Ein Muskel ist schon ganz verkürzt, das Gelenk könnte aber noch weiter. Ist er aktiv oder passiv insuffizient?", notiz: "Passiv insuffizient heißt: Ein Antagonist ist nicht dehnbar genug und bremst ihn vorher." }),
       wahl(OBERSCHENKEL, {
         id: "stellung", feld: "stellung", moeglich: HUEFTE, richtig: "gebeugt", name: "bei gebeugter Hüfte", ids: ZWEIGELENKIG.filter((m) => m.mehrzahl).flatMap((m) => m.ids), frage: "Wann beugen die Ischiokruralen das Knie weiter: bei gestreckter oder bei gebeugter Hüfte?",
         notiz: "In Neutral-Null-Stellung der Hüfte ist bei etwa 125° Schluss, mit gebeugter Hüfte gehen 140°.",
       }),
     ],
-    quellen: [seite("Zweigelenkiger Muskel", "Zweigelenkiger_Muskel"), seite("Aktive Insuffizienz", "Aktive_Insuffizienz"), seite("Passive Insuffizienz", "Passive_Insuffizienz")],
+    quellen: [seite("Zweigelenkiger Muskel", "Zweigelenkiger_Muskel"), seite("Musculus tensor fasciae latae", "Musculus_tensor_fasciae_latae"), seite("Aktive Insuffizienz", "Aktive_Insuffizienz"), seite("Passive Insuffizienz", "Passive_Insuffizienz")],
   },
   {
     id: "muskelarbeit", titel: "Muskelarbeit", region: "Oberarmmuskeln", als: "muskel", anker: [["muskel:M. brachialis"]],

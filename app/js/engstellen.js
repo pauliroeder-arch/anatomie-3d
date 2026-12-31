@@ -337,7 +337,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     zurueck.append(pfeil, dokument.createTextNode("zurück"));
     zurueck.addEventListener("click", () => beendeModus());
     kopfzeile.append(neu("strong", "", e.bild.titel), zurueck);
-    leiste.append(kopfzeile, neu("p", "unter", `Engstelle ${e.name}: ${ausfall.length + schwach.length} Muskeln${schwach.length ? " (davon " + schwach.length + " zweitrangig)" : ""}`));
+    leiste.append(kopfzeile, neu("p", "unter", `Engstelle ${e.name}: ${ausfall.length + schwach.length} Muskeln${schwach.length ? " (davon " + schwach.length + " nur teilweise)" : ""}`));
     if (e.bild.hinweis) leiste.append(neu("p", "bild-hinweis", e.bild.hinweis));
     dokument.body.append(leiste);
     modus = { e, leiste, ausloeser, beiEnde };

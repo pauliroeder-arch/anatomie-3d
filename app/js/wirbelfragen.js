@@ -68,13 +68,14 @@ export const ABSCHNITTE = [
       { name: "Foramina transversaria (Löcher in den Querfortsätzen)", woerter: [[["transversari"]], [["querfortsa", "querfortsae"], ["loch", "loecher"]]] },
       { name: "Proc. spinosus an der Spitze gespalten", woerter: [[DORN, ["gespalten", "gabel", "gegabel", "zweigeteil", "geteil", "zweigespalten"]]] },
       { name: "Foramen vertebrale groß und dreieckig", woerter: [[LOCH, ["dreieck"]], [["wirbelloch", "vertebral"], ["gross"]]] },
+      { name: "Querfortsätze mit Tuberculum anterius und posterius", woerter: [[["tubercul", "hoecker"], ["anteri", "posteri", "vorder", "hinter", "querforts"]]] },
     ],
     quellen: [seite("DocCheck Flexikon: Halswirbelsäule", "https://flexikon.doccheck.com/de/Halswirbels%C3%A4ule"), WIRBELSAEULE],
   },
   {
     id: "brust", latein: "Brustwirbel", deutsch: "Brustwirbelsäule, BWS", wirbel: nummern("th", 5, 7), alle: nummern("th", 4, 9),
     merkmale: [
-      { name: "Gelenkflächen für die Rippen (Foveae costales)", woerter: [[["rippe"], ["gelenk", "flaech", "fovea", "facies"]], [["rippengelenk"]], [["fovea", "facies", "gelenkfl"], ["costal", "kostal"]]] },
+      { name: "Gelenkflächen für die Rippen (Foveae costales)", woerter: [[["rippe"], ["gelenk", "flaech", "kontakt", "fovea", "facies"]], [["rippengelenk"]], [["fovea", "facies", "gelenkfl"], ["costal", "kostal"]]] },
       { name: "Foramen vertebrale fast rund", woerter: [[LOCH, ["rund", "kreisrund", "kreisfoerm"]]] },
       { name: "Proc. spinosus dachziegelartig nach unten", woerter: [[DORN, ["dachziegel", "unten", "abwaerts", "schraeg", "kaudal", "caudal", "ueberlapp"]]] },
     ],
@@ -87,6 +88,8 @@ export const ABSCHNITTE = [
       { name: "lange Procc. costales (Rippenfortsätze)", woerter: [[["costal", "costari", "kostal", "rippenforts", "rippenrudim"]], [["querfortsa", "querfortsae"], ["lang"]]] },
       { name: "Proc. spinosus gerade nach hinten", woerter: [[DORN, ["gerade", "hinten", "waagerecht", "waagrecht", "horizontal", "dorsal"]]] },
       { name: "Foramen vertebrale dreieckig", woerter: [[LOCH, ["dreieck"]]] },
+      { name: "Gelenkflächen hauptsächlich sagittal", woerter: [[["gelenk", "articular", "artikular", "facette"], ["sagittal"]]] },
+      { name: "Procc. accessorii und Procc. mamillares", woerter: [[["mamillar", "mammillar"]], [["accessori", "akzessori"]]] },
     ],
     quellen: [seite("DocCheck Flexikon: Lendenwirbelsäule", "https://flexikon.doccheck.com/de/Lendenwirbels%C3%A4ule"), WIRBELSAEULE, seite("Wikipedia: Wirbelsäule", "https://de.wikipedia.org/wiki/Wirbels%C3%A4ule")],
   },
@@ -122,12 +125,14 @@ export function wirbelGespraech(abschnitt, id, nachId) {
       segment
         ? {
           ...viele, id: "segment", feld: "segment", einer: "einen weiteren Teil", mindestens: 3, frage: "Was gehört zu einem Bewegungssegment? Nennen Sie drei Teile.",
-          notiz: "Auch Muskeln, Gefäße und Nerven dieser Etage werden dazugerechnet.",
           erwartet: [
             { name: "zwei benachbarte Wirbel", ids: segment, auch: ["Wirbel", "Wirbelkörper"] },
             { name: "Bandscheibe", ids: [BANDSCHEIBEN], auch: ["Bandscheiben", "Discus intervertebralis", "Discus", "Zwischenwirbelscheibe"] },
             { name: "Bänder", ids: bandIds, auch: ["Bandapparat", "Ligamente", "Ligamenta"] },
             { name: "Wirbelbogengelenke", ids: [], auch: ["Facettengelenke", "Zwischenwirbelgelenke", "Wirbelgelenke", "Articulationes zygapophysiales"] },
+            { name: "Muskeln", ids: [], auch: ["Muskulatur", "Rückenmuskeln"] },
+            { name: "Nerven", ids: [], auch: ["Nerv", "Spinalnerv", "Spinalnerven"] },
+            { name: "Gefäße", ids: [], auch: ["Gefäß", "Blutgefäße"] },
           ],
         }
         : { ...viele, id: "baender", feld: "baender", benannt: true, einer: "ein weiteres", mindestens: 3, erwartet: baender, frage: "Welche Bänder verbinden die Wirbel? Nennen Sie drei." },

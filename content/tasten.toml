@@ -26,7 +26,7 @@ anleitung = ""
 orientierung = "läuft vorn in die SIAS aus; Tuberculum iliacum etwa 4 cm hinter der SIAS"
 klinik = "Wegen des leichten Zugangs Entnahmestelle für Knochenmark."
 # Herkunft: content/zusammenfassung.md, Zeile 28, 40
-quellen = ["Zusammenfassung, Abschnitt 1 (Ebenen des Modells) und Abschnitt 2 (Knochen der unteren Extremität)", "DocCheck: Crista iliaca (https://flexikon.doccheck.com/de/Crista_iliaca)", "DocCheck: Os ilium (Tastpunkte) (https://flexikon.doccheck.com/de/Os_ilium)"]
+quellen = ["Zusammenfassung, Abschnitt 1 (Ebenen des Modells) und Abschnitt 2 (Knochen der unteren Extremität)", "DocCheck: Crista iliaca (https://flexikon.doccheck.com/de/Crista_iliaca)", "DocCheck: Os ilium (Tastpunkte) (https://flexikon.doccheck.com/de/Os_ilium)", "Wikipedia: Crista iliaca (https://de.wikipedia.org/wiki/Crista_iliaca)"]
 
 [[tasten]]
 id = "spina-iliaca-posterior-superior"
@@ -309,10 +309,10 @@ schwierigkeit = 1
 schwierigkeit_belegt = true
 ausgangsstellung = ""
 anleitung = "Bei Pronation und Supination des Unterarms lässt es sich auf dem Os triquetrum hin und her bewegen."
-orientierung = "am proximalen Ende des Kleinfingerballens, lateral und distal der Ulna; in die Sehne des M. flexor carpi ulnaris eingebettet"
-klinik = "Lateral begrenzt es die Guyon-Loge (Canalis ulnaris)."
+orientierung = "am proximalen Ende des Kleinfingerballens, ulnar und volar vom Os triquetrum; in die Sehne des M. flexor carpi ulnaris eingebettet"
+klinik = "Es begrenzt die Guyon-Loge (Canalis ulnaris) ulnar, der Hamulus ossis hamati radial."
 # Herkunft: content/zusammenfassung.md, Zeile 1689
-quellen = ["Wikipedia: Os pisiforme (https://de.wikipedia.org/wiki/Os_pisiforme)", "Zusammenfassung, Abschnitt 5b (Nerven des Arms)"]
+quellen = ["Wikipedia: Os pisiforme (https://de.wikipedia.org/wiki/Os_pisiforme)", "DocCheck: Os pisiforme (https://flexikon.doccheck.com/de/Os_pisiforme)", "DocCheck: Guyon-Loge (https://flexikon.doccheck.com/de/Guyon-Loge)"]
 
 [[tasten]]
 id = "tuberculum-ossis-scaphoidei"

@@ -35,6 +35,9 @@
      "tibialis-anterior-r",
      "extensor-digitorum-longus-r",
      "extensor-hallucis-longus-r",
+     "extensor-digitorum-brevis-r",
+     "extensor-hallucis-brevis-r",
+     "fibularis-tertius-r",
      "fibularis-longus-r",
      "fibularis-brevis-r"
     ],
@@ -75,6 +78,9 @@
      "tibialis-anterior-l",
      "extensor-digitorum-longus-l",
      "extensor-hallucis-longus-l",
+     "extensor-digitorum-brevis-l",
+     "extensor-hallucis-brevis-l",
+     "fibularis-tertius-l",
      "fibularis-longus-l",
      "fibularis-brevis-l"
     ],
@@ -110,19 +116,21 @@
     "titel": "Krallenhand",
     "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
     "quelle": "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand, DocCheck: Ulnarisparese)",
-    "hinweis": "",
+    "hinweis": "Nur zum Teil gelähmt: Flexor digitorum profundus (ulnare Hälfte), Lumbricales (III und IV) und Flexor pollicis brevis (Caput profundum); den Rest versorgt der N. medianus (DocCheck).",
     "ausfall": [
      "interossei-dorsales-manus-r",
      "interossei-palmares-r",
-     "lumbricales-manus-r",
      "adductor-pollicis-r",
      "abductor-digiti-minimi-manus-r",
      "flexor-digiti-minimi-brevis-manus-r",
      "opponens-digiti-minimi-manus-r",
-     "flexor-carpi-ulnaris-r",
-     "flexor-digitorum-profundus-r"
+     "flexor-carpi-ulnaris-r"
     ],
-    "schwach": []
+    "schwach": [
+     "flexor-digitorum-profundus-r",
+     "lumbricales-manus-r",
+     "flexor-pollicis-brevis-r"
+    ]
    }
   },
   {
@@ -154,19 +162,21 @@
     "titel": "Krallenhand",
     "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
     "quelle": "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand, DocCheck: Ulnarisparese)",
-    "hinweis": "",
+    "hinweis": "Nur zum Teil gelähmt: Flexor digitorum profundus (ulnare Hälfte), Lumbricales (III und IV) und Flexor pollicis brevis (Caput profundum); den Rest versorgt der N. medianus (DocCheck).",
     "ausfall": [
      "interossei-dorsales-manus-l",
      "interossei-palmares-l",
-     "lumbricales-manus-l",
      "adductor-pollicis-l",
      "abductor-digiti-minimi-manus-l",
      "flexor-digiti-minimi-brevis-manus-l",
      "opponens-digiti-minimi-manus-l",
-     "flexor-carpi-ulnaris-l",
-     "flexor-digitorum-profundus-l"
+     "flexor-carpi-ulnaris-l"
     ],
-    "schwach": []
+    "schwach": [
+     "flexor-digitorum-profundus-l",
+     "lumbricales-manus-l",
+     "flexor-pollicis-brevis-l"
+    ]
    }
   },
   {
@@ -213,11 +223,7 @@
      "extensor-carpi-ulnaris-r",
      "extensor-digiti-minimi-r"
     ],
-    "schwach": [
-     "triceps-brachii-caput-longum-r",
-     "triceps-brachii-caput-laterale-r",
-     "triceps-brachii-caput-mediale-r"
-    ]
+    "schwach": []
    }
   },
   {
@@ -264,11 +270,7 @@
      "extensor-carpi-ulnaris-l",
      "extensor-digiti-minimi-l"
     ],
-    "schwach": [
-     "triceps-brachii-caput-longum-l",
-     "triceps-brachii-caput-laterale-l",
-     "triceps-brachii-caput-mediale-l"
-    ]
+    "schwach": []
    }
   },
   {
@@ -454,17 +456,19 @@
     "titel": "Krallenhand",
     "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
     "quelle": "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)",
-    "hinweis": "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle).",
+    "hinweis": "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle). Nur zum Teil gelähmt: Lumbricales (III und IV) und Flexor pollicis brevis (Caput profundum), den Rest versorgt der N. medianus (DocCheck).",
     "ausfall": [
      "interossei-dorsales-manus-r",
      "interossei-palmares-r",
-     "lumbricales-manus-r",
      "adductor-pollicis-r",
      "abductor-digiti-minimi-manus-r",
      "flexor-digiti-minimi-brevis-manus-r",
      "opponens-digiti-minimi-manus-r"
     ],
-    "schwach": []
+    "schwach": [
+     "lumbricales-manus-r",
+     "flexor-pollicis-brevis-r"
+    ]
    }
   },
   {
@@ -498,17 +502,19 @@
     "titel": "Krallenhand",
     "zeichen": "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben",
     "quelle": "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)",
-    "hinweis": "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle).",
+    "hinweis": "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle). Nur zum Teil gelähmt: Lumbricales (III und IV) und Flexor pollicis brevis (Caput profundum), den Rest versorgt der N. medianus (DocCheck).",
     "ausfall": [
      "interossei-dorsales-manus-l",
      "interossei-palmares-l",
-     "lumbricales-manus-l",
      "adductor-pollicis-l",
      "abductor-digiti-minimi-manus-l",
      "flexor-digiti-minimi-brevis-manus-l",
      "opponens-digiti-minimi-manus-l"
     ],
-    "schwach": []
+    "schwach": [
+     "lumbricales-manus-l",
+     "flexor-pollicis-brevis-l"
+    ]
    }
   },
   {

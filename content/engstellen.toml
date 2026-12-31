@@ -31,7 +31,7 @@ art = "bild"
 titel = "Fallfuß / Steppergang"
 zeichen = "Hängender Fuß, Aufsetzen mit der Fußspitze, Hüfte und Knie werden stärker gebeugt (Steppergang)"
 quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Steppergang, DocCheck: Peroneusparese)"
-ausfall = ["tibialis-anterior", "extensor-digitorum-longus", "extensor-hallucis-longus", "fibularis-longus", "fibularis-brevis"]
+ausfall = ["tibialis-anterior", "extensor-digitorum-longus", "extensor-hallucis-longus", "extensor-digitorum-brevis", "extensor-hallucis-brevis", "fibularis-tertius", "fibularis-longus", "fibularis-brevis"]
 schwach = []
 
 [[engstelle]]
@@ -54,9 +54,10 @@ art = "bild"
 titel = "Krallenhand"
 zeichen = "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben"
 quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand, DocCheck: Ulnarisparese)"
+hinweis = "Nur zum Teil gelähmt: Flexor digitorum profundus (ulnare Hälfte), Lumbricales (III und IV) und Flexor pollicis brevis (Caput profundum); den Rest versorgt der N. medianus (DocCheck)."
 # am Ellenbogen = proximale Lähmung: zusätzlich Flexor carpi ulnaris und Flexor digitorum profundus
-ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus", "flexor-carpi-ulnaris", "flexor-digitorum-profundus"]
-schwach = []
+ausfall = ["interossei-dorsales-manus", "interossei-palmares", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus", "flexor-carpi-ulnaris"]
+schwach = ["flexor-digitorum-profundus", "lumbricales-manus", "flexor-pollicis-brevis"]
 
 [[engstelle]]
 id = "sulcus-nervi-radialis"
@@ -81,7 +82,7 @@ zeichen = "Hand hängt schlaff herab, Dorsalextension im Handgelenk nicht oder k
 quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Fallhand, DocCheck: Radialisparese)"
 hinweis = "Je weiter distal die Läsion, desto weniger fallen aus; die Ellenbogenstreckung (Triceps) fällt nur bei proximaler Schädigung aus (DocCheck)."
 ausfall = ["anconeus", "brachioradialis", "extensor-carpi-radialis-longus", "extensor-carpi-radialis-brevis", "extensor-indicis", "abductor-pollicis-longus", "supinator", "extensor-digitorum", "extensor-pollicis-longus", "extensor-pollicis-brevis", "extensor-carpi-ulnaris", "extensor-digiti-minimi"]
-schwach = ["triceps-brachii-caput-longum", "triceps-brachii-caput-laterale", "triceps-brachii-caput-mediale"]
+schwach = []
 
 [[engstelle]]
 id = "supinatorkanal"
@@ -154,9 +155,9 @@ art = "bild"
 titel = "Krallenhand"
 zeichen = "Fingergrundgelenke überstreckt, Mittel- und Endgelenke gebeugt, Spreizen/Adduktion aufgehoben"
 quelle = "Zusammenfassung, Abschnitt 8a (DocCheck: Krallenhand: Handgelenk, Loge-de-Guyon-Syndrom)"
-hinweis = "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle)."
-ausfall = ["interossei-dorsales-manus", "interossei-palmares", "lumbricales-manus", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus"]
-schwach = []
+hinweis = "Am Handgelenk fallen Flexor carpi ulnaris und Flexor digitorum profundus nicht aus (sie kommen vor der Engstelle). Nur zum Teil gelähmt: Lumbricales (III und IV) und Flexor pollicis brevis (Caput profundum), den Rest versorgt der N. medianus (DocCheck)."
+ausfall = ["interossei-dorsales-manus", "interossei-palmares", "adductor-pollicis", "abductor-digiti-minimi-manus", "flexor-digiti-minimi-brevis-manus", "opponens-digiti-minimi-manus"]
+schwach = ["lumbricales-manus", "flexor-pollicis-brevis"]
 
 [[engstelle]]
 id = "foramen-infrapiriforme"

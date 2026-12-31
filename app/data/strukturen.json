@@ -23048,7 +23048,7 @@
     "**U:** Tuber ischiadicum, Lig. sacrotuberale",
     "**A:** Caput fibulae",
     "**I:** N. tibialis (L5–S2)",
-    "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4)"
+    "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; mit dem Caput breve als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -23094,7 +23094,7 @@
     "**U:** Tuber ischiadicum, Lig. sacrotuberale",
     "**A:** Caput fibulae",
     "**I:** N. tibialis (L5–S2)",
-    "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4)"
+    "**Funktion:** Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; mit dem Caput breve als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4)"
    ],
    "mehr": [
     "**Gruppe:** Kniegelenkmuskeln"
@@ -25442,7 +25442,7 @@
     "**U:** Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6",
     "**A:** laterales Drittel Clavicula",
     "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)",
-    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite"
+    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite; beidseitig bei fixiertem Schultergürtel Streckung der HWS (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergürtelmuskeln"
@@ -25482,7 +25482,7 @@
     "**U:** Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6",
     "**A:** laterales Drittel Clavicula",
     "**I:** N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv)",
-    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite"
+    "**Funktion:** hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite; beidseitig bei fixiertem Schultergürtel Streckung der HWS (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergürtelmuskeln"
@@ -26110,7 +26110,7 @@
     "**U:** laterales Drittel Clavicula",
     "**A:** Tuberositas deltoidea",
     "**I:** N. axillaris (C5–C6)",
-    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°"
+    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°, darunter Adduktion (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergelenkmuskeln"
@@ -26148,7 +26148,7 @@
     "**U:** laterales Drittel Clavicula",
     "**A:** Tuberositas deltoidea",
     "**I:** N. axillaris (C5–C6)",
-    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°"
+    "**Funktion:** Anteversion, Innenrotation; unterstützt Abduktion über 60°, darunter Adduktion (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergelenkmuskeln"
@@ -26262,7 +26262,7 @@
     "**U:** Spina scapulae",
     "**A:** Tuberositas deltoidea",
     "**I:** N. axillaris (C5–C6)",
-    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°"
+    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°, darunter Adduktion (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergelenkmuskeln"
@@ -26300,7 +26300,7 @@
     "**U:** Spina scapulae",
     "**A:** Tuberositas deltoidea",
     "**I:** N. axillaris (C5–C6)",
-    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°"
+    "**Funktion:** Retroversion, Außenrotation; unterstützt Abduktion über 60°, darunter Adduktion (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergelenkmuskeln"
@@ -26412,7 +26412,7 @@
     "**U:** Fossa infraspinata",
     "**A:** Tuberculum majus",
     "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich",
-    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion"
+    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergelenkmuskeln",
@@ -26450,7 +26450,7 @@
     "**U:** Fossa infraspinata",
     "**A:** Tuberculum majus",
     "**I:** N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich",
-    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion"
+    "**Funktion:** stärkster Außenrotator; obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion (DC)"
    ],
    "mehr": [
     "**Gruppe:** Schultergelenkmuskeln",

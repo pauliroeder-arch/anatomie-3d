@@ -1015,7 +1015,7 @@ Quellen:
 | **Quadriceps**: Vastus medialis | Labium mediale Linea aspera, Linea intertrochanterica | über Lig. patellae an Tuberositas tibiae | N. femoralis (L2–L4) | Knie: Extension (DC, WP). Distaler Anteil (obliquus) zentriert/stabilisiert die Patella gegen den Seitwärtszug (DC, WP) |
 | **Quadriceps**: Vastus lateralis | Labium laterale Linea aspera, Trochanter major lateral | über Lig. patellae an Tuberositas tibiae | N. femoralis (L2–L4) | Knie: Extension (DC, WP); bei gebeugtem Knie Außenrotation (WP) |
 | **Quadriceps**: Vastus intermedius | Vorderseite Femurschaft | über Lig. patellae an Tuberositas tibiae | N. femoralis (L2–L4) | Knie: Extension (DC, WP) |
-| **Biceps femoris**: Caput longum | Tuber ischiadicum, Lig. sacrotuberale | Caput fibulae | N. tibialis (L5–S2) | Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4) |
+| **Biceps femoris**: Caput longum | Tuber ischiadicum, Lig. sacrotuberale | Caput fibulae | N. tibialis (L5–S2) | Hüfte: Extension, leichte Außenrotation (DC, WP). Knie: Flexion; mit dem Caput breve als einziger Muskel Außenrotation im gebeugten Knie (DC, WP; Abschnitt 4) |
 | **Biceps femoris**: Caput breve | Labium laterale Linea aspera, mittleres Drittel | Caput fibulae | N. fibularis communis (L5–S2) | Knie: Flexion, Außenrotation des gebeugten Knies; wirkt nicht auf die Hüfte (DC, WP) |
 | Semitendinosus | Tuber ischiadicum | Pes anserinus superficialis, untere Sehne | N. tibialis (L5–S2) | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren zusammen mit Semimembranosus) |
 | Semimembranosus | Tuber ischiadicum | Condylus medialis tibiae (oberhalb Pes anserinus), strahlt in Lig. popliteum obliquum | N. tibialis (L5–S2) | Hüfte: Extension. Knie: Flexion, Innenrotation (DC, WP; Abschnitt 4) |
@@ -1130,7 +1130,7 @@ Aus Nachschlagewerken zusammengestellt (Skript obere Extremität/Rumpf fehlt). Q
 
 | Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
 | --- | --- | --- | --- | --- |
-| **Trapezius**: Pars descendens | Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6 | laterales Drittel Clavicula | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv) | hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite |
+| **Trapezius**: Pars descendens | Linea nuchalis superior und Protuberantia occipitalis externa (Os occipitale), Lig. nuchae, Dornfortsätze C2–C6 | laterales Drittel Clavicula | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 (propriozeptiv) | hebt die Schulter, zieht Scapula nach kranial-medial (Lastentragen), dreht sie zur Armerhebung; Kopfdrehung zur Gegenseite; beidseitig bei fixiertem Schultergürtel Streckung der HWS (DC) |
 | **Trapezius**: Pars transversa | Dornfortsätze C7–Th3 | Acromion | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 | zieht die Scapula zur Wirbelsäule (Retraktion) |
 | **Trapezius**: Pars ascendens | Dornfortsätze Th4–Th12 | Spina scapulae | N. accessorius (Ramus externus); Äste Plexus cervicalis C2–C4 | senkt die Schulter, dreht die Scapula mit (Armerhebung über die Horizontale) |
 | **Rhomboideus major** | Dornfortsätze Th1–Th4, Lig. supraspinale | Margo medialis scapulae (unterhalb der Spina scapulae) | N. dorsalis scapulae (C5, mit C4 und teils C6) | fixiert die Scapula am Rumpf, zieht sie nach kranial-medial |
@@ -1155,11 +1155,11 @@ Quellen:
 
 | Muskel | Ursprung (U) | Ansatz (A) | Innervation (I) | Funktion |
 | --- | --- | --- | --- | --- |
-| **Deltoideus**: Pars clavicularis | laterales Drittel Clavicula | Tuberositas deltoidea | N. axillaris (C5–C6) | Anteversion, Innenrotation; unterstützt Abduktion über 60° |
+| **Deltoideus**: Pars clavicularis | laterales Drittel Clavicula | Tuberositas deltoidea | N. axillaris (C5–C6) | Anteversion, Innenrotation; unterstützt Abduktion über 60°, darunter Adduktion (DC) |
 | **Deltoideus**: Pars acromialis | Acromion | Tuberositas deltoidea | N. axillaris (C5–C6) | Abduktion (bis etwa 60° Hauptarbeit), mit Pars clavicularis Anteversion, mit Pars spinalis Retroversion |
-| **Deltoideus**: Pars spinalis | Spina scapulae | Tuberositas deltoidea | N. axillaris (C5–C6) | Retroversion, Außenrotation; unterstützt Abduktion über 60° |
+| **Deltoideus**: Pars spinalis | Spina scapulae | Tuberositas deltoidea | N. axillaris (C5–C6) | Retroversion, Außenrotation; unterstützt Abduktion über 60°, darunter Adduktion (DC) |
 | **Supraspinatus** | Fossa supraspinata, Spina scapulae, Fascia supraspinata | Tuberculum majus (ventrale Seite), meist auch Tuberculum minus; Gelenkkapsel | N. suprascapularis (C4–C6) | Abduktion (bis etwa 15° wichtigster Agonist, dann Deltoideus), Außenrotation; spannt die Gelenkkapsel |
-| **Infraspinatus** | Fossa infraspinata | Tuberculum majus | N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich | stärkster Außenrotator; obere Teile schwach Abduktion |
+| **Infraspinatus** | Fossa infraspinata | Tuberculum majus | N. suprascapularis (C4–C6); akzessorisch N. axillaris möglich | stärkster Außenrotator; obere Teile schwach Abduktion, bei gehobenem Arm eher Adduktion (DC) |
 | **Teres minor** | Margo lateralis scapulae | Tuberculum majus (untere Facette) | N. axillaris (C5–C6, gelegentlich C4) | Außenrotation, Retroversion, Adduktion; zieht den Humeruskopf leicht nach kaudal |
 | **Subscapularis** | Fossa subscapularis | Tuberculum minus | Nn. subscapulares (C5–C7) | wichtigster Innenrotator; bei gehobenem Arm Adduktion; spannt die Kapsel |
 | **Teres major** | Angulus inferior scapulae | Crista tuberculi minoris | N. thoracodorsalis (C6–C7) oder Nn. subscapulares (C5–C6) | Innenrotation, Adduktion, Retroversion (Schürzengriff) |

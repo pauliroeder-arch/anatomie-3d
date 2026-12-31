@@ -76,9 +76,14 @@ test("Grundlagen: übliche Antworten zählen", () => {
   assert.ok(sicher("gelenk-echt", 1, "Kreuzbänder, Meniskus und Schleimbeutel"));
   assert.ok(sicher("gelenk-unecht", 1, "der Gelenkspalt"));
   assert.ok(sicher("gelenk-unecht", 2, "Syndesmosen, Symphysen, Synchondrosen"));
+  assert.ok(sicher("gelenk-unecht", 1, "ein Hohlraum"));
+  assert.ok(sicher("gelenk-unecht", 2, "bindegewebige, knorpelige und knöcherne"));
+  assert.ok(sicher("gelenk-unecht", 2, "Junctura fibrosa, Junctura cartilaginea und Junctura ossea"));
+  assert.ok(sicher("gelenk-unecht", 2, "Gomphosis, Sutur, Schindylesis"));
   assert.ok(sicher("knochenbau", 1, "Epiphyse, Diaphyse, Metaphyse"));
   assert.equal(sicher("knochenbau", 1, "Epiphyse und Diaphyse"), false);
   assert.ok(sicher("knochenbau", 2, "Knochenhaut, Kompakta, Spongiosa"));
+  assert.ok(sicher("knochenbau", 2, "Periost, Kortikalis, Endost"));
   for (const [i, text] of [[0, "platter Knochen"], [1, "ein kurzer Knochen"], [2, "Sesambein"]]) assert.ok(sicher("knochenbau", 0, text, () => (i + 0.5) / 3), text);
   assert.equal(sicher("knochenbau", 0, "Röhrenknochen"), false);
   for (const text of ["Scapula alata", "das Schulterblatt steht ab", "abstehender Margo medialis", "Flügelscapula", "Engelsflügel"]) assert.ok(sicher("muskelschlingen", 1, text), text);
@@ -98,6 +103,7 @@ test("Grundlagen: zweigelenkig sind genau die Oberschenkelmuskeln, die laut Bewe
   const knie = an("knie");
   assert.deepEqual([...an("huefte")].filter((id) => knie.has(id)).sort(), ZWEIGELENKIG.flatMap((m) => m.ids).sort());
   assert.ok(sicher("zweigelenkig", 0, "die Ischiokruralen"));
+  assert.ok(sicher("zweigelenkig", 0, "Rectus femoris, Sartorius, Tensor fasciae latae"));
   assert.ok(sicher("zweigelenkig", 0, "Rectus femoris, Sartorius, Gracilis"));
   assert.equal(sicher("zweigelenkig", 0, "Vastus lateralis, Adductor longus"), false);
 });

@@ -44,6 +44,9 @@ test("Wirbel: Merkmale in freier Rede, in jeder Reihenfolge", () => {
   assert.equal(merkmale("lende", "großer Wirbelkörper, Processus costales").sicher, true);
   assert.equal(merkmale("lende", "massiver Körper, der Dornfortsatz geht gerade nach hinten").sicher, true);
   assert.equal(namen(merkmale("lende", "bohnenförmig")).length, 1);
+  assert.equal(merkmale("lende", "die Gelenkfortsätze stehen sagittal, Processus mamillares").sicher, true);
+  assert.equal(merkmale("hals", "Tuberculum anterius und posterius, Foramen transversarium").sicher, true);
+  assert.deepEqual(namen(merkmale("brust", "Kontaktflächen zu den Rippen")), ["Gelenkflächen für die Rippen (Foveae costales)"]);
 });
 
 test("Wirbel: Merkmale eines anderen Abschnitts und Verneintes zählen nicht", () => {
@@ -63,6 +66,7 @@ test("Wirbel: Bänder und Bewegungssegment zählen in üblichen Schreibweisen", 
   assert.deepEqual(namen(p(b, "Ligamenta interspinalia")), ["Ligg. interspinalia"]);
   const s = schritt("lende", 2);
   assert.ok(p(s, "zwei Wirbel, die Bandscheibe dazwischen und die Bänder").sicher);
+  assert.ok(p(s, "zwei Wirbel, Bandscheibe und die Muskeln dazu").sicher);
   assert.deepEqual(namen(p(s, "Bandscheibe")), ["Bandscheibe"]);
   assert.deepEqual(namen(p(s, "Facettengelenke")), ["Wirbelbogengelenke"]);
 });

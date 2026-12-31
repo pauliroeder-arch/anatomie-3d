@@ -7,7 +7,8 @@ Prüft:
 - jede Muskel-ID (Agonisten, Synergisten, Antagonisten, Rang) existiert in
   strukturen.json und ist ein Muskel der rechten Seite (``…-r`` oder ohne
   Endung); das linke Gegenstück (``…-l``) muss existieren
-- Normwert = Mittel der ``werte``, kaufmännisch auf 5° gerundet; Spanne = [min, max]
+- Normwert = Mittel der ``werte`` (ohne ``nur_spanne``), kaufmännisch auf 5° gerundet; Spanne = [min, max], mit ``von``/``bis``,
+  wo eine Quelle selbst eine Spanne nennt
 - ``werte`` haben Zahl und nicht leere Quelle; ohne Werte kein Normwert und keine Spanne
 - kein Muskel gleichzeitig Agonist/Synergist und Antagonist derselben Bewegung
   (Ausnahme: ``teilweise_gegenlaeufig``, z. B. verschiedene Teile desselben Muskels)
@@ -108,23 +109,27 @@ def main():
 
         # Normwert, Spanne, Werte
         werte = b.get("werte", [])
-        zahlen = []
+        zahlen, grenzen = [], []
         for w in werte if isinstance(werte, list) else []:
             if not isinstance(w.get("wert"), (int, float)) or isinstance(w.get("wert"), bool):
                 fehl(bid, f"werte: „wert“ ist keine Zahl: {w}")
                 continue
             if not str(w.get("quelle", "")).strip():
                 fehl(bid, f"werte: Wert {w.get('wert')} ohne Quelle")
-            zahlen.append(float(w["wert"]))
+            von, bis = float(w.get("von", w["wert"])), float(w.get("bis", w["wert"]))
+            if not von <= w["wert"] <= bis:
+                fehl(bid, f"werte: {w['wert']} liegt nicht zwischen {von} und {bis}")
+            grenzen += [von, bis]
+            if not w.get("nur_spanne"):
+                zahlen.append(float(w["wert"]))
         if zahlen:
             mittel = sum(zahlen) / len(zahlen)
             if "normwert_grad" not in b:
                 fehl(bid, "Werte vorhanden, aber normwert_grad fehlt")
             elif b["normwert_grad"] != runde5(mittel):
                 fehl(bid, f"normwert_grad {b['normwert_grad']} ≠ gerundetes Mittel {runde5(mittel)} (Mittel {mittel:.2f})")
-            if b.get("spanne") != [min(zahlen), max(zahlen)] and \
-               [float(x) for x in b.get("spanne", [])] != [min(zahlen), max(zahlen)]:
-                fehl(bid, f"spanne {b.get('spanne')} ≠ [{min(zahlen)}, {max(zahlen)}]")
+            if [float(x) for x in b.get("spanne", [])] != [min(grenzen), max(grenzen)]:
+                fehl(bid, f"spanne {b.get('spanne')} ≠ [{min(grenzen)}, {max(grenzen)}]")
         else:
             if "normwert_grad" in b or "spanne" in b:
                 fehl(bid, "Normwert/Spanne ohne Werte")
