@@ -40,6 +40,8 @@ export function baueSchritte({ art, struktur, fragenDaten, strukturen, kontext, 
     if (art === "zeigen" && name === "name" && istZeigbar(struktur)) {
       schritte.push({
         ...kopf,
+        kurz: "Lage",
+        titel: "Lage", // der Name steht in der Aufgabe, gefragt ist die Stelle
         typ: "zeigen",
         modus: "eine",
         aufgabe: `Tippe auf: ${nameVon(struktur)}`,

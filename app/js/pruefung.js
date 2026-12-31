@@ -24,6 +24,7 @@ export const ZUGABE_MAX = 3;
 /** Ab diesem Anteil an Kernbegriffen gilt eine Struktur als „lückenhaft“ statt „nicht gewusst“. */
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
+const LAGE = "Lage"; // „Zeigen Sie …“: Den Namen nennt die Frage, gewertet wird die Stelle
 export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
   aufbau: "Aufbau", hilfen: "Hilfsstrukturen", gelenkart: "Gelenkart", zeichen: "Unterschied", arten: "Unechte Gelenke", knochenform: "Knochenform", abschnitte: "Abschnitte", schichten: "Schichten", schlinge: "Muskelschlinge", ausfall: "Ausfall",
   muskeln: "Muskeln", insuffizienz: "Insuffizienz", stellung: "Stellung", halten: "Halten", absetzen: "Absetzen", anheben: "Anheben", eigen: "Eigene Frage" };
@@ -478,7 +479,7 @@ export function zeilenAus(r, feld) {
   for (const g of r.getroffen.filter((x) => x.pflicht !== false)) z.push({ art: "getroffen", text: g.begriff });
   for (const f of r.fehlt) {
     const teil = r.teilweise.find((t) => t.begriff === f.begriff);
-    z.push({ art: "luecke", text: `${FELD_TITEL[feld]} fehlt: ${f.begriff}${f.hinweis ? ` (${f.hinweis})` : teil ? " (angedeutet)" : ""}` });
+    z.push({ art: "luecke", text: r.lage ? `Nicht getroffen: ${f.begriff}` : `${FELD_TITEL[feld]} fehlt: ${f.begriff}${f.hinweis ? ` (${f.hinweis})` : teil ? " (angedeutet)" : ""}` });
   }
   for (const v of r.verwechselt) z.push({ art: "verwechslung", text: v.hinweis ? `Du hast ${v.hinweis.replace(/^(.*?) gehört/, "„$1“ genannt – das gehört")}` : `„${v.begriff}“ gehört woanders hin.` });
   for (const u of r.ueberzaehlig) z.push({ art: "ueberzaehlig", text: u.hinweis ? `${u.begriff}: ${u.hinweis}` : `${u.begriff} passt hier nicht.` });
@@ -527,7 +528,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
 
   function baueFeld(struktur, art, feld, rr, extra = {}) {
     const karte = kartenzeilen(struktur, feld, quellen);
-    return { feld, titel: FELD_TITEL[feld], zeilen: zeilenAus(rr, feld), sicher: rr.sicher, anteil: rr.anteil, ...zaehle(rr), karte: art === "liste" ? { zeilen: [], quellen: karte.quellen } : karte, bewertung: rr, ...extra };
+    return { feld, titel: rr.lage ? LAGE : FELD_TITEL[feld], zeilen: zeilenAus(rr, feld), sicher: rr.sicher, anteil: rr.anteil, ...zaehle(rr), karte: art === "liste" ? { zeilen: [], quellen: karte.quellen } : karte, bewertung: rr, ...extra };
   }
 
   /** Zum Schritt (i, j) gehen: schon richtig Genanntes wird gutgeschrieben, nur Fehlendes bleibt Frage. */
@@ -671,7 +672,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
   function zeigenErgebnis({ richtig, hilfe = false }) {
     const a = aktuell();
     if (!a || a.schritt.art !== "zeigen") return null;
-    const r = { feld: "name", getroffen: richtig ? [{ begriff: a.struktur.latein, pflicht: true }] : [], fehlt: richtig ? [] : [{ begriff: a.struktur.latein }], teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig && !hilfe, anteil: richtig && !hilfe ? 1 : 0 };
+    const r = { feld: "name", lage: true, getroffen: richtig ? [{ begriff: a.struktur.latein, pflicht: true }] : [], fehlt: richtig ? [] : [{ begriff: a.struktur.latein }], teilweise: [], verwechselt: [], ueberzaehlig: [], unerkannt: [], sicher: richtig && !hilfe, anteil: richtig && !hilfe ? 1 : 0 };
     if (a.schritt.notiz) r.notiz = a.schritt.notiz;
     const fertig = abschliesse(a, "", [{ feld: "name", r }], { zeigen: true });
     if (a.schritt.quellen) fertig.felder[0].karte = { zeilen: [], quellen: a.schritt.quellen };

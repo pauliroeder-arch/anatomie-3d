@@ -84,6 +84,7 @@ test("Schritte: nur die offenen Teile, auch die Funktion, kein Zeigen ohne den N
   assert.deepEqual(schritte(["A", "I"]).map((s) => s.name), ["A", "I"]);
   assert.ok(schritte(["A", "I"]).every((s) => s.typ !== "zeigen"));
   assert.equal(schritte(["name"])[0].typ, "zeigen");
+  assert.deepEqual([schritte(["name"])[0].kurz, schritte(["name"])[0].titel], ["Lage", "Lage"], "der Name steht in der Aufgabe, gewertet wird die Stelle");
 });
 
 test("Speichern: offene Teile überleben Neustart, Sicherung und Rückgängig; ohne Angabe bleiben sie stehen", () => {

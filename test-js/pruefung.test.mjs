@@ -625,3 +625,14 @@ test("Listen: ein anderes Fachwort ist kein Tippfehler, ein echter Tippfehler sc
   for (const [a, n] of [["Karpaltunnel", "Tarsaltunnel"], ["Abductor longus", "M. adductor longus"], ["Nasenbein", "Hakenbein"], ["Os metatarsi I", "Os metacarpi I"], ["Lig. tibiofibulare inferius", "Lig. tibiofibulare anterius"]]) assert.equal(da(a, n), false, `${a} statt ${n}`);
   for (const [a, n] of [["Tarsaltunel", "Tarsaltunnel"], ["Adduktor longus", "M. adductor longus"], ["Adducktor longus", "M. adductor longus"], ["Musculi interossei", "M. interosseus"], ["Os lunatun", "Os lunatum"]]) assert.equal(da(a, n), true, `${a} für ${n}`);
 });
+
+test("„Zeigen Sie …“ wertet die Lage, nicht den Namen: Den nennt schon die Frage", () => {
+  for (const richtig of [true, false]) {
+    const { p } = lauf();
+    while (p.aktuell().schritt.art !== "zeigen") p.weiter();
+    const { latein } = p.aktuell().struktur;
+    const [feld] = p.zeigenErgebnis({ richtig }).felder;
+    assert.equal(feld.titel, "Lage");
+    assert.deepEqual(feld.zeilen[0], richtig ? { art: "getroffen", text: latein } : { art: "luecke", text: `Nicht getroffen: ${latein}` });
+  }
+});
