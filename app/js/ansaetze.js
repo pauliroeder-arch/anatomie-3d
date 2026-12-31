@@ -274,12 +274,11 @@ void main() { gl_FragColor = vec4(uFarbe * (0.5 + 0.5 * vLicht), 1.0); }`,
       const l = bis(new THREE.Vector3(-punkt[0], punkt[1], punkt[2]));
       return r <= l ? { cm: r, seite: "r" } : { cm: l, seite: "l" };
     },
-    /** Zeigt die Fläche eher nach vorn? */
-    vorn(name, art) {
-      const { normal } = quellen.get(`${name}__${art}`).geometry.attributes;
-      let summe = 0;
-      for (let i = 0; i < normal.count; i += 1) summe += normal.getZ(i);
-      return summe >= 0;
+    /** Der von zwei Blicken (vom Punkt zur Kamera), aus dem mehr von der Fläche frei zu sehen ist; bei Gleichstand der erste. */
+    freierBlick(name, art, [erster, zweiter], verdeckt) {
+      const proben = probenVon(THREE, quellen.get(`${name}__${art}`));
+      const [a, b] = [erster, zweiter].map((r) => sichtbare(proben, r, verdeckt));
+      return b > a ? zweiter : erster;
     },
     verberge() {
       gruppe.clear();
@@ -305,11 +304,14 @@ function probenVon(THREE, netz) {
   });
 }
 
+const mal = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
+/** Wie viele der Punkte aus dieser Richtung zu sehen sind: der Kamera zugewandt und kein Knochen davor. */
+export const sichtbare = (proben, richtung, verdeckt) => proben.filter((p) => mal(p.normale, richtung) > 0 && !verdeckt(p.punkt, richtung)).length;
+
 /** Blickrichtung (von der Mitte zur Kamera), aus der alle Flächen möglichst gut zu sehen sind: Die am schlechtesten
  *  sichtbare zählt am meisten. `proben`: je Fläche [{ punkt, normale }]; `verdeckt(punkt, richtung)`: Liegt ein Knochen davor?
  *  Bei Gleichstand gewinnt, was dem `jetzt`igen Blick näher ist. */
 export function besterBlick(proben, verdeckt, jetzt) {
-  const mal = (a, b) => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
   const richtungen = [];
   for (const hoehe of [0, 0.35, -0.35]) {
     for (let i = 0; i < 16; i += 1) {

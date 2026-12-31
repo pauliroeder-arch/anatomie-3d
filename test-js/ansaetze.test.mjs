@@ -2,7 +2,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
-import { FARBEN, besterBlick, flaechenVon, kartenText } from "../app/js/ansaetze.js";
+import { FARBEN, besterBlick, flaechenVon, kartenText, sichtbare } from "../app/js/ansaetze.js";
 import { ANSATZKNOCHEN } from "../app/js/ansatzknochen.js";
 import { MODELLE } from "../app/js/modell.js";
 
@@ -57,4 +57,12 @@ test("Modell klein genug für den Abruf bei Bedarf, Farben unterscheiden sich", 
   const json = JSON.parse(bytes.subarray(20, 20 + bytes.readUInt32LE(12)).toString("utf8"));
   const namen = new Set(json.nodes.map((n) => n.name));
   for (const [name, arten] of Object.entries(ANSATZKNOCHEN)) for (const art of Object.keys(arten)) assert.ok(namen.has(`${name}__${art}`), `${name}__${art}`);
+});
+
+test("sichtbare: zählt nur Punkte, die zur Kamera zeigen und vor denen kein Knochen liegt", () => {
+  const p = (x, z) => ({ punkt: [x, 0, 0], normale: [0, 0, z] });
+  const proben = [p(0, 1), p(1, 1), p(2, -1)];
+  assert.equal(sichtbare(proben, [0, 0, 1], () => false), 2);
+  assert.equal(sichtbare(proben, [0, 0, 1], (punkt) => punkt[0] === 1), 1);
+  assert.equal(sichtbare(proben, [0, 0, -1], () => false), 1);
 });

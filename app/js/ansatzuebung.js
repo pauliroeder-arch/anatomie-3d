@@ -13,6 +13,9 @@ export const NAH_CM = 1.5; // auf dem richtigen Knochen auch noch richtig
 const LADE_HINWEIS = 400; // ms, ab dann steht da, dass geladen wird
 const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 const FINGER_PX = 8; // ein Finger trifft kleine Flächen am Knochenrand nicht genauer
+// Blick auf die Gegend der Frage: von der Seite, auf der die gesuchte Stelle zu sehen ist
+const VON_VORN = [-0.35, 0.08, 1];
+const VON_HINTEN = [0.3, 0.08, -1];
 const NAME = { u: "Ursprung", a: "Ansatz" };
 
 // Blick auf die Gegend, ohne die Stelle zu verraten: Mitte und Radius je Region (Meter, App-Koordinaten).
@@ -113,8 +116,9 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
       nurKnochen();
       const { region } = eintrag.struktur;
       const [mitte, radius] = gegendVon(region);
-      const vorn = modell.vorn(eintrag.name, eintrag.art);
-      atlas.viewer.fliegeZuAus({ mitte, radius }, region === "Kurze Fußmuskeln" ? [-0.4, 0.7, 1] : [vorn ? -0.35 : 0.3, 0.08, vorn ? 1 : -1]);
+      const blick = region === "Kurze Fußmuskeln" ? [-0.4, 0.7, 1]
+        : modell.freierBlick(eintrag.name, eintrag.art, [VON_VORN, VON_HINTEN], (p, r) => atlas.viewer.verdecktVon(p, r, alleKnochen()));
+      atlas.viewer.fliegeZuAus({ mitte, radius }, blick);
       atlas.setzeTippZiel((_, ort) => {
         const treffer = ort && triff(ort, eintrag);
         if (treffer) beiTipp(treffer);
