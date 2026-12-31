@@ -4,6 +4,8 @@ export const teil = (t, a, b) => klemm((t - a) / (b - a)); // Abschnitt a…b al
 export const weich = (p) => p * p * (3 - 2 * p);
 export const rund = (x) => Math.round(x * 10) / 10;
 export const zwischen = (a, b, p) => a + (b - a) * p;
+/** Mischfarbe zweier Farben „#rrggbb“, `p` 0…1. */
+export const mische = (a, b, p) => `#${[1, 3, 5].map((i) => Math.round(zwischen(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), p)).toString(16).padStart(2, "0")).join("")}`;
 export const strich = (d, farbe, breite, mehr = "") => `<path d="${d}" fill="none" stroke="${farbe}" stroke-width="${breite}" stroke-linecap="round" stroke-linejoin="round" ${mehr}/>`;
 export const kreis = (x, y, r, farbe, mehr = "") => `<circle cx="${rund(x)}" cy="${rund(y)}" r="${rund(r)}" fill="${farbe}" ${mehr}/>`;
 

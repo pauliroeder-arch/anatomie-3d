@@ -367,6 +367,174 @@ falsch = "Davor kommt noch ein anderer Schritt."
 fertig = "Greifen, Ziehen und Lösen wiederholen sich, solange Calcium und ATP da sind."
 
 [[lektion]]
+id = "knochenheilung"
+titel = "Wie ein Knochen heilt"
+kurz = "Vom Bruch bis zum umgebauten Knochen, in 8 Schritten"
+gruppe = "Knochen"
+ablauf = "Ablauf der Knochenheilung"
+bild_gross = true
+
+[lektion.gruppen]
+BEIN = ["femur-r", "patella-r", "tibia-r", "fibula-r", "talus-r", "calcaneus-r"]
+UNTERSCHENKEL = ["tibia-r", "fibula-r"]
+
+[[lektion.station]]
+name = "Bruch"
+unter = "Bluterguss"
+
+[[lektion.station]]
+name = "Entzündung"
+unter = "Zellen wandern ein"
+
+[[lektion.station]]
+name = "Weich"
+unter = "weicher Kallus"
+
+[[lektion.station]]
+name = "Hart"
+unter = "Geflechtknochen"
+
+[[lektion.station]]
+name = "Umbau"
+unter = "Lamellenknochen"
+
+[[lektion.schritt]]
+titel = "Der Knochen bricht"
+text = "Bei einer **Fraktur** ist der Knochen durchtrennt. Verletzt sind dabei auch die **Knochenhaut** und das **Knochenmark**."
+station = 1
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "brechen"
+namen = { haut = "Knochenhaut", rinde = "Kortikalis", mark = "Markraum" }
+bild = "Schema: Ein Röhrenknochen im Längsschnitt, außen die dünne Knochenhaut, darunter die Kortikalis, innen der Markraum. In der Mitte reißt er quer durch, die Enden rücken auseinander."
+dauer = 3000
+quellen = [["DocCheck", "Frakturheilung", "Fraktur, Verletzungsphase"]]
+
+[[lektion.schritt]]
+titel = "Blut füllt den Spalt"
+text = "Im **Frakturspalt** sammelt sich Blut, ein **Bluterguss** entsteht. Darin liegen auch **Stammzellen** für neues Gewebe."
+station = 1
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "bluten"
+namen = { spalt = "Frakturspalt", blut = "Bluterguss" }
+bild = "Schema: Der Spalt zwischen den Knochenenden füllt sich mit Blut. Der Bluterguss wölbt sich nach außen vor."
+dauer = 3600
+quellen = [["DocCheck", "Frakturheilung", "Verletzungsphase, Entzündungsphase"]]
+
+[[lektion.schritt]]
+titel = "Zellen wandern ein"
+text = "**Abwehrzellen** wie Makrophagen wandern in den Bluterguss. Aus **Stammzellen** entstehen Zellen für Knochen, Knorpel und Bindegewebe."
+station = 2
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "einwandern"
+namen = { abwehr = "Abwehrzellen", stamm = "Stammzellen" }
+bild = "Schema: Zellen wandern in den Bluterguss: große Makrophagen und kleine Granulozyten. Dazwischen liegen Stammzellen."
+dauer = 4600
+quellen = [["DocCheck", "Frakturheilung", "Entzündungsphase"]]
+
+[[lektion.schritt]]
+titel = "Der weiche Kallus"
+text = "Gewebe mit **Kollagen** und neuen **Kapillaren** ersetzt den Bluterguss. Dieser **weiche Kallus** steht nach etwa **4 bis 6 Wochen**."
+station = 3
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "ersetzen"
+namen = { kollagen = "Kollagen", kapillare = "Kapillare", zeit = "nach 4 bis 6 Wochen" }
+bild = "Schema: Das Dunkelrot des Blutergusses weicht hellem Gewebe. Fasern legen sich hinein, und von beiden Seiten sprossen feine Kapillaren ein."
+dauer = 4600
+quellen = [["DocCheck", "Frakturheilung", "Granulationsphase"], ["DocCheck", "Kallus", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Abbauen und aufbauen"
+text = "**Osteoklasten** bauen Knochen ab, der nicht mehr durchblutet ist. **Osteoblasten** bauen an der Knochenhaut neuen auf."
+station = 3
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "raeumen"
+namen = { klast = "Osteoklast", blast = "Osteoblasten" }
+bild = "Schema: Große Zellen mit mehreren Kernen fressen die toten Ränder der Knochenenden an. Unter der Knochenhaut reihen sich kleine Zellen auf und legen neuen Knochen an."
+dauer = 5000
+quellen = [["DocCheck", "Frakturheilung", "Granulationsphase"], ["DocCheck", "Osteoklast", "Definition"], ["DocCheck", "Osteoblast", "Definition"]]
+
+[[lektion.schritt]]
+titel = "Der Kallus wird hart"
+text = "Mineralien härten den Kallus aus, **Geflechtknochen** entsteht. Nach **3 bis 4 Monaten** hält der Knochen normaler Belastung stand."
+station = 4
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "haerten"
+namen = { geflecht = "Geflechtknochen", zeit = "nach 3 bis 4 Monaten" }
+bild = "Schema: Von außen nach innen füllt sich der Kallus mit einem Geflecht aus Knochenbälkchen und überbrückt den Spalt."
+dauer = 4600
+quellen = [["DocCheck", "Frakturheilung", "Phase der Kallushärtung"]]
+
+[[lektion.schritt]]
+titel = "Der Umbau"
+text = "Daraus wird **Lamellenknochen** mit **Havers- und Volkmann-Kanälen**. Nach **6 bis 24 Monaten** ist auch der **Markraum** wieder frei."
+station = 5
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["UNTERSCHENKEL"]
+richtung = [0.35, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "umbauen"
+namen = { havers = "Havers-Kanal", volkmann = "Volkmann-Kanal", mark = "Markraum", fertig = "nach 6 bis 24 Monaten" }
+bild = "Schema: Die Verdickung verschwindet, die Kortikalis schließt sich mit geraden Lamellen und durchgehenden Kanälen, der Markraum ist wieder offen."
+dauer = 5200
+quellen = [["DocCheck", "Frakturheilung", "Modeling und Remodeling"]]
+
+[[lektion.schritt]]
+titel = "Ruhe und Durchblutung"
+text = "Die Bruchstücke müssen **stabil** und **nah beieinander** stehen. Das untere Drittel der **Tibia** ist schlechter **durchblutet** und heilt oft langsamer."
+station = 6
+zeigen = ["BEIN"]
+hervor = ["tibia-r"]
+rahmen = ["BEIN"]
+richtung = [0.5, 0.05, 1.0]
+rand = 1.1
+schema = "bruch"
+bewegung = "heilen"
+namen = { haut = "Knochenhaut", rinde = "Kortikalis", mark = "Markraum" }
+bild = "Schema: Der ganze Ablauf noch einmal am Stück: Bruch, Bluterguss, weicher Kallus, harter Kallus, Umbau."
+dauer = 9000
+quellen = [["DocCheck", "Frakturheilung", "Therapie, Prognose"]]
+
+[lektion.uebung]
+titel = "Vom Bruch zum Knochen"
+auftrag = "Tippe die Schritte der Reihe nach an."
+folge = ["Blut füllt den Spalt", "Abwehrzellen wandern ein", "Ein weicher Kallus entsteht", "Der Kallus härtet aus", "Lamellenknochen entsteht"]
+lage = [3, 0, 4, 2, 1]
+falsch = "Davor kommt noch ein anderer Schritt."
+fertig = "Nach 6 bis 24 Monaten ist der Knochen wieder gebaut wie vor dem Bruch."
+
+[[lektion]]
 id = "nerv"
 titel = "Wie ein Nerv Signale leitet"
 kurz = "Vom Ruhepotenzial bis zum springenden Signal, in 8 Schritten"

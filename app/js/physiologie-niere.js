@@ -1,6 +1,6 @@
 // Zeichnungen zu „Wie die Niere filtert“: Niere im Schnitt, Nierenkörperchen, Nephron mit Sammelrohr.
 // Jede hat das Feld 360 × 190. Schematisch, nicht maßstäblich.
-import { kreis, pfeil, rund, strich, teil, weg, weich, zwischen } from "./physiologie-rechnen.js";
+import { kreis, mische, pfeil, rund, strich, teil, weg, weich, zwischen } from "./physiologie-rechnen.js";
 
 const BLUT = "#cf4a41";
 const VENE = "#6f86cf";
@@ -68,7 +68,6 @@ function nephronbau(gefuellt, dicke, farbeEnde) {
   return umriss(WAND, 13) + umriss(HOHL, 9.5) + kapsel + (gefuellt > 0 ? kreis(56, 68, 23, HARN, `opacity="${rund(Math.min(1, gefuellt * 8) * 0.35)}"`) : "") +
     GERADE.map((w, i) => fuellung(w, teil(gefuellt, ANFANG[i], ANFANG[i + 1]), dicke[i], i === 3 ? farbeEnde : HARN)).join("") + gefaess;
 }
-const mische = (a, b, p) => `#${[1, 3, 5].map((i) => Math.round(zwischen(parseInt(a.slice(i, i + 2), 16), parseInt(b.slice(i, i + 2), 16), p)).toString(16).padStart(2, "0")).join("")}`;
 
 // Was im proximalen Tubulus ins Blut zurückgeht: [Ort am Tubulus, Farbe, Größe]
 const ZURUECK = Array.from({ length: 18 }, (_, i) => [0.06 + (i % 9) * 0.105, [WASSER, ZUCKER, WASSER, SALZ][(i + (i > 8 ? 1 : 0)) % 4], i % 4 === 1 ? 3.4 : 3]);

@@ -42,6 +42,7 @@ test("Daten: physiologie.json ist aktuell und vollständig", () => {
   assert.deepEqual(lektionen.map((l) => [l.id, l.schritte.length, l.stationen.map((s) => s.name).join()]), [
     ["patellarsehnenreflex", 8, "Rezeptor,Afferenz,Synapse,Efferenz,Effektor"],
     ["muskelkontraktion", 8, "Befehl,Calcium,Greifen,Ziehen,Lösen"],
+    ["knochenheilung", 8, "Bruch,Entzündung,Weich,Hart,Umbau"],
     ["nerv", 8, "Ruhe,Schwelle,Zünden,Erholen,Springen"],
     ["herzschlag", 8, "Füllen,Vorhöfe,Druck,Auswurf,Lockern"],
     ["atmung", 8, "Senken,Heben,Einatmen,Tauschen,Ausatmen"],
@@ -159,6 +160,17 @@ test("Zeichnung Proteine: Die Schritte am Ribosom schließen aneinander an, das 
   assert.deepEqual([namen.start, namen.codon, namen.stopp], [protein.CODONS[0], protein.CODONS[1], protein.CODONS.at(-1)], "Beschriftung = gezeichnetes Codon");
 });
 
+test("Zeichnung Knochen: Jeder Schritt beginnt mit dem Bild, mit dem der vorige endet, und der letzte zeigt alles am Stück", () => {
+  const folge = ["brechen", "bluten", "einwandern", "ersetzen", "raeumen", "haerten", "umbauen"];
+  const werte = (name, t) => Object.entries(zustand(name, t)).filter(([k]) => /^b[A-Z]/.test(k));
+  folge.slice(1).forEach((name, i) => assert.deepEqual(werte(name, 0), werte(folge[i], 1), `${folge[i]} → ${name}`));
+  assert.ok(werte("brechen", 0).every(([, w]) => w === 0) && werte("umbauen", 1).every(([, w]) => w === 1));
+  assert.deepEqual([werte("heilen", 0), werte("heilen", 1)], [werte("brechen", 0), werte("umbauen", 1)]);
+  let vorher = 0;
+  for (let t = 0; t <= 1; t += 0.005) { const s = werte("heilen", t).reduce((a, [, w]) => a + w, 0); assert.ok(s >= vorher - 1e-9 && s - vorher < 0.1, `Sprung bei ${t}`); vorher = s; }
+  assert.deepEqual(lektionen.find((l) => l.id === "knochenheilung").schritte.map((s) => s.bewegung), [...folge, "heilen"]);
+});
+
 test("Zeichnung Herz: Klappen, Füllung und Schritte passen aneinander", () => {
   const folge = ["fuellen", "vorhoefe", "anspannen", "auswerfen", "entspannen"];
   folge.forEach((name, i) => {
@@ -212,10 +224,10 @@ test("Text: Fett wird in Teile zerlegt", () => {
 
 test("Laden: eingebettet in der Seite, sonst aus data/; Unbrauchbares fällt weg", async () => {
   const seite = { getElementById: (id) => (id === "daten-physiologie" ? { textContent: JSON.stringify(roh) } : null) };
-  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 8);
+  assert.equal((await ladeLektionen(seite, () => assert.fail("kein Abruf"))).length, 9);
   let adresse = null;
   const holen = async (a) => ((adresse = a), { ok: true, json: async () => roh });
-  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 8);
+  assert.equal((await ladeLektionen({ getElementById: () => null }, holen)).length, 9);
   assert.equal(adresse, "data/physiologie.json");
   assert.deepEqual(normalisiere({ lektionen: [{ id: "x" }, null] }), []);
   assert.deepEqual(normalisiere(null), []);
