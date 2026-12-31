@@ -1,6 +1,7 @@
 // Vorgesprochene Sätze der Hör-Runde: MP3-Pakete (app/stimme/), jedes erst geladen, wenn ein Satz daraus dran ist. Gebaut mit
 // scripts/stimme/ (Entwurf: docs/superpowers/specs/2026-12-26-hoerrunde-design.md). Gibt es zu einem Text keine Aufnahme, sagt
 // `hat` nein, und die Stimme des Geräts liest vor.
+import { liesJson } from "./eingebettet.js";
 
 const LADEFRIST = 6000; // ms: so lange darf ein Paket brauchen, bevor die Stimme des Geräts einspringt
 const ERHOLUNG = 60_000; // ms: nach einem Ausfall so lange nicht wieder versuchen
@@ -39,7 +40,7 @@ export function liesVerzeichnis(verzeichnis) {
 export async function ladeVerzeichnis({ dokument = document, holen = (url) => fetch(url) } = {}) {
   try {
     const element = dokument.getElementById("daten-stimme");
-    if (element) return JSON.parse(element.textContent);
+    if (element) return liesJson(element.textContent);
     const antwort = await holen("data/stimme.json");
     return antwort.ok ? await antwort.json() : null;
   } catch {

@@ -1,6 +1,7 @@
 // „Erklärungen“: Abläufe als kurze Filme. Jeder läuft von selbst in Schritten am 3D-Modell, dazu eine 2D-Zeichnung und am
 // Schluss eine Übung ohne Wertung. Einstieg ist die Übersicht (Startbildschirm). Die Texte stehen in
 // content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnungen in physiologie-schema.js.
+import { liesJson } from "./eingebettet.js";
 import { VORLAUF_MS, erstelleSchema, zustand } from "./physiologie-schema.js";
 import { erstelleKoerper } from "./physiologie-koerper.js";
 import { erstelleSignal } from "./physiologie-signal.js";
@@ -34,7 +35,7 @@ export function normalisiere(roh) {
 /** Lektionen aus der gebauten Seite (<script id="daten-physiologie">) oder aus data/physiologie.json. */
 export async function ladeLektionen(dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById("daten-physiologie");
-  if (eingebettet) return normalisiere(JSON.parse(eingebettet.textContent));
+  if (eingebettet) return normalisiere(liesJson(eingebettet.textContent));
   const antwort = await holen("data/physiologie.json");
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiere(await antwort.json());

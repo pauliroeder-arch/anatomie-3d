@@ -1,5 +1,6 @@
 // Bewegungs-Modus (Oberfläche): „Bewegung zeigen“ (Ansehen) und „Welche Muskeln arbeiten?“ (Üben) in der Karte. Logik in
 // bewegung.js, Zeigen in zeigen.js, Winkelmesser in winkelmesser.js. Alles Sichtbare kommt per textContent.
+import { liesJson } from "./eingebettet.js";
 import {
   PRAEFIX, ROLLEN, bewegungName, bewegungenFuerGelenke, drehpunktVon, ebeneVon, frageText, gegenbewegungVon, gelenkName, gruppeVonRolle, ortVon,
   kapitelBewegungen, normalisiereBewegungen, normwertChips, normwertRichtig, rolleVon, rollenVon, schluesselNachRolle, schluesselVon, sucheBewegungen,
@@ -19,7 +20,7 @@ export const RUNDE = 10; // so viele Bewegungen je Runde
 /** Bewegungen aus der Einzeldatei (<script id="daten-bewegungen">) oder, in der Entwicklungsfassung, aus data/bewegungen.json. */
 export async function ladeBewegungen(dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById("daten-bewegungen");
-  if (eingebettet) return normalisiereBewegungen(JSON.parse(eingebettet.textContent));
+  if (eingebettet) return normalisiereBewegungen(liesJson(eingebettet.textContent));
   const antwort = await holen("data/bewegungen.json");
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiereBewegungen(await antwort.json());

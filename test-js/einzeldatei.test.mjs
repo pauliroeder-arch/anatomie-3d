@@ -5,6 +5,7 @@ import { join } from "node:path";
 import { createHash } from "node:crypto";
 import { mkdtemp, mkdir, writeFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
+import { jsonFuerSeite, liesJson } from "../app/js/eingebettet.js";
 import { entpackeZwillinge } from "../app/js/zwillinge.js";
 import { baueSeite, eigeneAdressen, baueEinzeldatei, pruefeModellAssets, MODUL_SKRIPT, GRENZE, GROESSEN_GRENZE } from "../scripts/einzeldatei.mjs";
 import { ladeZusatz } from "../app/js/gefaesse.js";
@@ -90,13 +91,13 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
   assert.ok(!/[A-Za-z0-9+/=]{300,}/.test(seite), "langer undurchschaubarer Textblock (Base64?) in der Seite");
   assert.ok(Buffer.byteLength(seite) < 2 * 2 ** 20, `${Buffer.byteLength(seite)} Bytes: Ziel unter 2 MB`);
   const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
-  assert.deepEqual(entpackeZwillinge(JSON.parse(inhalt(seite, "daten"))), daten);
+  assert.deepEqual(entpackeZwillinge(liesJson(inhalt(seite, "daten"))), daten);
   const touren = JSON.parse(await readFile(new URL("../app/data/touren.json", import.meta.url), "utf8"));
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
+  assert.deepEqual(liesJson(inhalt(seite, "daten-touren")), touren, "Touren eingebettet");
   const bewegungen = JSON.parse(await readFile(new URL("../app/data/bewegungen.json", import.meta.url), "utf8"));
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten-bewegungen")), bewegungen, "Bewegungen eingebettet");
+  assert.deepEqual(liesJson(inhalt(seite, "daten-bewegungen")), bewegungen, "Bewegungen eingebettet");
   const faelle = JSON.parse(await readFile(new URL("../app/data/faelle.json", import.meta.url), "utf8"));
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten-faelle")), faelle, "Fälle eingebettet");
+  assert.deepEqual(liesJson(inhalt(seite, "daten-faelle")), faelle, "Fälle eingebettet");
   assert.ok(Buffer.byteLength(seite) < GRENZE, `${Buffer.byteLength(seite)} Bytes`);
   assert.ok(Buffer.byteLength(seite) <= GROESSEN_GRENZE, `${Buffer.byteLength(seite)} Bytes: zu groß für die Claude-App (Grenze ${GROESSEN_GRENZE})`);
 });
@@ -107,7 +108,7 @@ test("Seitengröße und Gefäßdaten, auch solange ein Modell noch nicht hochgel
   for (const name of ["gefaesse", "faszien", "lymphknoten", "weiblich"]) {
     const ganz = JSON.parse(await readFile(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
     const gepackt = inhalt(seite, `daten-${name}`);
-    assert.deepEqual(entpackeZwillinge(JSON.parse(gepackt)), ganz, `${name} eingebettet`);
+    assert.deepEqual(entpackeZwillinge(liesJson(gepackt)), ganz, `${name} eingebettet`);
     assert.ok(gepackt.length < JSON.stringify(ganz).length * 0.7, `${name}: linke Seite nur als Abweichung`);
     const dokument = { getElementById: (id) => (id === `daten-${name}` ? { textContent: gepackt } : null) };
     assert.deepEqual(await ladeZusatz(name, dokument), ganz.strukturen, `${name}: die App liest es wieder ganz`);
@@ -119,13 +120,13 @@ test("Seitengröße und Gefäßdaten, auch solange ein Modell noch nicht hochgel
 test("Bewegungen: nur mit Daten eingebettet, und `<` im Text bleibt geschützt", () => {
   assert.ok(!baueSeite(TEILE).includes('id="daten-bewegungen"'));
   const seite = baueSeite({ ...TEILE, bewegungen: { bewegungen: [{ id: "</script>" }] } });
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten-bewegungen")), { bewegungen: [{ id: "</script>" }] });
+  assert.deepEqual(liesJson(inhalt(seite, "daten-bewegungen")), { bewegungen: [{ id: "</script>" }] });
 });
 
 test("Touren: nur mit Daten eingebettet, und `<` im Text bleibt geschützt", () => {
   assert.ok(!baueSeite(TEILE).includes('id="daten-touren"'));
   const seite = baueSeite({ ...TEILE, touren: { touren: [{ titel: "</script>" }] } });
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten-touren")), { touren: [{ titel: "</script>" }] });
+  assert.deepEqual(liesJson(inhalt(seite, "daten-touren")), { touren: [{ titel: "</script>" }] });
 });
 
 test("</body> im Code: Code bleibt unverändert, Inhalte und Modell-Adressen landen am Ende der Seite", () => {
@@ -133,7 +134,7 @@ test("</body> im Code: Code bleibt unverändert, Inhalte und Modell-Adressen lan
   const seite = baueSeite({ ...TEILE, code });
   assert.ok(seite.includes(`<script type="module">\n${code}</script>`), "Code verändert");
   assert.ok(seite.indexOf('id="modell-urls"') > seite.indexOf("<p>x</p>"), "Modell nicht am Ende");
-  assert.deepEqual(JSON.parse(inhalt(seite, "daten")), TEILE.daten);
+  assert.deepEqual(liesJson(inhalt(seite, "daten")), TEILE.daten);
 });
 
 test("Versionsstand ersetzt die Platzhalter-Meta; ungültige Version bricht ab", () => {
@@ -150,4 +151,13 @@ test("Gestaltung kommt ohne Kommentare und Einrückung in die Seite, sonst unver
   const seite = baueSeite({ ...TEILE, html: HTML.replace("</head>", () => `<style>${stil}</style></head>`) });
   const fertig = seite.match(/<style>([\s\S]*?)<\/style>/)[1];
   assert.equal(fertig, '.a{-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);width:calc(1px + 2px)}.a::before{content:"„$&“"}');
+});
+
+test("Quellenadressen stehen gekürzt in der Seite und kommen genau so wieder heraus", () => {
+  const daten = { quellen: ["https://flexikon.doccheck.com/de/Niere", "https://de.wikipedia.org/wiki/Niere", "https://example.org/a<b"], text: "§ 1 und 5 §" };
+  const text = jsonFuerSeite(daten);
+  assert.ok(!/doccheck|wikipedia|</.test(text), text);
+  assert.deepEqual(liesJson(text), daten);
+  assert.deepEqual(liesJson(JSON.stringify(daten)), daten, "ungekürzt geht es auch");
+  assert.throws(() => jsonFuerSeite({ text: "§d§" }), /Kürzel/);
 });

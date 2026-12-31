@@ -3,6 +3,7 @@
 // das 3D-Modell lädt erst beim ersten Einschalten oder beim ersten gewählten Gefäß. Quiz und Fortschritt kennen Gefäße
 // nicht. Sie stehen nicht in den `ebenen` des Viewers; alle zusammen sind ein Netz (ein Zeichenaufruf, mit Muskeln ein
 // zweiter für das Durchscheinen).
+import { liesJson } from "./eingebettet.js";
 import { GEFAESS_BEGRIFFE } from "./gefaessbegriffe.js";
 import { karteModell } from "./karte.js";
 import { baueIndex } from "./suche.js";
@@ -20,7 +21,7 @@ const LADEHINWEIS_MS = 250; // erst nach so langem Laden: sonst blitzte der Hinw
 /** Inhalte einer Zusatzebene („gefaesse“, „faszien“): eingebettet (Einzeldatei, Web-Ausgabe) oder als Datei (Entwicklungsfassung). */
 export async function ladeZusatz(name, dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById(`daten-${name}`);
-  if (eingebettet) return entpackeZwillinge(JSON.parse(eingebettet.textContent)).strukturen;
+  if (eingebettet) return entpackeZwillinge(liesJson(eingebettet.textContent)).strukturen;
   const antwort = await holen(`data/${name}.json`);
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return (await antwort.json()).strukturen;

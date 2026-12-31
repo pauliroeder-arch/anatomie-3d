@@ -1,6 +1,7 @@
 // Engstellen der Nerven (P4): pulsierende Ring-Marker im 3D, kleine Karte je Engstelle, Abschnitt „Engstellen“ in der
 // Nervenkarte und das Lähmungsbild am Modell (ausfallende Muskeln in Warnfarbe). Daten: data/engstellen.json
 // (pipeline/engstellen.py); alles hier ist DOM-Overlay über der Ansicht, der Viewer liefert nur Bildschirmpositionen.
+import { liesJson } from "./eingebettet.js";
 import { fettTeile } from "./text.js";
 
 const NAME_ABSTAND = 22; // px: vom Mittelpunkt der Marke bis zum Namen, samt Luft zum Rand
@@ -32,7 +33,7 @@ export function engstellenFuer(liste, nervId) {
 /** Engstellen aus der Einzeldatei (<script id="daten-engstellen">) oder, in der Entwicklungsfassung, aus data/engstellen.json. */
 export async function ladeEngstellen(dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById("daten-engstellen");
-  if (eingebettet) return normalisiereEngstellen(JSON.parse(eingebettet.textContent));
+  if (eingebettet) return normalisiereEngstellen(liesJson(eingebettet.textContent));
   const antwort = await holen("data/engstellen.json");
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiereEngstellen(await antwort.json());

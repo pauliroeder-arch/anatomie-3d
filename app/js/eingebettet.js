@@ -3,10 +3,20 @@ import { entpackeZwillinge } from "./zwillinge.js";
 // Eingebettete Teile der Einzeldatei (npm run einzeldatei): Inhalte und Modell stehen dann in der Seite selbst.
 // Grund: Im Abfrage-Modus von claude.ai (Safari auf dem iPhone) scheitert jede weitere eigene Datei mit 403.
 
+// Die häufigsten Anfänge der Quellenadressen stehen in der Seite nur als Kürzel (zusammen rund 30 KB).
+const KUERZEL = [["\u00a7d\u00a7", "https://flexikon.doccheck.com/de/"], ["\u00a7w\u00a7", "https://de.wikipedia.org/wiki/"]];
+/** JSON-Text für die Seite, ohne „<“, das ein <script> beenden könnte. */
+export const jsonFuerSeite = (daten) => KUERZEL.reduce((text, [kurz, lang]) => {
+  if (text.includes(kurz)) throw new Error(`Inhalte enthalten das Kürzel ${kurz}`);
+  return text.replaceAll(lang, kurz);
+}, JSON.stringify(daten).replaceAll("<", "\\u003c"));
+/** Gegenstück: liest den Inhalt eines solchen <script>. */
+export const liesJson = (text) => JSON.parse(KUERZEL.reduce((t, [kurz, lang]) => t.replaceAll(kurz, lang), text));
+
 /** Inhalte aus <script type="application/json" id="daten">; null, wenn die Seite keine eingebettet hat. */
 export function eingebetteteDaten(dokument) {
   const element = dokument.getElementById("daten");
-  return element ? entpackeZwillinge(JSON.parse(element.textContent)) : null;
+  return element ? entpackeZwillinge(liesJson(element.textContent)) : null;
 }
 
 /** Adressen der Modelle (Artifact-Assets) aus <script type="application/json" id="modell-urls">: Name → URL;

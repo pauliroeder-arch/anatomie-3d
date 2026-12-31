@@ -1,4 +1,5 @@
 // Tast-Übung (P11), reine Logik ohne DOM: Abstand auf der Haut, Bewertung, Seitenregel, Auswahl einer Runde, Kapitel.
+import { liesJson } from "./eingebettet.js";
 import { faelligVon } from "./heute.js";
 
 export const SEHR_GUT_CM = 2;
@@ -113,7 +114,7 @@ export function normalisiereTasten(roh) {
 /** Inhalte der Tast-Übung: eingebettet (Einzeldatei, Web) oder als Datei (Entwicklungsfassung). */
 export async function ladeTasten(dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById("daten-tasten");
-  if (eingebettet) return normalisiereTasten(JSON.parse(eingebettet.textContent));
+  if (eingebettet) return normalisiereTasten(liesJson(eingebettet.textContent));
   const antwort = await holen("data/tasten.json");
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiereTasten(await antwort.json());

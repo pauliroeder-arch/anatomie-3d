@@ -1,6 +1,7 @@
 // Geführte Touren: eine Reihe von Strukturen, durch die „Weiter ›“ und „‹ Zurück“ führen. Jeder Schritt schaltet die
 // Ebenen, wählt die Struktur (vorhandener Kameraflug) und zeigt die Karte halb offen. Die Leiste über dem Dock zeigt
 // Name, „3 von 8“ und einen dünnen Fortschrittsbalken. Die Tour endet mit „Beenden“, nach „Fertig“ und mit dem Quiz.
+import { liesJson } from "./eingebettet.js";
 
 // (Die Ebenen stehen hier noch einmal: oberflaeche.js bindet diese Datei ein, ein Import zurück wäre ein Kreis.)
 const EBENEN = ["knochen", "baender", "nerven", "muskeln", "organe"];
@@ -40,7 +41,7 @@ export function tourIdAus(id) {
 /** Touren aus der Einzeldatei (<script id="daten-touren">) oder, in der Entwicklungsfassung, aus data/touren.json. */
 export async function ladeTouren(dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById("daten-touren");
-  if (eingebettet) return normalisiereTouren(JSON.parse(eingebettet.textContent));
+  if (eingebettet) return normalisiereTouren(liesJson(eingebettet.textContent));
   const antwort = await holen("data/touren.json");
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiereTouren(await antwort.json());

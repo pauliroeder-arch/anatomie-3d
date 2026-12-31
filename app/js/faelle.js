@@ -1,5 +1,6 @@
 // Fall-Modus (Logik): klinische Fälle aus data/faelle.json – Ziele, Ebenen, Auswahl und Reihenfolge. Rein, ohne DOM.
 // Die Lösung steht als IDs der rechten Seite in den Daten; gewertet wird über Schlüssel (`typ:latein`), also seitenlos.
+import { liesJson } from "./eingebettet.js";
 import { schluessel } from "./pruefen.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { istFaellig } from "./leitner.js";
@@ -26,7 +27,7 @@ export function normalisiereFaelle(daten) {
 /** Fälle aus der Einzeldatei (<script id="daten-faelle">) oder, in der Entwicklungsfassung, aus data/faelle.json. */
 export async function ladeFaelle(dokument, holen = (adresse) => fetch(adresse)) {
   const eingebettet = dokument.getElementById("daten-faelle");
-  if (eingebettet) return normalisiereFaelle(JSON.parse(eingebettet.textContent));
+  if (eingebettet) return normalisiereFaelle(liesJson(eingebettet.textContent));
   const antwort = await holen("data/faelle.json");
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiereFaelle(await antwort.json());

@@ -10,6 +10,7 @@ import { execFileSync } from "node:child_process";
 import { copyFile, mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { build, transformSync } from "esbuild";
+import { jsonFuerSeite } from "../app/js/eingebettet.js";
 import { MODELLE } from "../app/js/modell.js";
 import { packeZwillinge } from "../app/js/zwillinge.js";
 
@@ -52,18 +53,18 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
     .replace(
       "</body>",
       () =>
-        `<script type="application/json" id="daten">${JSON.stringify(gepackt(daten)).replaceAll("<", "\\u003c")}</script>\n` +
-        (touren ? `<script type="application/json" id="daten-touren">${JSON.stringify(touren).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (engstellen ? `<script type="application/json" id="daten-engstellen">${JSON.stringify(engstellen).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (bewegungen ? `<script type="application/json" id="daten-bewegungen">${JSON.stringify(bewegungen).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (tasten ? `<script type="application/json" id="daten-tasten">${JSON.stringify(tasten).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (faelle ? `<script type="application/json" id="daten-faelle">${JSON.stringify(faelle).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (gefaesse ? `<script type="application/json" id="daten-gefaesse">${JSON.stringify(gepackt(gefaesse)).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (faszien ? `<script type="application/json" id="daten-faszien">${JSON.stringify(gepackt(faszien)).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (lymphknoten ? `<script type="application/json" id="daten-lymphknoten">${JSON.stringify(gepackt(lymphknoten)).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (weiblich ? `<script type="application/json" id="daten-weiblich">${JSON.stringify(gepackt(weiblich)).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
-        (stimme ? `<script type="application/json" id="daten-stimme">${JSON.stringify(stimme).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        `<script type="application/json" id="daten">${jsonFuerSeite(gepackt(daten))}</script>\n` +
+        (touren ? `<script type="application/json" id="daten-touren">${jsonFuerSeite(touren)}</script>\n` : "") +
+        (engstellen ? `<script type="application/json" id="daten-engstellen">${jsonFuerSeite(engstellen)}</script>\n` : "") +
+        (bewegungen ? `<script type="application/json" id="daten-bewegungen">${jsonFuerSeite(bewegungen)}</script>\n` : "") +
+        (tasten ? `<script type="application/json" id="daten-tasten">${jsonFuerSeite(tasten)}</script>\n` : "") +
+        (faelle ? `<script type="application/json" id="daten-faelle">${jsonFuerSeite(faelle)}</script>\n` : "") +
+        (gefaesse ? `<script type="application/json" id="daten-gefaesse">${jsonFuerSeite(gepackt(gefaesse))}</script>\n` : "") +
+        (faszien ? `<script type="application/json" id="daten-faszien">${jsonFuerSeite(gepackt(faszien))}</script>\n` : "") +
+        (lymphknoten ? `<script type="application/json" id="daten-lymphknoten">${jsonFuerSeite(gepackt(lymphknoten))}</script>\n` : "") +
+        (weiblich ? `<script type="application/json" id="daten-weiblich">${jsonFuerSeite(gepackt(weiblich))}</script>\n` : "") +
+        (physiologie ? `<script type="application/json" id="daten-physiologie">${jsonFuerSeite(physiologie)}</script>\n` : "") +
+        (stimme ? `<script type="application/json" id="daten-stimme">${jsonFuerSeite(stimme)}</script>\n` : "") +
         `<script type="application/json" id="modell-urls">${JSON.stringify(modellUrls)}</script>\n` +
         "</body>",
     )
