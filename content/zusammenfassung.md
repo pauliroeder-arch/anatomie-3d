@@ -1396,6 +1396,9 @@ Hinweise zu Abweichungen (Tabelle folgt DC):
 | M. flexor pollicis brevis | kurzer Daumenbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_pollicis_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_pollicis_brevis) |
 | M. opponens pollicis | Gegensteller des Daumens | [WP](https://de.wikipedia.org/wiki/Musculus_opponens_pollicis) |
 | M. adductor pollicis | Daumenheranzieher (DC: Daumenadduktor) | [WP](https://de.wikipedia.org/wiki/Musculus_adductor_pollicis), [DC](https://flexikon.doccheck.com/de/Musculus_adductor_pollicis) |
+| M. abductor digiti minimi (Fuß) | Kleinzehenabzieher | [WP](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Fu%C3%9F)) |
+| M. flexor digiti minimi brevis (Fuß) | Kleinzehenbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis_pedis) |
+| M. opponens digiti minimi (Fuß) | Kleinzehengegenübersteller | [DC](https://flexikon.doccheck.com/de/Musculus_opponens_digiti_minimi_pedis) |
 | M. abductor digiti minimi manus | Kleinfingerspreizer | [DC](https://flexikon.doccheck.com/de/Musculus_abductor_digiti_minimi), [WP](https://de.wikipedia.org/wiki/Musculus_abductor_digiti_minimi_(Hand)) |
 | M. flexor digiti minimi brevis manus | kurzer Kleinfingerbeuger | [DC](https://flexikon.doccheck.com/de/Musculus_flexor_digiti_minimi_brevis), [WP](https://de.wikipedia.org/wiki/Musculus_flexor_digiti_minimi_brevis_(Hand)) |
 | M. opponens digiti minimi manus | Kleinfingergegensteller | [WP](https://de.wikipedia.org/wiki/Musculus_opponens_digiti_minimi_(Hand)) |

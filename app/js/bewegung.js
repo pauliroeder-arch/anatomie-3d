@@ -62,12 +62,22 @@ export function bewegungName(b) {
 }
 /** Überschrift der Ansicht: „Flexion“ mit Gelenk darüber/darunter. */
 export const titel = (b) => bewegungName(b);
-/** Suchbare Namen: „Knieflexion“, „Flexion Knie“, „Knie Flexion“. */
+/** Deutsch für die Bewegung, wie man es tippt; die Namen stehen in den Klammern der Bewegungen („Flexion (Beugung)“). */
+const DEUTSCH = [
+  [/^Flexion/, ["beugung", "beugen", "beuger"]], [/^Extension/, ["streckung", "strecken", "strecker"]],
+  [/^Dorsalextension/, ["dorsalflexion"]], // DC Dorsalflexion: dieselbe Bewegung, „auch einfach Extension“
+  [/^Abduktion/, ["abduktoren", "abspreizen"]], [/^Adduktion/, ["adduktoren", "heranführen"]],
+  [/^Außenrotation/, ["außenrotatoren"]], [/^Innenrotation/, ["innenrotatoren"]],
+];
+/** Suchbare Namen: „Knieflexion“, „Flexion Knie“, „Knie Flexion“, „Hüftbeugung“, „Knie beugen“. */
 export function suchbegriffe(b) {
   const [, , , kurz] = gelenkEintrag(b);
   const name = bewegungName(b);
   const klein = name.charAt(0).toLowerCase() + name.slice(1);
-  return [`${name} ${kurz}`, `${kurz} ${name}`, `${kurz}${klein}`, `${name} ${gelenkName(b)}`, b.bewegung];
+  const orte = [...new Set([kurz, kurz.replace(/^Hüfte$/, "Hüft"), kurz.replace("Ellenbogen", "Ellbogen")])];
+  const deutsch = DEUTSCH.find(([muster]) => muster.test(name))?.[1] ?? [];
+  return [...orte.flatMap((ort) => [`${name} ${ort}`, `${ort} ${name}`, `${ort}${klein}`, ...deutsch.flatMap((wort) => [`${ort}${wort}`, `${ort} ${wort}`, `${wort} ${ort}`])]),
+    ...deutsch.map((wort) => `${wort} ${gelenkName(b)}`), `${name} ${gelenkName(b)}`, b.bewegung];
 }
 /** „im Kniegelenk“; leer, wo der Bewegungsname allein steht (Zehen, Finger, Schultergürtel). */
 export const ortVon = (b) => (b.bewegung.includes(":") ? "" : gelenkEintrag(b)[2] ?? "");

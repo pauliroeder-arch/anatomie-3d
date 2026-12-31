@@ -174,3 +174,9 @@ test("Unterarm: der Winkelmesser sitzt am Radiuskopf", () => {
 test("Daten: kein Verweis auf das Schulskript (Quellen, Hinweise, Namen)", () => {
   for (const b of alle) assert.ok(!/skript/i.test(JSON.stringify(b)), b.id);
 });
+
+test("Suche: Bewegungen auch auf Deutsch und mit „Hüft…“", () => {
+  const erste = (text) => sucheBewegungen(daten.bewegungen, text)[0]?.id;
+  for (const [text, id] of [["Hüftbeugung", "huefte-flexion"], ["Hüftflexion", "huefte-flexion"], ["Hüftstreckung", "huefte-extension"], ["Hüftabduktion", "huefte-abduktion"], ["Knie beugen", "knie-flexion"], ["Kniebeugung", "knie-flexion"],
+    ["Ellbogen Flexion", "ellenbogen-flexion"], ["Ellenbogen beugen", "ellenbogen-flexion"], ["Dorsalflexion", "osg-dorsalextension"], ["Hüftaußenrotation", "huefte-aussenrotation"]]) assert.equal(erste(text), id, text);
+});

@@ -3752,6 +3752,9 @@
    "im_skript": true,
    "stichworte": [
     "Hüftknochen"
+   ],
+   "sucheauch": [
+    "Becken"
    ]
   },
   {
@@ -3800,6 +3803,9 @@
    "im_skript": true,
    "stichworte": [
     "Hüftknochen"
+   ],
+   "sucheauch": [
+    "Becken"
    ]
   },
   {
@@ -3827,7 +3833,11 @@
     "doccheck-zwischenwirbelgelenk"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Wirbelsäule",
+    "Becken"
+   ]
   },
   {
    "id": "os-coccygis",
@@ -3856,6 +3866,10 @@
     "Os coccygeum",
     "Kuckucksbein",
     "Schwanzbein"
+   ],
+   "sucheauch": [
+    "Wirbelsäule",
+    "Becken"
    ]
   },
   {
@@ -3898,6 +3912,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 12"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -3946,6 +3970,16 @@
    "alltag": [
     "Hexenschuss",
     "Lumbago"
+   ],
+   "sucheauch": [
+    "LWS",
+    "Lendenwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -3994,6 +4028,16 @@
    "alltag": [
     "Hexenschuss",
     "Lumbago"
+   ],
+   "sucheauch": [
+    "LWS",
+    "Lendenwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -4042,6 +4086,16 @@
    "alltag": [
     "Hexenschuss",
     "Lumbago"
+   ],
+   "sucheauch": [
+    "LWS",
+    "Lendenwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -4090,6 +4144,16 @@
    "alltag": [
     "Hexenschuss",
     "Lumbago"
+   ],
+   "sucheauch": [
+    "LWS",
+    "Lendenwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -4136,6 +4200,16 @@
    "alltag": [
     "Hexenschuss",
     "Lumbago"
+   ],
+   "sucheauch": [
+    "LWS",
+    "Lendenwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -4354,6 +4428,9 @@
    "im_skript": true,
    "stichworte": [
     "Schienbeinknochen"
+   ],
+   "sucheauch": [
+    "Unterschenkel"
    ]
   },
   {
@@ -4398,6 +4475,9 @@
    "im_skript": true,
    "stichworte": [
     "Schienbeinknochen"
+   ],
+   "sucheauch": [
+    "Unterschenkel"
    ]
   },
   {
@@ -4432,7 +4512,10 @@
     "doccheck-talocruralis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Unterschenkel"
+   ]
   },
   {
    "id": "fibula-l",
@@ -4466,7 +4549,10 @@
     "doccheck-talocruralis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Unterschenkel"
+   ]
   },
   {
    "id": "talus-r",
@@ -4504,6 +4590,10 @@
    "stichworte": [
     "Rollbein",
     "Astragalus"
+   ],
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
    ]
   },
   {
@@ -4542,6 +4632,10 @@
    "stichworte": [
     "Rollbein",
     "Astragalus"
+   ],
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
    ]
   },
   {
@@ -4585,6 +4679,10 @@
    ],
    "alltag": [
     "Fersensporn"
+   ],
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
    ]
   },
   {
@@ -4628,6 +4726,10 @@
    ],
    "alltag": [
     "Fersensporn"
+   ],
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
    ]
   },
   {
@@ -4663,7 +4765,15 @@
     "doccheck-chopart"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ],
+   "stichworte": [
+    "Kahnbein des Fußes",
+    "Kahnbein Fuß"
+   ]
   },
   {
    "id": "os-naviculare-l",
@@ -4698,7 +4808,15 @@
     "doccheck-chopart"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ],
+   "stichworte": [
+    "Kahnbein des Fußes",
+    "Kahnbein Fuß"
+   ]
   },
   {
    "id": "os-cuboideum-r",
@@ -4725,7 +4843,11 @@
     "doccheck-tarsometatarsalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuboideum-l",
@@ -4752,7 +4874,11 @@
     "doccheck-tarsometatarsalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuneiforme-mediale-r",
@@ -4781,7 +4907,11 @@
    "suchbegriffe": [
     "Os cuneiforme I"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuneiforme-mediale-l",
@@ -4810,7 +4940,11 @@
    "suchbegriffe": [
     "Os cuneiforme I"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuneiforme-intermedium-r",
@@ -4836,7 +4970,11 @@
    "suchbegriffe": [
     "Os cuneiforme II"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuneiforme-intermedium-l",
@@ -4862,7 +5000,11 @@
    "suchbegriffe": [
     "Os cuneiforme II"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuneiforme-laterale-r",
@@ -4887,7 +5029,11 @@
    "suchbegriffe": [
     "Os cuneiforme III"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-cuneiforme-laterale-l",
@@ -4912,7 +5058,11 @@
    "suchbegriffe": [
     "Os cuneiforme III"
    ],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Fußwurzelknochen",
+    "Fußwurzel"
+   ]
   },
   {
    "id": "os-metatarsi-1-r",
@@ -6273,6 +6423,9 @@
    "im_skript": true,
    "stichworte": [
     "Os humeri"
+   ],
+   "sucheauch": [
+    "Oberarm"
    ]
   },
   {
@@ -6324,6 +6477,9 @@
    "im_skript": true,
    "stichworte": [
     "Os humeri"
+   ],
+   "sucheauch": [
+    "Oberarm"
    ]
   },
   {
@@ -6362,7 +6518,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Unterarm"
+   ]
   },
   {
    "id": "radius-l",
@@ -6400,7 +6559,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Unterarm"
+   ]
   },
   {
    "id": "ulna-r",
@@ -6440,7 +6602,10 @@
     "doccheck-radius"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Unterarm"
+   ]
   },
   {
    "id": "ulna-l",
@@ -6480,7 +6645,10 @@
     "doccheck-radius"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Unterarm"
+   ]
   },
   {
    "id": "os-scaphoideum-r",
@@ -6513,7 +6681,12 @@
    "suchbegriffe": [],
    "im_skript": true,
    "stichworte": [
-    "Skaphoid"
+    "Skaphoid",
+    "Kahnbein der Hand",
+    "Kahnbein Hand"
+   ],
+   "sucheauch": [
+    "Handwurzelknochen"
    ]
   },
   {
@@ -6547,7 +6720,12 @@
    "suchbegriffe": [],
    "im_skript": true,
    "stichworte": [
-    "Skaphoid"
+    "Skaphoid",
+    "Kahnbein der Hand",
+    "Kahnbein Hand"
+   ],
+   "sucheauch": [
+    "Handwurzelknochen"
    ]
   },
   {
@@ -6572,7 +6750,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-lunatum-l",
@@ -6596,7 +6777,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-triquetrum-r",
@@ -6620,7 +6804,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-triquetrum-l",
@@ -6644,7 +6831,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-pisiforme-r",
@@ -6666,7 +6856,10 @@
     "wikipedia-handwurzelknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-pisiforme-l",
@@ -6688,7 +6881,10 @@
     "wikipedia-handwurzelknochen"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-trapezium-r",
@@ -6713,7 +6909,10 @@
     "doccheck-art-carpometacarpalis-pollicis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-trapezium-l",
@@ -6738,7 +6937,10 @@
     "doccheck-art-carpometacarpalis-pollicis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-trapezoideum-r",
@@ -6765,6 +6967,9 @@
    "im_skript": true,
    "stichworte": [
     "Trapezoid"
+   ],
+   "sucheauch": [
+    "Handwurzelknochen"
    ]
   },
   {
@@ -6792,6 +6997,9 @@
    "im_skript": true,
    "stichworte": [
     "Trapezoid"
+   ],
+   "sucheauch": [
+    "Handwurzelknochen"
    ]
   },
   {
@@ -6816,7 +7024,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-capitatum-l",
@@ -6840,7 +7051,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-hamatum-r",
@@ -6871,7 +7085,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-hamatum-l",
@@ -6902,7 +7119,10 @@
     "doccheck-art-radiocarpalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Handwurzelknochen"
+   ]
   },
   {
    "id": "os-metacarpi-1-r",
@@ -7907,6 +8127,14 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -7952,6 +8180,16 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -7986,6 +8224,16 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8020,6 +8268,16 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8054,6 +8312,16 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8088,6 +8356,16 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8128,6 +8406,16 @@
    ],
    "alltag": [
     "Schleudertrauma"
+   ],
+   "sucheauch": [
+    "HWS",
+    "Halswirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8160,6 +8448,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 1"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8192,6 +8490,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 2"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8224,6 +8532,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 3"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8256,6 +8574,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 4"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8288,6 +8616,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 5"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8320,6 +8658,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 6"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8352,6 +8700,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 7"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8384,6 +8742,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 8"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8416,6 +8784,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 9"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8448,6 +8826,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 10"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8480,6 +8868,16 @@
    "im_skript": true,
    "stichworte": [
     "BWK 11"
+   ],
+   "sucheauch": [
+    "BWS",
+    "Brustwirbelsäule",
+    "Wirbelsäule",
+    "Wirbel",
+    "Dornfortsatz",
+    "Processus spinosus",
+    "Querfortsatz",
+    "Processus transversus"
    ]
   },
   {
@@ -8604,7 +9002,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-1-l",
@@ -8631,7 +9033,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-2-r",
@@ -8657,7 +9063,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-2-l",
@@ -8683,7 +9093,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-3-r",
@@ -8709,7 +9123,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-3-l",
@@ -8735,7 +9153,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-4-r",
@@ -8761,7 +9183,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-4-l",
@@ -8787,7 +9213,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-5-r",
@@ -8813,7 +9243,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-5-l",
@@ -8839,7 +9273,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-6-r",
@@ -8865,7 +9303,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-6-l",
@@ -8891,7 +9333,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-7-r",
@@ -8917,7 +9363,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-7-l",
@@ -8943,7 +9393,11 @@
     "doccheck-art-sternocostalis"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-8-r",
@@ -8968,7 +9422,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-8-l",
@@ -8993,7 +9451,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-9-r",
@@ -9018,7 +9480,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-9-l",
@@ -9043,7 +9509,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-10-r",
@@ -9068,7 +9538,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-10-l",
@@ -9093,7 +9567,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-11-r",
@@ -9120,7 +9598,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-11-l",
@@ -9147,7 +9629,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-12-r",
@@ -9174,7 +9660,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "costa-12-l",
@@ -9201,7 +9691,11 @@
     "doccheck-bws"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Rippe",
+    "Rippen"
+   ]
   },
   {
    "id": "os-frontale",
@@ -9220,7 +9714,10 @@
     "doccheck-os-frontale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-parietale-r",
@@ -9240,7 +9737,10 @@
     "doccheck-os-parietale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-parietale-l",
@@ -9260,7 +9760,10 @@
     "doccheck-os-parietale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-occipitale",
@@ -9291,7 +9794,10 @@
     "Hinterhauptsbein",
     "Occiput"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-temporale-r",
@@ -9319,7 +9825,10 @@
     "doccheck-os-temporale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-temporale-l",
@@ -9347,7 +9856,10 @@
     "doccheck-os-temporale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-sphenoidale",
@@ -9366,7 +9878,10 @@
     "doccheck-os-sphenoidale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-ethmoidale",
@@ -9385,7 +9900,10 @@
     "doccheck-os-ethmoidale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "maxilla-r",
@@ -9408,7 +9926,11 @@
     "Oberkieferknochen",
     "Os maxillare"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Kiefer",
+    "Schädel"
+   ]
   },
   {
    "id": "maxilla-l",
@@ -9431,7 +9953,11 @@
     "Oberkieferknochen",
     "Os maxillare"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Kiefer",
+    "Schädel"
+   ]
   },
   {
    "id": "mandibula",
@@ -9465,7 +9991,11 @@
     "Mandibel",
     "Os mandibulare"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Kiefer",
+    "Schädel"
+   ]
   },
   {
    "id": "os-zygomaticum-r",
@@ -9490,7 +10020,11 @@
    ],
    "im_skript": false,
    "stichworte": [
-    "Backenknochen"
+    "Backenknochen",
+    "Wangenknochen"
+   ],
+   "sucheauch": [
+    "Schädel"
    ]
   },
   {
@@ -9516,7 +10050,11 @@
    ],
    "im_skript": false,
    "stichworte": [
-    "Backenknochen"
+    "Backenknochen",
+    "Wangenknochen"
+   ],
+   "sucheauch": [
+    "Schädel"
    ]
   },
   {
@@ -9537,7 +10075,10 @@
     "doccheck-os-nasale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-nasale-l",
@@ -9557,7 +10098,10 @@
     "doccheck-os-nasale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-lacrimale-r",
@@ -9577,7 +10121,10 @@
     "doccheck-os-lacrimale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-lacrimale-l",
@@ -9597,7 +10144,10 @@
     "doccheck-os-lacrimale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-palatinum-r",
@@ -9617,7 +10167,10 @@
     "doccheck-os-palatinum"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-palatinum-l",
@@ -9637,7 +10190,10 @@
     "doccheck-os-palatinum"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "vomer",
@@ -9656,7 +10212,10 @@
     "doccheck-vomer"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "concha-nasalis-inferior-r",
@@ -9678,7 +10237,10 @@
    "suchbegriffe": [
     "Concha nasi inferior"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "concha-nasalis-inferior-l",
@@ -9700,7 +10262,10 @@
    "suchbegriffe": [
     "Concha nasi inferior"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Schädel"
+   ]
   },
   {
    "id": "os-hyoideum",
@@ -9779,7 +10344,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Darmbeinschaufel",
+    "Beckenschaufel"
+   ]
   },
   {
    "id": "os-ilium-l",
@@ -9828,7 +10397,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Darmbeinschaufel",
+    "Beckenschaufel"
+   ]
   },
   {
    "id": "os-ischii",
@@ -9871,7 +10444,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Sitzknochen"
+   ]
   },
   {
    "id": "os-ischii-l",
@@ -9914,7 +10490,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Sitzknochen"
+   ]
   },
   {
    "id": "os-pubis",
@@ -10398,7 +10977,8 @@
     ]
    },
    "stichworte": [
-    "vorderer oberer Darmbeinstachel"
+    "vorderer oberer Darmbeinstachel",
+    "ASIS"
    ]
   },
   {
@@ -10445,7 +11025,8 @@
     ]
    },
    "stichworte": [
-    "vorderer oberer Darmbeinstachel"
+    "vorderer oberer Darmbeinstachel",
+    "ASIS"
    ]
   },
   {
@@ -10489,7 +11070,8 @@
     ]
    },
    "stichworte": [
-    "vorderer unterer Darmbeinstachel"
+    "vorderer unterer Darmbeinstachel",
+    "AIIS"
    ]
   },
   {
@@ -10533,7 +11115,8 @@
     ]
    },
    "stichworte": [
-    "vorderer unterer Darmbeinstachel"
+    "vorderer unterer Darmbeinstachel",
+    "AIIS"
    ]
   },
   {
@@ -14142,6 +14725,12 @@
    },
    "stichworte": [
     "mediale Tibiakondyle"
+   ],
+   "sucheauch": [
+    "Schienbeinkopf",
+    "Caput tibiae",
+    "Tibiaplateau",
+    "Schienbeinplateau"
    ]
   },
   {
@@ -14186,6 +14775,12 @@
    },
    "stichworte": [
     "mediale Tibiakondyle"
+   ],
+   "sucheauch": [
+    "Schienbeinkopf",
+    "Caput tibiae",
+    "Tibiaplateau",
+    "Schienbeinplateau"
    ]
   },
   {
@@ -14229,7 +14824,13 @@
     "A": [
      "tensor-fasciae-latae-r"
     ]
-   }
+   },
+   "sucheauch": [
+    "Schienbeinkopf",
+    "Caput tibiae",
+    "Tibiaplateau",
+    "Schienbeinplateau"
+   ]
   },
   {
    "id": "condylus-lateralis-tibiae-l",
@@ -14272,7 +14873,13 @@
     "A": [
      "tensor-fasciae-latae-l"
     ]
-   }
+   },
+   "sucheauch": [
+    "Schienbeinkopf",
+    "Caput tibiae",
+    "Tibiaplateau",
+    "Schienbeinplateau"
+   ]
   },
   {
    "id": "area-intercondylaris-anterior",
@@ -16968,7 +17575,10 @@
     "A": [
      "trapezius-transversa-r"
     ]
-   }
+   },
+   "sucheauch": [
+    "Schulterdach"
+   ]
   },
   {
    "id": "acromion-l",
@@ -17012,7 +17622,10 @@
     "A": [
      "trapezius-transversa-l"
     ]
-   }
+   },
+   "sucheauch": [
+    "Schulterdach"
+   ]
   },
   {
    "id": "spina-scapulae",
@@ -17060,7 +17673,10 @@
      "rhomboideus-minor-r",
      "levator-scapulae-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Schulterblattgräte"
+   ]
   },
   {
    "id": "spina-scapulae-l",
@@ -17108,7 +17724,10 @@
      "rhomboideus-minor-l",
      "levator-scapulae-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Schulterblattgräte"
+   ]
   },
   {
    "id": "processus-coracoideus",
@@ -17152,7 +17771,13 @@
     "A": [
      "pectoralis-minor-r"
     ]
-   }
+   },
+   "stichworte": [
+    "Korakoid"
+   ],
+   "sucheauch": [
+    "Schulterdach"
+   ]
   },
   {
    "id": "processus-coracoideus-l",
@@ -17196,7 +17821,13 @@
     "A": [
      "pectoralis-minor-l"
     ]
-   }
+   },
+   "stichworte": [
+    "Korakoid"
+   ],
+   "sucheauch": [
+    "Schulterdach"
+   ]
   },
   {
    "id": "cavitas-glenoidalis",
@@ -20898,6 +21529,13 @@
    "im_skript": true,
    "stichworte": [
     "großer Gesäßmuskel"
+   ],
+   "sucheauch": [
+    "Gesäßmuskel",
+    "Gesäßmuskeln",
+    "Gesäßmuskulatur",
+    "Glutealmuskulatur",
+    "Glutealmuskeln"
    ]
   },
   {
@@ -20935,6 +21573,13 @@
    "im_skript": true,
    "stichworte": [
     "großer Gesäßmuskel"
+   ],
+   "sucheauch": [
+    "Gesäßmuskel",
+    "Gesäßmuskeln",
+    "Gesäßmuskulatur",
+    "Glutealmuskulatur",
+    "Glutealmuskeln"
    ]
   },
   {
@@ -20972,6 +21617,13 @@
    "im_skript": true,
    "stichworte": [
     "mittlerer Gesäßmuskel"
+   ],
+   "sucheauch": [
+    "Gesäßmuskel",
+    "Gesäßmuskeln",
+    "Gesäßmuskulatur",
+    "Glutealmuskulatur",
+    "Glutealmuskeln"
    ]
   },
   {
@@ -21009,6 +21661,13 @@
    "im_skript": true,
    "stichworte": [
     "mittlerer Gesäßmuskel"
+   ],
+   "sucheauch": [
+    "Gesäßmuskel",
+    "Gesäßmuskeln",
+    "Gesäßmuskulatur",
+    "Glutealmuskulatur",
+    "Glutealmuskeln"
    ]
   },
   {
@@ -21046,6 +21705,13 @@
    "im_skript": true,
    "stichworte": [
     "kleiner Gesäßmuskel"
+   ],
+   "sucheauch": [
+    "Gesäßmuskel",
+    "Gesäßmuskeln",
+    "Gesäßmuskulatur",
+    "Glutealmuskulatur",
+    "Glutealmuskeln"
    ]
   },
   {
@@ -21083,6 +21749,13 @@
    "im_skript": true,
    "stichworte": [
     "kleiner Gesäßmuskel"
+   ],
+   "sucheauch": [
+    "Gesäßmuskel",
+    "Gesäßmuskeln",
+    "Gesäßmuskulatur",
+    "Glutealmuskulatur",
+    "Glutealmuskeln"
    ]
   },
   {
@@ -22140,6 +22813,10 @@
     "vierköpfiger Schenkelstrecker",
     "Kniestrecker",
     "Unterschenkelstrecker"
+   ],
+   "sucheauch": [
+    "VMO",
+    "Vastus medialis obliquus"
    ]
   },
   {
@@ -22183,6 +22860,10 @@
     "vierköpfiger Schenkelstrecker",
     "Kniestrecker",
     "Unterschenkelstrecker"
+   ],
+   "sucheauch": [
+    "VMO",
+    "Vastus medialis obliquus"
    ]
   },
   {
@@ -22396,6 +23077,9 @@
     "Schenkelbeuger",
     "Beinbeuger",
     "Bizeps"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22439,6 +23123,9 @@
     "Schenkelbeuger",
     "Beinbeuger",
     "Bizeps"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22483,6 +23170,9 @@
     "Schenkelbeuger",
     "Beinbeuger",
     "Bizeps"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22527,6 +23217,9 @@
     "Schenkelbeuger",
     "Beinbeuger",
     "Bizeps"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22568,6 +23261,9 @@
     "Oberschenkelflexoren",
     "Gänsefuß",
     "Pes anserinus"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22609,6 +23305,9 @@
     "Oberschenkelflexoren",
     "Gänsefuß",
     "Pes anserinus"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22647,6 +23346,9 @@
     "Ischiokrurale Muskulatur",
     "Hamstrings",
     "Oberschenkelflexoren"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -22685,6 +23387,9 @@
     "Ischiokrurale Muskulatur",
     "Hamstrings",
     "Oberschenkelflexoren"
+   ],
+   "sucheauch": [
+    "Kniebeuger"
    ]
   },
   {
@@ -23251,6 +23956,9 @@
     "Triceps surae",
     "Wadenmuskel",
     "dreiköpfiger Wadenmuskel"
+   ],
+   "sucheauch": [
+    "Wade"
    ]
   },
   {
@@ -23291,6 +23999,9 @@
     "Triceps surae",
     "Wadenmuskel",
     "dreiköpfiger Wadenmuskel"
+   ],
+   "sucheauch": [
+    "Wade"
    ]
   },
   {
@@ -23330,6 +24041,9 @@
     "Triceps surae",
     "Wadenmuskel",
     "dreiköpfiger Wadenmuskel"
+   ],
+   "sucheauch": [
+    "Wade"
    ]
   },
   {
@@ -23369,6 +24083,9 @@
     "Triceps surae",
     "Wadenmuskel",
     "dreiköpfiger Wadenmuskel"
+   ],
+   "sucheauch": [
+    "Wade"
    ]
   },
   {
@@ -24358,7 +25075,7 @@
    "typ": "muskel",
    "ebene": "muskeln",
    "latein": "M. abductor digiti minimi",
-   "deutsch": "",
+   "deutsch": "Kleinzehenabzieher",
    "region": "Kurze Fußmuskeln",
    "seite": "rechts",
    "kern": [
@@ -24391,7 +25108,7 @@
    "typ": "muskel",
    "ebene": "muskeln",
    "latein": "M. abductor digiti minimi",
-   "deutsch": "",
+   "deutsch": "Kleinzehenabzieher",
    "region": "Kurze Fußmuskeln",
    "seite": "links",
    "kern": [
@@ -24424,7 +25141,7 @@
    "typ": "muskel",
    "ebene": "muskeln",
    "latein": "M. flexor digiti minimi brevis",
-   "deutsch": "",
+   "deutsch": "Kleinzehenbeuger",
    "region": "Kurze Fußmuskeln",
    "seite": "rechts",
    "kern": [
@@ -24457,7 +25174,7 @@
    "typ": "muskel",
    "ebene": "muskeln",
    "latein": "M. flexor digiti minimi brevis",
-   "deutsch": "",
+   "deutsch": "Kleinzehenbeuger",
    "region": "Kurze Fußmuskeln",
    "seite": "links",
    "kern": [
@@ -24490,7 +25207,7 @@
    "typ": "muskel",
    "ebene": "muskeln",
    "latein": "M. opponens digiti minimi",
-   "deutsch": "",
+   "deutsch": "Kleinzehengegenübersteller",
    "region": "Kurze Fußmuskeln",
    "seite": "rechts",
    "kern": [
@@ -24516,14 +25233,17 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Kleinzehengegensteller"
+   ]
   },
   {
    "id": "opponens-digiti-minimi-l",
    "typ": "muskel",
    "ebene": "muskeln",
    "latein": "M. opponens digiti minimi",
-   "deutsch": "",
+   "deutsch": "Kleinzehengegenübersteller",
    "region": "Kurze Fußmuskeln",
    "seite": "links",
    "kern": [
@@ -24549,7 +25269,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "stichworte": [
+    "Kleinzehengegensteller"
+   ]
   },
   {
    "id": "tendo-calcaneus-r",
@@ -25263,6 +25986,10 @@
    "im_skript": true,
    "stichworte": [
     "kleiner Brustmuskel"
+   ],
+   "sucheauch": [
+    "Brustmuskel",
+    "Brustmuskeln"
    ]
   },
   {
@@ -25299,6 +26026,10 @@
    "im_skript": true,
    "stichworte": [
     "kleiner Brustmuskel"
+   ],
+   "sucheauch": [
+    "Brustmuskel",
+    "Brustmuskeln"
    ]
   },
   {
@@ -26000,7 +26731,10 @@
    "suchbegriffe": [],
    "im_skript": true,
    "stichworte": [
-    "Hustenmuskel"
+    "Hustenmuskel",
+    "breitester Rückenmuskel",
+    "sehr breiter Rückenmuskel",
+    "breiter Rückenmuskel"
    ]
   },
   {
@@ -26036,7 +26770,10 @@
    "suchbegriffe": [],
    "im_skript": true,
    "stichworte": [
-    "Hustenmuskel"
+    "Hustenmuskel",
+    "breitester Rückenmuskel",
+    "sehr breiter Rückenmuskel",
+    "breiter Rückenmuskel"
    ]
   },
   {
@@ -26070,7 +26807,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Brustmuskel",
+    "Brustmuskeln"
+   ]
   },
   {
    "id": "pectoralis-major-l",
@@ -26103,7 +26844,11 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Brustmuskel",
+    "Brustmuskeln"
+   ]
   },
   {
    "id": "coracobrachialis-r",
@@ -28062,7 +28807,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
+   ]
   },
   {
    "id": "abductor-pollicis-brevis-l",
@@ -28095,7 +28845,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
+   ]
   },
   {
    "id": "flexor-pollicis-brevis-r",
@@ -28129,7 +28884,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
+   ]
   },
   {
    "id": "flexor-pollicis-brevis-l",
@@ -28163,7 +28923,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
+   ]
   },
   {
    "id": "opponens-pollicis-r",
@@ -28196,7 +28961,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
+   ]
   },
   {
    "id": "opponens-pollicis-l",
@@ -28229,7 +28999,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
+   ]
   },
   {
    "id": "adductor-pollicis-r",
@@ -28265,6 +29040,11 @@
    "im_skript": true,
    "stichworte": [
     "Daumenadduktor"
+   ],
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
    ]
   },
   {
@@ -28301,6 +29081,11 @@
    "im_skript": true,
    "stichworte": [
     "Daumenadduktor"
+   ],
+   "sucheauch": [
+    "Thenarmuskulatur",
+    "Thenar",
+    "Daumenballen"
    ]
   },
   {
@@ -28334,7 +29119,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Hypothenarmuskulatur",
+    "Hypothenar",
+    "Kleinfingerballen"
+   ]
   },
   {
    "id": "abductor-digiti-minimi-manus-l",
@@ -28367,7 +29157,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Hypothenarmuskulatur",
+    "Hypothenar",
+    "Kleinfingerballen"
+   ]
   },
   {
    "id": "flexor-digiti-minimi-brevis-manus-r",
@@ -28400,7 +29195,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Hypothenarmuskulatur",
+    "Hypothenar",
+    "Kleinfingerballen"
+   ]
   },
   {
    "id": "flexor-digiti-minimi-brevis-manus-l",
@@ -28433,7 +29233,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Hypothenarmuskulatur",
+    "Hypothenar",
+    "Kleinfingerballen"
+   ]
   },
   {
    "id": "opponens-digiti-minimi-manus-r",
@@ -28466,7 +29271,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Hypothenarmuskulatur",
+    "Hypothenar",
+    "Kleinfingerballen"
+   ]
   },
   {
    "id": "opponens-digiti-minimi-manus-l",
@@ -28499,7 +29309,12 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": true
+   "im_skript": true,
+   "sucheauch": [
+    "Hypothenarmuskulatur",
+    "Hypothenar",
+    "Kleinfingerballen"
+   ]
   },
   {
    "id": "lumbricales-manus-r",
@@ -29922,7 +30737,9 @@
    "im_skript": false,
    "stichworte": [
     "Kopfwendermuskel",
-    "SCM"
+    "SCM",
+    "großer Kopfwender",
+    "Kopfwender"
    ]
   },
   {
@@ -29965,7 +30782,9 @@
    "im_skript": false,
    "stichworte": [
     "Kopfwendermuskel",
-    "SCM"
+    "SCM",
+    "großer Kopfwender",
+    "Kopfwender"
    ]
   },
   {
@@ -31280,6 +32099,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31322,6 +32145,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31364,6 +32191,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31406,6 +32237,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31448,6 +32283,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31490,6 +32329,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31532,6 +32375,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31574,6 +32421,10 @@
    "stichworte": [
     "kurze Nackenmuskeln",
     "subokzipitale Muskeln"
+   ],
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
    ]
   },
   {
@@ -31604,7 +32455,11 @@
     "os-occipitale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
+   ]
   },
   {
    "id": "rectus-capitis-anterior-l",
@@ -31634,7 +32489,11 @@
     "os-occipitale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
+   ]
   },
   {
    "id": "rectus-capitis-lateralis-r",
@@ -31664,7 +32523,11 @@
     "os-occipitale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
+   ]
   },
   {
    "id": "rectus-capitis-lateralis-l",
@@ -31694,7 +32557,11 @@
     "os-occipitale"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Nackenmuskeln",
+    "Nackenmuskel"
+   ]
   },
   {
    "id": "semispinalis-thoracis-r",
@@ -39869,7 +40736,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "sucheauch": [
+    "Schulterdach"
+   ]
   },
   {
    "id": "lig-coracoacromiale-l",
@@ -39891,7 +40761,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "sucheauch": [
+    "Schulterdach"
+   ]
   },
   {
    "id": "lig-coracohumerale-r",
@@ -41257,7 +42130,10 @@
    ],
    "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "stichworte": [
+    "gelbes Band"
+   ]
   },
   {
    "id": "lig-supraspinale",
@@ -52902,7 +53778,12 @@
    "konstruiert": false,
    "stichworte": [
     "Lendenplexus",
-    "Lendennervengeflecht"
+    "Lendennervengeflecht",
+    "Lendengeflecht"
+   ],
+   "sucheauch": [
+    "Plexus lumbosacralis",
+    "Lenden-Kreuz-Geflecht"
    ]
   },
   {
@@ -52987,7 +53868,12 @@
    "konstruiert": false,
    "stichworte": [
     "Lendenplexus",
-    "Lendennervengeflecht"
+    "Lendennervengeflecht",
+    "Lendengeflecht"
+   ],
+   "sucheauch": [
+    "Plexus lumbosacralis",
+    "Lenden-Kreuz-Geflecht"
    ]
   },
   {
@@ -53502,7 +54388,12 @@
    "konstruiert": false,
    "stichworte": [
     "Sakralplexus",
-    "Kreuzbeinnervengeflecht"
+    "Kreuzbeinnervengeflecht",
+    "Kreuzgeflecht"
+   ],
+   "sucheauch": [
+    "Plexus lumbosacralis",
+    "Lenden-Kreuz-Geflecht"
    ]
   },
   {
@@ -53667,7 +54558,12 @@
    "konstruiert": false,
    "stichworte": [
     "Sakralplexus",
-    "Kreuzbeinnervengeflecht"
+    "Kreuzbeinnervengeflecht",
+    "Kreuzgeflecht"
+   ],
+   "sucheauch": [
+    "Plexus lumbosacralis",
+    "Lenden-Kreuz-Geflecht"
    ]
   },
   {
@@ -53804,7 +54700,10 @@
     "gluteus-maximus-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": true
+   "konstruiert": true,
+   "stichworte": [
+    "unterer Gesäßnerv"
+   ]
   },
   {
    "id": "n-gluteus-inferior-l",
@@ -53844,7 +54743,10 @@
     "gluteus-maximus-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": true
+   "konstruiert": true,
+   "stichworte": [
+    "unterer Gesäßnerv"
+   ]
   },
   {
    "id": "n-cutaneus-femoris-posterior-r",
@@ -54625,7 +55527,8 @@
    "stichworte": [
     "Peroneus",
     "Nervus peroneus communis",
-    "Nervus peronaeus communis"
+    "Nervus peronaeus communis",
+    "gemeinsamer Wadenbeinnerv"
    ]
   },
   {
@@ -54705,7 +55608,8 @@
    "stichworte": [
     "Peroneus",
     "Nervus peroneus communis",
-    "Nervus peronaeus communis"
+    "Nervus peronaeus communis",
+    "gemeinsamer Wadenbeinnerv"
    ]
   },
   {
@@ -56073,7 +56977,10 @@
     "triceps-brachii-caput-longum-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Achselnerv"
+   ]
   },
   {
    "id": "n-axillaris-l",
@@ -56126,7 +57033,10 @@
     "triceps-brachii-caput-longum-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Achselnerv"
+   ]
   },
   {
    "id": "n-musculocutaneus-r",
@@ -56183,7 +57093,11 @@
     "brachialis-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Muskel-Haut-Nerv",
+    "Muskelhautnerv"
+   ]
   },
   {
    "id": "n-musculocutaneus-l",
@@ -56240,7 +57154,11 @@
     "brachialis-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Muskel-Haut-Nerv",
+    "Muskelhautnerv"
+   ]
   },
   {
    "id": "n-radialis-r",
@@ -59553,7 +60471,10 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "intestinum-tenue",
@@ -59591,7 +60512,10 @@
     "Leerdarm",
     "Krummdarm"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "colon-ascendens",
@@ -59627,7 +60551,10 @@
     "Colon",
     "Dickdarm"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "colon-transversum",
@@ -59663,7 +60590,10 @@
     "Colon",
     "Dickdarm"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "colon-descendens",
@@ -59701,7 +60631,10 @@
     "Colon",
     "Dickdarm"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "colon-sigmoideum",
@@ -59737,7 +60670,10 @@
     "Colon",
     "Dickdarm"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "caecum",
@@ -59772,7 +60708,10 @@
    "suchbegriffe": [
     "Zäkum"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "appendix-vermiformis",
@@ -59840,7 +60779,10 @@
    "suchbegriffe": [
     "Rektum"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ]
   },
   {
    "id": "ren-r",
@@ -60796,7 +61738,10 @@
     "Filum terminale",
     "Lumbalpunktion"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "stichworte": [
+    "Pferdeschwanz"
+   ]
   },
   {
    "id": "radices-anteriores-r",

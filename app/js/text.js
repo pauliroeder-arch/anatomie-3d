@@ -20,6 +20,29 @@ const LAGE = /^(medial|lateral|anterior|posterior|superior|inferior)(e|er|es|en|
  *  Erwartet ein Wort aus `normalisiere`. */
 export const lagewort = (wort) => { const m = LAGE.exec(wort); return m ? m[1] + (/al$/.test(m[1]) ? "is" : "") : wort; };
 
+/** Muskelteile auf Deutsch: „langer Kopf vom Bizeps“ → „caput longum bizeps“, „oberer Trapezius“ → „trapezius pars descendens“. */
+const KOPF = { lang: "longum", kurz: "breve", seitlich: "laterale", aeusser: "laterale", lateral: "laterale", inner: "mediale", medial: "mediale" };
+const ANTEIL = {
+  trapez: { ober: "descendens", absteigend: "descendens", mittler: "transversa", quer: "transversa", unter: "ascendens", aufsteigend: "ascendens" },
+  delt: { vorder: "clavicularis", mittler: "acromialis", hinter: "spinalis" },
+};
+const DEUTSCHER_KOPF = new RegExp(`\\b(${Object.keys(KOPF).join("|")})e?[rn]? (?:(bi[cz]eps|tri[cz]eps)kopf|kopf\\b(?: (?:vom|von|des)\\b)?(?: (?:m|musculus)\\b)?)`);
+const DEUTSCHER_TEIL = /\b(ober|mittler|unter|quer|vorder|hinter|absteigend|aufsteigend)e[rn]? (?:(?:an)?teil (?:vom|von|des) )?(?:(?:m|musculus) )?(trapez|delt)(?:ius|muskels?|amuskels?|oideus|a)?\b/;
+export const teileDeutsch = (text) => (/zeps|kopf|trapez|delt|caput|pars/.test(text) ? text
+  .replace(/\b(bi|tri|quadri)zeps/g, "$1ceps")
+  .replace(DEUTSCHER_KOPF, (_, wie, stamm) => `caput ${KOPF[wie]}${stamm ? ` ${stamm}` : ""}`)
+  .replace(DEUTSCHER_TEIL, (ganz, wie, muskel) => (ANTEIL[muskel][wie] ? `${muskel === "delt" ? "deltoideus" : "trapezius"} pars ${ANTEIL[muskel][wie]}` : ganz))
+  .replace(/\b((?:caput|pars) \w+) (?:vom|von|des)\b/, "$1") : text);
+
+/** Übliche Kürzel der Beuger, Strecker und Abzieher aus ihren Anfangsbuchstaben: „M. extensor carpi radialis longus“ → „ECRL“, „M. abductor
+ *  digiti minimi manus“ → „ADM“. Andere Namen und solche mit weniger als drei Wörtern haben keins („“). */
+export function kuerzel(latein) {
+  const woerter = String(latein ?? "").replace(/^Mm?\. /, "").replace(/ manus$/, "").split(" ");
+  return woerter.length >= 3 && /^(?:flexor|extensor|abductor|opponens|tensor)$/.test(woerter[0]) ? woerter.map((wort) => wort[0].toUpperCase()).join("") : "";
+}
+/** „S.I.A.S.“ → „SIAS“. */
+export const ohnePunkte = (text) => String(text ?? "").replace(/(?<!\p{L})(?:\p{L}\.){3,}/gu, (kurz) => kurz.replaceAll(".", ""));
+
 /** Klangform eines Wortes: „Bizeps“ = „Biceps“, „coxae“ = „coxe“, „Kalkaneus“ = „Calcaneus“. */
 export const klang = (wort) => wort.replace(/ae|oe/g, "e").replace(/ph/g, "f").replace(/th/g, "t").replace(/y/g, "i").replace(/qu/g, "cv").replace(/[kz]/g, "c").replace(/(.)\1+/g, "$1");
 /** Dasselbe Wort, nur anders geschrieben oder gebeugt („Meniskus“/„Meniscus“, „interossei“/„interosseus“)? „Karpaltunnel“ und

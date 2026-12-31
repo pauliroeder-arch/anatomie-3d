@@ -1358,3 +1358,274 @@ quelle = "DC Glandula parotidea"
 ids = ["glandula-thyroidea"]
 texte = ["Thyroidea"]
 quelle = "DC Schilddrüse"
+
+# ================================================================ Abgleich der Suche (31.12.): Kurzformen, Gruppen, Alltagswörter
+
+[[begriff]]
+ids = ["vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+texte = ["LWS", "Lendenwirbelsäule"]
+quelle = "DC Lendenwirbelsäule"
+nur_suche = true
+
+[[begriff]]
+ids = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7"]
+texte = ["HWS", "Halswirbelsäule"]
+quelle = "DC Halswirbelsäule"
+nur_suche = true
+
+[[begriff]]
+ids = ["vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "vertebra-th12"]
+texte = ["BWS", "Brustwirbelsäule"]
+quelle = "DC Brustwirbelsäule"
+nur_suche = true
+
+[[begriff]]
+ids = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5", "os-sacrum", "os-coccygis"]
+texte = ["Wirbelsäule"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["costa-1-r", "costa-2-r", "costa-3-r", "costa-4-r", "costa-5-r", "costa-6-r", "costa-7-r", "costa-8-r", "costa-9-r", "costa-10-r", "costa-11-r", "costa-12-r"]
+texte = ["Rippe", "Rippen"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["os-coxae-r", "os-sacrum", "os-coccygis"]
+texte = ["Becken"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["tibia-r", "fibula-r"]
+texte = ["Unterschenkel"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["radius-r", "ulna-r"]
+texte = ["Unterarm"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["mandibula", "maxilla-r"]
+texte = ["Kiefer"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["os-scaphoideum-r", "os-lunatum-r", "os-triquetrum-r", "os-pisiforme-r", "os-trapezium-r", "os-trapezoideum-r", "os-capitatum-r", "os-hamatum-r"]
+texte = ["Handwurzelknochen"]
+quelle = "DC Handwurzelknochen"
+nur_suche = true
+
+[[begriff]]
+ids = ["talus-r", "calcaneus-r", "os-naviculare-r", "os-cuboideum-r", "os-cuneiforme-mediale-r", "os-cuneiforme-intermedium-r", "os-cuneiforme-laterale-r"]
+texte = ["Fußwurzelknochen", "Fußwurzel"]
+quelle = "DC Tarsus (Fuß)"
+nur_suche = true
+
+[[begriff]]
+ids = ["os-scaphoideum-r"]
+texte = ["Kahnbein der Hand", "Kahnbein Hand"]
+quelle = "DC Os naviculare"
+
+[[begriff]]
+ids = ["os-naviculare-r"]
+texte = ["Kahnbein des Fußes", "Kahnbein Fuß"]
+quelle = "DC Os naviculare"
+
+[[begriff]]
+ids = ["os-zygomaticum-r"]
+texte = ["Wangenknochen"]
+quelle = "WP Jochbein"
+
+[[begriff]]
+ids = ["os-ischii"]
+texte = ["Sitzknochen"]
+quelle = "WP Sitzbein"
+
+[[begriff]]
+ids = ["os-ilium"]
+texte = ["Darmbeinschaufel", "Beckenschaufel"]
+quelle = "DC Ala ossis ilii"
+nur_suche = true
+
+[[begriff]]
+ids = ["condylus-medialis-tibiae", "condylus-lateralis-tibiae"]
+texte = ["Schienbeinkopf", "Caput tibiae", "Tibiaplateau", "Schienbeinplateau"]
+quelle = "WP Schienbein, DC Tibiaplateau"
+nur_suche = true
+
+[[begriff]]
+ids = ["spina-scapulae"]
+texte = ["Schulterblattgräte"]
+quelle = "WP Schulterblatt"
+
+[[begriff]]
+ids = ["processus-coracoideus"]
+texte = ["Korakoid"]
+quelle = "DC Processus coracoideus"
+
+[[begriff]]
+ids = ["acromion", "processus-coracoideus", "lig-coracoacromiale-r"]
+texte = ["Schulterdach"]
+quelle = "DC Schulterdach"
+nur_suche = true
+
+[[begriff]]
+ids = ["gluteus-maximus-r", "gluteus-medius-r", "gluteus-minimus-r"]
+texte = ["Gesäßmuskel", "Gesäßmuskeln", "Gesäßmuskulatur", "Glutealmuskulatur", "Glutealmuskeln"]
+quelle = "DC Gesäßmuskulatur"
+nur_suche = true
+
+[[begriff]]
+ids = ["pectoralis-major-r", "pectoralis-minor-r"]
+texte = ["Brustmuskel", "Brustmuskeln"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["biceps-femoris-caput-longum-r", "biceps-femoris-caput-breve-r", "semitendinosus-r", "semimembranosus-r"]
+texte = ["Kniebeuger"]
+quelle = "WP Ischiocrurale Muskulatur"
+nur_suche = true
+
+[[begriff]]
+ids = ["abductor-pollicis-brevis-r", "opponens-pollicis-r", "flexor-pollicis-brevis-r", "adductor-pollicis-r"]
+texte = ["Thenarmuskulatur", "Thenar", "Daumenballen"]
+quelle = "DC Thenarmuskulatur"
+nur_suche = true
+
+[[begriff]]
+ids = ["abductor-digiti-minimi-manus-r", "opponens-digiti-minimi-manus-r", "flexor-digiti-minimi-brevis-manus-r"]
+texte = ["Hypothenarmuskulatur", "Hypothenar", "Kleinfingerballen"]
+quelle = "DC Hypothenarmuskulatur"
+nur_suche = true
+
+[[begriff]]
+ids = ["rectus-capitis-lateralis-r", "rectus-capitis-anterior-r", "obliquus-capitis-superior-r", "obliquus-capitis-inferior-r", "rectus-capitis-posterior-minor-r", "rectus-capitis-posterior-major-r"]
+texte = ["Nackenmuskeln", "Nackenmuskel"]
+quelle = "DC Nackenmuskulatur"
+nur_suche = true
+
+[[begriff]]
+ids = ["vastus-medialis-r"]
+texte = ["VMO", "Vastus medialis obliquus"]
+quelle = "DC Musculus vastus medialis"
+nur_suche = true
+
+[[begriff]]
+ids = ["latissimus-dorsi-r"]
+texte = ["breitester Rückenmuskel", "sehr breiter Rückenmuskel", "breiter Rückenmuskel"]
+quelle = "WP Musculus latissimus dorsi"
+
+[[begriff]]
+ids = ["sternocleidomastoideus-r"]
+texte = ["großer Kopfwender", "Kopfwender"]
+quelle = "WP Musculus sternocleidomastoideus"
+
+[[begriff]]
+ids = ["opponens-digiti-minimi-r"]
+texte = ["Kleinzehengegensteller"]
+quelle = "WP Musculus opponens digiti minimi"
+
+[[begriff]]
+ids = ["n-axillaris-r"]
+texte = ["Achselnerv"]
+quelle = "WP Nervus axillaris"
+
+[[begriff]]
+ids = ["n-musculocutaneus-r"]
+texte = ["Muskel-Haut-Nerv", "Muskelhautnerv"]
+quelle = "WP Nervus musculocutaneus"
+
+[[begriff]]
+ids = ["n-gluteus-inferior-r"]
+texte = ["unterer Gesäßnerv"]
+quelle = "WP Nervus gluteus inferior"
+
+[[begriff]]
+ids = ["n-fibularis-communis-r"]
+texte = ["gemeinsamer Wadenbeinnerv"]
+quelle = "WP Nervus fibularis communis"
+
+[[begriff]]
+ids = ["cauda-equina"]
+texte = ["Pferdeschwanz"]
+quelle = "WP Cauda equina"
+
+[[begriff]]
+ids = ["plexus-lumbalis-r"]
+texte = ["Lendengeflecht"]
+quelle = "WP Plexus lumbosacralis"
+
+[[begriff]]
+ids = ["plexus-lumbalis-r", "plexus-sacralis-r"]
+texte = ["Plexus lumbosacralis", "Lenden-Kreuz-Geflecht"]
+quelle = "WP Plexus lumbosacralis"
+nur_suche = true
+
+[[begriff]]
+ids = ["ligg-flava"]
+texte = ["gelbes Band"]
+quelle = "WP Ligamentum flavum"
+
+[[begriff]]
+ids = ["duodenum", "intestinum-tenue", "caecum", "colon-ascendens", "colon-transversum", "colon-descendens", "colon-sigmoideum", "rectum"]
+texte = ["Darm"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+texte = ["Wirbel"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+texte = ["Dornfortsatz", "Processus spinosus"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["vertebra-c1", "vertebra-c2", "vertebra-c3", "vertebra-c4", "vertebra-c5", "vertebra-c6", "vertebra-c7", "vertebra-th1", "vertebra-th2", "vertebra-th3", "vertebra-th4", "vertebra-th5", "vertebra-th6", "vertebra-th7", "vertebra-th8", "vertebra-th9", "vertebra-th10", "vertebra-th11", "vertebra-th12", "vertebra-l1", "vertebra-l2", "vertebra-l3", "vertebra-l4", "vertebra-l5"]
+texte = ["Querfortsatz", "Processus transversus"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["os-frontale", "os-parietale-r", "os-occipitale", "os-temporale-r", "os-sphenoidale", "os-ethmoidale", "maxilla-r", "mandibula", "os-zygomaticum-r", "os-nasale-r", "os-lacrimale-r", "os-palatinum-r", "vomer", "concha-nasalis-inferior-r"]
+texte = ["Schädel"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["humerus-r"]
+texte = ["Oberarm"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["gastrocnemius-r", "soleus-r"]
+texte = ["Wade"]
+quelle = "ZF"
+nur_suche = true
+
+[[begriff]]
+ids = ["spina-iliaca-anterior-superior"]
+texte = ["ASIS"]
+quelle = "DC Spina iliaca anterior superior (englisch: anterior superior iliac spine)"
+
+[[begriff]]
+ids = ["spina-iliaca-anterior-inferior"]
+texte = ["AIIS"]
+quelle = "DC Spina iliaca anterior inferior (englisch: anterior inferior iliac spine)"
+
+[[begriff]]
+ids = ["plexus-sacralis-r"]
+texte = ["Kreuzgeflecht"]
+quelle = "WP Plexus lumbosacralis"

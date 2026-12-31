@@ -1,5 +1,5 @@
 // Prüfregeln für das Quiz: Namen, Innervation, Muskeln an Knochenpunkten. Rein, ohne DOM.
-import { lagewort, normalisiere } from "./text.js";
+import { kuerzel, lagewort, normalisiere, ohnePunkte, teileDeutsch } from "./text.js";
 import { damerau, ohneVorsatz } from "./suche.js";
 import { istZahl, zahlenGleich } from "./zahlen.js";
 
@@ -45,7 +45,7 @@ const DEUTSCHE_NERVEN = [
   ...[["iii", 3, "oculomotorius"], ["iv", 4, "trochlearis"], ["v", 5, "trigeminus"], ["vi", 6, "abducens"], ["vii", 7, "facialis"], ["ix", 9, "glossopharyngeus"], ["x", 10, "vagus"], ["xi", 11, "accessorius"], ["xii", 12, "hypoglossus"]]
     .map(([r, z, latein]) => [`hirnnerv (?:${r}|${z})|(?:${r}|${z}) hirnnerv`, latein]),
 ].map(([muster, latein]) => [new RegExp(`\\b(?:${muster})\\b`, "g"), latein]);
-const SEITEN = new Set(["rechts", "links"]);
+const SEITE = /^(?:rechts|links|re|li|(?:rechte|linke)[rsnm]?)$/;
 const ARTIKEL = new Set(["der", "die", "das"]);
 
 /** Eine Struktur gilt links und rechts als eine: `typ:latein`. */
@@ -53,33 +53,51 @@ export function schluessel(struktur) {
   return `${struktur.typ}:${struktur.latein}`;
 }
 
-/** Muskelteile auf Deutsch: „langer Kopf vom Bizeps“ → „caput longum bizeps“, „oberer Trapezius“ → „trapezius pars descendens“. */
-const KOPF = { lang: "longum", kurz: "breve", seitlich: "laterale", aeusser: "laterale", lateral: "laterale", inner: "mediale", medial: "mediale" };
-const ANTEIL = {
-  trapez: { ober: "descendens", absteigend: "descendens", mittler: "transversa", quer: "transversa", unter: "ascendens", aufsteigend: "ascendens" },
-  delt: { vorder: "clavicularis", mittler: "acromialis", hinter: "spinalis" },
-};
-const DEUTSCHER_KOPF = new RegExp(`\\b(${Object.keys(KOPF).join("|")})e?[rn]? (?:(bi[cz]eps|tri[cz]eps)kopf|kopf\\b(?: (?:vom|von|des)\\b)?(?: (?:m|musculus)\\b)?)`);
-const DEUTSCHER_TEIL = /\b(ober|mittler|unter|quer|vorder|hinter|absteigend|aufsteigend)e[rn]? (?:(?:an)?teil (?:vom|von|des) )?(?:(?:m|musculus) )?(trapez|delt)(?:ius|muskels?|amuskels?|oideus|a)?\b/;
-const teileDeutsch = (text) => (/zeps|kopf|trapez|delt|caput|pars/.test(text) ? text
-  .replace(/\b(bi|tri|quadri)zeps/g, "$1ceps")
-  .replace(DEUTSCHER_KOPF, (_, wie, stamm) => `caput ${KOPF[wie]}${stamm ? ` ${stamm}` : ""}`)
-  .replace(DEUTSCHER_TEIL, (ganz, wie, muskel) => (ANTEIL[muskel][wie] ? `${muskel === "delt" ? "deltoideus" : "trapezius"} pars ${ANTEIL[muskel][wie]}` : ganz))
-  .replace(/\b((?:caput|pars) \w+) (?:vom|von|des)\b/, "$1") : text);
+/** Schreibweisen, die dasselbe meinen: „L 5“ wie „L5“, „LWK5“ wie „LWK 5“. */
+const wirbelGleich = (text) => ohnePunkte(text).replace(/\b(c|th|l|s)\s+(\d{1,2})\b/gi, "$1$2").replace(/\b([hbl]wk|m[ct])(\d{1,2})\b/gi, "$1 $2");
+/** „Radialisnerv“ → „radialis“; „Proc.“ → „processus“. */
+const langform = (wort) => (/^procc?$/.test(wort) ? "processus" : wort.replace(/^([a-z]{3,}(?:is|us))nerv$/, "$1"));
 
-/** Vergleichsform: normalisiert, ohne „rechts“/„links“, ohne Artikel vorn, ohne Vorsatz („M.“, „Lig.“ …); Zahlen
- *  einheitlich und hinten („vierter Lendenwirbel“, „4. Lendenwirbel“, „Lendenwirbel IV“). */
+/** Vergleichsform: normalisiert, ohne Seite („rechts“, „linker“, „re“), ohne Artikel vorn, ohne Vorsatz („M.“, „Lig.“ …) und
+ *  ohne „Muskel“ hinten; Zahlen einheitlich und hinten („vierter Lendenwirbel“, „4. Lendenwirbel“, „Lendenwirbel IV“). */
 export function namensform(text) {
-  const woerter = teileDeutsch(normalisiere(zahlenGleich(text))).split(" ").filter((wort) => wort && !SEITEN.has(wort));
+  let woerter = teileDeutsch(normalisiere(zahlenGleich(wirbelGleich(text)))).split(" ").filter(Boolean);
+  const ohneSeite = woerter.filter((wort) => !SEITE.test(wort));
+  woerter = ohneSeite.map(langform);
+  if (woerter.length > 1 && /^mus[ck]el$/.test(woerter.at(-1))) woerter.pop(); // „Trapezius-Muskel“
   if (woerter.length > 1 && ARTIKEL.has(woerter[0])) woerter.shift();
   if (woerter.length > 1 && istZahl(woerter[0]) && !istZahl(woerter[1])) woerter.push(woerter.shift());
   if (woerter.length > 1 && lagewort(woerter[0]) !== woerter[0]) woerter.push(woerter.shift()); // „medialer Meniskus“ wie „Meniscus medialis“
   return ohneVorsatz(woerter.map(lagewort).join(" "));
 }
 
-/** Erlaubter Tippfehler-Abstand: bis 8 Zeichen 1, sonst 2. */
+/** Erlaubter Tippfehler-Abstand: bis 3 Zeichen keiner („ACG“ ist nicht „ACL“), bis 8 Zeichen 1, sonst 2. */
 export function grenze(laenge) {
-  return laenge <= 8 ? 1 : 2;
+  return laenge <= 3 ? 0 : laenge <= 8 ? 1 : 2;
+}
+
+// Nur ein, zwei Buchstaben auseinander und doch etwas anderes: nie ein Tippfehler.
+const GEGENSAETZE = [
+  [/\babdu[ck]t/, /\baddu[ck]t/], [/\bmin(?:or|us|oris)\b/, /\bmaj(?:or|us|oris)\b/], [/\bintern/, /\bextern/],
+  [/carp/, /tars/], [/\bbi[cz]eps/, /\btri[cz]eps/],
+];
+const gegensatz = (a, b) => GEGENSAETZE.some(([x, y]) => (x.test(a) && !y.test(a) && y.test(b) && !x.test(b)) || (y.test(a) && !x.test(a) && x.test(b) && !y.test(b)));
+
+const VORSATZ_ART = { m: "muskel", mm: "muskel", musculus: "muskel", musculi: "muskel", lig: "band", ligg: "band", n: "nerv", nn: "nerv" };
+/** Schlüssel des einen Namens, den eine Antwort abkürzt („M. glut. max.“, „Lig. cruc. ant.“, „glut max“), sonst null. Jedes Wort
+ *  ab drei Buchstaben darf ein Anfang sein, ein einzelnes nur mit Punkt; ein Vorsatz davor nennt die Art. */
+function abgekuerzt(antwort, namen, filter) {
+  let kurz = [...String(antwort ?? "").matchAll(/([\p{L}\p{N}]+)(\.?)/gu)].map(([, wort, punkt]) => ({ wort: langform(normalisiere(wort)), punkt: Boolean(punkt) }));
+  const art = kurz.length > 1 ? VORSATZ_ART[kurz[0].wort] : undefined;
+  if (art) kurz = kurz.slice(1);
+  if (kurz.length === 1 && !kurz[0].punkt) return null;
+  const treffer = new Set();
+  for (const { schluessel: key, name } of namen.alle) {
+    const woerter = name.split(" ");
+    if (woerter.length !== kurz.length || !filter(key) || (art && !key.startsWith(`${art}:`))) continue;
+    if (woerter.every((wort, i) => (kurz[i].wort.length >= 3 ? wort.startsWith(kurz[i].wort) : wort === kurz[i].wort))) treffer.add(key);
+  }
+  return treffer.size === 1 ? [...treffer][0] : null;
 }
 
 /** Andere Reihenfolgen für einen Muskelteil: „Trapezius descendens“, „Pars descendens des Trapezius“, „Caput longum des Biceps“. */
@@ -107,6 +125,8 @@ export function baueNamen(strukturen) {
       const name = namensform(text);
       if (name) eigene.get(key).add(name);
       if (name && struktur.typ === "muskel") for (const n of teilnamen(name)) eigene.get(key).add(n);
+      if (struktur.typ === "muskel" && kuerzel(text)) eigene.get(key).add(namensform(kuerzel(text))); // „ECRL“
+      if (/ manus\b/.test(name)) eigene.get(key).add(name.replace(" manus", "")); // „Lumbricales“ gilt an der Hand wie am Fuß
       if (name.startsWith("os ") && (struktur.typ === "knochen" || struktur.typ === "teil")) eigene.get(key).add(name.slice(3)); // „Lunatum“
     }
     for (const begriff of struktur.suchbegriffe ?? []) {
@@ -137,7 +157,10 @@ export function baueNamen(strukturen) {
   for (const [key, liste] of nachSchluessel) for (const name of liste) alle.push({ schluessel: key, name });
   // Suchwörter, die nichts genau benennen: „Kaumuskel“ ist auch kein vertippter „Kammmuskel“
   const ungenau = new Set(strukturen.flatMap((s) => [...(s.sucheauch ?? []), ...(s.alltag ?? [])]).map(namensform).filter((n) => !meint.has(n)));
-  return { nachSchluessel, alle, gruppen, meint, ungenau };
+  // Erste Wörter mehrteiliger Muskelnamen („Rhomboideus“): richtig, aber ungenau, und kein vertipptes „Lig. rhomboideum“
+  const staemme = new Set(strukturen.filter((s) => s.typ === "muskel").map((s) => namensform(s.latein).split(" "))
+    .filter(([erstes, ...rest]) => rest.length && erstes.length >= 5 && !(meint.has(erstes) && !gruppen.has(erstes))).map(([erstes]) => erstes));
+  return { nachSchluessel, alle, gruppen, meint, ungenau, staemme };
 }
 
 const zahlenIn = (name) => name.split(" ").filter(istZahl).join(" ");
@@ -150,6 +173,8 @@ export function welcherName(antwort, namen, filter = () => true) {
   const genau = [...(namen.meint.get(text) ?? [])].filter(filter);
   if (genau.length) return genau.length === 1 ? genau[0] : null;
   if (namen.ungenau.has(text)) return null;
+  const kurz = abgekuerzt(antwort, namen, filter);
+  if (kurz) return kurz;
   const zahlen = zahlenIn(text);
   let bester = Infinity;
   let treffer = new Set();
@@ -157,10 +182,13 @@ export function welcherName(antwort, namen, filter = () => true) {
     if (!filter(key)) continue;
     const abstand = damerau(text, name, grenze(name.length));
     if (abstand > grenze(name.length)) continue;
+    if (abstand && gegensatz(text, name)) continue;
     if (abstand && zahlen && zahlenIn(name) && zahlenIn(name) !== zahlen) continue;
     if (abstand < bester) { bester = abstand; treffer = new Set([key]); }
     else if (abstand === bester) treffer.add(key);
   }
+  // Liegt ein ungenauer Muskelname mindestens so nah („Trapetzius“, „Pektoralis“), ist der gemeint
+  if (bester && !text.includes(" ") && [...namen.staemme].some((stamm) => damerau(text, stamm, bester) <= bester)) return null;
   return treffer.size === 1 ? [...treffer][0] : null;
 }
 
@@ -202,7 +230,8 @@ const NEBENBEI = /\b(akzessorisch|kleiner Teil|häufig auch|möglich|selten|dazu
 /** Die Hauptnerven der Lösung müssen genannt sein (bei „oder“ genügt einer), ohne fremde Nerven. Nebenbei Erwähntes
  *  (`NEBENBEI`) darf dabei sein, wird aber nicht verlangt. */
 export function pruefeInnervation(antwort, loesung) {
-  const genannt = genannteNerven(DEUTSCHE_NERVEN.reduce((text, [muster, latein]) => text.replace(muster, latein), normalisiere(antwort)), { immer: true });
+  const klar = normalisiere(antwort).split(" ").map(langform).join(" ");
+  const genannt = genannteNerven(DEUTSCHE_NERVEN.reduce((text, [muster, latein]) => text.replace(muster, latein), klar), { immer: true });
   if (!genannt.length) return false;
   const teile = String(loesung).split(";");
   const haupt = genannteNerven(teile.filter((teil) => !NEBENBEI.test(teil)).join(";"));
@@ -229,7 +258,7 @@ function welcheGruppe(teil, gruppen) {
   for (const [name, keys] of gruppen) {
     const g = grenze(name.length);
     const abstand = Math.min(damerau(text, name, g), damerau(ohneFemoris, name, g));
-    if (abstand <= g && abstand < bester) {
+    if (abstand <= g && abstand < bester && !(abstand && gegensatz(text, name))) {
       bester = abstand;
       treffer = keys;
     }
@@ -249,7 +278,9 @@ export function pruefeMuskeln(antwort, erwartet, namen, praefix = "muskel:") {
       else fremd.push(teil);
       continue;
     }
-    const key = welcherName(teil, namen, (s) => s.startsWith(praefix));
+    // Heißen mehrere so („Lumbricales“ an Hand und Fuß), ist der gemeint, der hierher gehört
+    const gemeint = [...(namen.meint.get(namensform(teil)) ?? [])].filter((s) => erwartet.includes(s));
+    const key = gemeint.length === 1 ? gemeint[0] : welcherName(teil, namen, (s) => s.startsWith(praefix));
     if (key && erwartet.includes(key)) gefunden.add(key);
     else fremd.push(teil);
   }

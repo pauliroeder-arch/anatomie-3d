@@ -264,3 +264,38 @@ test("pruefeName: Muskelteile auf Deutsch, Namen mehrerer Strukturen und Synonym
     ["lig-talofibulare-anterius-r", "Außenband"], ["lig-collaterale-fibulare-r", "Innenband"],
   ]) assert.equal(ja(id, antwort), false, `${id}: ${antwort}`);
 });
+
+test("pruefeName: Gegensätze sind nie ein Tippfehler", () => {
+  for (const [antwort, key] of [
+    ["Adductor pollicis longus", "muskel:M. abductor pollicis longus"], ["Adductor pollicis brevis", "muskel:M. abductor pollicis brevis"],
+    ["M. abduktor longus", "muskel:M. adductor longus"], ["Abductor magnus", "muskel:M. adductor magnus"], ["Adductor digiti minimi", "muskel:M. abductor digiti minimi"],
+    ["Psoas minor", "muskel:M. psoas major"], ["Cornu minus ossis hyoidei", "punkt:Cornu majus ossis hyoidei"], ["Basis ossis metacarpi II", "teil:Basis ossis metatarsi II"],
+    ["ACG", "band:Lig. cruciatum anterius"], ["APL", "band:Lig. cruciatum anterius"], ["ASIS", "knochen:Axis"], ["AIIS", "knochen:Axis"],
+    ["Rhomboiden", "band:Lig. costoclaviculare"], ["Trapetzius", "knochen:Os trapezium"], ["Pektoralis", "nerv:Nn. pectorales"], ["Deltoidius", "band:Lig. deltoideum"], ["Nackenmuskel", "muskel:M. buccinator"],
+  ]) assert.equal(pruefeName(antwort, key, namen), false, `${antwort} ist nicht ${key}`);
+  assert.equal(pruefeName("Abduktor pollicis longus", "muskel:M. abductor pollicis longus", namen), true);
+  assert.equal(pruefeName("Adduktor longis", "muskel:M. adductor longus", namen), true); // echter Tippfehler
+});
+
+test("pruefeName: Kurzformen, Seite und Schreibweisen, die dasselbe meinen", () => {
+  for (const [antwort, key] of [
+    ["Processus coracoideus", "punkt:Proc. coracoideus"], ["Proc. mastoideus", "punkt:Processus mastoideus"], ["Korakoid", "punkt:Proc. coracoideus"],
+    ["L 5", "knochen:Vertebra lumbalis V"], ["LWK5", "knochen:Vertebra lumbalis V"], ["Th 12", "knochen:Vertebra thoracica XII"], ["HWK7", "knochen:Vertebra cervicalis VII"], ["C 7", "knochen:Vertebra cervicalis VII"],
+    ["rechte Tibia", "knochen:Tibia"], ["linker Gluteus medius", "muskel:M. gluteus medius"], ["Tibia re", "knochen:Tibia"],
+    ["Abductor digiti minimi", "muskel:M. abductor digiti minimi manus"], ["Abductor digiti minimi", "muskel:M. abductor digiti minimi"], ["Mm. lumbricales", "muskel:Mm. lumbricales manus"], ["Phalanx proximalis II", "knochen:Phalanx proximalis manus II"],
+    ["Radialisnerv", "nerv:N. radialis"], ["Vagusnerv", "nerv:N. vagus"], ["Nerv ulnaris", "nerv:N. ulnaris"], ["unterer Gesäßnerv", "nerv:N. gluteus inferior"],
+    ["Muskulus Gluteus medius", "muskel:M. gluteus medius"], ["Masseter-Muskel", "muskel:M. masseter"],
+    ["M. glut. max.", "muskel:M. gluteus maximus"], ["M. tib. ant.", "muskel:M. tibialis anterior"], ["Lig. cruc. ant.", "band:Lig. cruciatum anterius"], ["N. isch.", "nerv:N. ischiadicus"], ["glut max", "muskel:M. gluteus maximus"],
+    ["ECRL", "muskel:M. extensor carpi radialis longus"], ["FDP", "muskel:M. flexor digitorum profundus"], ["S.I.A.S.", "punkt:Spina iliaca anterior superior"], ["ADM", "muskel:M. abductor digiti minimi manus"],
+  ]) assert.equal(pruefeName(antwort, key, namen), true, `${antwort} ist ${key}`);
+  assert.equal(pruefeName("Proc. cor.", "punkt:Proc. coracoideus", namen), false, "zwei Fortsätze fangen so an");
+  assert.equal(pruefeName("Glut.", "muskel:M. gluteus maximus", namen), false);
+});
+
+test("pruefeMuskeln und Innervation: Kurzformen, an der Hand gilt der kurze Name", () => {
+  const hand = ["muskel:M. abductor digiti minimi manus", "muskel:M. flexor carpi ulnaris"];
+  assert.equal(pruefeMuskeln("Abductor digiti minimi, FCU", hand, namen).richtig, true);
+  assert.equal(pruefeMuskeln("Adductor digiti minimi, FCU", hand, namen).richtig, false);
+  assert.equal(pruefeInnervation("Radialisnerv", "N. radialis (C6–C8)"), true);
+  assert.equal(pruefeInnervation("Ulnarisnerv", "N. radialis (C6–C8)"), false);
+});

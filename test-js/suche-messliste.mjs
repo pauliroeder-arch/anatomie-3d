@@ -120,16 +120,25 @@ export const MESSLISTE = [
   ["Bandscheibenvorfall", ["disci-intervertebrales"]], ["Achillessehnenriss", ["tendo-calcaneus-r"]], ["Läuferknie", ["tractus-iliotibialis-r"]], ["Schienbeinkante", ["margo-anterior-tibiae"]],
   // Mit Seite
   ["Femur links", ["femur-l"]], ["Femur l", ["femur-l"]], ["linkes Schulterblatt", ["scapula-l"]], ["Kniescheibe rechts", ["patella-r"]], ["Patella l", ["patella-l"]], ["Lunge links", ["pulmo-sinister"]],
+  // Abgleich vom 31.12.: Kürzel, getrennt Geschriebenes, Artikel, Gruppen
+  ["TFL", ["tensor-fasciae-latae-r"]], ["FDP", ["flexor-digitorum-profundus-r"]], ["ECRL", ["extensor-carpi-radialis-longus-r"]], ["ASIS", ["spina-iliaca-anterior-superior"]], ["S.I.A.S.", ["spina-iliaca-anterior-superior"]],
+  ["Processus coracoideus", ["processus-coracoideus"]], ["Proc. mastoideus", ["processus-mastoideus"]], ["Muskulus Gluteus Maximus", ["gluteus-maximus-r"]], ["Nerv radialis", ["n-radialis-r"]],
+  ["Supra Spinatus", ["supraspinatus-r"]], ["Achilles Sehne", ["tendo-calcaneus-r"]], ["Schulter Blatt", ["scapula-r"]], ["Rotatoren Manschette", ROTATOREN], ["Knie Scheibe", ["patella-r"]],
+  ["LWK5", ["vertebra-l5"]], ["HWK7", ["vertebra-c7"]], ["MT5", ["os-metatarsi-5-r"]], ["Der große Gesäßmuskel", ["gluteus-maximus-r"]], ["oberer Trapezius", ["trapezius-descendens-r"]], ["langer Kopf vom Bizeps", ["biceps-brachii-caput-longum-r"]],
+  ["Supraspinatussehne", ["supraspinatus-r"]], ["Quadrizepssehne", QUADRIZEPS], ["Patela", ["patella-r"]],
+  ["LWS", LWS], ["Lendenwirbelsäule", LWS], ["Rippen", ["costa-1-r", "costa-12-r"]], ["Unterschenkel", ["tibia-r", "fibula-r"]], ["Kiefer", ["mandibula", "maxilla-r"]], ["Wade", ["gastrocnemius-r", "soleus-r"]],
+  ["Gesäßmuskulatur", ["gluteus-maximus-r", "gluteus-medius-r", "gluteus-minimus-r"]], ["Brustmuskel", ["pectoralis-major-r", "pectoralis-minor-r"]], ["Kniebeuger", ISCHIOKRURAL],
+  ["Thenar", ["abductor-pollicis-brevis-r", "opponens-pollicis-r", "flexor-pollicis-brevis-r", "adductor-pollicis-r"]], ["Achselnerv", ["n-axillaris-r"]], ["Pferdeschwanz", ["cauda-equina"]], ["Kahnbein Hand", ["os-scaphoideum-r"]], ["Kahnbein Fuß", ["os-naviculare-r"]],
 ];
 
 /** Dafür gibt es keine Struktur: Tippfehler-Toleranz darf hier nichts dazuerfinden. */
-export const OHNE_TREFFER = ["Handtasche", "Handtuch", "Handschuh", "Kniestrumpf", "Kniebeuge", "Fußball", "Fußballer", "Fußboden", "Schultertasche", "Schulterpolster",
+export const OHNE_TREFFER = ["Handtasche", "Handtuch", "Handschuh", "Kniestrumpf", "Kniebundhose", "Fußball", "Fußballer", "Fußboden", "Schultertasche", "Schulterpolster",
   "Kopfkissen", "Kopfsalat", "Halskette", "Halskrause", "Zehenspitze", "Fingerring", "Zwerchfellboden", "Beckenrand", "Bauchtanz",
   "Rippenshirt", "Bandwurm", "Bandnudel", "Muskelkater", "Nervensäge", "Herzkasper", "Mausarm", "Kaffeetasse", "Regenschirm", "qwertzuiop"];
 
 /** Noch offen: Abkürzungen ohne Beleg in DocCheck oder Wikipedia. */
 export const OFFEN = [
-  ["TFL", ["tensor-fasciae-latae-r"]], ["IT-Band", ["tractus-iliotibialis-r"]], ["LFTA", ["lig-talofibulare-anterius-r"]],
+  ["IT-Band", ["tractus-iliotibialis-r"]], ["LFTA", ["lig-talofibulare-anterius-r"]],
 ];
 
 /** Eingaben, die nicht stimmen: [Eingabe, Fund, was fehlt]. `finde(text)` liefert die Zeilen der Vorschlagsliste. Eine

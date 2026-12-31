@@ -1,15 +1,15 @@
 // Suche über Latein, Deutsch und Suchbegriffe (Abkürzungen), mit Tippfehler-Toleranz. Rein, ohne DOM.
-import { normalisiere } from "./text.js";
+import { kuerzel, normalisiere, ohnePunkte, teileDeutsch } from "./text.js";
 import { zahlSchreibweisen } from "./zahlen.js";
 
 // „M.“, „Mm.“ vor Muskeln, „Lig.“, „Ligg.“ vor Bändern, „N.“, „Nn.“ vor Nerven fallen weg, wenn danach noch etwas kommt.
-const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi"]);
+const VORSATZ = new Set(["m", "mm", "musculus", "musculi", "muskulus", "muskuli", "lig", "ligg", "ligamentum", "ligamenta", "n", "nn", "nervus", "nervi", "nerv"]);
 // „A.“, „V.“ vor Gefäßen zählen nur in der Suche: Das Quiz nutzt `ohneVorsatz` und darf „A. femoralis“ nicht für den
 // N. femoralis gelten lassen.
 const GEFAESS_VORSATZ = { a: "arterie", aa: "arterie", arteria: "arterie", arteriae: "arterie", v: "vene", vv: "vene", vena: "vene", venae: "vene" };
 const TYPRANG = { muskel: 0, nerv: 1, organ: 2, band: 3, knochen: 4, knorpel: 5, teil: 6, punkt: 7, arterie: 8, vene: 9, faszie: 10, weiblich: 11, lymphknoten: 12 };
 // Bei gleichem Rang: Treffer im lateinischen Namen vor Abkürzungen, diese vor dem deutschen Namen (Latein hat Vorrang).
-const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi"]);
+const NERV_VORSATZ = new Set(["n", "nn", "nervus", "nervi", "nerv"]);
 const VORSATZ_ZUSCHLAG = 25; // mehr als der Abstand zwischen „gleich“ (100) und „beginnt mit“ (80)
 // Stichworte (content/suchbegriffe.toml) stehen hinter den Namen: „kreuz“ meint erst das Kreuzband, dann das Kreuzbeinnervengeflecht.
 // Alltagsbegriffe („Tennisarm“) sind kein Name der Struktur: ganz am Ende, und ihr Anfang zählt weniger als jeder Name.
@@ -28,7 +28,7 @@ const ARTNAMEN = {
   sehnenscheide: ["Sehnenscheide", "Sehnenscheiden"],
 };
 const ARTWOERTER = {
-  knochen: ["knochen"], muskel: ["muskel", "muskeln"], nerv: ["nerv", "nerven"], band: ["band", "baender", "ligament"], organ: ["organ", "organe"],
+  knochen: ["knochen"], muskel: ["muskel", "muskeln", "muskulatur"], nerv: ["nerv", "nerven"], band: ["band", "baender", "ligament"], organ: ["organ", "organe"],
   arterie: ["arterie", "arterien", "arteria", "schlagader", "schlagadern", "pulsader", "pulsadern"], // WP Arterie: „auch Schlagader oder Pulsader genannt“
   vene: ["vene", "venen", "vena"],
   faszie: ["faszie", "faszien", "fascia"],
@@ -60,9 +60,9 @@ export function damerau(a, b, max = Infinity) {
   return Math.min(vorher[b.length], max + 1);
 }
 
-/** Eingedeutschte und lateinische Schreibweise gleich machen: „Bizeps“ = „Biceps“, „Akromion“ = „Acromion“. */
+/** Eingedeutschte und lateinische Schreibweise gleich machen: „Bizeps“ = „Biceps“, „Akromion“ = „Acromion“, „Proc.“ = „Processus“. */
 function schreibweise(text) {
-  return text.replace(/[kz]/g, "c");
+  return text.replace(/\bprocc?\b/g, "processus").replace(/[kz]/g, "c");
 }
 
 /** Vorsatz („M.“, „Musculus“, „Lig.“, „Ligamentum“ …) fällt weg, wenn danach noch etwas kommt. */
@@ -102,6 +102,7 @@ export function baueIndex(strukturen) {
     for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
     for (const begriff of [...(struktur.stichworte ?? []), ...(struktur.jede ?? []), ...(struktur.sucheauch ?? [])]) merke(begriff, "stichwort");
     for (const begriff of struktur.alltag ?? []) merke(begriff, "alltag");
+    if (struktur.typ === "muskel" && kuerzel(struktur.latein)) merke(kuerzel(struktur.latein), "stichwort");
     // Bei „Kapsel“ sind alle gleich gut: kurze lateinische Namen (Hüfte, Knie, Schulter) zuerst.
     for (const begriff of ARTNAMEN[struktur.aussehen] ?? []) merke(begriff, "stichwort", struktur.latein.length);
     // Alle Wörter der Struktur samt Körperregion und Art: für „Schleimbeutel Knie“ und „Schulterkapsel“.
@@ -177,7 +178,7 @@ function abstand(wort, namenswort, erlaubt) {
 }
 
 /** Rang eines Namens: gleich 100, beginnt mit 80, Wortanfänge 60 (Alltagsbegriffe für beides 55), Tippfehler 40 − 5 × Abstand
- *  (+ 1, wenn der ganze Name etwa so lang ist wie die Eingabe), sonst 0. `abstaende`: je Eingabewort schon Verglichenes. */
+ *  (+ 1 oder 2, wenn der ganze Name etwa so lang ist wie die Eingabe), sonst 0. `abstaende`: je Eingabewort schon Verglichenes. */
 function bewerte(name, eingabe, woerter, abstaende) {
   if (name.text === eingabe) return GLEICH;
   const anfang = name.sprache === "alltag" ? ALLTAGSANFANG : 0;
@@ -190,24 +191,47 @@ function bewerte(name, eingabe, woerter, abstaende) {
     let bester = erlaubt + 1;
     for (const namenswort of name.woerter) {
       let wert = abstaende[i].get(namenswort);
-      if (wert === undefined) abstaende[i].set(namenswort, (wert = abstand(wort, namenswort, erlaubt)));
+      if (wert === undefined) {
+        wert = abstand(wort, namenswort, erlaubt);
+        if (wert > 1 && wort[0] !== namenswort[0]) wert = erlaubt + 1; // zwei Fehler und ein anderer Anfang: „Bandwurm“ ist keine „Handwurzel“
+        abstaende[i].set(namenswort, wert);
+      }
       if (wert < bester) bester = wert;
     }
     if (bester > erlaubt) return 0;
     summe += bester;
   }
-  return 40 - 5 * summe + (Math.abs(name.text.length - eingabe.length) <= 2 ? 1 : 0);
+  const laenger = Math.abs(name.text.length - eingabe.length);
+  return 40 - 5 * summe + (laenger <= 1 ? 2 : laenger === 2 ? 1 : 0);
 }
 
 /** Alle Treffer einer Eingabe, der beste zuerst, und der Rang, ab dem alle gezeigt werden (auch über `max` hinaus). */
-function ordne(index, eingabe) {
+function ordne(index, getippt) {
+  const eingabe = ohnePunkte(getippt); // „S.I.A.S.“
   let beste = ordneText(index, eingabe);
   // „fünfter Lendenwirbel“, „Os metacarpi 2“: Passt eine andere Schreibweise der Zahl besser, gilt sie
   if (beste.hoechster < GLEICH) for (const andere of zahlSchreibweisen(eingabe)) {
     const ergebnis = ordneText(index, andere);
     if (ergebnis.hoechster > beste.hoechster) beste = ergebnis;
   }
+  // Trifft kein Name den Wortanfang, hilft oft eine andere Schreibweise; sie zählt nur, wenn sie selbst einen Namen trifft
+  if (beste.hoechster < WORTANFANG) for (const andere of schreibweisen(eingabe, !beste.treffer.length)) {
+    const ergebnis = ordneText(index, andere);
+    if (ergebnis.hoechster >= WORTANFANG && ergebnis.hoechster > beste.hoechster) beste = ergebnis;
+  }
   return beste;
+}
+
+/** Andere Schreibweisen einer Eingabe: „Der große Gesäßmuskel“ ohne Artikel, „LWK5“ als „LWK 5“, „oberer Trapezius“ als
+ *  „Trapezius, Pars descendens“, „Supra Spinatus“ in einem Wort, und wenn sonst nichts passt
+ *  (`sehne`) „Supraspinatussehne“ als ihr Muskel. */
+function schreibweisen(eingabe, sehne) {
+  const roh = normalisiere(eingabe);
+  const text = roh.replace(/^(?:der|die|das) /, "").replace(/\b([hbl]wk|m[ct]|c|th|l)(\d+)\b/g, "$1 $2");
+  const woerter = text.split(" ");
+  const paare = woerter.length > 1 && woerter.length < 5 ? woerter.slice(1).map((_, i) => [...woerter.slice(0, i), woerter[i] + woerter[i + 1], ...woerter.slice(i + 2)].join(" ")) : [];
+  const formen = [text, teileDeutsch(text), ...paare, ...(woerter.length === 3 ? [woerter.join("")] : []), ...(sehne ? [text.replace(/^([a-z]{6,})sehne$/, "$1")] : [])];
+  return [...new Set([...formen, ...zahlSchreibweisen(text)])].filter((andere) => andere && andere !== roh);
 }
 
 function ordneText(index, eingabe) {

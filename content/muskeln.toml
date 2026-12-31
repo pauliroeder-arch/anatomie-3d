@@ -318,18 +318,21 @@ zanatomy = ["Dorsal interossei muscles of foot.r"]
 id = "abductor-digiti-minimi-r"
 latein = "M. abductor digiti minimi"
 zeile = "Abductor digiti minimi"
+deutsch = "Kleinzehenabzieher"
 zanatomy = ["Abductor digiti minimi of foot.r"]
 
 [[muskel]]
 id = "flexor-digiti-minimi-brevis-r"
 latein = "M. flexor digiti minimi brevis"
 zeile = "Flexor digiti minimi brevis"
+deutsch = "Kleinzehenbeuger"
 zanatomy = ["Flexor digiti minimi of foot.r"]
 
 [[muskel]]
 id = "opponens-digiti-minimi-r"
 latein = "M. opponens digiti minimi"
 zeile = "Opponens digiti minimi"
+deutsch = "Kleinzehengegenübersteller"
 zanatomy = ["(Opponens digiti minimi muscle of foot).r"]
 
 [[muskel]]
