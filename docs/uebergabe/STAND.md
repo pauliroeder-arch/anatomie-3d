@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 31.12.2026, 17:35 Uhr (live ist `d97feaa`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 31.12.2026, 22:15 Uhr (live ist `5210b13`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,15 +19,16 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `d97feaa`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `8e7c6a7`, aus `d97feaa`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798486511-7901`, dazu 35 Tondateien `stimme/NN.mp3`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `5210b13`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `9b88768`, aus `5210b13`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798751514-3a3c`, dazu 35 Tondateien `stimme/NN.mp3`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Gebaut am 31.12.2026, geprüft, wartet auf ein Ja (Paket Silvester, App-Stand `5210b13`)
-Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das sind die Lymphknoten und die drei abgebrochenen Prüfungen (Bedienung am Handy, Suche, Fachinhalte). **Live geht das erst nach einem neuen Ja.**
+### Zuletzt live: Paket Silvester vom 31.12.2026 (`5210b13`, 22:12 Uhr)
+Ja vom 31.12. damit verbraucht, **jede weitere Änderung braucht ein neues Ja.** Auf der Webseite geprüft: alle 58 Dateien identisch; Lymphknoten, Bewegungslösung und Abbrechen einer Runde im Handy-Browser in Ordnung, keine Fehler. Artifact aktualisiert, danach nicht geöffnet.
+Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das sind die Lymphknoten und die drei abgebrochenen Prüfungen (Bedienung am Handy, Suche, Fachinhalte).
 - **Lymphknoten als eigene Ebene** (`c30d51d`): 22 Gruppen mit Lage, Zufluss und Abfluss, Schalter „Lymphknoten“ (am Handy „Lymphe“) neben „Gefäße“ über der Nerven-Ebene.
 - **Namen richtig erkennen** in Quiz und Suche (`8f12ad7`).
 - **Fachliche Korrekturen** nach Abgleich mit DocCheck (`9f4c881`), dazu Adductor magnus am Foramen infrapiriforme nur teilweise betroffen (`schwach` geht jetzt vor `@gebiet`).
@@ -39,10 +40,10 @@ Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das 
   - **Echte Fehler, behoben:** „Weiter“ am kleinsten Handy zu schmal und Reiter „Lage“ quer unter 44 px (`b864581`); lange Namen bei „Tippe auf …“ rückten die Kamera näher heran (`8488dea`); „Karte zeigen“ im freien Üben am iPhone SE abgeschnitten (`a14e1e3`).
   - **Veraltete oder zu hastige Tests, angepasst:** `bb8da43` (Beantwortetes zählt jetzt auch beim Beenden), `002f6a3` (Quellenkürzel stehen nicht mehr auf der Karte), `5210b13` (Dock erst am Zielstand messen).
   - Alle sechs Dateien danach komplett wiederholt, dazu `quiz`, `quiz-mobil` und `teilfragen`. 17 Dateien liefen vor der letzten Stiländerung (`a14e1e3`, nur der Knopf in der Auflösung bis 700 px Höhe) und wurden dafür nicht wiederholt. Am echten iPhone nicht geprüft.
-- **Fertig gebaut** liegt das Paket im Scratchpad `frei/` (`dist`, `dist-web`), alle 13 Modelle per Prüfsumme bestätigt, `index.html` 2.067.011 Bytes.
+- `index.html` hat 2.067.011 Bytes (Grenze 2.097.152), alle 13 Modelle per Prüfsumme bestätigt.
 - Bewusst offen: Anconeus bei Fallhand, Einstufung der Schulter-Retroversion, Hinweis zur Hüft-Innenrotation beim Iliopsoas; „Nennen Sie den Kennmuskel“ nimmt nur Hauptkennmuskeln an.
 
-### Zuletzt live: Paket vom 28.12.2026 (`d97feaa`, 20:35 Uhr)
+### Live seit 28.12.2026, 20:35 Uhr (`d97feaa`)
 Geprüft vor dem Live-Stellen: npm 935, Python 621, Browser 889, alle grün. Danach auf der Webseite: alle 57 Dateien identisch, Tipp aufs Modell und eine echte Hör-Runde mit Stimme A im Handy-Browser in Ordnung. **Jede weitere Änderung braucht ein neues Ja.** Am echten iPhone nicht geprüft; im Artifact liest dort in Safari wahrscheinlich die Stimme des Geräts.
 - **Zoom ins Modell vereinfacht** (`0e0af00`, Rückmeldung vom 27.12.): nur noch ruhig herauszoomen, bis das Skelett in der Mitte steht.
 - **Startbildschirm** (Wunsch vom 27.12.): Tipp aufs Modell statt Knopf „Anatomiemodell“, „Quiz und Üben“ und „Erklärungen“ als zwei einzelne runde Knöpfe. Voller Browserlauf auf `9eb5d1f`: 888 von 889 grün; der rote Test (`teilfragen`, mündliche Prüfung) zeigte einen echten Fehler, siehe nächster Punkt.
