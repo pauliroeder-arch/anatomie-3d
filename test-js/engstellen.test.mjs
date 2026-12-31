@@ -73,3 +73,11 @@ test("Einzeldatei: Engstellen eingebettet, `<` geschützt, ohne Daten kein Eleme
   const seite = baueSeite({ ...teile, engstellen: { engstellen: [{ name: "</script>" }] } });
   assert.match(seite, /id="daten-engstellen">\{"engstellen":\[\{"name":"\\u003c\/script>"\}\]\}<\/script>/);
 });
+
+test("Foramen infrapiriforme: Der doppelt versorgte Adductor magnus fällt nur teilweise aus; kein Muskel steht in beiden Listen", () => {
+  const liste = normalisiereEngstellen(ENGSTELLEN);
+  const e = liste.find((x) => x.id === "foramen-infrapiriforme-r");
+  assert.deepEqual(e.bild.schwach, ["adductor-magnus-r"]);
+  assert.ok(e.bild.ausfall.includes("semitendinosus-r"));
+  for (const x of liste) assert.deepEqual(x.bild.ausfall.filter((id) => x.bild.schwach.includes(id)), [], x.id);
+});

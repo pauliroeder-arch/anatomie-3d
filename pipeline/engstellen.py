@@ -84,6 +84,7 @@ def baue(eintraege: list[dict[str, Any]], strukturen: list[dict[str, Any]], text
                         aus.append(muskel)
                 return aus
 
+            schwach = ids(bild.get("schwach", []))  # was hier steht, fällt nur teilweise aus, auch wenn es zum @gebiet gehört
             ergebnis.append(
                 {
                     "id": f"{e['id']}-{seite}",
@@ -100,8 +101,8 @@ def baue(eintraege: list[dict[str, Any]], strukturen: list[dict[str, Any]], text
                         "zeichen": bild.get("zeichen", ""),
                         "quelle": bild.get("quelle", ""),
                         "hinweis": bild.get("hinweis", ""),
-                        "ausfall": ids(bild.get("ausfall", [])),
-                        "schwach": ids(bild.get("schwach", [])),
+                        "ausfall": [i for i in ids(bild.get("ausfall", [])) if i not in schwach],
+                        "schwach": schwach,
                     },
                 }
             )

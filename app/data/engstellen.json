@@ -546,9 +546,8 @@
     "titel": "Ausfall N. ischiadicus",
     "zeichen": "",
     "quelle": "",
-    "hinweis": "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
+    "hinweis": "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet. Der Adductor magnus fällt nur teilweise aus, sein tiefer Teil hängt am N. obturatorius.",
     "ausfall": [
-     "adductor-magnus-r",
      "biceps-femoris-caput-longum-r",
      "semitendinosus-r",
      "semimembranosus-r",
@@ -580,7 +579,9 @@
      "extensor-digitorum-brevis-r",
      "extensor-hallucis-brevis-r"
     ],
-    "schwach": []
+    "schwach": [
+     "adductor-magnus-r"
+    ]
    }
   },
   {
@@ -612,9 +613,8 @@
     "titel": "Ausfall N. ischiadicus",
     "zeichen": "",
     "quelle": "",
-    "hinweis": "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet.",
+    "hinweis": "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet. Der Adductor magnus fällt nur teilweise aus, sein tiefer Teil hängt am N. obturatorius.",
     "ausfall": [
-     "adductor-magnus-l",
      "biceps-femoris-caput-longum-l",
      "semitendinosus-l",
      "semimembranosus-l",
@@ -646,7 +646,9 @@
      "extensor-digitorum-brevis-l",
      "extensor-hallucis-brevis-l"
     ],
-    "schwach": []
+    "schwach": [
+     "adductor-magnus-l"
+    ]
    }
   },
   {

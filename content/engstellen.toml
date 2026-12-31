@@ -178,9 +178,9 @@ quelle = "Zusammenfassung, Abschnitt 8c, Piriformis"
 [engstelle.bild]
 art = "gebiet"
 titel = "Ausfall N. ischiadicus"
-hinweis = "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet."
+hinweis = "DocCheck nennt kein eigenes Lähmungsbild des N. ischiadicus: gezeigt wird das ganze Versorgungsgebiet. Der Adductor magnus fällt nur teilweise aus, sein tiefer Teil hängt am N. obturatorius."
 ausfall = ["@gebiet"]
-schwach = []
+schwach = ["adductor-magnus"]
 
 [[engstelle]]
 id = "lacuna-musculorum"
