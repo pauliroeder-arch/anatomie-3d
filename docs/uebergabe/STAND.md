@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 31.12.2026, 16:05 Uhr (live ist `d97feaa`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 31.12.2026, 17:35 Uhr (live ist `d97feaa`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -26,7 +26,7 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Gebaut am 31.12.2026, noch nicht live (Paket Silvester)
+### Gebaut am 31.12.2026, geprüft, wartet auf ein Ja (Paket Silvester, App-Stand `5210b13`)
 Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das sind die Lymphknoten und die drei abgebrochenen Prüfungen (Bedienung am Handy, Suche, Fachinhalte). **Live geht das erst nach einem neuen Ja.**
 - **Lymphknoten als eigene Ebene** (`c30d51d`): 22 Gruppen mit Lage, Zufluss und Abfluss, Schalter „Lymphknoten“ (am Handy „Lymphe“) neben „Gefäße“ über der Nerven-Ebene.
 - **Namen richtig erkennen** in Quiz und Suche (`8f12ad7`).
@@ -35,6 +35,11 @@ Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das 
 - **Bedienung, übrige Funde:** „Nur 3 Fragen“ sind drei, Abbrechen behält Beantwortetes (`c78c7ba`, `fortschritt.merkeTeile`). Die Ansatz-Übung blickt von der Seite, auf der die Stelle frei zu sehen ist (`66089e3`; vorher zeigten 13 von 221 Flächen die schlechtere Seite). „Weiter“ steht nach einer Bewegungsfrage gleich unter der Lösung (`425f323`). Am iPhone SE steht Falsches in der Auflösung oben, die richtige Antwort ganz da und jeder Name samt Knöpfen im Blatt (`545c897`).
 - **Hör-Runde:** 20 geänderte Sätze mit Stimme A neu gesprochen und gegengehört (`52b873e`), jetzt 939 Sätze. Beim Live-Stellen also auch die `stimme/*.mp3` senden.
 - **Seite leichter** (`c3f0867`): beidseitige Teile nur einmal eingebettet.
+- **Geprüft:** npm 956, Python 638, Browser 906 in 68 Dateien, am Ende alle grün. Der erste Durchgang fand 13 rote Tests in 6 Dateien:
+  - **Echte Fehler, behoben:** „Weiter“ am kleinsten Handy zu schmal und Reiter „Lage“ quer unter 44 px (`b864581`); lange Namen bei „Tippe auf …“ rückten die Kamera näher heran (`8488dea`); „Karte zeigen“ im freien Üben am iPhone SE abgeschnitten (`a14e1e3`).
+  - **Veraltete oder zu hastige Tests, angepasst:** `bb8da43` (Beantwortetes zählt jetzt auch beim Beenden), `002f6a3` (Quellenkürzel stehen nicht mehr auf der Karte), `5210b13` (Dock erst am Zielstand messen).
+  - Alle sechs Dateien danach komplett wiederholt, dazu `quiz`, `quiz-mobil` und `teilfragen`. 17 Dateien liefen vor der letzten Stiländerung (`a14e1e3`, nur der Knopf in der Auflösung bis 700 px Höhe) und wurden dafür nicht wiederholt. Am echten iPhone nicht geprüft.
+- **Fertig gebaut** liegt das Paket im Scratchpad `frei/` (`dist`, `dist-web`), alle 13 Modelle per Prüfsumme bestätigt, `index.html` 2.067.011 Bytes.
 - Bewusst offen: Anconeus bei Fallhand, Einstufung der Schulter-Retroversion, Hinweis zur Hüft-Innenrotation beim Iliopsoas; „Nennen Sie den Kennmuskel“ nimmt nur Hauptkennmuskeln an.
 
 ### Zuletzt live: Paket vom 28.12.2026 (`d97feaa`, 20:35 Uhr)
