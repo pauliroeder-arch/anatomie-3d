@@ -12,6 +12,7 @@ import { STIL as WINKEL_STIL, erstelleWinkelmesser } from "./winkelmesser.js";
 import { NOTEN, tagVon, vorgabe } from "./leitner.js";
 import { faelligVon } from "./heute.js";
 import { quellenAngabe } from "./text.js";
+import { raeumeLage, stelleLageHer } from "./lage.js";
 
 export const RUNDE = 10; // so viele Bewegungen je Runde
 
@@ -93,6 +94,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   let aktuell = null; // Bewegung in der Ansicht
   let runde = null; // { ids, i, ergebnisse: [] }
   let lauf = 0; // verspätete Rückrufe tun nichts
+  let vorher = null; // { muskeln, lage }: was am Ende wiederhergestellt wird
   let vorherTipp = null;
   let hatTipp = false;
   let zeigen = null;
@@ -172,12 +174,15 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     runde = null;
     aktuell = null;
     ui.bewegungKarte.verberge();
-    atlas.karteKehrtZurueck?.(zurueck);
+    const { lage, muskeln } = vorher;
+    vorher = null;
+    if (zurueck && !muskeln && atlas.ebenenAn().muskeln) atlas.zeigeEbene("muskeln", false);
+    stelleLageHer(atlas, fenster, lage, zurueck);
   }
   function bereit() {
     if (!atlas.daten || !atlas.viewer || atlas.quiz?.an()) return false;
     if (atlas.touren?.stand?.()) return false;
-    if (atlas.region() !== "alle") atlas.setzeRegion("alle");
+    if (offen && atlas.region() !== "alle") atlas.setzeRegion("alle"); // beim Öffnen macht das raeumeLage
     return true;
   }
   /** Karte mit eigenem Inhalt zeigen; `baue(karte)` füllt sie. Auswahl und Infokarte der Struktur weichen. */
@@ -195,7 +200,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       atlas.kette?.beende({ zurueck: false });
       atlas.wurzel?.beende({ zurueck: false });
       atlas.hoeren?.beende({ zurueck: false });
-      atlas.karteWeicht();
+      vorher = { muskeln: atlas.ebenenAn().muskeln, lage: raeumeLage(atlas, fenster) };
     }
     offen = true;
     ui.bewegungKarte.zeige(baue, () => beende());
@@ -554,7 +559,12 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     let note = vorgabe(richtig);
     const block = neu("div", "bw-wertung");
     block.append(neu("p", richtig ? "bw-gut" : "bw-schlecht", richtig ? "Richtig, alle Hauptmuskeln gefunden." : aufgegeben ? "Hier die Lösung." : "Noch nicht ganz."));
-    if (!aufgegeben) {
+    const namen = (keys) => keys.map(muskelName).join(", ");
+    const { synergist } = schluesselNachRolle(b, strukturInfo().keyVonId);
+    if (aufgegeben) {
+      block.append(neu("p", "", `Hauptmuskeln: ${namen([...w.treffer, ...w.fehlend])}`));
+      if (synergist.size) block.append(neu("p", "", `Mitspieler: ${namen([...synergist])}`));
+    } else {
       const ago = w.treffer.length + w.fehlend.length;
       block.append(neu("p", "", `Hauptmuskeln: ${w.treffer.length} von ${ago}`));
       if (w.bonusText) block.append(neu("p", "bw-gut", w.bonusText));
@@ -584,7 +594,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     const unten = neu("div");
     const weiterZeile = neu("div", "bw-aktionen");
     weiterZeile.append(weiter);
-    unten.append(noten, weiterZeile);
+    unten.append(legende(b), noten, weiterZeile);
     oeffneAnsicht(b, { ergebnis: { oben: block, unten }, ausRunde: true });
     setze();
   }

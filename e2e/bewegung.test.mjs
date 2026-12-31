@@ -146,6 +146,35 @@ test("Üben: ein Gegenspieler ist ein Fehler mit Erklärung; fehlende Hauptmuske
   assert.match(text, /Es fehlen:/);
 });
 
+test("Üben: „Weiß ich nicht“ nennt Hauptmuskeln und Mitspieler, die Legende erklärt die Farben", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t, 375, 667);
+  await seite.evaluate(() => window.__atlas.bewegung.oeffne("ellenbogen-flexion"));
+  await klick(seite, "Üben");
+  await klick(seite, "Weiß ich nicht");
+  const text = await karte(seite).innerText();
+  assert.match(text, /Hauptmuskeln: .*M\. biceps brachii.*/);
+  assert.match(text, /Mitspieler: \S+/);
+  assert.match(text, /M\. brachialis/);
+  await seite.locator("#karte .bw-legende [data-rolle=agonist]").waitFor();
+  await seite.locator("#karte .bw-legende [data-rolle=antagonist]").waitFor();
+});
+
+test("Nach den Bewegungen steht das Modell wieder wie vorher: Region, Blick und Muskel-Ebene", { timeout: 120_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const lage = () => seite.evaluate(() => ({ region: window.__atlas.region(), muskeln: window.__atlas.ebenenAn().muskeln, kamera: JSON.stringify(window.__atlas.viewer.kameraZustand(), (_, w) => (typeof w === "number" ? Math.round(w * 100) / 100 : w)) }));
+  await seite.evaluate(() => window.__atlas.setzeRegion("obere"));
+  await seite.waitForTimeout(400);
+  const davor = await lage();
+  assert.deepEqual([davor.region, davor.muskeln], ["obere", false]);
+  await seite.evaluate(() => window.__atlas.bewegung.oeffne("ellenbogen-flexion"));
+  await seite.locator(".winkel-ebene").waitFor({ state: "attached" });
+  assert.deepEqual([(await lage()).region, (await lage()).muskeln], ["alle", true]);
+  await seite.locator("#karte .schliessen").click();
+  await seite.waitForFunction(() => document.querySelector("#karte").hidden);
+  await seite.waitForTimeout(400);
+  assert.deepEqual(await lage(), davor);
+});
+
 test("Üben: Tipp auf einen Knochen zählt nicht, Tipp auf einen Muskel markiert ihn (Seite egal)", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await seite.evaluate(() => window.__atlas.bewegung.oeffne("knie-flexion"));
