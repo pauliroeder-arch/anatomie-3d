@@ -36,8 +36,20 @@ test("N. ulnaris: zwei Ring-Marker, Tipp öffnet die Karte mit Kernsatz, Lähmun
   await karte.waitFor({ state: "visible" });
   assert.match(await karte.innerText(), /Sulcus nervi ulnaris[\s\S]*Musikantenknochen[\s\S]*Lähmungsbild: Krallenhand[\s\S]*Interossei/i);
   assert.ok((await karte.locator(".eng-chip").count()) >= 5);
-  // Liste in der Nervenkarte
+  // Sie steht in der Infokarte, nicht darüber; „zurück“ und die Zurück-Geste führen zur Karte des Nervs mit der Liste
+  assert.equal(await seite.locator("#karte > .engstelle-karte").count(), 1);
+  assert.doesNotMatch(await karte.innerText(), /Abschnitt \d/, "keine Verweise auf Abschnitte, die es in der App nicht gibt");
+  await karte.locator(".zurueck-knopf").click();
+  assert.equal(await karte.count(), 0);
   assert.equal(await seite.locator("#karte .engstellen-liste li").count(), 2);
+  await seite.locator("#karte .engstellen-liste .eintrag", { hasText: "Loge de Guyon" }).click();
+  await karte.waitFor({ state: "visible" });
+  assert.match(await karte.innerText(), /Loge de Guyon/);
+  await seite.goBack();
+  await karte.waitFor({ state: "detached" });
+  assert.equal(await seite.locator("#karte .engstellen-liste li").count(), 2);
+  assert.deepEqual(await seite.evaluate(() => window.__atlas.rueckweg.offene()), ["karte"]);
+  await seite.locator(".engstelle-marker", { hasText: "Sulcus nervi ulnaris" }).dispatchEvent("click");
   // Anderer Nerv ohne Engstelle: keine Marker, Karte weg
   await waehle(seite, "n-musculocutaneus-r");
   assert.equal(await seite.locator(".engstelle-marker").count(), 0);
@@ -57,7 +69,7 @@ test("Fallhand: Lähmungsbild färbt die Streckmuskeln, nicht den Triceps; zurü
     const w = (id) => v.objekte.get(id)?.material.userData.uniforms.uWarn.value;
     return { ed: w("extensor-digitorum-r"), tri: w("triceps-brachii-caput-longum-r"), fl: w("flexor-carpi-radialis-r") };
   });
-  assert.deepEqual(warn, { ed: 1, tri: 0.5, fl: 0 });
+  assert.deepEqual(warn, { ed: 1, tri: 0, fl: 0 });
   assert.equal(await seite.locator("#karte").isHidden(), true);
   await leiste.locator("button").click();
   await leiste.waitFor({ state: "detached" });
@@ -66,7 +78,7 @@ test("Fallhand: Lähmungsbild färbt die Streckmuskeln, nicht den Triceps; zurü
   assert.equal(await seite.locator("#karte").isVisible(), true);
 });
 
-test("Fallfuß: Collum fibulae zeigt die fünf Fußheber und Fibularis", { timeout: 120_000 }, async (t) => {
+test("Fallfuß: Collum fibulae zeigt Fußheber, Zehenstrecker und Fibularis", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await waehle(seite, "n-fibularis-communis-l");
   await seite.locator(".engstelle-marker").waitFor({ state: "attached", timeout: 30_000 });
@@ -74,7 +86,7 @@ test("Fallfuß: Collum fibulae zeigt die fünf Fußheber und Fibularis", { timeo
   await seite.locator(".engstelle-karte .zeigen").click();
   await seite.locator(".laehmung-leiste").waitFor({ state: "visible", timeout: 60_000 });
   const an = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.material.userData.uniforms.uWarn.value === 1).map(([id]) => id).sort());
-  assert.deepEqual(an, ["extensor-digitorum-longus-l", "extensor-hallucis-longus-l", "fibularis-brevis-l", "fibularis-longus-l", "tibialis-anterior-l"]);
+  assert.deepEqual(an, ["extensor-digitorum-brevis-l", "extensor-digitorum-longus-l", "extensor-hallucis-brevis-l", "extensor-hallucis-longus-l", "fibularis-brevis-l", "fibularis-longus-l", "fibularis-tertius-l", "tibialis-anterior-l"]);
 });
 
 test("Lähmungsbild: ein Glasblatt ohne Überlappung auf 375 px, Zurück-Knopf ≥ 44 px, Escape und Zurück-Geste beenden", { timeout: 150_000 }, async (t) => {
@@ -125,7 +137,7 @@ test("Engstellen-Karte: Knopf ohne Scrollen erreichbar, Gesten-Hilfe nicht dahin
   await seite.locator(".engstelle-marker").first().waitFor({ state: "attached", timeout: 30_000 });
   await seite.locator(".engstelle-marker").first().dispatchEvent("click");
   const karte = seite.locator(".engstelle-karte");
-  const k = await karte.boundingBox();
+  const k = await seite.locator("#karte").boundingBox();
   const z = await karte.locator(".zeigen").boundingBox();
   assert.ok(z.y + z.height <= k.y + k.height, "Knopf im sichtbaren Teil");
   assert.equal(await seite.evaluate(() => window.__atlas.engstellen.offen()), true);
@@ -142,7 +154,7 @@ test("iPhone SE 375×667, N. ischiadicus (viele Chips): nichts überlappt, Chips
   await seite.locator(".engstelle-marker").first().dispatchEvent("click");
   const karte = seite.locator(".engstelle-karte");
   await karte.waitFor({ state: "visible" });
-  const k = await karte.boundingBox();
+  const k = await seite.locator("#karte").boundingBox();
   const z = await karte.locator(".zeigen").boundingBox();
   assert.ok(z.y + z.height <= k.y + k.height, "Knopf ohne Scrollen sichtbar");
   assert.ok(z.height >= 44);
@@ -165,5 +177,5 @@ test("iPhone SE 375×667, N. ischiadicus (viele Chips): nichts überlappt, Chips
       const ueberlappt = a.x < b.x + b.width - 1 && b.x < a.x + a.width - 1 && a.y < b.y + b.height - 1 && b.y < a.y + a.height - 1;
       assert.ok(!ueberlappt, `Chips ${i} und ${j} überlappen`);
     }
-  assert.ok(await karte.evaluate((el) => el.scrollHeight > el.clientHeight), "Karte scrollt innen");
+  assert.ok(await seite.locator("#karte").evaluate((el) => el.scrollHeight > el.clientHeight), "Karte scrollt innen");
 });

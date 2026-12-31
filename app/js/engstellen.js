@@ -37,6 +37,11 @@ export async function ladeEngstellen(dokument, holen = (adresse) => fetch(adress
   if (!antwort.ok) throw new Error(`HTTP ${antwort.status}`);
   return normalisiereEngstellen(await antwort.json());
 }
+/** „Zusammenfassung, Abschnitt 8a (DocCheck: Fallhand)“ → „Quelle: DocCheck, Fallhand“; ein Abschnitt allein sagt in der App niemandem etwas („“). */
+export function quelleKurz(quelle) {
+  const orte = /\(([^()]*(?:DocCheck|Wikipedia)[^()]*)\)/.exec(quelle ?? "")?.[1];
+  return orte ? `Quelle: ${orte.split(";")[0].replaceAll("DocCheck: ", "DocCheck, ").replace(/, DocCheck, /g, " und ")}` : "";
+}
 
 const STIL = `
 .engstellen-ebene { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
@@ -61,19 +66,19 @@ const STIL = `
   -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
 }
 .engstelle-marker.links .engstelle-name { left: auto; right: 36px; }
-.engstelle-karte, .laehmung-leiste {
+.laehmung-leiste {
   position: fixed; z-index: 30; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem;
   margin: 0 auto; padding: 12px 14px; border-radius: 18px; max-height: 52svh; overflow: auto; padding-bottom: 26px; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); overscroll-behavior: contain;
   background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
   color: var(--text, #eee8dc);
 }
-.engstelle-karte header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: start; }
+.engstelle-karte { hyphens: manual; }
+.engstelle-karte header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .engstelle-karte h2 { margin: 0; font: 600 17px/1.25 var(--ui); color: var(--an, #fff); }
 .engstelle-karte h3 { margin: 12px 0 4px; font: 600 13px/1.2 var(--ui, system-ui, sans-serif); color: var(--leise, #9aa4ad); }
 .engstelle-karte p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
 .engstelle-karte .quelle, .engstelle-karte .ungefaehr, .laehmung-leiste .bild-hinweis { display: block; color: var(--leise, #9aa4ad); font-size: 12px; }
 .engstelle-karte button, .laehmung-leiste button, .engstellen-liste button { min-height: 44px; }
-.engstelle-karte .schliessen { min-width: 44px; }
 .engstelle-karte .eng-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .engstelle-karte .eng-chips li { position: static; margin: 0; }
 .engstelle-karte .eng-chip {
@@ -82,27 +87,27 @@ const STIL = `
 }
 .engstelle-karte .eng-chip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muskel, #d0645b); }
 .engstelle-karte .eng-chip[data-schwach] { opacity: .75; }
-.engstelle-karte .zeigen { margin-top: 10px; width: 100%; }
+.engstelle-karte .zeigen { margin: 8px 0 4px; width: 100%; } /* gleich unter dem Namen: ohne Scrollen zu erreichen */
 .laehmung-leiste { max-height: none; overflow: visible; border-color: rgb(255 138 61 / .7); }
 .laehmung-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .laehmung-leiste strong { font: 600 20px/1.2 var(--ui); color: #ffa766; }
 .laehmung-leiste p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--leise, #9aa4ad); }
 .laehmung-leiste p + p { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--haar, rgb(222 234 245 / .1)); }
-.laehmung-leiste .zurueck-knopf { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 600; }
-.laehmung-leiste .zurueck-knopf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+:is(.laehmung-leiste, .engstelle-karte) .zurueck-knopf { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 600; }
+:is(.laehmung-leiste, .engstelle-karte) .zurueck-knopf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .engstellen-liste ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }
 .engstellen-liste li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: stretch; }
 .engstellen-liste .eintrag { min-width: 0; }
 `;
 
 /** Verbindet Marker, Karte und Lähmungsbild mit dem Atlas. `atlas` braucht: viewer, struktur(id), auswahl(),
- *  zeigeEbene(name, an), springe(id) (Sprung aus der Karte mit Rückweg), karteAn(an). */
-export function erstelleEngstellen({ atlas, dokument }) {
+ *  zeigeEbene(name, an), springe(id) (Sprung aus der Karte mit Rückweg), karteAn(an); `ui` = baueOberflaeche. */
+export function erstelleEngstellen({ atlas, ui, dokument }) {
   let liste = [];
   let nerv = null; // gewählter Nerv (Struktur) oder null
   let marker = []; // {e, knopf, punkt}
   let ebene = null;
-  let karte = null; // offene Engstellen-Karte {e, element}
+  let karte = null; // gezeigte Engstelle {e, element, ausloeser}, sie steht in der Infokarte
   let modus = null; // Lähmungsbild: {e, leiste}
   let verbunden = null; // Viewer, an dem der Bildrückruf hängt
   let geprueft = 0;
@@ -144,14 +149,18 @@ export function erstelleEngstellen({ atlas, dokument }) {
     marker = [];
   }
 
-  function schliesseKarte() {
+  const kartenOrt = () => dokument.getElementById("karte");
+
+  /** Von der Engstelle zurück zur Karte des Nervs, dort zum Eintrag dieser Engstelle; per Tastatur geöffnet geht der Fokus zum Marker. */
+  function zurKarte() {
     if (!karte) return;
-    const { element, ausloeser } = karte;
+    const { e, element, ausloeser } = karte;
     const hatteFokus = element.contains(dokument.activeElement);
-    element.remove();
     karte = null;
-    atlas.rueckweg?.loese("engstellenkarte");
-    if (hatteFokus) ausloeser?.focus?.({ preventScroll: true }); // per Tastatur zurück zum Marker
+    atlas.karteAn(true);
+    const eintrag = kartenOrt()?.querySelector(`.engstellen-liste [data-engstelle="${e.id}"]`);
+    eintrag?.scrollIntoView({ block: "center" });
+    if (hatteFokus) (ausloeser ?? eintrag)?.focus?.({ preventScroll: true });
   }
 
   function beendeModus({ karteZeigen = true } = {}) {
@@ -170,7 +179,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
 
   /** Nerv wählen (oder null): Marker seiner Engstellen zeigen; Karte und Lähmungsbild einer früheren Wahl enden. */
   function zeige(struktur) {
-    schliesseKarte();
+    if (karte?.e.nerv !== struktur?.id || !karte?.element.isConnected) karte = null; // die Infokarte zeigt schon das Neue
     if (modus) {
       modus.leiste.remove();
       modus = null;
@@ -262,34 +271,48 @@ export function erstelleEngstellen({ atlas, dokument }) {
     return chips;
   }
 
-  /** Kleine Karte: Name, Kernsätze mit Quelle, Lähmungsbild, betroffene Muskeln (antippbar). */
+  /** „← zurück“ mit eigener Ansage; oben rechts im Lähmungsbild und in der Engstelle. */
+  function zurueckKnopf(ansage, beiTipp) {
+    const knopf = neu("button", "leise-knopf zurueck-knopf");
+    knopf.type = "button";
+    knopf.setAttribute("aria-label", ansage);
+    const SVG = "http://www.w3.org/2000/svg";
+    const pfeil = dokument.createElementNS(SVG, "svg");
+    pfeil.setAttribute("viewBox", "0 0 20 20");
+    pfeil.setAttribute("aria-hidden", "true");
+    const pfad = dokument.createElementNS(SVG, "path");
+    pfad.setAttribute("d", "M16 10H4.5M9.500 4.500 4 10l5.500 5.500");
+    pfeil.append(pfad);
+    knopf.append(pfeil, dokument.createTextNode("zurück"));
+    knopf.addEventListener("click", beiTipp);
+    return knopf;
+  }
+
+  /** Eine Engstelle in der Infokarte ihres Nervs: Name, Kernsätze mit Quelle, Lähmungsbild, betroffene Muskeln (antippbar). „zurück“ zeigt
+   *  wieder die Karte des Nervs; ein zweites Blatt darüber verdeckte beides. */
   function oeffneKarte(e, { tastatur = false, ausloeser = null } = {}) {
     if (modus) return;
-    schliesseKarte();
-    const element = neu("section", "engstelle-karte glas");
+    const element = neu("section", "engstelle-karte");
     element.setAttribute("aria-label", `Engstelle ${e.name}`);
     element.dataset.engstelle = e.id;
     const kopf = neu("header");
     const titel = neu("h2", "", e.name);
     titel.lang = "la";
-    const zu = neu("button", "schliessen", "×");
-    zu.type = "button";
-    zu.setAttribute("aria-label", "Engstellen-Karte schließen");
-    zu.addEventListener("click", schliesseKarte);
-    kopf.append(titel, zu);
+    kopf.append(titel, zurueckKnopf("Engstelle schließen, zurück zum Nerv", zurKarte));
     element.append(kopf);
+    const zeigen = neu("button", "leise-knopf zeigen", "Lähmungsbild zeigen");
+    zeigen.type = "button";
+    zeigen.addEventListener("click", (klick) => starteLaehmung(e, { tastatur: klick.detail === 0, ausloeser: karte?.ausloeser ?? null }));
+    element.append(zeigen);
     if (!e.genau) element.append(neu("span", "ungefaehr", ORT_UNGEFAEHR));
     for (const satz of e.saetze) {
-      element.append(fett(neu("p", "satz"), satz.text), neu("span", "quelle", `Quelle: ${satz.quelle}`));
+      const quelle = quelleKurz(satz.quelle);
+      element.append(fett(neu("p", "satz"), satz.text), ...(quelle ? [neu("span", "quelle", quelle)] : []));
     }
     const bild = e.bild;
     element.append(neu("h3", "", `Lähmungsbild: ${bild.titel}`));
     if (bild.zeichen) element.append(fett(neu("p", "zeichen"), bild.zeichen));
     if (bild.hinweis) element.append(neu("span", "quelle", bild.hinweis));
-    const zeigen = neu("button", "haupt-knopf zeigen", "Lähmungsbild zeigen");
-    zeigen.type = "button";
-    zeigen.addEventListener("click", (klick) => starteLaehmung(e, { tastatur: klick.detail === 0, ausloeser: karte?.ausloeser ?? null }));
-    element.append(zeigen);
     const ausfaelle = muskelChips(bild.ausfall, false);
     const schwache = muskelChips(bild.schwach, true);
     if (ausfaelle.length || schwache.length) {
@@ -298,9 +321,8 @@ export function erstelleEngstellen({ atlas, dokument }) {
       ul.append(...ausfaelle, ...schwache);
       element.append(ul);
     }
-    dokument.body.append(element);
+    ui.engstelleKarte.zeige((k) => k.replaceChildren(element), zurKarte);
     karte = { e, element, ausloeser };
-    atlas.rueckweg?.halte("engstellenkarte", schliesseKarte);
     if (tastatur) {
       element.tabIndex = -1; // per Tastatur geöffnet: der Fokus geht in die Karte
       element.focus({ preventScroll: true });
@@ -314,7 +336,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     if (!viewer) return;
     if (modus) return;
     if (!(await atlas.zeigeEbene("muskeln", true)) || mein !== zaehler || atlas.auswahl() !== e.nerv) return;
-    schliesseKarte();
+    karte = null;
     modus?.leiste.remove();
     atlas.karteAn(false);
     const { ausfall, schwach } = e.bild;
@@ -324,18 +346,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
     const leiste = neu("section", "laehmung-leiste glas");
     leiste.setAttribute("role", "status");
     const kopfzeile = neu("div", "kopfzeile");
-    const zurueck = neu("button", "leise-knopf zurueck-knopf");
-    zurueck.type = "button";
-    zurueck.setAttribute("aria-label", "Lähmungsbild beenden, zurück");
-    const SVG = "http://www.w3.org/2000/svg";
-    const pfeil = dokument.createElementNS(SVG, "svg");
-    pfeil.setAttribute("viewBox", "0 0 20 20");
-    pfeil.setAttribute("aria-hidden", "true");
-    const pfad = dokument.createElementNS(SVG, "path");
-    pfad.setAttribute("d", "M16 10H4.5M9.500 4.500 4 10l5.500 5.500");
-    pfeil.append(pfad);
-    zurueck.append(pfeil, dokument.createTextNode("zurück"));
-    zurueck.addEventListener("click", () => beendeModus());
+    const zurueck = zurueckKnopf("Lähmungsbild beenden, zurück", () => beendeModus());
     kopfzeile.append(neu("strong", "", e.bild.titel), zurueck);
     leiste.append(kopfzeile, neu("p", "unter", `Engstelle ${e.name}: ${ausfall.length + schwach.length} Muskeln${schwach.length ? " (davon " + schwach.length + " nur teilweise)" : ""}`));
     if (e.bild.hinweis) leiste.append(neu("p", "bild-hinweis", e.bild.hinweis));
@@ -358,6 +369,7 @@ export function erstelleEngstellen({ atlas, dokument }) {
       const name = neu("button", "eintrag");
       name.type = "button";
       name.dataset.typ = "nerv";
+      name.dataset.engstelle = e.id;
       const latein = neu("strong", "", e.name);
       latein.lang = "la";
       name.append(latein);
@@ -400,6 +412,6 @@ export function erstelleEngstellen({ atlas, dokument }) {
     aktualisiere: () => zeige(nerv),
     laeuft: () => modus?.e ?? null,
     /** Karte oder Lähmungsbild offen (die Gesten-Hilfe zeigt sich dann nicht). */
-    offen: () => Boolean(karte || modus),
+    offen: () => Boolean(karte?.element.isConnected || modus),
   };
 }

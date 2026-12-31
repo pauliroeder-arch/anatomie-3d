@@ -85,7 +85,7 @@ const merken = erstelleMerken();
 const verlauf = erstelleVerlauf();
 const touren = erstelleTouren({ atlas, dokument: document, waehle: (id, wahl) => waehleUeberall(id, wahl) });
 atlas.touren = touren;
-const engstellen = erstelleEngstellen({ atlas, dokument: document });
+const engstellen = erstelleEngstellen({ atlas, ui, dokument: document });
 atlas.engstellen = engstellen;
 const bewegung = erstelleBewegung({ atlas, ui, fortschritt });
 atlas.bewegung = bewegung;

@@ -611,6 +611,17 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
         rueckweg?.loese("karte");
       },
     },
+    /** Engstelle eines Nervs, solange sie gelesen wird, an der Stelle seiner Karte; `beiSchliessen` zeigt wieder die Karte des Nervs. */
+    engstelleKarte: {
+      zeige(baue, beiSchliessen) {
+        schliesseKarte = beiSchliessen;
+        karte.hidden = false;
+        baue(karte);
+        karte.scrollTop = 0;
+        blatt.neuerGriff();
+        rueckweg?.halte("karte", () => schliesseKarte());
+      },
+    },
     /** Tast-Übung: eigenes Blatt in der Karte, wie `bewegungKarte`. */
     tastKarte: {
       zeige(baue, beiSchliessen) {
