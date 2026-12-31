@@ -246,7 +246,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     const form = neu("form", "puzzle-eingabe");
     const huelle = neu("div", "quiz-feld");
     const feld = (lauf.feld = neu("input"));
-    Object.assign(feld, { id: "puzzle-feld", type: "text", autocomplete: "off", spellcheck: false, placeholder: "z. B. Os coxae" });
+    Object.assign(feld, { id: "puzzle-feld", type: "text", autocomplete: "off", spellcheck: false, placeholder: "Name eingeben" });
     feld.setAttribute("aria-label", "Name");
     feld.setAttribute("autocapitalize", "off");
     feld.setAttribute("autocorrect", "off");

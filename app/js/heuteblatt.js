@@ -159,8 +159,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     r.removeAttribute("role");
     r.setAttribute("aria-hidden", "true");
     r.removeAttribute("aria-label");
-    const kurz = bau("span", "heute-chip-kurz", d.faellig.length || d.hatDaten ? String(d.faellig.length) : "Üben");
-    if (d.faellig.length || d.hatDaten) kurz.append(bau("span", "heute-chip-wort", " fällig")); // fällt weg, wenn es eng wird
+    const kurz = bau("span", "heute-chip-kurz", d.faellig.length ? String(d.faellig.length) : "Üben");
+    if (d.faellig.length) kurz.append(bau("span", "heute-chip-wort", " fällig")); // fällt weg, wenn es eng wird
     const kinder = [r, bau("span", "heute-chip-text", text), kurz];
     if (d.serie.tage > 0) {
       const sp = bau("span", "heute-chip-serie");
