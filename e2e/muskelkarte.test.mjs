@@ -40,7 +40,7 @@ test("Reihenfolge: Name, U, A, I, Knöpfe, Funktion, Nerv, mehr, ganz unten Fehl
     return {
       folge: teile.map((e) => (e.matches(".kern li") ? text(e.querySelector("strong")) : text(e))),
       zeilen: [...karte.querySelectorAll(".kern li")].map(text),
-      soll: s.kern.map((z) => z.replaceAll("**", "").replace(/\s+/g, " ").trim()),
+      soll: s.kern.map((z) => z.replaceAll("**", "").replace(" (DC, WP)", "").replace(/\s+/g, " ").trim()), // ohne das Quellenkürzel, sonst Wort für Wort
     };
   });
   assert.deepEqual(stand.folge.slice(0, 10), ["M. rectus femoris", "U:", "A:", "I:", "Am Knochen", "Isolieren", "Bewegung", "Ausblenden", "Funktion:", "Nerv"]);
