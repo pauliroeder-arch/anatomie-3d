@@ -178,6 +178,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     atlas.quizZeige?.(null); // nach der Antwort ist die Isolierung wieder aufgehoben
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
+    const zuerst = wertungen.filter((w) => w.richtig !== true).map((w) => w.feld); // was nicht saß, steht oben
     let erstes = true; // nur das erste Zeigen gleitet auf, nicht das Neuzeichnen nach einer Wahl
     const zeichne = () => {
       const richtig = frageRichtig(wertungen);
@@ -215,6 +216,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       erstes = false;
       ui.quizKarte.zeigeWertung(fragenDaten, wertungen, {
         aufgleiten,
+        zuerst,
         beiWertung(feld, wert) {
           if (nr !== lauf) return;
           wertungen = wertungen.map((w) => (w.feld === feld ? { ...w, richtig: wert } : w));

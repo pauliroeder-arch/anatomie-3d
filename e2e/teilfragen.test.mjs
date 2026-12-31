@@ -22,10 +22,10 @@ const HEUTE = tagVon(FEST);
 const SUPINATOR = "muskel:M. supinator";
 const offenI = { fach: 1, faellig: HEUTE, z: FEST - 86_400_000, offen: ["I"] };
 
-async function oeffne(t, { antwortart = "frei", karten } = {}) {
+async function oeffne(t, { antwortart = "frei", karten, breite = 393, hoehe = 852 } = {}) {
   const g = await oeffneApp(browser, server.url, {
-    breite: 393,
-    hoehe: 852,
+    breite,
+    hoehe,
     antwortart,
     kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" },
     vorher: (s) =>
@@ -260,4 +260,50 @@ test("Kurzer Einstieg: je Karte eine Antwort, Lücken zuerst; der Rest bleibt f�
   k = await gespeichert(seite, "muskel:M. sartorius");
   assert.deepEqual([k.fach, k.faellig, k.offen], [1, HEUTE, ["U", "A", "I", "Funktion"]]);
   assert.deepEqual(konsolenfehler, []);
+});
+
+// ---------- Kleine Handys: Auflösung und „Tippe auf …“ ----------
+
+for (const [breite, hoehe] of [[375, 667], [852, 393]]) {
+  test(`Auflösung: Falsches steht oben und ganz da, „Weiter“ daneben (${breite}×${hoehe})`, { timeout: 90_000 }, async (t) => {
+    const { seite } = await oeffne(t, { antwortart: "chips", karten: {}, breite, hoehe });
+    await runde(seite, ["muskel:M. rectus femoris"]);
+    await chip(seite, /rectus femoris/); // nur der Name stimmt
+    for (let i = 0; i < 4; i++) {
+      await karte(seite).locator(".antwort-weiter").click();
+      const falsch = await seite.evaluate(() => {
+        const k = [...document.querySelectorAll("#karte .antwort-chip")];
+        return k.length ? "chips" : "selbst";
+      });
+      if (falsch === "selbst") await knopf(seite, "Weiß ich nicht").or(knopf(seite, "Nicht gewusst")).first().click();
+      else await chip(seite, [/SIAI/, /patellae/, /femoralis/, /Flexion|Beugung|Extension|Streckung/][i], false);
+    }
+    await karte(seite).locator(".antwort-weiter").click();
+    await seite.locator('#karte[data-quiz="wertung"]').waitFor();
+    await seite.waitForTimeout(300);
+    const lage = await karte(seite).evaluate((k) => {
+      const rolle = k.querySelector(".quiz-rolle").getBoundingClientRect();
+      const zeilen = [...k.querySelectorAll(".quiz-ergebnis")];
+      return {
+        richtig: zeilen.map((z) => z.dataset.richtig),
+        ersteGanz: zeilen[0].getBoundingClientRect().bottom <= rolle.bottom + 1,
+        mehr: k.querySelector(".quiz-rolle").hasAttribute("data-mehr"),
+        weiter: k.querySelector(".quiz-fuss .haupt").getBoundingClientRect().bottom <= k.getBoundingClientRect().bottom,
+      };
+    });
+    assert.equal(lage.richtig.at(-1), "ja", "was saß, steht unten");
+    assert.ok(lage.richtig.slice(0, -1).every((r) => r === "nein"), JSON.stringify(lage.richtig));
+    assert.deepEqual([lage.ersteGanz, lage.mehr, lage.weiter], [true, true, true]);
+  });
+}
+
+test("„Tippe auf …“ mit langem Namen: Aufgabe und Knöpfe stehen auf dem iPhone SE ganz im Blatt", { timeout: 60_000 }, async (t) => {
+  const { seite } = await oeffne(t, { antwortart: "zeigen", karten: {}, breite: 375, hoehe: 667 });
+  for (const name of ["M. coccygeus", "M. levator labii superioris alaeque nasi"]) {
+    await runde(seite, [`muskel:${name}`]);
+    await karte(seite).locator("h2", { hasText: `Tippe auf: ${name}` }).waitFor();
+    const m = await karte(seite).evaluate((k) => ({ innen: k.scrollHeight, blatt: k.clientHeight }));
+    assert.ok(m.innen <= m.blatt + 1, `${name}: ${JSON.stringify(m)}`);
+    await beende(seite);
+  }
 });

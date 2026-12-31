@@ -13,6 +13,7 @@ export const WEITER_MS = 450; // nach einer richtigen Antwort geht es von selbst
 export const SPERRE_MS = 350; // so lange nehmen neue Knöpfe an derselben Stelle nichts an: ein schneller Doppeltipp beantwortet nichts mit
 const LANGER_DRUCK_MS = 450; // so lange liegt der Finger auf einem Chip, bis sein voller Text erscheint
 const TIEFEN_HINWEIS = "Liegt in der Tiefe. Ein Doppeltipp nimmt darüberliegende Muskeln weg.";
+const LANGER_TITEL = 34; // „Tippe auf: M. coccygeus (Steißbeinmuskel)“: kleiner gesetzt, sonst rutschen die Knöpfe am kleinen Handy aus dem Blatt
 const ALLE_HINWEIS = "Tippe im Modell auf die Muskeln, dann „Fertig“.";
 
 function baue(dokument) {
@@ -156,6 +157,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
   function aktualisiereKopf() {
     const s = schritte[aktiv];
     titel.textContent = s.typ === "zeigen" ? s.aufgabe : s.frage;
+    titel.classList.toggle("lang", s.typ === "zeigen" && s.modus === "eine" && titel.textContent.length > LANGER_TITEL);
     unter.textContent = nameBekannt(ergebnisse) && name ? name : untertitel; // der Name ersetzt die Art, sobald er verraten sein darf
     tabKnoepfe.forEach((k, i) => {
       if (i === aktiv) k.setAttribute("aria-current", "step");

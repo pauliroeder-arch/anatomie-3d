@@ -281,3 +281,12 @@ test("Knochenpunkt: Ein Muskel, dessen Karte den gefragten Punkt nennt, ist nie 
   assert.ok(muskeln("condylus-lateralis-tibiae", "U").includes("tibialis-anterior-r"));
   assert.ok(muskeln("spina-ischiadica", "U").includes("coccygeus-r"));
 });
+
+test("kernText: trennt nicht in „Grund-, Mittel- und Endgelenke“ und zeigt kein Sternchen aus dem Skript", () => {
+  assert.equal(kernText("Beugung der Grund-, Mittel- und Endgelenke; Beugung im Handgelenk"), "Beugung der Grund-, Mittel- und Endgelenke");
+  assert.equal(kernText("N. tibialis (L4–L5)*"), "N. tibialis (L4–L5)");
+  for (const s of strukturen) for (const feld of ["U", "A", "I", "Funktion"]) {
+    const kern = kernText(kernWert(s.kern, feld) ?? "");
+    if (kern) assert.doesNotMatch(kern, /-$|\*/, `${s.latein}: ${kern}`);
+  }
+});

@@ -189,8 +189,9 @@ function baueNoten(neu, element, { note, beiNote }) {
  *  eingegeben wurde) steht nur unter Falschem und Offenem. Darunter die ganze Karte und die Knöpfe. beiWertung(feldname,
  *  richtig) für jede Selbst- und Umkehr-Wertung. `bewertung` = { note, beiNote(id) }: vier Knöpfe „Nochmal“ bis „Leicht“,
  *  der gewählte ist `note` (null = keiner). `aufgleiten` lässt die Ergebnisse beim ersten Zeigen aufgleiten (nicht beim
- *  Neuzeichnen nach einer Wahl). */
-export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [], bewertung = null, aufgleiten = false }) {
+ *  Neuzeichnen nach einer Wahl). `zuerst`: Namen der Felder, die oben stehen (was nicht saß); die Reihenfolge bleibt so
+ *  auch nach einer Umkehr, damit nichts unter dem Finger wegrutscht. */
+export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeilen = [], knoepfe = [], bewertung = null, aufgleiten = false, zuerst = [] }) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", "Auflösung");
@@ -200,7 +201,8 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   gesamt.setAttribute("role", "status");
   kopf.append(gesamt);
 
-  const bloecke = frage.felder.map((feld) => {
+  const vorn = (feld) => zuerst.includes(feld.name);
+  const bloecke = [...frage.felder.filter(vorn), ...frage.felder.filter((f) => !vorn(f))].map((feld) => {
     const wertung = wertungen.find((w) => w.feld === feld.name) ?? { antwort: "", richtig: null, hinweis: "" };
     const stand = stufe(wertung.richtig);
     const block = neu("section", "quiz-ergebnis");
@@ -249,6 +251,11 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
   }
   const rolle = neu("div", "quiz-rolle"); // nur die Ergebnisse scrollen, Kopf und Fuß stehen fest
   rolle.append(...bloecke, karte);
+  // Geht es unten weiter, läuft die letzte Zeile aus, statt hart abgeschnitten zu sein
+  const pruefeRest = () => rolle.toggleAttribute("data-mehr", rolle.scrollHeight - rolle.scrollTop - rolle.clientHeight > 8);
+  rolle.addEventListener("scroll", pruefeRest, { passive: true });
+  karte.addEventListener("toggle", pruefeRest);
+  if (globalThis.ResizeObserver) new ResizeObserver(pruefeRest).observe(rolle);
   const fuss = neu("div", "quiz-fuss");
   fuss.append(...(noten ? [noten] : []), unten);
   if (aufgleiten) [gesamt, ...bloecke, fuss].filter(Boolean).forEach((knoten, i) => {

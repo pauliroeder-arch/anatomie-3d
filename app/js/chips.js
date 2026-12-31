@@ -20,9 +20,9 @@ const MAX_ERSTES = 52; // ein einzelner Fachbegriff darf etwas länger sein, wir
  *  bis ~45 Zeichen, nie mitten im Wort gekürzt, ohne Quellenkürzel „(DC, WP)“. `null`, wenn der Wert Fließtext ist oder
  *  schon der erste Begriff zu lang wäre: dann taugt er nicht als Chip. */
 export function kernText(text) {
-  const rein = String(text ?? "").replace(/\s*\((?:[A-ZÄÖÜ]{2,4}(?:[,/]\s*)?)+\)/g, "").replace(/\b(?:DC|WP) dazu:\s*/g, "").replace(/\s+/g, " ").replace(/(\p{Ll}{3})\.\s*$/u, "$1").trim(); // auch „(DC/WP).“ und der Schlusspunkt
+  const rein = String(text ?? "").replace(/\s*\((?:[A-ZÄÖÜ]{2,4}(?:[,/]\s*)?)+\)/g, "").replace(/\b(?:DC|WP) dazu:\s*/g, "").replace(/\*/g, "").replace(/\s+/g, " ").replace(/(\p{Ll}{3})\.\s*$/u, "$1").trim(); // auch „(DC/WP).“ und der Schlusspunkt; ein Sternchen aus dem Skript fiele unter den anderen Antworten auf
   if (!rein || FLIESSTEXT.test(rein)) return null;
-  // oberste Trennstellen: Komma und Semikolon außerhalb von Klammern, Punkt mit Leerzeichen, „…“
+  // oberste Trennstellen: Komma (nicht in „Grund-, Mittel- und Endgelenke“) und Semikolon außerhalb von Klammern, Punkt mit Leerzeichen, „…“
   const teile = [];
   let tiefe = 0;
   let start = 0;
@@ -30,7 +30,7 @@ export function kernText(text) {
     const c = rein[i];
     if (c === "(") tiefe += 1;
     else if (c === ")") tiefe = Math.max(0, tiefe - 1);
-    else if (!tiefe && (c === "," || c === ";" || c === "…" || (c === "." && rein[i + 1] === " " && /[A-ZÄÖÜ]/.test(rein[i + 2] ?? "") && /[a-zäöüß)]/.test(rein[i - 1] ?? "") && !/\b(bzw|ggf|evtl|sog)$/.test(rein.slice(0, i))))) {
+    else if (!tiefe && ((c === "," && rein[i - 1] !== "-") || c === ";" || c === "…" || (c === "." && rein[i + 1] === " " && /[A-ZÄÖÜ]/.test(rein[i + 2] ?? "") && /[a-zäöüß)]/.test(rein[i - 1] ?? "") && !/\b(bzw|ggf|evtl|sog)$/.test(rein.slice(0, i))))) {
       teile.push(rein.slice(start, i));
       start = i + 1;
     }
