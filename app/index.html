@@ -645,6 +645,11 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   .karte[data-quiz="wertung"] .quiz-fuss .quiz-knoepfe button { min-width: 44px; padding: 0 12px; font-size: 14px; line-height: 1.15; }
   .karte[data-quiz="wertung"] .quiz-fuss .quiz-knoepfe button:first-child:not(:last-child) { display: none; } /* dasselbe öffnet „Ganze Karte“ */
 }
+@media (orientation: portrait) and (max-width: 350px) and (max-height: 700px) {
+  .karte[data-quiz="wertung"] .quiz-fuss { gap: 4px; }
+  .karte[data-quiz="wertung"] .quiz-fuss .quiz-bewertung-knoepfe button { padding: 0 2px; font-size: 12px; }
+  .karte[data-quiz="wertung"] .quiz-fuss .quiz-knoepfe button { padding: 0 8px; font-size: 13px; }
+}
 /* Ebenen-Leiste: am Handy hoch während Runde oder offener Frage aus, das Blatt rückt an den unteren Rand */
 @media (orientation: portrait) and (max-width: 899px) {
   body:has(#quizleiste:not([hidden])) .buehne { --frei-oben: 116px; } /* Kopf und einzeilige Quiz-Leiste: die Kamera rahmt darunter */
@@ -746,7 +751,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 /* Schmale Spalte: enger gesetzt, damit alle fünf Schritte in einer Reihe bleiben und die Knöpfe darunter zu sehen sind */
 @media (max-width: 374.98px), (orientation: landscape) and (max-height: 500px) {
   .antwort-frage .quiz-schritte { gap: 3px; }
-  .antwort-frage .quiz-schritt { min-width: 0; padding: 0 1px; font-size: 11px; letter-spacing: -.01em; }
+  .antwort-frage .quiz-schritt { min-width: 44px; padding: 0 1px; font-size: 11px; letter-spacing: -.01em; }
 }
 /* iPhone SE quer: eine zweite Reihe schöbe „Weiter“ aus der Karte */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
