@@ -459,6 +459,11 @@ class Viewer {
     if (rahmen) this.rueckeInsFreie(rahmen.mitte);
   }
 
+  /** Wie `#seitenRand`, für Schilder über dem Modell: Sie bleiben dazwischen. */
+  seitenRand() {
+    return this.#seitenRand();
+  }
+
   /** Ränder der Bühne in px, die Dock oder Kartenspalte verdecken (Handy quer: links das Dock, rechts die Karte). */
   #seitenRand() {
     const css = getComputedStyle(this.container.closest(".buehne") ?? this.container);

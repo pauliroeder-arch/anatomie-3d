@@ -76,6 +76,10 @@ const STIL = `
 .bw-wertung p { margin: 0; }
 .bw-wertung .bw-gut { color: var(--richtig); font-weight: 600; }
 .bw-wertung .bw-schlecht { color: var(--falsch); font-weight: 600; }
+.bw-fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 10px 0 4px; }
+.bw-fuss .bw-noten { flex: 1 1 auto; flex-wrap: nowrap; gap: 4px; margin: 0; }
+.bw-fuss .bw-noten button { flex: 1 1 auto; padding: 0 3px; font-size: 13px; }
+.bw-fuss > .bw-haupt { flex: none; padding: 0 11px; font-size: 14px; }
 .bw-noten { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
 .bw-noten button { min-width: 44px; padding: 0 12px; font-size: 14px; }
 .bw-noten button[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
@@ -591,10 +595,12 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       }
       folgefragen(b);
     }, "bw-haupt");
+    // Bewertung und „Weiter“ gleich unter der Lösung: Darunter stehen Normwert und Ebene, dafür muss man rollen dürfen
+    const fuss = neu("div", "bw-fuss");
+    fuss.append(noten, weiter);
+    block.append(fuss);
     const unten = neu("div");
-    const weiterZeile = neu("div", "bw-aktionen");
-    weiterZeile.append(weiter);
-    unten.append(legende(b), noten, weiterZeile);
+    unten.append(legende(b));
     oeffneAnsicht(b, { ergebnis: { oben: block, unten }, ausRunde: true });
     setze();
   }

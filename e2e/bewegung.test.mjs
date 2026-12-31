@@ -157,6 +157,19 @@ test("Üben: „Weiß ich nicht“ nennt Hauptmuskeln und Mitspieler, die Legend
   assert.match(text, /M\. brachialis/);
   await seite.locator("#karte .bw-legende [data-rolle=agonist]").waitFor();
   await seite.locator("#karte .bw-legende [data-rolle=antagonist]").waitFor();
+  const unten = await karte(seite).evaluate((k) => k.getBoundingClientRect().bottom - [...k.querySelectorAll("button")].find((b) => b.textContent === "Weiter").getBoundingClientRect().bottom);
+  assert.ok(unten >= 0, `„Weiter“ steht ohne Rollen da: ${unten}`);
+});
+
+test("Handy quer: Der Name der Achse steht neben der Leiste, nicht dahinter", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, 852, 393);
+  const id = await seite.evaluate(() => window.__atlas.bewegung.liste().find((b) => /Hüft/.test(b.gelenk) && b.id.includes("flexion")).id);
+  await seite.evaluate((id) => window.__atlas.bewegung.oeffne(id), id);
+  const name = seite.locator(".w-achse-name");
+  await name.waitFor();
+  await seite.waitForTimeout(1500);
+  const [schild, dock] = [await name.boundingBox(), await seite.locator(".ebenen").boundingBox()];
+  assert.ok(schild.x >= dock.x + dock.width, `${JSON.stringify(schild)} ${JSON.stringify(dock)}`);
 });
 
 test("Nach den Bewegungen steht das Modell wieder wie vorher: Region, Blick und Muskel-Ebene", { timeout: 120_000 }, async (t) => {

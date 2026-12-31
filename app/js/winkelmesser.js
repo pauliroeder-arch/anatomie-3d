@@ -85,7 +85,7 @@ export const STIL = `
 .winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; font: 600 12px/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(22 29 36 / .7); white-space: nowrap; }
 `;
 
-/** Winkelmesser-Overlay im Container des Viewers. `viewer` braucht `container`, `bildschirmPosition(p)` und `beiBildZusatz(f)`.
+/** Winkelmesser-Overlay im Container des Viewers. `viewer` braucht `container`, `bildschirmPosition(p)`, `seitenRand()` und `beiBildZusatz(f)`.
  *  `zeige({ mitte: [x,y,z], ebene: {nullrichtung, richtung}, radius (m), grad, spanne, beschriftung, achse: { name, normale } })`;
  *  ohne `grad` nur die Achse. */
 export function erstelleWinkelmesser({ viewer, dokument = document, still = () => false }) {
@@ -215,7 +215,8 @@ export function erstelleWinkelmesser({ viewer, dokument = document, still = () =
     const [dx, dy] = [(p.x - q.x) / l, (p.y - q.y) / l];
     const { offsetWidth: b, offsetHeight: h } = teile.achsName;
     const weg = Math.min((b / 2 + 6) / Math.max(Math.abs(dx), 0.001), (h / 2 + 6) / Math.max(Math.abs(dy), 0.001));
-    teile.achsName.style.left = `${Math.min(viewer.container.clientWidth - b / 2 - 8, Math.max(b / 2 + 8, p.x + dx * weg))}px`;
+    const { links, rechts } = viewer.seitenRand?.() ?? { links: 0, rechts: 0 }; // nicht hinter Dock oder Blatt
+    teile.achsName.style.left = `${Math.min(viewer.container.clientWidth - rechts - b / 2 - 8, Math.max(links + b / 2 + 8, p.x + dx * weg))}px`;
     teile.achsName.style.top = `${p.y + dy * weg}px`;
   }
 
