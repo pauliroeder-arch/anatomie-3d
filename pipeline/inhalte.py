@@ -53,6 +53,7 @@ _SEITE = {"-r": "rechts", "-l": "links"}
 class Knochen:
     id: str = ""
     latein: str = ""
+    anzeige: str = ""  # Name in der App, wenn der aus dem Skript an Hand und Fuß dasselbe heißt („… pedis“); `latein` bleibt der Lernschlüssel
     deutsch: str = ""
     deutsch_quelle: str = ""
     zanatomy: str = ""
@@ -570,6 +571,11 @@ def _ohne_doppelte(werte: list[str]) -> list[str]:
     return list(dict.fromkeys(w for w in werte if w))
 
 
+def namen(eintrag) -> dict[str, str]:
+    """`latein` für die Anzeige; weicht sie vom Namen im Skript ab, steht dieser als `lernname` dabei (Schlüssel des Lernstands)."""
+    return {"latein": eintrag.anzeige, "lernname": eintrag.latein} if eintrag.anzeige else {"latein": eintrag.latein}
+
+
 def _partnernamen(k: Knochen, ids: list[str], knochen: dict[str, Knochen]) -> list[str]:
     """Lateinische Namen; gleichnamige Knochen (Os coxae rechts/links) bekommen die Seite."""
     namen = [knochen[i].latein for i in ids]
@@ -656,7 +662,7 @@ def baue_strukturen(
             listen.append({"titel": "Knochenpunkte", "ids": eigene_punkte})
         strukturen.append({
             "id": k.id, "typ": "knochen", "ebene": "knochen",
-            "latein": k.latein, "deutsch": k.deutsch, "region": k.region, **_seite(k),
+            **namen(k), "deutsch": k.deutsch, "region": k.region, **_seite(k),
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": "",
             "quellen": _ohne_doppelte([k.quelle] if k.quelle else ["zusammenfassung", k.deutsch_quelle, *gelenkquellen]),
             "suchbegriffe": list(k.aliase), "im_skript": k.im_skript,

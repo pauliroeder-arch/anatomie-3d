@@ -47,8 +47,8 @@ test("fettTeile: **…** wird fett, der Rest bleibt normal", () => {
 test("fettTeile: Verweise auf Abschnitte der Zusammenfassung fallen weg, die Aussage bleibt", () => {
   const text = (t) => fettTeile(t).map((x) => x.text).join("");
   assert.equal(text("Pronation (Eversion) (Abschnitt 4: 1. Pronator). Verspannt"), "Pronation (Eversion) (1. Pronator). Verspannt");
-  assert.equal(text("Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren)"), "Innenrotation (DC, WP; stärkste Innenrotatoren)");
-  assert.equal(text("Innenrotation (DC, WP; Abschnitt 4)"), "Innenrotation (DC, WP)");
+  assert.equal(text("Innenrotation (DC, WP; Abschnitt 4: stärkste Innenrotatoren)"), "Innenrotation (DocCheck, Wikipedia; stärkste Innenrotatoren)");
+  assert.equal(text("Innenrotation (DC, WP; Abschnitt 4)"), "Innenrotation");
   assert.equal(text("Innenrotation (Abschnitt 4)."), "Innenrotation.");
   assert.equal(text("die Hauptlast (Skript S. 73)."), "die Hauptlast.");
   assert.equal(text("der 2. Strahl (2. Zehe, Talus; Skript S. 75)"), "der 2. Strahl (2. Zehe, Talus)");
@@ -218,4 +218,13 @@ test("Karte nennt Gelenkkapsel, Schleimbeutel und Menisken beim Namen statt „B
   assert.equal(art("schleimbeutel"), "Schleimbeutel");
   assert.equal(art("faserknorpel"), "Faserknorpel");
   assert.equal(art("band"), undefined);
+});
+
+test("fettTeile: Kürzel der Quellen aus dem Skript fallen weg oder stehen ausgeschrieben da", () => {
+  const klar = (text) => fettTeile(text).map((t) => t.text).join("");
+  assert.equal(klar("**Loge-de-Guyon-Syndrom** (DC, WP)"), "Loge-de-Guyon-Syndrom");
+  assert.equal(klar("Verbindung zu den Hauptbronchien (DC/WP)."), "Verbindung zu den Hauptbronchien.");
+  assert.equal(klar("Kompression in der Supinatorloge (Supinatortunnel-Syndrom, DC)"), "Kompression in der Supinatorloge (Supinatortunnel-Syndrom)");
+  assert.equal(klar("DC: Th8, epigastrisch; WP: Th9"), "DocCheck: Th8, epigastrisch; Wikipedia: Th9");
+  assert.equal(klar("(WP: Brustkorb)"), "(Wikipedia: Brustkorb)");
 });

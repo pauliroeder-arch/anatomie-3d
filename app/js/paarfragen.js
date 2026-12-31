@@ -23,7 +23,7 @@ export const PAARE = [
   ["M. fibularis longus", "M. fibularis brevis", [180, 0]],
   ["M. extensor digitorum longus", "M. extensor hallucis longus", [0, 0]],
   ["M. flexor digitorum longus", "M. flexor hallucis longus", [140, 0]],
-  ["Mm. interossei plantares", "Mm. interossei dorsales", [0, -60]],
+  ["Mm. interossei plantares", "Mm. interossei dorsales pedis", [0, -60]],
   ["M. rhomboideus major", "M. rhomboideus minor", [200, 0]],
   ["M. latissimus dorsi", "M. teres major", [165, 15]],
   ["M. teres major", "M. teres minor", [200, 0]],

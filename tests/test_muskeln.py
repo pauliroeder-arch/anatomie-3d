@@ -264,7 +264,8 @@ def test_gleichnamige_hand_und_fussmuskeln_sind_unterscheidbar(muskeln, karten):
     }
     for fuss_id, (fuss, hand) in paare.items():
         hand_id = fuss_id.replace("interossei-dorsales", "interossei-dorsales-manus") if "interossei" in fuss_id else fuss_id + "-manus"
-        assert karten[f"{fuss_id}-r"]["latein"] == fuss
+        # Die Karte zeigt am Fuß „… pedis“; der Name aus dem Skript bleibt Schlüssel des Lernstands
+        assert (karten[f"{fuss_id}-r"]["latein"], karten[f"{fuss_id}-r"]["lernname"]) == (f"{fuss} pedis", fuss)
         assert karten[f"{hand_id}-r"]["latein"] == hand
         assert "Hand" in karten[f"{hand_id}-r"]["mehr"][-1] or "Handmuskeln" in karten[f"{hand_id}-r"]["mehr"][-1]
     assert karten["interossei-palmares-r"]["latein"] == "Mm. interossei palmares"

@@ -30,7 +30,7 @@ test("Vorrat: Fragen im richtigen Fall, nichts Unsprechbares, links und rechts n
   const frage = (latein, feld) => vorrat.find((e) => e.struktur.latein === latein && e.feld === feld)?.frage;
   assert.equal(frage("M. psoas major", "u"), "Wo entspringt der Musculus psoas major?");
   assert.equal(frage("M. psoas major", "i"), "Welcher Nerv versorgt den Musculus psoas major?");
-  assert.equal(frage("Mm. lumbricales", "a"), "Wo setzen die Musculi lumbricales an?");
+  assert.equal(frage("Mm. lumbricales pedis", "a"), "Wo setzen die Musculi lumbricales pedis an?");
   assert.equal(frage("Diaphragma", "f"), "Welche Funktion hat das Diaphragma?");
   for (const e of vorrat) {
     assert.ok(e.antwort.length <= LAENGSTE, e.schluessel);

@@ -9,7 +9,7 @@ import { bewegungName, frageText, ortVon } from "./bewegung.js";
 export const MINDEST_MUSKELN = 3; // kleinere Gruppen lohnen keine Aufzählung
 const UEBERFLUESSIG = new Set(["m", "mm", "musculus", "musculi", "muskel", "und", "dann", "noch", "der", "die", "das", "aeh", "auch", "sowie"]);
 /** Ortsangaben am Namensende, die in ihrer Gruppe niemand mitsagen muss („Obliquus externus“, „Biceps“). */
-const ORT = new Set(["abdominis", "femoris", "brachii", "manus", "lumborum", "dorsi", "latae"]);
+const ORT = new Set(["abdominis", "femoris", "brachii", "manus", "pedis", "lumborum", "dorsi", "latae"]);
 
 /** Vergleichswörter; „Bizeps“ = „Biceps“. */
 const woerterAus = (text) => normalisiere(text).split(" ").filter((w) => w && !UEBERFLUESSIG.has(w)).map((w) => w.replace(/[kz]/g, "c"));

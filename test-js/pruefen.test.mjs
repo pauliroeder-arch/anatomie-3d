@@ -292,6 +292,21 @@ test("pruefeName: Kurzformen, Seite und Schreibweisen, die dasselbe meinen", () 
   assert.equal(pruefeName("Glut.", "muskel:M. gluteus maximus", namen), false);
 });
 
+test("Was an Hand und Fuß gleich heißt, trägt „manus“ oder „pedis“; der Lernschlüssel bleibt der alte", () => {
+  const ohne = (s) => s.latein.replace(/ (?:manus|pedis)\b/, "");
+  const zahl = new Map();
+  for (const s of strukturen) if (["muskel", "knochen"].includes(s.typ) && s.seite === "rechts") zahl.set(ohne(s), [...(zahl.get(ohne(s)) ?? []), s]);
+  const doppelt = [...zahl.values()].filter((l) => l.length > 1);
+  assert.equal(doppelt.length, 19, "fünf Muskeln und vierzehn Phalangen");
+  for (const l of doppelt) assert.deepEqual(l.map((s) => / (manus|pedis)\b/.exec(s.latein)?.[1]).sort(), ["manus", "pedis"], l.map((s) => s.latein).join(" / "));
+  const fuss = strukturen.find((s) => s.id === "abductor-digiti-minimi-r");
+  assert.equal(fuss.latein, "M. abductor digiti minimi pedis");
+  assert.equal(schluessel(fuss), "muskel:M. abductor digiti minimi", "gespeicherter Lernstand gilt weiter");
+  for (const antwort of ["M. abductor digiti minimi pedis", "Abductor digiti minimi", "Kleinzehenabzieher"]) assert.equal(pruefeName(antwort, schluessel(fuss), namen), true, antwort);
+  assert.equal(pruefeName("Abductor digiti minimi manus", schluessel(fuss), namen), false, "das ist der Muskel der Hand");
+  assert.equal(pruefeName("Phalanx media pedis II", "knochen:Phalanx media II", namen), true);
+});
+
 test("pruefeMuskeln und Innervation: Kurzformen, an der Hand gilt der kurze Name", () => {
   const hand = ["muskel:M. abductor digiti minimi manus", "muskel:M. flexor carpi ulnaris"];
   assert.equal(pruefeMuskeln("Abductor digiti minimi, FCU", hand, namen).richtig, true);

@@ -19,7 +19,7 @@ from dataclasses import dataclass, field, fields, replace
 from pathlib import Path
 from typing import Any
 
-from pipeline.inhalte import NICHT_IM_SKRIPT, QUELLEN_HOSTS
+from pipeline.inhalte import NICHT_IM_SKRIPT, QUELLEN_HOSTS, namen
 from pipeline.zusammenfassung import Zusammenfassung, normal
 from pipeline.zwillinge import LINKS, RECHTS, links_id
 
@@ -60,6 +60,7 @@ STERN_HINWEIS = "* = steht nicht im Skript-Text, als Standardbegriff ergänzt."
 class Muskel:
     id: str = ""
     latein: str = ""
+    anzeige: str = ""  # Name in der App, wenn der aus dem Skript an Hand und Fuß dasselbe heißt („… pedis“); `latein` bleibt der Lernschlüssel
     zanatomy: list[str] = field(default_factory=list)
     zeile: str = ""
     bezug: str = ""
@@ -335,7 +336,7 @@ def muskel_strukturen(muskeln: list[Muskel], zf: Zusammenfassung,
         hinweis = " ".join(h for h in (m.hinweis, STERN_HINWEIS if stern else "") if h)
         strukturen.append({
             "id": m.id, "typ": "muskel", "ebene": "muskeln",
-            "latein": m.latein, "deutsch": m.deutsch, "region": region,
+            **namen(m), "deutsch": m.deutsch, "region": region,
             **({"seite": m.seite} if m.seite else {}),
             "kern": kern, "mehr": mehr, "listen": listen, "hinweis": hinweis,
             "quellen": [_quelle(u)[0] for u in weitere[m.zusatz].quellen] if m.zusatz in weitere else list(dict.fromkeys(q for q in ("zusammenfassung", m.deutsch_quelle) if q)),

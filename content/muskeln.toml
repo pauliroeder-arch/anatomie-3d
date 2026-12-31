@@ -297,6 +297,7 @@ zanatomy = ["Quadratus plantae muscle.r"]
 [[muskel]]
 id = "lumbricales-r"
 latein = "Mm. lumbricales"
+anzeige = "Mm. lumbricales pedis"
 zeile = "Lumbricales I–IV"
 zanatomy = ["Lumbrical muscles of foot.r"]
 # Z-Anatomy hat für die Lumbricales des Fußes nur ein Netz: einen Muskel (Prüfprotokoll Stufe 3a).
@@ -311,12 +312,14 @@ zanatomy = ["Plantar interossei muscles.r"]
 [[muskel]]
 id = "interossei-dorsales-r"
 latein = "Mm. interossei dorsales"
+anzeige = "Mm. interossei dorsales pedis"
 zeile = "Interossei dorsales I–IV"
 zanatomy = ["Dorsal interossei muscles of foot.r"]
 
 [[muskel]]
 id = "abductor-digiti-minimi-r"
 latein = "M. abductor digiti minimi"
+anzeige = "M. abductor digiti minimi pedis"
 zeile = "Abductor digiti minimi"
 deutsch = "Kleinzehenabzieher"
 zanatomy = ["Abductor digiti minimi of foot.r"]
@@ -324,6 +327,7 @@ zanatomy = ["Abductor digiti minimi of foot.r"]
 [[muskel]]
 id = "flexor-digiti-minimi-brevis-r"
 latein = "M. flexor digiti minimi brevis"
+anzeige = "M. flexor digiti minimi brevis pedis"
 zeile = "Flexor digiti minimi brevis"
 deutsch = "Kleinzehenbeuger"
 zanatomy = ["Flexor digiti minimi of foot.r"]
@@ -331,6 +335,7 @@ zanatomy = ["Flexor digiti minimi of foot.r"]
 [[muskel]]
 id = "opponens-digiti-minimi-r"
 latein = "M. opponens digiti minimi"
+anzeige = "M. opponens digiti minimi pedis"
 zeile = "Opponens digiti minimi"
 deutsch = "Kleinzehengegenübersteller"
 zanatomy = ["(Opponens digiti minimi muscle of foot).r"]

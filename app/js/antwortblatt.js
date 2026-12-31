@@ -5,6 +5,7 @@ import { ART_NAME } from "./quiz.js";
 import { bewerteWahl } from "./chips.js";
 import { NOTEN } from "./leitner.js";
 import { fettTeile, normalisiere } from "./text.js";
+import { schluessel } from "./pruefen.js";
 import { noteVonTaste, noteVonWischen } from "./karteikarte.js";
 import { SCHILD_MS } from "./zeigen.js";
 
@@ -437,14 +438,14 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
       feld.setAttribute("spellcheck", "false");
       const ul = neu("ul", "antwort-treffer");
       ul.setAttribute("aria-label", "Vorschläge");
-      const kandidaten = [...new Map(s.kandidaten.map((k) => [`${k.typ}:${k.latein}`, k])).values()];
+      const kandidaten = [...new Map(s.kandidaten.map((k) => [schluessel(k), k])).values()];
       const zeichne = () => {
         const q = normalisiere(feld.value);
         const treffer = (q ? kandidaten.filter((k) => normalisiere(`${k.latein} ${k.deutsch ?? ""}`).includes(q)) : kandidaten).slice(0, 6);
         ul.replaceChildren(
           ...treffer.map((k) => {
             const li = neu("li");
-            const b = knopf(neu, k.deutsch ? `${k.latein} (${k.deutsch})` : k.latein, () => steuer?.tippeSchluessel(`${k.typ}:${k.latein}`), "antwort-vorschlag");
+            const b = knopf(neu, k.deutsch ? `${k.latein} (${k.deutsch})` : k.latein, () => steuer?.tippeSchluessel(schluessel(k)), "antwort-vorschlag");
             li.append(b);
             return li;
           }),

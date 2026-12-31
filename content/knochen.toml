@@ -691,6 +691,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-proximalis-1-r"
 latein = "Phalanx proximalis I"
+anzeige = "Phalanx proximalis pedis I"
 deutsch = "Grundphalanx I"
 deutsch_quelle = "doccheck-phalanx"
 aliase = ["Grundglied I"]
@@ -704,6 +705,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-proximalis-2-r"
 latein = "Phalanx proximalis II"
+anzeige = "Phalanx proximalis pedis II"
 deutsch = "Grundphalanx II"
 deutsch_quelle = "doccheck-phalanx"
 aliase = ["Grundglied II"]
@@ -717,6 +719,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-proximalis-3-r"
 latein = "Phalanx proximalis III"
+anzeige = "Phalanx proximalis pedis III"
 deutsch = "Grundphalanx III"
 deutsch_quelle = "doccheck-phalanx"
 aliase = ["Grundglied III"]
@@ -730,6 +733,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-proximalis-4-r"
 latein = "Phalanx proximalis IV"
+anzeige = "Phalanx proximalis pedis IV"
 deutsch = "Grundphalanx IV"
 deutsch_quelle = "doccheck-phalanx"
 aliase = ["Grundglied IV"]
@@ -743,6 +747,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-proximalis-5-r"
 latein = "Phalanx proximalis V"
+anzeige = "Phalanx proximalis pedis V"
 deutsch = "Grundphalanx V"
 deutsch_quelle = "doccheck-phalanx"
 aliase = ["Grundglied V"]
@@ -756,6 +761,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-media-2-r"
 latein = "Phalanx media II"
+anzeige = "Phalanx media pedis II"
 deutsch = "Mittelphalanx II"
 deutsch_quelle = "doccheck-phalanx-media"
 aliase = ["Mittelglied II"]
@@ -769,6 +775,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-media-3-r"
 latein = "Phalanx media III"
+anzeige = "Phalanx media pedis III"
 deutsch = "Mittelphalanx III"
 deutsch_quelle = "doccheck-phalanx-media"
 aliase = ["Mittelglied III"]
@@ -782,6 +789,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-media-4-r"
 latein = "Phalanx media IV"
+anzeige = "Phalanx media pedis IV"
 deutsch = "Mittelphalanx IV"
 deutsch_quelle = "doccheck-phalanx-media"
 aliase = ["Mittelglied IV"]
@@ -795,6 +803,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-media-5-r"
 latein = "Phalanx media V"
+anzeige = "Phalanx media pedis V"
 deutsch = "Mittelphalanx V"
 deutsch_quelle = "doccheck-phalanx-media"
 aliase = ["Mittelglied V"]
@@ -808,6 +817,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-distalis-1-r"
 latein = "Phalanx distalis I"
+anzeige = "Phalanx distalis pedis I"
 deutsch = "Endphalanx I"
 deutsch_quelle = "doccheck-phalanx-distalis"
 aliase = ["Endglied I"]
@@ -821,6 +831,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-distalis-2-r"
 latein = "Phalanx distalis II"
+anzeige = "Phalanx distalis pedis II"
 deutsch = "Endphalanx II"
 deutsch_quelle = "doccheck-phalanx-distalis"
 aliase = ["Endglied II"]
@@ -834,6 +845,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-distalis-3-r"
 latein = "Phalanx distalis III"
+anzeige = "Phalanx distalis pedis III"
 deutsch = "Endphalanx III"
 deutsch_quelle = "doccheck-phalanx-distalis"
 aliase = ["Endglied III"]
@@ -847,6 +859,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-distalis-4-r"
 latein = "Phalanx distalis IV"
+anzeige = "Phalanx distalis pedis IV"
 deutsch = "Endphalanx IV"
 deutsch_quelle = "doccheck-phalanx-distalis"
 aliase = ["Endglied IV"]
@@ -860,6 +873,7 @@ im_skript = true
 [[knochen]]
 id = "phalanx-distalis-5-r"
 latein = "Phalanx distalis V"
+anzeige = "Phalanx distalis pedis V"
 deutsch = "Endphalanx V"
 deutsch_quelle = "doccheck-phalanx-distalis"
 aliase = ["Endglied V"]

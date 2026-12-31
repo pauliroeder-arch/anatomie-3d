@@ -67,7 +67,8 @@ const peroneus = (name) => (/fibularis/.test(name) ? [name.replace("fibularis", 
 const KEIN_NAME = new Set(["nutation"]); // Suchbegriff, der keine Struktur benennt
 
 // ---------- Teile ----------
-const reiheVon = (s) => (s.typ === "knochen" ? /^(.+?) [IVX]+$/.exec(s.latein)?.[1] : null) ?? null;
+const lernname = (s) => s.lernname ?? s.latein; // bleibt gleich, auch wenn die Anzeige „pedis“ ergänzt: gespeicherte Puzzles passen weiter
+const reiheVon = (s) => (s.typ === "knochen" ? /^(.+?) [IVX]+$/.exec(lernname(s))?.[1] : null) ?? null;
 
 /** Alles, was man nennen kann: [{ id, typ, name, deutsch, ids, strukturen, skript, namen }]; beide Seiten und die Teile eines Muskels gehören zusammen. */
 export function baueTeile(strukturen) {
@@ -76,13 +77,13 @@ export function baueTeile(strukturen) {
     if (!TYPEN[s.typ]) continue;
     const reihe = REIHEN[reiheVon(s)];
     const name = reihe?.[0] ?? (s.typ === "muskel" ? stammname(s.latein) : s.latein);
-    const id = `${s.typ}|${name}`;
+    const id = `${s.typ}|${s.lernname && !reihe ? s.lernname : name}`;
     let t = teile.get(id);
     if (!t) teile.set(id, (t = { id, typ: s.typ, name, deutsch: reihe?.[1] ?? "", ids: [], strukturen: [], skript: false, namen: new Set([name, ...(reihe ? reihe.slice(1).flat() : []), ...(AUCH[name] ?? []), ...peroneus(name)]) }));
     t.ids.push(s.id);
     t.strukturen.push(s);
     t.skript ||= s.im_skript !== false;
-    for (const n of [s.latein, s.deutsch, ...(s.suchbegriffe ?? [])]) if (n && !KEIN_NAME.has(normalisiere(n))) t.namen.add(n);
+    for (const n of [s.latein, s.lernname, s.deutsch, ...(s.suchbegriffe ?? [])]) if (n && !KEIN_NAME.has(normalisiere(n))) t.namen.add(n);
     if (!reihe && s.latein === name) t.deutsch ||= s.deutsch ?? "";
   }
   // Synonyme der Suche („Peroneus longus“, „großer Gesäßmuskel“), wenn sie nur ein Teil meint und kein anderes so heißt

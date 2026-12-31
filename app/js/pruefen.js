@@ -50,7 +50,7 @@ const ARTIKEL = new Set(["der", "die", "das"]);
 
 /** Eine Struktur gilt links und rechts als eine: `typ:latein`. */
 export function schluessel(struktur) {
-  return `${struktur.typ}:${struktur.latein}`;
+  return `${struktur.typ}:${struktur.lernname ?? struktur.latein}`; // `lernname`: angezeigt wird „… pedis“, gelernt wurde es ohne
 }
 
 /** Schreibweisen, die dasselbe meinen: „L 5“ wie „L5“, „LWK5“ wie „LWK 5“. */
@@ -121,7 +121,7 @@ export function baueNamen(strukturen) {
   for (const struktur of strukturen) {
     const key = schluessel(struktur);
     if (!eigene.has(key)) eigene.set(key, new Set());
-    for (const text of [struktur.latein, struktur.deutsch]) {
+    for (const text of [struktur.latein, struktur.deutsch, struktur.lernname]) {
       const name = namensform(text);
       if (name) eigene.get(key).add(name);
       if (name && struktur.typ === "muskel") for (const n of teilnamen(name)) eigene.get(key).add(n);

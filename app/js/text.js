@@ -37,7 +37,7 @@ export const teileDeutsch = (text) => (/zeps|kopf|trapez|delt|caput|pars/.test(t
 /** Übliche Kürzel der Beuger, Strecker und Abzieher aus ihren Anfangsbuchstaben: „M. extensor carpi radialis longus“ → „ECRL“, „M. abductor
  *  digiti minimi manus“ → „ADM“. Andere Namen und solche mit weniger als drei Wörtern haben keins („“). */
 export function kuerzel(latein) {
-  const woerter = String(latein ?? "").replace(/^Mm?\. /, "").replace(/ manus$/, "").split(" ");
+  const woerter = String(latein ?? "").replace(/^Mm?\. /, "").replace(/ (?:manus|pedis)$/, "").split(" ");
   return woerter.length >= 3 && /^(?:flexor|extensor|abductor|opponens|tensor)$/.test(woerter[0]) ? woerter.map((wort) => wort[0].toUpperCase()).join("") : "";
 }
 /** „S.I.A.S.“ → „SIAS“. */
@@ -60,11 +60,15 @@ export function gleichesWort(a, b) {
  *  „(DC, WP; Abschnitt 4)“ → „(DC, WP)“, „(Skript S. 73)“ → nichts. Die Aussage dahinter bleibt. */
 const ohneVerweis = (text) => text.replace(/([;,]\s*)?Abschnitt \d\w?(?:(:\s*)|(?=\)))/g, (_, davor, dahinter) => (dahinter ? (davor ?? "") : "")).replace(/(?:[;,]\s*)?Skript S\. \d+(?=\))/g, "").replace(/\s*\(\)/g, "");
 
+/** Kürzel der Quellen aus dem Skript: „(DC, WP)“ fällt weg (die Quellen stehen unten auf der Karte), „WP: …“ und „nach DC“ werden ausgeschrieben. */
+const QUELLE = { DC: "DocCheck", WP: "Wikipedia" };
+const quellenwort = (text) => text.replace(/\s*\((?:DC|WP)(?:(?:, |\/)(?:DC|WP))*\)/g, "").replace(/(?:[,;] (?:DC|WP)(?:\/(?:DC|WP))?)+(?=\))/g, "").replace(/\b(?:DC|WP)\b/g, (k) => QUELLE[k]);
+
 /** „**A:** Gluteus medius“ → [{text: "A:", fett: true}, {text: " Gluteus medius", fett: false}].
  *  Ein Stern-Paar ohne Gegenstück bleibt als Text stehen; leere Teile fallen weg. */
 export function fettTeile(text) {
   const teile = [];
-  const quelle = ohneVerweis(String(text ?? ""));
+  const quelle = quellenwort(ohneVerweis(String(text ?? "")));
   const muster = /\*\*(.+?)\*\*/g;
   let rest = 0;
   for (const treffer of quelle.matchAll(muster)) {
