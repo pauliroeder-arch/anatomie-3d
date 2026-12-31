@@ -629,7 +629,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   .karte[data-quiz="wertung"] .quiz-gesamt { margin: 0 0 0 auto; font-size: 15px; }
 }
 /* Langer Name in „Tippe auf …“: kleiner und ohne Art-Zeile, damit „Weiß ich nicht“ ganz im Blatt steht */
-@media (orientation: portrait) and (max-width: 500px) {
+@media (orientation: portrait) and (max-width: 500px) and (max-height: 700px) {
   .karte[data-quiz="frage"] h2.lang { font-size: 18px; line-height: 1.2; }
   .karte[data-quiz="frage"] h2.lang + .untertitel { display: none; }
   .karte[data-quiz="frage"]:has(h2.lang) { max-height: max(35svh, 246px); }
