@@ -332,6 +332,7 @@ for (const [breite, hoehe] of [[393, 659], [320, 568], [844, 390], [667, 375], [
     const { seite } = g;
     await seite.locator("#quiz-an").check();
     for (const art of ["liste", "zeigen", "chips", "karte", "frei"]) {
+      await seite.evaluate(() => window.__atlas.quiz.setzeZurueck()); // Beantwortetes zählt auch beim Beenden: sonst wäre das Band schon geschafft
       await seite.evaluate((a) => window.__atlas.quiz.setzeAntwortart(a), art === "liste" ? "zeigen" : art);
       await seite.evaluate(() => window.__atlas.starteFokus("syndesmosis-tibiofibularis"));
       // andere Fragen des Fokus überspringen: Tipp für Tipp, bis das Band an der Reihe ist
