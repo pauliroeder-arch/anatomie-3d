@@ -1,0 +1,162 @@
+# Lymphknotengruppen. Paarige Gruppen enden auf „-r“, den linken Zwilling erzeugt pipeline/lymphknoten.py, sein Netz spiegelt
+# die App. Die Kartentexte stehen in content/zusammenfassung.md, Abschnitt 12, nicht hier.
+# zanatomy     Netze in Z-Anatomy (bei paarigen rechts); warum manche Namen fehlen: docs/superpowers/specs/2026-12-31-lymphknoten-design.md
+# weiter       dorthin fließt die Lymphe laut Abschnitt 12; steht auf beiden Karten („Fließt weiter zu“, „Bekommt Lymphe aus“)
+# stichworte   andere Namen, nur für die Suche; aus den Quellen in Abschnitt 12
+
+[[gruppe]]
+id = "nodi-occipitales-r"
+latein = "Nodi lymphatici occipitales"
+region = "Hals"
+zanatomy = ["Occipital nodes.r"]
+weiter = ["nodi-cervicales-profundi-r"]
+
+[[gruppe]]
+id = "nodi-retroauriculares-r"
+latein = "Nodi lymphatici retroauriculares"
+region = "Hals"
+zanatomy = ["Mastoid nodes.r"]
+weiter = ["nodi-cervicales-profundi-r"]
+
+[[gruppe]]
+id = "nodi-parotidei-r"
+latein = "Nodi lymphatici parotidei"
+region = "Hals"
+zanatomy = ["Superficial parotid nodes.r", "Intraglandular parotid nodes.r"]
+weiter = ["nodi-cervicales-profundi-r"]
+
+[[gruppe]]
+id = "nodi-submentales-submandibulares-r"
+latein = "Nodi lymphatici submentales et submandibulares"
+region = "Hals"
+zanatomy = ["Submental nodes.r", "Submandibular nodes.r"]
+weiter = ["nodi-cervicales-profundi-r"]
+stichworte = ["submentale Lymphknoten", "submandibuläre Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-cervicales-superficiales-r"
+latein = "Nodi lymphatici cervicales superficiales"
+region = "Hals"
+zanatomy = ["Superficial lateral cervical nodes.r"]
+weiter = ["nodi-cervicales-profundi-r"]
+stichworte = ["Halslymphknoten", "zervikale Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-cervicales-profundi-r"
+latein = "Nodi lymphatici cervicales profundi"
+region = "Hals"
+zanatomy = ["Lateral superior jugular node.r", "Jugulodigastric node.r", "Anterior inferior jugular nodes.r", "Inferior deep lateral cervical nodes.r"]
+stichworte = ["Halslymphknoten", "zervikale Lymphknoten", "Nodus lymphaticus jugulodigastricus", "Küttner-Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-supraclaviculares-r"
+latein = "Nodi lymphatici supraclaviculares"
+region = "Hals"
+zanatomy = ["Supraclavicular nodes.r"]
+stichworte = ["supraklavikuläre Lymphknoten", "Virchow-Lymphknoten", "Virchow-Drüse"]
+
+[[gruppe]]
+id = "nodi-axillares-r"
+latein = "Nodi lymphatici axillares"
+region = "Arm"
+zanatomy = ["Anterior axillary nodes.r", "Posterior axillary nodes.r", "Lateral axillary nodes.r", "Central axillary nodes.r", "Apical axillary nodes.r", "Infraclavicular nodes.r"]
+stichworte = ["axilläre Lymphknoten", "Sorgius-Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-interpectorales-r"
+latein = "Nodi lymphatici interpectorales"
+region = "Arm"
+zanatomy = ["Interpectoral nodes.r"]
+weiter = ["nodi-axillares-r"]
+
+[[gruppe]]
+id = "nodi-parasternales-r"
+latein = "Nodi lymphatici parasternales"
+region = "Rumpf"
+zanatomy = ["Parasternal nodes.r"]
+stichworte = ["parasternale Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-intercostales-r"
+latein = "Nodi lymphatici intercostales"
+region = "Rumpf"
+zanatomy = ["Intercostal nodes.r"]
+
+[[gruppe]]
+id = "nodi-paratracheales"
+latein = "Nodi lymphatici paratracheales"
+region = "Rumpf"
+zanatomy = ["Paratracheal thoracic nodes", "Paratracheal cervical nodes"]
+stichworte = ["paratracheale Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-tracheobronchiales"
+latein = "Nodi lymphatici tracheobronchiales"
+region = "Rumpf"
+zanatomy = ["Superior tracheobronchial nodes", "Inferior tracheobronchial nodes"]
+stichworte = ["tracheobronchiale Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-coeliaci"
+latein = "Nodi lymphatici coeliaci"
+region = "Rumpf"
+zanatomy = ["Coeliac nodes"]
+
+[[gruppe]]
+id = "nodi-mesenterici-superiores"
+latein = "Nodi lymphatici mesenterici superiores"
+region = "Rumpf"
+zanatomy = ["Central superior mesenteric nodes", "Juxta-intestinal mesenteric nodes"]
+
+[[gruppe]]
+id = "nodi-lumbales"
+latein = "Nodi lymphatici lumbales"
+region = "Rumpf"
+zanatomy = ["Pre-aortic nodes", "Lateral aortic nodes", "Retro-aortic nodes", "Intermediate lumbar nodes", "Precaval nodes", "Lateral caval nodes", "Retrocaval nodes"]
+stichworte = ["paraaortale Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-iliaci-communes"
+latein = "Nodi lymphatici iliaci communes"
+region = "Becken und Bein"
+zanatomy = ["Medial common iliac nodes", "Intermediate common iliac nodes", "Lateral common iliac nodes"]
+weiter = ["nodi-lumbales"]
+stichworte = ["Beckenlymphknoten", "pelvine Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-iliaci-externi-r"
+latein = "Nodi lymphatici iliaci externi"
+region = "Becken und Bein"
+zanatomy = ["Medial external iliac nodes.r", "Intermediate external iliac nodes.r"]
+weiter = ["nodi-iliaci-communes"]
+stichworte = ["Beckenlymphknoten", "pelvine Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-iliaci-interni-r"
+latein = "Nodi lymphatici iliaci interni"
+region = "Becken und Bein"
+zanatomy = ["Superior gluteal nodes.r", "Inferior gluteal nodes.r", "Lateral sacral nodes.r"]
+weiter = ["nodi-iliaci-communes"]
+stichworte = ["Beckenlymphknoten", "pelvine Lymphknoten"]
+
+[[gruppe]]
+id = "nodi-obturatorii-r"
+latein = "Nodi lymphatici obturatorii"
+region = "Becken und Bein"
+zanatomy = ["Obturator nodes.r"]
+stichworte = ["Obturatorlymphknoten", "Beckenlymphknoten"]
+
+[[gruppe]]
+id = "nodi-inguinales-r"
+latein = "Nodi lymphatici inguinales"
+region = "Becken und Bein"
+zanatomy = ["Superolateral superficial inguinal nodes.r", "Superomedial superficial inguinal nodes.r", "Inferior superficial inguinal nodes.r", "(Proximal deep inguinal node).r", "(Intermediate deep inguinal node).r"]
+weiter = ["nodi-iliaci-externi-r"]
+stichworte = ["inguinale Lymphknoten", "Rosenmüller-Lymphknoten", "Rosenmüller-Drüse"]
+
+[[gruppe]]
+id = "nodi-poplitei-r"
+latein = "Nodi lymphatici poplitei"
+region = "Becken und Bein"
+zanatomy = ["Superficial popliteal nodes.r", "Deep popliteal nodes.r"]
+stichworte = ["popliteale Lymphknoten"]

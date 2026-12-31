@@ -1,4 +1,4 @@
-// Zubehör der Ebenen: Kapseln, Gefäße, Faszien und Haut als Glasknöpfe über ihrer Ebene im Dock.
+// Zubehör der Ebenen: Kapseln, Gefäße, Lymphknoten, Faszien und Haut als Glasknöpfe über ihrer Ebene im Dock.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -25,11 +25,11 @@ test("Zu sehen ist, was zur zuletzt eingeschalteten Ebene gehört, und alles, wa
   const { seite, konsolenfehler } = await oeffne(t, 390, 844);
   assert.deepEqual(await knoepfe(seite), []);
   await ebene(seite, "nerven", true);
-  assert.deepEqual(await knoepfe(seite), ["Gefäße"]);
+  assert.deepEqual(await knoepfe(seite), ["Gefäße", "Lymphe"]);
   await ebene(seite, "muskeln", true);
   assert.deepEqual(await knoepfe(seite), ["Faszien", "Haut"]);
   await ebene(seite, "muskeln", false);
-  assert.deepEqual(await knoepfe(seite), ["Gefäße"], "die Ebene davor ist wieder dran");
+  assert.deepEqual(await knoepfe(seite), ["Gefäße", "Lymphe"], "die Ebene davor ist wieder dran");
   await seite.locator("#gefaesse-chip").tap();
   await seite.waitForFunction(() => window.__atlas.gefaesse.netz());
   await ebene(seite, "nerven", false);
@@ -41,16 +41,16 @@ test("Zu sehen ist, was zur zuletzt eingeschalteten Ebene gehört, und alles, wa
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("„Durchsicht“ zeigt nur noch Regler, Isolieren und Region; Kapseln, Gefäße, Faszien und Haut stehen im Blatt ihrer Ebene", async (t) => {
+test("„Durchsicht“ zeigt nur noch Regler, Isolieren und Region; Kapseln, Gefäße, Lymphknoten, Faszien und Haut stehen im Blatt ihrer Ebene", async (t) => {
   const { seite } = await oeffne(t, 390, 844);
-  const zeilen = () => seite.evaluate(() => ["huellen", "gefaesse", "faszien", "haut"].filter((n) => document.querySelector(`.blatt-${n}`).offsetHeight > 0));
+  const zeilen = () => seite.evaluate(() => ["huellen", "gefaesse", "lymphknoten", "faszien", "haut"].filter((n) => document.querySelector(`.blatt-${n}`).offsetHeight > 0));
   await ebene(seite, "muskeln", true);
   await seite.locator("#ebenen-knopf").tap();
   assert.deepEqual(await zeilen(), []);
   assert.equal(await seite.locator("#ebenen-blatt [data-region=alle]").isVisible(), true);
   assert.deepEqual(await knoepfe(seite), [], "das Blatt geht vor");
   await seite.locator("#ebenen-knopf").tap();
-  for (const [name, soll] of [["baender", ["huellen"]], ["nerven", ["gefaesse"]], ["muskeln", ["faszien", "haut"]], ["knochen", []]]) {
+  for (const [name, soll] of [["baender", ["huellen"]], ["nerven", ["gefaesse", "lymphknoten"]], ["muskeln", ["faszien", "haut"]], ["knochen", []]]) {
     await oeffneEbenenBlatt(seite, name);
     assert.deepEqual(await zeilen(), soll, name);
     await seite.keyboard.press("Escape");
@@ -112,6 +112,14 @@ for (const [name, breite, hoehe] of [["kleinstes iPhone", 320, 568], ["iPhone SE
     await seite.evaluate(() => { for (const n of ["faszien", "haut"]) document.getElementById(`${n}-an`).click(); });
     await seite.waitForFunction(() => window.__atlas.faszien.netz() && window.__atlas.tasten.haut()?.sichtbar());
     pruefe(await lage(), 4);
+    // Lymphknoten statt der Gefäße: Neben Faszien und Haut bleibt es am Handy bei einer Reihe
+    await seite.evaluate(() => { for (const n of ["gefaesse", "faszien", "haut", "huellen", "lymphknoten"]) document.getElementById(`${n}-an`).click(); });
+    await seite.waitForFunction(() => window.__atlas.lymphknoten.netz());
+    await ebene(seite, "baender", false);
+    await ruhe();
+    const lymphe = await lage();
+    pruefe(lymphe, 3);
+    if (breite < 700) assert.equal(new Set(lymphe.knoepfe.map((k) => k.o)).size, 1, "eine Reihe mit „Lymphe“");
     assert.deepEqual(konsolenfehler, []);
   });
 }

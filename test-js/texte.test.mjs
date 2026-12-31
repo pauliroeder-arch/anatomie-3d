@@ -32,7 +32,7 @@ test("Kein Text nennt nur das rechte Bein", async () => {
 
 test("Quellen nennen die Modelle aus Z-Anatomy", async () => {
   const html = await lies("app/index.html");
-  assert.match(html, /<p>Die Knochen, Bänder, Muskeln, Nerven, Gefäße, Organe, Faszien sowie Arm und Rumpf stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
+  assert.match(html, /<p>Die Knochen, Bänder, Muskeln, Nerven, Gefäße, Lymphknoten, Organe, Faszien sowie Arm und Rumpf stammen aus <a href="https:\/\/github\.com\/Z-Anatomy\//);
   // „geglättet“ gilt nur für die Knochen: Bänder entstehen aus den Z-Anatomy-Modifiern, Muskeln sind ungeglättet.
   assert.doesNotMatch(html, /Die Modelldatei dieser App ist daraus abgeleitet \([^)]*geglättet/);
   assert.match(html, /Knochen geglättet/);
@@ -51,6 +51,8 @@ test("Quellen nennen die Modelle aus Z-Anatomy", async () => {
   assert.match(lizenz, /Ansatzflächen `app\/models\/ansaetze\.glb`/);
   assert.match(lizenz, /das Gefäßmodell `app\/models\/gefaesse\.glb`/);
   assert.match(lizenz, /das Faszienmodell `app\/models\/faszien\.glb`/);
+  assert.match(lizenz, /das Lymphknotenmodell `app\/models\/lymphknoten\.glb`/);
+  assert.match(lizenz, /\*\*Lymphknoten:\*\*[^\n]*Z-Anatomy[^\n]*vergrößert[^\n]*CC BY-SA 4\.0/);
   assert.match(lizenz, /\*\*Gefäße:\*\*[^\n]*Z-Anatomy[^\n]*Röhren[^\n]*CC BY-SA 4\.0/);
   assert.match(lizenz, /das Knorpelmodell `app\/models\/knorpel\.glb`/);
   assert.match(lizenz, /\*\*Gelenkknorpel:\*\*[^\n]*nicht aus Z-Anatomy[^\n]*Gelenkspalt[^\n]*Bewegung[^\n]*vereinfacht/);

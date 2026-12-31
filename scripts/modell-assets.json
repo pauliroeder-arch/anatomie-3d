@@ -47,5 +47,9 @@
   "koerperform": {
     "url": "/_blob/c2d87a52bdc7ea0d009cd72f0765d5cc",
     "sha256": "b2a6b2ad532498d6c076444e22761abd81b2955e0468887228dafdc2053a9325"
+  },
+  "lymphknoten": {
+    "url": "/_blob/818a3c0c40cfc42bcdfcac4b7cd3ad34",
+    "sha256": "851e235640485728d13b7a474a1c2415a8a4e5cf7029d74752b46b2f695a836a"
   }
 }

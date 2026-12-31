@@ -13,6 +13,7 @@ export const MODELLE = {
   weiblich: "models/weiblich.glb", // Beckenorgane und Brustdrüse der Frau (app/js/weiblich.js)
   koerperform: "models/koerperform.glb", // Verschiebungsfeld für den weiblichen Körper (app/js/koerperform.js)
   faszien: "models/faszien.glb", // Faszien und Septen, nur rechts (app/js/faszien.js)
+  lymphknoten: "models/lymphknoten.glb", // Lymphknotengruppen, paarige nur rechts (app/js/lymphknoten.js)
 };
 // Dateien einer Ebene; ohne Eintrag die Datei mit dem Namen der Ebene. Der Gelenkknorpel liegt in eigener Datei
 // (ungleich vereinfacht, siehe package.json), gehört aber zur Ebene Bänder.

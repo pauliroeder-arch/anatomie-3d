@@ -875,7 +875,7 @@ function baueSuchfeld(dokument, feld, liste) {
 }
 
 const GEFAESSART = { arterie: "Arterie", vene: "Vene" };
-const ZUSATZART = { ...GEFAESSART, faszie: "Faszie", weiblich: "weiblich" };
+const ZUSATZART = { ...GEFAESSART, faszie: "Faszie", weiblich: "weiblich", lymphknoten: "Lymphknoten" };
 
 /** Ein Vorschlag: Ebenen-Symbol, Latein fett, darunter Deutsch klein. Paarige Strukturen sind eine Gruppe aus drei Optionen:
  *  dem Namen (wählt die Vorgabe) und den Knöpfen R und L. In einer Listbox sind nur Optionen erlaubt, keine <button>. */
@@ -894,7 +894,7 @@ function vorschlag(dokument, eintrag, i) {
   const latein = dokument.createElement("strong");
   latein.lang = eintrag.tour ? "de" : "la";
   latein.textContent = eintrag.latein;
-  const art = /^(Aa?|Vv?)\. |^(Fascia|Septum) /.test(eintrag.latein) ? "" : ZUSATZART[eintrag.typ]; // Gefäße und Faszien: die Art steht als Wort dabei, wenn der Name sie nicht nennt
+  const art = /^(Aa?|Vv?)\. |^(Fascia|Septum|Nodi) /.test(eintrag.latein) ? "" : ZUSATZART[eintrag.typ]; // Gefäße und Faszien: die Art steht als Wort dabei, wenn der Name sie nicht nennt
   option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, GEFAESSART[eintrag.typ] ? eintrag.typ : eintrag.ebene), latein);
   const zeile = (text, klasse = "") => {
     const knoten = dokument.createElement("span");
@@ -969,6 +969,10 @@ export function ebenenSymbol(dokument, ebene) {
     // Querschnitt: Hülle mit einem Septum
     form("circle", { cx: "8", cy: "8", r: "5.6", stroke: "currentColor", "stroke-width": "1.8", fill: "none" });
     form("path", { d: "M3 9.6 13.2 6.2", stroke: "currentColor", "stroke-width": "1.6" });
+  } else if (ebene === "lymphknoten") {
+    // drei Knoten an einer Bahn
+    form("path", { d: "M3.6 12.4 8 7.6 12.6 3.6", stroke: "currentColor", "stroke-width": "1.4", fill: "none" });
+    for (const [cx, cy] of [[3.8, 12.2], [8, 7.6], [12.4, 3.8]]) form("circle", { cx, cy, r: "2.3", fill: "currentColor" });
   } else if (GEFAESSART[ebene]) {
     form("path", { d: "M8 1.8C8 1.8 3.6 6.9 3.6 9.8a4.4 4.4 0 0 0 8.8 0C12.4 6.9 8 1.8 8 1.8Z", fill: "currentColor" });
   }

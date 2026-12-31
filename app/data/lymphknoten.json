@@ -1,0 +1,1374 @@
+{
+ "strukturen": [
+  {
+   "id": "nodi-occipitales-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici occipitales",
+   "deutsch": "Lymphknoten am Hinterkopf",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** 1 bis 3 kleine Knoten hinten am Kopf, dicht am Rand des **M. trapezius**, meist am Ansatz des M. semispinalis capitis.",
+    "**Zufluss:** hinterer Teil der Kopfhaut.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici occipitales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_occipitales"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-occipitales-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici occipitales",
+   "deutsch": "Lymphknoten am Hinterkopf",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** 1 bis 3 kleine Knoten hinten am Kopf, dicht am Rand des **M. trapezius**, meist am Ansatz des M. semispinalis capitis.",
+    "**Zufluss:** hinterer Teil der Kopfhaut.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici occipitales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_occipitales"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-retroauriculares-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici retroauriculares",
+   "deutsch": "Lymphknoten hinter dem Ohr",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** meist 2 kleine Knoten hinter der Ohrmuschel am **Processus mastoideus**, am Ansatz des M. sternocleidomastoideus.",
+    "**Zufluss:** hinterer Schläfenbereich, Teile des Scheitelbereichs, oberer Teil der Ohrmuschel, Hinterwand des äußeren Gehörgangs.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici retroauriculares",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_retroauriculares"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-retroauriculares-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici retroauriculares",
+   "deutsch": "Lymphknoten hinter dem Ohr",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** meist 2 kleine Knoten hinter der Ohrmuschel am **Processus mastoideus**, am Ansatz des M. sternocleidomastoideus.",
+    "**Zufluss:** hinterer Schläfenbereich, Teile des Scheitelbereichs, oberer Teil der Ohrmuschel, Hinterwand des äußeren Gehörgangs.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici retroauriculares",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_retroauriculares"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-parotidei-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici parotidei",
+   "deutsch": "Lymphknoten an der Ohrspeicheldrüse",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** oberflächliche Gruppe auf der **Glandula parotidea** vor der Ohrmuschel, tiefe Gruppe darunter.",
+    "**Zufluss:** oberflächlich aus Nasenwurzel, Augenlidern, Vorderwand des äußeren Gehörgangs, Paukenhöhle und Stirn-Schläfen-Bereich; tief aus Nasenrachen und hinterem Teil der Nasenhöhle.",
+    "**Abfluss:** obere tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici parotidei",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_parotidei"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-parotidei-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici parotidei",
+   "deutsch": "Lymphknoten an der Ohrspeicheldrüse",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** oberflächliche Gruppe auf der **Glandula parotidea** vor der Ohrmuschel, tiefe Gruppe darunter.",
+    "**Zufluss:** oberflächlich aus Nasenwurzel, Augenlidern, Vorderwand des äußeren Gehörgangs, Paukenhöhle und Stirn-Schläfen-Bereich; tief aus Nasenrachen und hinterem Teil der Nasenhöhle.",
+    "**Abfluss:** obere tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici parotidei",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_parotidei"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-submentales-submandibulares-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici submentales et submandibulares",
+   "deutsch": "Kinn- und Unterkieferlymphknoten",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** submental 1 bis 2 Knoten unter dem Kinn auf dem **M. mylohyoideus**; submandibulär 3 bis 6 Knoten hinter dem Unterkiefer an der **Glandula submandibularis**.",
+    "**Zufluss:** erste Filterstation für das untere Gesicht: Kinn, Lippen, Teile der Nase, große Teile der Mundschleimhaut, vordere und seitliche Zunge.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [
+    "**Tasten:** Kopf leicht nach unten neigen lassen, 2 bis 3 Fingerspitzen innen am Unterkieferrand auf den Mundboden legen, vom Kieferwinkel bis zum Kinn.",
+    "**Klinik:** Level I der Halslymphknoten."
+   ],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici submentales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_submentales"
+    },
+    {
+     "titel": "DC: Submandibuläre Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Submandibul%C3%A4re_Lymphknoten"
+    },
+    {
+     "titel": "DC: Halslymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Halslymphknoten"
+    }
+   ],
+   "stichworte": [
+    "submentale Lymphknoten",
+    "submandibuläre Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-submentales-submandibulares-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici submentales et submandibulares",
+   "deutsch": "Kinn- und Unterkieferlymphknoten",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** submental 1 bis 2 Knoten unter dem Kinn auf dem **M. mylohyoideus**; submandibulär 3 bis 6 Knoten hinter dem Unterkiefer an der **Glandula submandibularis**.",
+    "**Zufluss:** erste Filterstation für das untere Gesicht: Kinn, Lippen, Teile der Nase, große Teile der Mundschleimhaut, vordere und seitliche Zunge.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [
+    "**Tasten:** Kopf leicht nach unten neigen lassen, 2 bis 3 Fingerspitzen innen am Unterkieferrand auf den Mundboden legen, vom Kieferwinkel bis zum Kinn.",
+    "**Klinik:** Level I der Halslymphknoten."
+   ],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici submentales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_submentales"
+    },
+    {
+     "titel": "DC: Submandibuläre Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Submandibul%C3%A4re_Lymphknoten"
+    },
+    {
+     "titel": "DC: Halslymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Halslymphknoten"
+    }
+   ],
+   "stichworte": [
+    "submentale Lymphknoten",
+    "submandibuläre Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-cervicales-superficiales-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici cervicales superficiales",
+   "deutsch": "oberflächliche Halslymphknoten",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** seitlich am Hals im Verlauf der **V. jugularis externa**, über der oberflächlichen Halsfaszie.",
+    "**Zufluss:** Haut und Unterhaut des Halses.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici cervicales superficiales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_cervicales_superficiales"
+    },
+    {
+     "titel": "DC: Halslymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Halslymphknoten"
+    }
+   ],
+   "stichworte": [
+    "Halslymphknoten",
+    "zervikale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-cervicales-superficiales-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici cervicales superficiales",
+   "deutsch": "oberflächliche Halslymphknoten",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** seitlich am Hals im Verlauf der **V. jugularis externa**, über der oberflächlichen Halsfaszie.",
+    "**Zufluss:** Haut und Unterhaut des Halses.",
+    "**Abfluss:** tiefe Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-cervicales-profundi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici cervicales superficiales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_cervicales_superficiales"
+    },
+    {
+     "titel": "DC: Halslymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Halslymphknoten"
+    }
+   ],
+   "stichworte": [
+    "Halslymphknoten",
+    "zervikale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-cervicales-profundi-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici cervicales profundi",
+   "deutsch": "tiefe Halslymphknoten",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** unter der oberflächlichen Halsfaszie; die seitliche Gruppe liegt an der **V. jugularis interna**.",
+    "**Zufluss:** Kopf, oberflächliche Halslymphknoten, Zunge und Gaumenmandel.",
+    "**Abfluss:** Truncus jugularis, links weiter in den **Ductus thoracicus**, rechts in den Ductus lymphaticus dexter."
+   ],
+   "mehr": [
+    "**Klinik:** Der Nodus jugulodigastricus liegt, wo die V. jugularis interna den M. digastricus kreuzt; bei akuter **Tonsillitis** schwillt er an."
+   ],
+   "listen": [
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-occipitales-r",
+      "nodi-retroauriculares-r",
+      "nodi-parotidei-r",
+      "nodi-submentales-submandibulares-r",
+      "nodi-cervicales-superficiales-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici cervicales profundi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_cervicales_profundi"
+    },
+    {
+     "titel": "DC: Nodi lymphatici jugulares laterales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_jugulares_laterales"
+    },
+    {
+     "titel": "DC: Nodus lymphaticus jugulodigastricus",
+     "url": "https://flexikon.doccheck.com/de/Nodus_lymphaticus_jugulodigastricus"
+    },
+    {
+     "titel": "DC: Truncus jugularis",
+     "url": "https://flexikon.doccheck.com/de/Truncus_jugularis"
+    }
+   ],
+   "stichworte": [
+    "Halslymphknoten",
+    "zervikale Lymphknoten",
+    "Nodus lymphaticus jugulodigastricus",
+    "Küttner-Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-cervicales-profundi-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici cervicales profundi",
+   "deutsch": "tiefe Halslymphknoten",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** unter der oberflächlichen Halsfaszie; die seitliche Gruppe liegt an der **V. jugularis interna**.",
+    "**Zufluss:** Kopf, oberflächliche Halslymphknoten, Zunge und Gaumenmandel.",
+    "**Abfluss:** Truncus jugularis, links weiter in den **Ductus thoracicus**, rechts in den Ductus lymphaticus dexter."
+   ],
+   "mehr": [
+    "**Klinik:** Der Nodus jugulodigastricus liegt, wo die V. jugularis interna den M. digastricus kreuzt; bei akuter **Tonsillitis** schwillt er an."
+   ],
+   "listen": [
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-occipitales-l",
+      "nodi-retroauriculares-l",
+      "nodi-parotidei-l",
+      "nodi-submentales-submandibulares-l",
+      "nodi-cervicales-superficiales-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici cervicales profundi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_cervicales_profundi"
+    },
+    {
+     "titel": "DC: Nodi lymphatici jugulares laterales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_jugulares_laterales"
+    },
+    {
+     "titel": "DC: Nodus lymphaticus jugulodigastricus",
+     "url": "https://flexikon.doccheck.com/de/Nodus_lymphaticus_jugulodigastricus"
+    },
+    {
+     "titel": "DC: Truncus jugularis",
+     "url": "https://flexikon.doccheck.com/de/Truncus_jugularis"
+    }
+   ],
+   "stichworte": [
+    "Halslymphknoten",
+    "zervikale Lymphknoten",
+    "Nodus lymphaticus jugulodigastricus",
+    "Küttner-Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-supraclaviculares-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici supraclaviculares",
+   "deutsch": "Lymphknoten über dem Schlüsselbein",
+   "region": "Hals",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** oberhalb der **Clavicula**; gehören zu den seitlichen tiefen Halslymphknoten.",
+    "**Zufluss:** tiefer seitlicher Halsbereich und obere Brustwand.",
+    "**Abfluss:** Truncus subclavius."
+   ],
+   "mehr": [
+    "**Klinik:** Links liegt hier der **Virchow-Lymphknoten**, der letzte im Verlauf des Ductus thoracicus. Ist er tastbar, kann ein Tumor aus dem Bauchraum gestreut haben, besonders vom Magen; das muss immer abgeklärt werden."
+   ],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici supraclaviculares",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_supraclaviculares"
+    },
+    {
+     "titel": "DC: Truncus subclavius",
+     "url": "https://flexikon.doccheck.com/de/Truncus_subclavius"
+    },
+    {
+     "titel": "DC: Virchow-Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Virchow-Lymphknoten"
+    }
+   ],
+   "stichworte": [
+    "supraklavikuläre Lymphknoten",
+    "Virchow-Lymphknoten",
+    "Virchow-Drüse"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-supraclaviculares-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici supraclaviculares",
+   "deutsch": "Lymphknoten über dem Schlüsselbein",
+   "region": "Hals",
+   "seite": "links",
+   "kern": [
+    "**Lage:** oberhalb der **Clavicula**; gehören zu den seitlichen tiefen Halslymphknoten.",
+    "**Zufluss:** tiefer seitlicher Halsbereich und obere Brustwand.",
+    "**Abfluss:** Truncus subclavius."
+   ],
+   "mehr": [
+    "**Klinik:** Links liegt hier der **Virchow-Lymphknoten**, der letzte im Verlauf des Ductus thoracicus. Ist er tastbar, kann ein Tumor aus dem Bauchraum gestreut haben, besonders vom Magen; das muss immer abgeklärt werden."
+   ],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici supraclaviculares",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_supraclaviculares"
+    },
+    {
+     "titel": "DC: Truncus subclavius",
+     "url": "https://flexikon.doccheck.com/de/Truncus_subclavius"
+    },
+    {
+     "titel": "DC: Virchow-Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Virchow-Lymphknoten"
+    }
+   ],
+   "stichworte": [
+    "supraklavikuläre Lymphknoten",
+    "Virchow-Lymphknoten",
+    "Virchow-Drüse"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-axillares-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici axillares",
+   "deutsch": "Achsellymphknoten",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** etwa 20 bis 30 Knoten in der Achselhöhle.",
+    "**Zufluss:** Arm, Brustdrüse, vordere und hintere seitliche Brustwand, Nacken.",
+    "**Abfluss:** Truncus subclavius, ein kleiner Teil zu den tiefen Halslymphknoten."
+   ],
+   "mehr": [
+    "**Weg:** pektorale, brachiale und subskapuläre Gruppe → zentrale Gruppe → apikale Gruppe an der **V. subclavia**.",
+    "**Klinik:** Werden sie bei Brustkrebs entfernt, entsteht bei etwa 13 % ein **Lymphödem** des Arms, mit Bestrahlung bei etwa 22 %."
+   ],
+   "listen": [
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-interpectorales-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Axilläre Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Axill%C3%A4re_Lymphknoten"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares centrales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_centrales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares apicales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_apicales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares brachiales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_brachiales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares pectorales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_pectorales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares subscapulares",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_subscapulares"
+    },
+    {
+     "titel": "DC: Lymphödem",
+     "url": "https://flexikon.doccheck.com/de/Lymph%C3%B6dem"
+    }
+   ],
+   "stichworte": [
+    "axilläre Lymphknoten",
+    "Sorgius-Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-axillares-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici axillares",
+   "deutsch": "Achsellymphknoten",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Lage:** etwa 20 bis 30 Knoten in der Achselhöhle.",
+    "**Zufluss:** Arm, Brustdrüse, vordere und hintere seitliche Brustwand, Nacken.",
+    "**Abfluss:** Truncus subclavius, ein kleiner Teil zu den tiefen Halslymphknoten."
+   ],
+   "mehr": [
+    "**Weg:** pektorale, brachiale und subskapuläre Gruppe → zentrale Gruppe → apikale Gruppe an der **V. subclavia**.",
+    "**Klinik:** Werden sie bei Brustkrebs entfernt, entsteht bei etwa 13 % ein **Lymphödem** des Arms, mit Bestrahlung bei etwa 22 %."
+   ],
+   "listen": [
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-interpectorales-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Axilläre Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Axill%C3%A4re_Lymphknoten"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares centrales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_centrales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares apicales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_apicales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares brachiales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_brachiales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares pectorales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_pectorales"
+    },
+    {
+     "titel": "DC: Nodi lymphatici axillares subscapulares",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_axillares_subscapulares"
+    },
+    {
+     "titel": "DC: Lymphödem",
+     "url": "https://flexikon.doccheck.com/de/Lymph%C3%B6dem"
+    }
+   ],
+   "stichworte": [
+    "axilläre Lymphknoten",
+    "Sorgius-Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-interpectorales-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici interpectorales",
+   "deutsch": "Rotter-Lymphknoten",
+   "region": "Arm",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** 1 bis 4 Knoten zwischen **M. pectoralis major** und **M. pectoralis minor**.",
+    "**Zufluss:** umliegende Muskeln der vorderen seitlichen Brustwand, Brustdrüse.",
+    "**Abfluss:** überwiegend zur apikalen Gruppe der Achsellymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-axillares-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici interpectorales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_interpectorales"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-interpectorales-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici interpectorales",
+   "deutsch": "Rotter-Lymphknoten",
+   "region": "Arm",
+   "seite": "links",
+   "kern": [
+    "**Lage:** 1 bis 4 Knoten zwischen **M. pectoralis major** und **M. pectoralis minor**.",
+    "**Zufluss:** umliegende Muskeln der vorderen seitlichen Brustwand, Brustdrüse.",
+    "**Abfluss:** überwiegend zur apikalen Gruppe der Achsellymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-axillares-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici interpectorales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_interpectorales"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-parasternales-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici parasternales",
+   "deutsch": "Lymphknoten neben dem Brustbein",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** im vorderen Mediastinum neben dem **Sternum**.",
+    "**Zufluss:** Brustwand, Brustdrüse, Zwerchfell, Herzbeutel."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici parasternales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_parasternales"
+    }
+   ],
+   "stichworte": [
+    "parasternale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-parasternales-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici parasternales",
+   "deutsch": "Lymphknoten neben dem Brustbein",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** im vorderen Mediastinum neben dem **Sternum**.",
+    "**Zufluss:** Brustwand, Brustdrüse, Zwerchfell, Herzbeutel."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici parasternales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_parasternales"
+    }
+   ],
+   "stichworte": [
+    "parasternale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-intercostales-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici intercostales",
+   "deutsch": "Zwischenrippenlymphknoten",
+   "region": "Rumpf",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** hinten in den Zwischenrippenräumen, nahe den **Rippenköpfchen**.",
+    "**Zufluss:** der jeweilige Zwischenrippenraum und der angrenzende Teil der Pleura parietalis.",
+    "**Abfluss:** Ductus thoracicus, rechts auch Ductus lymphaticus dexter; die unteren in die Cisterna chyli."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici intercostales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_intercostales"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-intercostales-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici intercostales",
+   "deutsch": "Zwischenrippenlymphknoten",
+   "region": "Rumpf",
+   "seite": "links",
+   "kern": [
+    "**Lage:** hinten in den Zwischenrippenräumen, nahe den **Rippenköpfchen**.",
+    "**Zufluss:** der jeweilige Zwischenrippenraum und der angrenzende Teil der Pleura parietalis.",
+    "**Abfluss:** Ductus thoracicus, rechts auch Ductus lymphaticus dexter; die unteren in die Cisterna chyli."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici intercostales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_intercostales"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-paratracheales",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici paratracheales",
+   "deutsch": "Lymphknoten neben der Luftröhre",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Lage:** neben der **Trachea**, am Hals und im Mediastinum.",
+    "**Zufluss:** am Hals unter anderem der Hypopharynx.",
+    "**Abfluss:** am Hals zu den seitlichen tiefen Halslymphknoten."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici paratracheales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_paratracheales"
+    }
+   ],
+   "stichworte": [
+    "paratracheale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-tracheobronchiales",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici tracheobronchiales",
+   "deutsch": "Lymphknoten an der Luftröhrengabel",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Lage:** obere Gruppe im Winkel zwischen **Trachea** und Hauptbronchien, untere Gruppe in der Gabel zwischen den Hauptbronchien.",
+    "**Zufluss:** große Teile von Lunge, Bronchien und Trachea, dazu Lymphe aus dem Herzen."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici tracheobronchiales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_tracheobronchiales"
+    }
+   ],
+   "stichworte": [
+    "tracheobronchiale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-coeliaci",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici coeliaci",
+   "deutsch": "Lymphknoten am Truncus coeliacus",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Lage:** vor der Aorta rund um den **Truncus coeliacus**, retroperitoneal.",
+    "**Zufluss:** Magen, Leber, Gallenblase, Milz, Pankreas, oberes Duodenum, unterer Ösophagus.",
+    "**Abfluss:** Truncus intestinalis, weiter in die Cisterna chyli."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici coeliaci",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_coeliaci"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-mesenterici-superiores",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici mesenterici superiores",
+   "deutsch": "obere Gekröselymphknoten",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Lage:** vor der Aorta um die **A. mesenterica superior** und ihre Äste.",
+    "**Zufluss:** unteres Duodenum, Jejunum, Ileum, Caecum, Appendix vermiformis, Colon ascendens und die erste Hälfte des Colon transversum.",
+    "**Abfluss:** Truncus intestinalis, weiter in die Cisterna chyli."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici mesenterici superiores",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_mesenterici_superiores"
+    }
+   ],
+   "stichworte": [],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-lumbales",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici lumbales",
+   "deutsch": "Lendenlymphknoten",
+   "region": "Rumpf",
+   "seite": "",
+   "kern": [
+    "**Lage:** retroperitoneal an der Bauchaorta: rechte Gruppe um die **V. cava inferior**, linke um die **Aorta**, mittlere dazwischen.",
+    "**Zufluss:** Nieren, Nebennieren, Harnleiter, Hoden oder Eierstock, Eileiter oder Samenleiter, oberer Teil des Uterus, Teile der Rumpfwand.",
+    "**Abfluss:** Trunci lumbales, teils direkt in die Cisterna chyli."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-iliaci-communes"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici lumbales",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_lumbales"
+    }
+   ],
+   "stichworte": [
+    "paraaortale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-iliaci-communes",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici iliaci communes",
+   "deutsch": "gemeinsame Beckenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "",
+   "kern": [
+    "**Lage:** 4 bis 6 Knoten im Verlauf von **A.** und **V. iliaca communis**.",
+    "**Zufluss:** vor allem Sammelstation für die äußeren und inneren Beckenlymphknoten; direkt nur wenig, unter anderem aus der Wand des Harnleiters.",
+    "**Abfluss:** Lendenlymphknoten und Truncus lumbalis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-lumbales"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-iliaci-externi-r",
+      "nodi-iliaci-externi-l",
+      "nodi-iliaci-interni-r",
+      "nodi-iliaci-interni-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici iliaci communes",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_communes"
+    },
+    {
+     "titel": "DC: Nodi lymphatici iliaci externi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_externi"
+    },
+    {
+     "titel": "DC: Nodi lymphatici iliaci interni",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_interni"
+    }
+   ],
+   "stichworte": [
+    "Beckenlymphknoten",
+    "pelvine Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-iliaci-externi-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici iliaci externi",
+   "deutsch": "äußere Beckenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** 8 bis 10 Knoten entlang von **A.** und **V. iliaca externa**.",
+    "**Zufluss:** Leistenlymphknoten, tiefe Bauchwand unterhalb des Nabels, Teile der Harnblase und Harnröhre; dazu Prostata oder Cervix uteri und oberer Teil der Vagina.",
+    "**Abfluss:** gemeinsame Beckenlymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-iliaci-communes"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-inguinales-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici iliaci externi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_externi"
+    }
+   ],
+   "stichworte": [
+    "Beckenlymphknoten",
+    "pelvine Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-iliaci-externi-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici iliaci externi",
+   "deutsch": "äußere Beckenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** 8 bis 10 Knoten entlang von **A.** und **V. iliaca externa**.",
+    "**Zufluss:** Leistenlymphknoten, tiefe Bauchwand unterhalb des Nabels, Teile der Harnblase und Harnröhre; dazu Prostata oder Cervix uteri und oberer Teil der Vagina.",
+    "**Abfluss:** gemeinsame Beckenlymphknoten."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-iliaci-communes"
+     ],
+     "offen": true
+    },
+    {
+     "titel": "Bekommt Lymphe aus",
+     "ids": [
+      "nodi-inguinales-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici iliaci externi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_externi"
+    }
+   ],
+   "stichworte": [
+    "Beckenlymphknoten",
+    "pelvine Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-iliaci-interni-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici iliaci interni",
+   "deutsch": "innere Beckenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** zwischen den Ästen der **A. iliaca interna**: obere und untere gluteale Gruppe und sakrale Gruppe.",
+    "**Zufluss:** Gesäßmuskeln, Beckenwand, Rektum, Teile von Harnleiter und Harnröhre; dazu Prostata und Samenblase oder Cervix uteri und Vagina.",
+    "**Abfluss:** gemeinsame Beckenlymphknoten, weiter in den Truncus lumbalis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-iliaci-communes"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici iliaci interni",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_interni"
+    }
+   ],
+   "stichworte": [
+    "Beckenlymphknoten",
+    "pelvine Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-iliaci-interni-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici iliaci interni",
+   "deutsch": "innere Beckenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** zwischen den Ästen der **A. iliaca interna**: obere und untere gluteale Gruppe und sakrale Gruppe.",
+    "**Zufluss:** Gesäßmuskeln, Beckenwand, Rektum, Teile von Harnleiter und Harnröhre; dazu Prostata und Samenblase oder Cervix uteri und Vagina.",
+    "**Abfluss:** gemeinsame Beckenlymphknoten, weiter in den Truncus lumbalis."
+   ],
+   "mehr": [],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-iliaci-communes"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici iliaci interni",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_interni"
+    }
+   ],
+   "stichworte": [
+    "Beckenlymphknoten",
+    "pelvine Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-obturatorii-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici obturatorii",
+   "deutsch": "Lymphknoten an der A. obturatoria",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** in der Fossa obturatoria entlang der **A. obturatoria**, zwischen den inneren und äußeren Beckengefäßen.",
+    "**Zufluss:** kleines Becken, unter anderem Rektum, Prostata oder Cervix uteri."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici obturatorii",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_obturatorii"
+    }
+   ],
+   "stichworte": [
+    "Obturatorlymphknoten",
+    "Beckenlymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-obturatorii-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici obturatorii",
+   "deutsch": "Lymphknoten an der A. obturatoria",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** in der Fossa obturatoria entlang der **A. obturatoria**, zwischen den inneren und äußeren Beckengefäßen.",
+    "**Zufluss:** kleines Becken, unter anderem Rektum, Prostata oder Cervix uteri."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici obturatorii",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_obturatorii"
+    }
+   ],
+   "stichworte": [
+    "Obturatorlymphknoten",
+    "Beckenlymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-inguinales-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici inguinales",
+   "deutsch": "Leistenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** in der Leiste, eine oberflächliche und eine tiefe Gruppe.",
+    "**Zufluss:** Bein, äußeres Genitale, Gesäß und Haut der Bauchwand unterhalb des Nabels.",
+    "**Abfluss:** äußere Beckenlymphknoten."
+   ],
+   "mehr": [
+    "**Tasten:** gehört regelmäßig zur körperlichen Untersuchung.",
+    "**Klinik:** Der tiefe **Rosenmüller-Lymphknoten** liegt medial der V. femoralis in der Lacuna vasorum unter dem Leistenband; vergrößert wird er manchmal mit einer **Femoralhernie** verwechselt."
+   ],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-iliaci-externi-r"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Inguinale Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Inguinale_Lymphknoten"
+    },
+    {
+     "titel": "DC: Nodi lymphatici iliaci externi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_externi"
+    },
+    {
+     "titel": "DC: Rosenmüller-Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Rosenm%C3%BCller-Lymphknoten"
+    }
+   ],
+   "stichworte": [
+    "inguinale Lymphknoten",
+    "Rosenmüller-Lymphknoten",
+    "Rosenmüller-Drüse"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-inguinales-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici inguinales",
+   "deutsch": "Leistenlymphknoten",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** in der Leiste, eine oberflächliche und eine tiefe Gruppe.",
+    "**Zufluss:** Bein, äußeres Genitale, Gesäß und Haut der Bauchwand unterhalb des Nabels.",
+    "**Abfluss:** äußere Beckenlymphknoten."
+   ],
+   "mehr": [
+    "**Tasten:** gehört regelmäßig zur körperlichen Untersuchung.",
+    "**Klinik:** Der tiefe **Rosenmüller-Lymphknoten** liegt medial der V. femoralis in der Lacuna vasorum unter dem Leistenband; vergrößert wird er manchmal mit einer **Femoralhernie** verwechselt."
+   ],
+   "listen": [
+    {
+     "titel": "Fließt weiter zu",
+     "ids": [
+      "nodi-iliaci-externi-l"
+     ],
+     "offen": true
+    }
+   ],
+   "quellen": [
+    {
+     "titel": "DC: Inguinale Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Inguinale_Lymphknoten"
+    },
+    {
+     "titel": "DC: Nodi lymphatici iliaci externi",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_externi"
+    },
+    {
+     "titel": "DC: Rosenmüller-Lymphknoten",
+     "url": "https://flexikon.doccheck.com/de/Rosenm%C3%BCller-Lymphknoten"
+    }
+   ],
+   "stichworte": [
+    "inguinale Lymphknoten",
+    "Rosenmüller-Lymphknoten",
+    "Rosenmüller-Drüse"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-poplitei-r",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici poplitei",
+   "deutsch": "Kniekehllymphknoten",
+   "region": "Becken und Bein",
+   "seite": "rechts",
+   "kern": [
+    "**Lage:** in der Kniekehle (**Fossa poplitea**): oberflächliche Gruppe an der Mündung der **V. saphena parva**, tiefe Gruppe unter der Faszie an der **V. poplitea**.",
+    "**Zufluss:** oberflächlich aus Wade und seitlichem Fuß, tief von der Rückseite des Unterschenkels."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici poplitei",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_poplitei"
+    }
+   ],
+   "stichworte": [
+    "popliteale Lymphknoten"
+   ],
+   "abfragbar": false
+  },
+  {
+   "id": "nodi-poplitei-l",
+   "typ": "lymphknoten",
+   "ebene": "lymphknoten",
+   "latein": "Nodi lymphatici poplitei",
+   "deutsch": "Kniekehllymphknoten",
+   "region": "Becken und Bein",
+   "seite": "links",
+   "kern": [
+    "**Lage:** in der Kniekehle (**Fossa poplitea**): oberflächliche Gruppe an der Mündung der **V. saphena parva**, tiefe Gruppe unter der Faszie an der **V. poplitea**.",
+    "**Zufluss:** oberflächlich aus Wade und seitlichem Fuß, tief von der Rückseite des Unterschenkels."
+   ],
+   "mehr": [],
+   "listen": [],
+   "quellen": [
+    {
+     "titel": "DC: Nodi lymphatici poplitei",
+     "url": "https://flexikon.doccheck.com/de/Nodi_lymphatici_poplitei"
+    }
+   ],
+   "stichworte": [
+    "popliteale Lymphknoten"
+   ],
+   "abfragbar": false
+  }
+ ]
+}

@@ -1,9 +1,10 @@
-// Zubehör der Ebenen als Glasknöpfe über (quer: neben) dem Dock: Bänder → Kapseln, Nerven → Gefäße, Muskeln → Faszien und Haut.
+// Zubehör der Ebenen als Glasknöpfe über (quer: neben) dem Dock: Bänder → Kapseln, Nerven → Gefäße und Lymphknoten, Muskeln → Faszien und Haut.
 // Zu sehen sind die Knöpfe der zuletzt eingeschalteten Ebene und alles, was gerade an ist, damit es sich auch wieder ausschalten
 // lässt. Die Schalter dahinter (`#gefaesse-an` …) stehen im Blatt der Ebene (lange drücken); wer sie umstellt, meldet es mit `meldeZubehoer`.
 const ZUBEHOER = [
   ["baender", "huellen", "Kapseln", "#a98bdc", "Kapseln und Sehnenscheiden"],
   ["nerven", "gefaesse", "Gefäße", "#ff8a86"],
+  ["nerven", "lymphknoten", "Lymphe", "#a6dd84", "Lymphe: Lymphknoten"],
   ["muskeln", "faszien", "Faszien", "#e6d3a8"],
   ["muskeln", "haut", "Haut", "#e9b795"],
 ];
@@ -25,9 +26,9 @@ const STIL = `
 .zubehoer button[aria-pressed="true"] i { background: var(--ton); box-shadow: 0 0 8px 1px color-mix(in srgb, var(--ton) 70%, transparent); }
 .zubehoer button[aria-busy="true"] { opacity: .6; }
 body:has(:is(#karte, #heute, #pruefung, #vergleich, #faelle, #tour, #ebenen-blatt, #quizleiste):not([hidden])) .zubehoer { display: none; }
-#ebenen-blatt :is(.blatt-huellen, .blatt-gefaesse, .blatt-faszien, .blatt-haut) { display: none; }
+#ebenen-blatt :is(.blatt-huellen, .blatt-gefaesse, .blatt-lymphknoten, .blatt-faszien, .blatt-haut) { display: none; }
 #ebenen-blatt[data-ebene="baender"]:not([data-folgt]) .blatt-huellen { display: block; }
-#ebenen-blatt[data-ebene="nerven"]:not([data-folgt]) .blatt-gefaesse, #ebenen-blatt[data-ebene="muskeln"]:not([data-folgt]) .blatt-faszien { display: flex; }
+#ebenen-blatt[data-ebene="nerven"]:not([data-folgt]) :is(.blatt-gefaesse, .blatt-lymphknoten), #ebenen-blatt[data-ebene="muskeln"]:not([data-folgt]) .blatt-faszien { display: flex; }
 #ebenen-blatt[data-ebene="muskeln"]:not([data-folgt]) .blatt-haut { display: grid; }
 @media (max-width: 429.98px) { .zubehoer button { gap: 7px; padding: 0 12px 0 11px; } } /* Handy: drei passen neben „Ansicht zurücksetzen“ */
 @media (max-width: 374.98px) { .zubehoer { gap: 5px; } .zubehoer button { gap: 5px; padding: 0 8px; font-size: 13px; } .zubehoer i { width: 11px; height: 11px; } }
@@ -60,7 +61,7 @@ export function erstelleZubehoer({ dokument = document, fenster = window } = {})
     const an = (name) => Boolean(ebene(name)?.checked && !ebene(name).disabled);
     folge = [...folge.filter(an), ...ebenen.filter((e) => an(e) && !folge.includes(e))];
     const aktiv = folge.at(-1);
-    const isoliert = !dokument.getElementById("isoliert")?.hidden; // dann ruhen Gefäße, Faszien und Haut
+    const isoliert = !dokument.getElementById("isoliert")?.hidden; // dann ruhen Gefäße, Lymphknoten, Faszien und Haut
     for (const { zu, name, k } of knoepfe) {
       const s = schalter(name);
       k.hidden = !s || (isoliert && name !== "huellen") || !(zu === aktiv || s.checked);

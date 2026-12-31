@@ -133,7 +133,7 @@ export function mitOffline(seite, { dienst, skript, modelle, stimme = [] }) {
  *  `app`: Ordner der App (die Tests bauen damit eine zweite Fassung).
  *  `offline: false` ist der Notausgang: Seite ohne Anmeldung, sw.js räumt auf und meldet sich ab. */
 export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, lymphknoten, weiblich, physiologie, stimme, buendel] = await Promise.all([
     readFile(new URL("index.html", app), "utf8"),
     readFile(new URL("data/strukturen.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", app), "utf8").then(JSON.parse),
@@ -143,6 +143,7 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
     readFile(new URL("data/faelle.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/gefaesse.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/faszien.json", app), "utf8").then(JSON.parse),
+    readFile(new URL("data/lymphknoten.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/weiblich.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", app), "utf8").then(JSON.parse),
     readFile(new URL("data/stimme.json", app), "utf8").then(JSON.parse),
@@ -175,7 +176,7 @@ export async function baueWeb(ziel = ZIEL, { offline = true, app = APP } = {}) {
     stimmBytes[url] = await readFile(new URL(url, app));
     pakete.push({ url: `${url}?v=${sha256(stimmBytes[url]).slice(0, 16)}`, klips });
   }
-  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme: { pakete }, modellUrls: {}, version: gitKurz() });
+  let seite = baueSeite({ html: webSeite(html), code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, lymphknoten, weiblich, physiologie, stimme: { pakete }, modellUrls: {}, version: gitKurz() });
   seite = genau(seite, MODELL_URLS_LEER, MODELL_URLS_LEER.replace("{}", () => JSON.stringify(modelle)), "Modell-Adressen");
   const skriptdatei = (name) => readFile(new URL(name, QUELLE), "utf8");
   let dienst = await skriptdatei("sw-aus.js");

@@ -82,7 +82,7 @@ test("eigeneAdressen: relative src, href und url() außerhalb von Skriptinhalten
 test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle als Assets, keine Blobs, klein", async () => {
   const seite = await baueEinzeldatei();
   assert.deepEqual(eigeneAdressen(seite), []);
-  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe", "haut", "ansaetze", "gefaesse", "weiblich", "koerperform", "faszien"]);
+  assert.deepEqual(Object.keys(MODELLE), ["knochen", "baender", "knorpel", "muskeln", "nerven", "organe", "haut", "ansaetze", "gefaesse", "weiblich", "koerperform", "faszien", "lymphknoten"]);
   const assets = JSON.parse(await readFile(new URL("../scripts/modell-assets.json", import.meta.url), "utf8"));
   const urls = JSON.parse(inhalt(seite, "modell-urls"));
   for (const name of Object.keys(MODELLE)) assert.equal(urls[name], assets[name].url, name);
@@ -104,7 +104,7 @@ test("echte Einzeldatei: keine eigenen Adressen, Inhalte wie im Repo, Modelle al
 test("Seitengröße und Gefäßdaten, auch solange ein Modell noch nicht hochgeladen ist", async () => {
   const modellUrls = Object.fromEntries(Object.keys(MODELLE).map((name) => [name, `/_blob/${"0".repeat(32)}`]));
   const seite = await baueEinzeldatei({ modellUrls });
-  for (const name of ["gefaesse", "faszien", "weiblich"]) {
+  for (const name of ["gefaesse", "faszien", "lymphknoten", "weiblich"]) {
     const ganz = JSON.parse(await readFile(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
     const gepackt = inhalt(seite, `daten-${name}`);
     assert.deepEqual(entpackeZwillinge(JSON.parse(gepackt)), ganz, `${name} eingebettet`);

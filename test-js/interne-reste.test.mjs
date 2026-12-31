@@ -48,7 +48,7 @@ async function sichtbar() {
   for (const f of (await lies("faelle")).faelle) {
     nimm(`faelle ${f.id}`, f.titel, f.region, f.frage, f.fall, f.erklaerung, f.hinweis, f.quellen.map(ohneAdresse));
   }
-  for (const g of [...(await lies("gefaesse")).strukturen, ...(await lies("faszien")).strukturen]) {
+  for (const g of [...(await lies("gefaesse")).strukturen, ...(await lies("faszien")).strukturen, ...(await lies("lymphknoten")).strukturen]) {
     nimm(`${g.ebene} ${g.id}`, g.latein, g.deutsch, g.region, g.hinweis, g.kern, g.mehr, g.karte, g.quellen.map((q) => q.titel));
   }
   for (const t of (await lies("tasten")).tasten) {

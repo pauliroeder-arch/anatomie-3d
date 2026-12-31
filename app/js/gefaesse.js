@@ -220,7 +220,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     if (!treffer) return false;
     const erster = atlas.viewer.strahl(ort.x, ort.y)[0];
     const anderer = erster && { abstand: erster.abstand, muskel: atlas.struktur(erster.id)?.typ === "muskel" };
-    return gewinnt(treffer.abstand, anderer, ebene.hinterMuskel) ? atlas.waehle(treffer.id, { fliegen: false, punkt: treffer.punkt }) : false;
+    return gewinnt(treffer.abstand, anderer, treffer.daneben ? 0.003 : ebene.hinterMuskel) ? atlas.waehle(treffer.id, { fliegen: false, punkt: treffer.punkt }) : false;
   }
 
   return {
@@ -266,7 +266,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
 }
 
 /** Alle Gefäße als ein Netz. `sichtbar()` entscheidet vor jedem Bild. `form`: { farbe(struktur) → Hex, spiegeln(struktur): das
- *  Modell hat nur die rechte Seite, fest: folgt nicht der Körperform, gruppe(struktur) → Zahl für das Attribut `gruppe` (optional), durchlaessig(struktur): ein Tipp nimmt, was dahinter liegt (optional), baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
+ *  Modell hat nur die rechte Seite, fest: folgt nicht der Körperform, gruppe(struktur) → Zahl für das Attribut `gruppe` (optional), durchlaessig(struktur): ein Tipp nimmt, was dahinter liegt (optional), fang: so viele px daneben zählt ein Tipp noch (optional), baue(THREE, geometrie, uWahl, viewer) → { netze (das erste fängt die Tipps), vorBild() } }. */
 async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, form }) {
   const [THREE, { GLTFLoader }, { MeshoptDecoder }] = await Promise.all([
     import("three"),
@@ -356,6 +356,22 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
   }
 
   const strahl = new THREE.Raycaster();
+  let ecken = null; // die gerade gezeigten, siehe zeigeNur
+  /** Daneben getippt: die sichtbare Ecke, die dem Tipp im Bild am nächsten liegt, höchstens `form.fang` px entfernt. */
+  function naechste(ndc, rahmen) {
+    const { position } = geometrie.attributes;
+    let beste = null;
+    let weit = form.fang ** 2;
+    for (const k of (ecken ??= new Set(geometrie.index.array))) {
+      v.fromBufferAttribute(position, k).project(viewer.kamera);
+      if (Math.abs(v.z) > 1) continue;
+      const d = (((v.x - ndc.x) * rahmen.width) / 2) ** 2 + (((v.y - ndc.y) * rahmen.height) / 2) ** 2;
+      if (d < weit) [beste, weit] = [k, d];
+    }
+    if (beste === null) return null;
+    const punkt = new THREE.Vector3().fromBufferAttribute(position, beste);
+    return { id: ids[nummern[beste]], abstand: punkt.distanceTo(strahl.ray.origin), punkt, daneben: true };
+  }
   return {
     ids,
     gruppe,
@@ -370,6 +386,7 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
     /** Nur Gefäße zeigen, für die `regel(gefaess)` gilt (Regionsfilter); andere sind auch nicht antippbar. */
     zeigeNur(regel) {
       geometrie.setIndex(flaechen.flatMap((f, i) => (regel(nachId.get(ids[i])) ? f : [])));
+      ecken = null;
       geometrie.computeBoundingSphere();
       viewer.zeichneBald();
     },
@@ -387,7 +404,7 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
       const kugel = kaesten.reduce((k, x) => k.union(x), new THREE.Box3()).getBoundingSphere(new THREE.Sphere());
       return { mitte: kugel.center, radius: kugel.radius };
     },
-    /** Vorderstes Gefäß unter einer Fensterposition: { id, abstand, punkt }, sonst null. */
+    /** Vorderstes Gefäß unter einer Fensterposition: { id, abstand, punkt }, sonst null; `daneben`: knapp verfehlt (`fang`). */
     trefferBei(x, y) {
       const rahmen = viewer.renderer.domElement.getBoundingClientRect();
       const ndc = new THREE.Vector2(((x - rahmen.left) / rahmen.width) * 2 - 1, 1 - ((y - rahmen.top) / rahmen.height) * 2);
@@ -397,13 +414,14 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
       const durch = (t) => form.durchlaessig?.(nachId.get(ids[nummern[t.face.a]]));
       // Durch Durchscheinendes hindurch gewinnt, was gleich dahinter liegt (Drüsenlappen im Brustkörper).
       const t = (alle[0] && durch(alle[0]) && alle.find((x) => !durch(x) && x.distance - alle[0].distance < DAHINTER)) || alle[0];
-      return t ? { id: ids[nummern[t.face.a]], abstand: t.distance, punkt: t.point } : null;
+      if (t) return { id: ids[nummern[t.face.a]], abstand: t.distance, punkt: t.point };
+      return form.fang ? naechste(ndc, rahmen) : null;
     },
   };
 }
 
-/** Gefäße: deckende Röhren, über den Muskeln ein zweites Mal durchscheinend. */
-function baueRoehren(THREE, geometrie, uWahl, viewer) {
+/** Gefäße und Lymphknoten: deckend, über den Muskeln ein zweites Mal durchscheinend. */
+export function baueRoehren(THREE, geometrie, uWahl, viewer) {
   const material = (deckung) =>
     new THREE.ShaderMaterial({ uniforms: { uWahl, uDeckung: { value: deckung } }, vertexShader: ECKEN, fragmentShader: FLAECHE });
   const netz = new THREE.Mesh(geometrie, material(1));
@@ -444,5 +462,5 @@ void main() {
   vec3 farbe = vFarbe * hell + glanz;
   if (vWahl > 0.5) farbe = mix(farbe, vec3(0.561, 0.816, 0.961), 0.25 + 0.6 * pow(1.0 - max(dot(n, b), 0.0), 1.5)) * 1.1;
   else if (vWahl < -0.5) farbe = mix(farbe, vec3(0.32, 0.36, 0.41), 0.45);
-  gl_FragColor = vec4(farbe, uDeckung);
+  gl_FragColor = vec4(farbe, vWahl > 0.5 ? max(uDeckung, 0.75) : uDeckung); // gewählt auch hinter Muskeln deutlich
 }`;

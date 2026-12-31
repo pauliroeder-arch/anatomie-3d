@@ -33,7 +33,7 @@ const gepackt = (daten) => (daten?.strukturen ? packeZwillinge(daten) : daten);
 /** Setzt die Seite zusammen: Das Modul-Skript wird zum Bündel, Inhalte und die Modell-Adressen kommen vor </body>,
  *  also nach dem sichtbaren Inhalt. `modellUrls`: Name → Adresse des Modells (Artifact-Asset). Bricht ab, wenn
  *  etwas davon nicht sicher in die Seite passt. */
-export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, modellUrls, version }) {
+export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, lymphknoten, weiblich, physiologie, stimme, modellUrls, version }) {
   if (html.split(MODUL_SKRIPT).length !== 2) throw new Error(`app/index.html: ${MODUL_SKRIPT} genau einmal erwartet`);
   if (version !== undefined && !/^[\w.-]{1,40}$/.test(version)) throw new Error(`Versionsstand ${JSON.stringify(version)} ungültig`);
   if (version !== undefined && html.split(VERSION_META).length !== 2) throw new Error(`app/index.html: ${VERSION_META} genau einmal erwartet`);
@@ -60,6 +60,7 @@ export function baueSeite({ html, code, daten, touren, engstellen, bewegungen, t
         (faelle ? `<script type="application/json" id="daten-faelle">${JSON.stringify(faelle).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (gefaesse ? `<script type="application/json" id="daten-gefaesse">${JSON.stringify(gepackt(gefaesse)).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (faszien ? `<script type="application/json" id="daten-faszien">${JSON.stringify(gepackt(faszien)).replaceAll("<", "\\u003c")}</script>\n` : "") +
+        (lymphknoten ? `<script type="application/json" id="daten-lymphknoten">${JSON.stringify(gepackt(lymphknoten)).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (weiblich ? `<script type="application/json" id="daten-weiblich">${JSON.stringify(gepackt(weiblich)).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (physiologie ? `<script type="application/json" id="daten-physiologie">${JSON.stringify(physiologie).replaceAll("<", "\\u003c")}</script>\n` : "") +
         (stimme ? `<script type="application/json" id="daten-stimme">${JSON.stringify(stimme).replaceAll("<", "\\u003c")}</script>\n` : "") +
@@ -119,7 +120,7 @@ export function gitKurz() {
 /** Baut die Einzeldatei aus app/: Code mit esbuild gebündelt (three.js bleibt extern, über die Import-Map).
  *  `modellUrls`: Platzhalter statt der geprüften Assets, nur zum Messen der Seite (Tests), solange ein Modell nicht hochgeladen ist. */
 export async function baueEinzeldatei({ modellUrls } = {}) {
-  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, assets, buendel] = await Promise.all([
+  const [html, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, lymphknoten, weiblich, physiologie, stimme, assets, buendel] = await Promise.all([
     readFile(new URL("index.html", APP), "utf8"),
     readFile(new URL("data/strukturen.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/touren.json", APP), "utf8").then(JSON.parse),
@@ -129,6 +130,7 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
     readFile(new URL("data/faelle.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/gefaesse.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/faszien.json", APP), "utf8").then(JSON.parse),
+    readFile(new URL("data/lymphknoten.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/weiblich.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/physiologie.json", APP), "utf8").then(JSON.parse),
     readFile(new URL("data/stimme.json", APP), "utf8").then(JSON.parse),
@@ -145,7 +147,7 @@ export async function baueEinzeldatei({ modellUrls } = {}) {
     }),
   ]);
   modellUrls ??= await pruefeModellAssets(assets);
-  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, weiblich, physiologie, stimme, modellUrls, version: gitKurz() });
+  const seite = baueSeite({ html, code: buendel.outputFiles[0].text, daten, touren, engstellen, bewegungen, tasten, faelle, gefaesse, faszien, lymphknoten, weiblich, physiologie, stimme, modellUrls, version: gitKurz() });
   const eigene = eigeneAdressen(seite);
   if (eigene.length) throw new Error(`Einzeldatei zeigt noch auf eigene Dateien: ${eigene.join(", ")}`);
   return seite;
