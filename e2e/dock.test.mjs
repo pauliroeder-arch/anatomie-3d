@@ -33,6 +33,8 @@ const woelbung = async (seite) => Number(await seite.locator("#ebenen-feld").get
 const warteRuhe = (seite) => seite.waitForFunction(() => document.querySelectorAll(".dock-item[data-ebene]").length && [...document.querySelectorAll(".dock-item[data-ebene]")].every((e) => ["0.000", "1.000"].includes(e.style.getPropertyValue("--stand"))), null, { timeout: 5000 });
 const schalte = async (seite, name, an) => {
   await seite.evaluate(([n, a]) => window.__atlas.zeigeEbene(n, a), [name, an]);
+  // erst am Ziel messen: gleich nach dem Schalten steht der Eintrag noch still am alten Platz
+  await seite.waitForFunction(([n, soll]) => document.querySelector(`.dock-item[data-ebene="${n}"]`).style.getPropertyValue("--stand") === soll, [name, an ? "1.000" : "0.000"]);
   await warteRuhe(seite);
   await ruhe(seite);
 };
