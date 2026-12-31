@@ -6,7 +6,8 @@ import { normalisiereOrgane, organGewebe } from "./organe.js";
 import { baueIndex, sucheZeilen, verbinde } from "./suche.js";
 import { karteModell } from "./karte.js";
 import { AUS, EIGENES_NETZ, sichtbarVon, nachAuswahl, organZum } from "./isolieren.js";
-import { inRegion, ausgeblendeteIds, gruppeVon, GRUPPEN } from "./region.js";
+import { inRegion, gruppeVon, GRUPPEN } from "./region.js";
+import { BEREICHE, baueBereiche, bereichVon, gruppeZu } from "./bereich.js";
 import { erstelleQuiz } from "./quizsteuerung.js";
 import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleSicherung } from "./sicherungsblatt.js";
@@ -435,36 +436,56 @@ atlas.nurEbene = async (name) => {
   return ok;
 };
 
-// Regions-Filter: „alle“, „obere“, „untere“ oder „rumpf“. Strukturen anderer Regionen sind nicht zu sehen, nicht antippbar,
-// und fehlen in Suche und Quiz-Vorrat; unklare Strukturen (ohne Gruppe) bleiben immer.
+// Regions-Filter: „alle“, „obere“, „untere“, „rumpf“, „kopf“ oder einer ihrer Bereiche („bereich:knie“, bereich.js). Strukturen anderer
+// Regionen sind nicht zu sehen, nicht antippbar, und fehlen in Suche und Quiz-Vorrat; unklare Strukturen (ohne Gruppe) bleiben immer.
 let region = "alle";
+let bereiche = null; // Bereich → Strukturen; gebaut beim ersten Gebrauch
+let bereichKasten = null; // Lage des gewählten Bereichs im Modell, für Gefäße, Faszien und Lymphknoten
+const RUECKEN = "bereich:ruecken"; // zeigt sich von hinten, die nächste Region wieder von vorn
+let vonHinten = false;
+const bereichInhalt = (id) => (bereiche ??= baueBereiche({ strukturen: atlas.daten?.strukturen ?? [], bewegungen: bewegung.liste() })).get(id);
+const passt = (struktur, wahl) => (bereichVon(wahl) ? bereichInhalt(wahl).ids.has(struktur?.id) : inRegion(struktur, wahl));
+const ausserhalb = (wahl) => (wahl === "alle" ? [] : (atlas.daten?.strukturen ?? []).filter((s) => !passt(s, wahl)).map((s) => s.id));
 atlas.region = () => region;
-atlas.regionErlaubt = (struktur) => inRegion(struktur, region);
+/** Fragt die Abfrage danach? Knochen, die einem Bereich nur Halt geben, sind zu sehen, aber nicht gefragt. */
+atlas.regionErlaubt = (struktur) => passt(struktur, region) && !(bereichVon(region) && bereichInhalt(region).halt.has(struktur?.id));
+/** Gehört dieses Gefäß (Faszie, Lymphknoten) zur Region? Beim Bereich zählt, was durch ihn zieht (`kasten`: seine Lage, sobald das Netz
+ *  geladen ist); bei Arm und Bein nur rechts, wie alles dort. */
+atlas.zusatzErlaubt = (g, kasten = null) => {
+  if (!inGruppe(g, gruppeZu(region))) return false;
+  if (!bereichVon(region)) return true;
+  return !(g.seite === "links" && ["obere", "untere"].includes(gruppeZu(region))) && (!kasten || !bereichKasten || kasten.intersectsBox(bereichKasten));
+};
 /** Diese Strukturen trotz Regions-Filter zeigen („Am Knochen“: der Latissimus entspringt auch am Becken); [] hebt es auf. */
 atlas.regionAusser = (ids) => {
-  if (region !== "alle") atlas.viewer?.setzeRegion(ausgeblendeteIds(atlas.daten?.strukturen ?? [], region).filter((id) => !ids.includes(id)));
+  if (region !== "alle") atlas.viewer?.setzeRegion(ausserhalb(region).filter((id) => !ids.includes(id)));
 };
 atlas.setzeRegion = (gruppe) => {
   beendeKnochenAnsicht(); // zuerst: „Rechts oder links?“ stellt dabei die vorige Region wieder her
-  region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) ? gruppe : "alle";
-  const alle = atlas.daten?.strukturen ?? [];
-  atlas.viewer?.setzeRegion(ausgeblendeteIds(alle, region));
-  if (gewaehlt && !inRegion(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
+  region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) || (bereichVon(gruppe) && atlas.daten) ? gruppe : "alle";
+  atlas.viewer?.setzeRegion(ausserhalb(region));
+  if (gewaehlt && !passt(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
+  bereichKasten = null;
   // Die Kamera rahmt die Region: alles, was jetzt zu sehen ist; „alle“ fliegt zur Startansicht.
   if (atlas.viewer) {
+    const blick = region === RUECKEN ? { richtung: [0, 0.12, -1] } : vonHinten ? { richtung: [0, 0.12, 1] } : {};
+    vonHinten = region === RUECKEN;
     if (region === "alle") atlas.viewer.setzeAnsichtZurueck();
-    else {
+    else if (bereichVon(region)) {
+      const { ids, rahmen } = bereichInhalt(region);
+      const ziel = rahmen.length ? rahmen : [...ids].filter((id) => atlas.struktur(id).typ === "knochen");
+      bereichKasten = atlas.viewer.kastenVon(ziel, ziel.flatMap((id) => (atlas.struktur(id).typ === "punkt" ? atlas.struktur(id).anker : [])));
+      atlas.viewer.fliegeZu(atlas.viewer.rahmenUm(bereichKasten), { rand: 1.08, ...blick });
+    } else {
       const ids = [...atlas.viewer.objekte]
         .filter(([, netz]) => anzeige[netz.userData.ebene] && netz.visible)
         .map(([id]) => id);
       const rahmen = atlas.viewer.rahmenVonObjekten(ids);
-      if (rahmen) atlas.viewer.fliegeZu(rahmen, { rand: 1.08 });
+      if (rahmen) atlas.viewer.fliegeZu(rahmen, { rand: 1.08, ...blick });
     }
   }
-  gefaesse.region(region);
-  faszien.region(region);
-  lymphknoten.region(region);
-  ui.zeigeRegion(region === "alle" ? null : GRUPPEN[region]);
+  for (const zusatz of [gefaesse, faszien, lymphknoten]) zusatz.region();
+  ui.zeigeRegion(region === "alle" ? null : (bereichVon(region)?.titel ?? GRUPPEN[region]));
   atlas.quiz?.aktualisiere();
   ui.aktualisiereEbenenBlatt();
   return region;
@@ -506,7 +527,7 @@ function bewegungTreffer(text) {
     .map((b) => ({ id: `${BEWEGUNG_PRAEFIX}${b.id}`, latein: `${bewegungName(b)}, ${gelenkName(b)}`, deutsch: "Bewegung", typ: "bewegung", gruppe: "Bewegungen" }));
 }
 
-const passtZurRegion = (id) => (ausZusatz(id) ? inGruppe(ausZusatz(id), region) : inRegion(atlas.struktur(id) ?? {}, region));
+const passtZurRegion = (id) => (ausZusatz(id) ? atlas.zusatzErlaubt(ausZusatz(id)) : passt(atlas.struktur(id) ?? {}, region));
 
 /** Strukturen und Zusatzebenen zusammen durchsuchen; im Quiz und mitten in der mündlichen Prüfung nur Strukturen. */
 function findeAlles(text) {
@@ -619,7 +640,9 @@ ui.verbindeEbenenBlatt({
   allesZeigen: () => atlas.allesZeigen(),
   region: (gruppe) => atlas.setzeRegion(gruppe),
   heuteZu: () => atlas.heute?.offen() && atlas.heute.schliesse(),
-  regionStand: () => region,
+  zu: () => region !== "alle" && atlas.viewer?.passeNeuEin(),
+  regionStand: () => ({ gruppe: gruppeZu(region), bereich: bereichVon(region)?.id ?? null }),
+  bereiche: (gruppe) => BEREICHE.filter((b) => b.gruppe === gruppe),
   regionen: () => new Set((atlas.daten?.strukturen ?? []).map((s) => gruppeVon(s)).filter(Boolean)),
   // „Durchsicht“ öffnet das Blatt für die äußerste eingeschaltete Ebene: mit Muskeln den Muskeln, sonst den Nerven, den
   // Bändern, den Knochen, zuletzt den Organen (sie liegen innen: erst mit den Knochen aus gilt es ihnen).

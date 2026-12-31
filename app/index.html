@@ -429,7 +429,9 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .blatt-knoepfe button[aria-pressed="true"] { color: var(--an); background: var(--an-grund); }
 .region { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .region button { flex: 1 1 auto; min-height: 44px; padding: 0 .7rem; font-size: 13px; }
-.region button[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
+.region button:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--an); background: var(--an-grund); }
+.bereiche { margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--haar); }
+.bereiche button { padding: 0 .5rem; }
 /* Langer Druck: das Symbol glimmt kurz auf (Ersatz für Haptik) */
 .dock-item.glimmt svg { animation: dock-glimmen 320ms var(--aus); }
 @keyframes dock-glimmen { 40% { filter: drop-shadow(0 0 8px var(--ton, var(--an))) brightness(1.5); transform: scale(1.18); } }
@@ -1102,7 +1104,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   /* Lichtpunkt rechts neben dem Symbol (nicht im Wort); der aktive Eintrag rückt nach rechts, zur Wölbung hin */
   .dock-item[data-ebene]::after { left: calc(50% + 19px); bottom: auto; top: calc(50% - 12.5px); }
   .regler { position: absolute; left: calc(100% + 20px); bottom: 0; order: 0; margin: 0; width: 15rem; transform-origin: bottom left; }
-  .ebenen-blatt { width: 18rem; max-height: calc(100svh - var(--sicher-oben) - 24px); overflow: auto; }
+  .ebenen-blatt { width: clamp(18rem, 41vw, 22rem); max-height: calc(100svh - var(--sicher-oben) - 24px); overflow: auto; }
   .chips, .zurueck-chip, .weg-chip { top: 10px; left: calc(var(--kasten-l) + 10px); }
   body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip, body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
   body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
@@ -2028,6 +2030,7 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
         <button type="button" role="radio" aria-checked="false" data-region="rumpf">Rumpf</button>
         <button type="button" role="radio" aria-checked="false" data-region="kopf" hidden>Kopf &amp; Hals</button>
       </div>
+      <div class="region bereiche" id="blatt-bereiche" role="group" aria-label="Bereich der Region" hidden></div>
     </div>
     <div id="ebenen-feld" class="dock-leiste">
       <div class="dock-form" aria-hidden="true">
@@ -2098,7 +2101,7 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
     <li><strong>Karte öffnen:</strong> eine Struktur antippen.</li>
     <li><strong>Wegnehmen:</strong> doppelt auf eine Struktur tippen. „Zurück“ oder „Alle zeigen“ holt sie wieder.</li>
     <li><strong>Ganze Ansicht:</strong> doppelt neben das Modell tippen.</li>
-    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange auf Knochen, Bänder, Nerven, Muskeln oder Organe drücken. Dort stehen Durchsicht, „Isolieren“ und Region.</li>
+    <li><strong>Mehr zu einer Ebene:</strong> in der Leiste lange auf Knochen, Bänder, Nerven, Muskeln oder Organe drücken. Dort stehen Durchsicht, „Isolieren“ und die Region, auch ein einzelnes Gelenk wie das Knie.</li>
     <li><strong>Noch mehr zeigen:</strong> Ist eine Ebene an, erscheint darüber, was dazugehört: Kapseln bei den Bändern, Gefäße und Lymphknoten bei den Nerven, Faszien und Haut bei den Muskeln.</li>
     <li><strong>Männlich oder weiblich:</strong> ♂ und ♀ oben rechts am Modell wechseln den ganzen Körper. Karten, Übungen und dein Lernstand bleiben gleich, die Einstellung merkt sich die App.</li>
   </ul>

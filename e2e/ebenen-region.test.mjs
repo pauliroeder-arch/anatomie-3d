@@ -342,3 +342,132 @@ test("Querformat: Rahmung beginnt unter der Kopfleiste", { timeout: 90_000 }, as
   });
   assert.ok(r.minY >= r.kopfUnten - 2, `Oberkante ${r.minY} unter Kopfleiste ${r.kopfUnten}`);
 });
+
+// ---------- Bereiche („Filter für Gelenke“) ----------
+const bereich = (seite, name) => seite.locator(`[data-bereich="bereich:${name}"]`);
+const sichtbareIds = (seite) => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible).map(([id]) => id));
+
+test("Bereich: erst nach der Region zu sehen, zeigt nur sein Gelenk, noch einmal getippt wieder die Region", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.locator("#ebenen-knopf").click();
+  assert.equal(await seite.locator("#blatt-bereiche").isVisible(), false, "ohne Region keine Bereiche");
+  await seite.locator('[data-region="untere"]').click();
+  assert.deepEqual(await seite.locator("#blatt-bereiche button").allTextContents(), ["Hüfte", "Knie", "Unterschenkel", "Fuß"]);
+  const ganz = await sichtbareIds(seite);
+  await bereich(seite, "knie").click();
+  assert.equal(await bereich(seite, "knie").getAttribute("aria-pressed"), "true");
+  assert.equal(await seite.locator('[data-region="untere"]').getAttribute("aria-checked"), "true", "die Region bleibt gewählt");
+  assert.equal(await seite.locator("#region-name").textContent(), "Knie");
+  const knie = await sichtbareIds(seite);
+  for (const id of ["femur-r", "patella-r", "vastus-medialis-r", "gastrocnemius-r"]) assert.ok(knie.includes(id), id);
+  for (const id of ["femur-l", "gluteus-maximus-r", "soleus-r", "talus-r"]) assert.ok(!knie.includes(id), id);
+  await bereich(seite, "knie").click();
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "untere");
+  assert.deepEqual((await sichtbareIds(seite)).sort(), ganz.sort());
+  await seite.locator('[data-region="kopf"]').click();
+  assert.deepEqual(await seite.locator("#blatt-bereiche button").allTextContents(), ["Kopf", "Hals"]);
+  await seite.locator('[data-region="alle"]').click();
+  assert.equal(await seite.locator("#blatt-bereiche").isVisible(), false);
+});
+
+test("Bereich: Die Reihe passt in eine Zeile, jeder Knopf ist mit dem Finger zu treffen", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.locator("#ebenen-knopf").click();
+  for (const region of ["untere", "obere", "rumpf", "kopf"]) {
+    await seite.locator(`[data-region="${region}"]`).click();
+    const kaesten = await seite.locator("#blatt-bereiche button").evaluateAll((l) => l.map((k) => { const r = k.getBoundingClientRect(); return { y: Math.round(r.top), h: r.height, b: r.width, passt: k.scrollWidth <= k.clientWidth }; }));
+    assert.equal(new Set(kaesten.map((k) => k.y)).size, 1, `${region} in einer Zeile`);
+    assert.ok(kaesten.every((k) => k.h >= 44 && k.b >= 44 && k.passt), JSON.stringify(kaesten));
+  }
+});
+
+test("Bereich: Das Gelenk steht groß im freien Bild und wächst, wenn das Blatt zugeht; der Rücken zeigt sich von hinten", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { ...HANDY, kontext: { ...HANDY.kontext, reducedMotion: "reduce" } });
+  await seite.locator("#ebenen-knopf").click();
+  await seite.locator('[data-region="untere"]').click();
+  await bereich(seite, "knie").click();
+  const lage = () => seite.evaluate(() => {
+    const a = window.__atlas, y = (id) => a.bildschirmPosition(id).y;
+    return { knie: y("patella-r"), oben: document.querySelector(".kopf").getBoundingClientRect().bottom, blatt: document.getElementById("ebenen-blatt").getBoundingClientRect().top };
+  });
+  const abstand = () => seite.evaluate(() => { const k = window.__atlas.viewer.kameraZustand(); return Math.hypot(...k.position.map((x, i) => x - k.ziel[i])); });
+  const offen = await lage();
+  const weit = await abstand();
+  assert.ok(offen.knie > offen.oben && offen.knie < offen.blatt, JSON.stringify(offen));
+  await seite.locator("#ebenen-knopf").click();
+  assert.ok((await abstand()) < weit * 0.97, "mehr Platz: näher heran");
+  const z = () => seite.evaluate(() => { const k = window.__atlas.viewer.kameraZustand(); return k.position[2] - k.ziel[2]; });
+  await seite.evaluate(() => window.__atlas.setzeRegion("bereich:ruecken"));
+  assert.ok((await z()) < 0, "von hinten");
+  await seite.evaluate(() => window.__atlas.setzeRegion("rumpf"));
+  assert.ok((await z()) > 0, "die nächste Region wieder von vorn");
+});
+
+test("Bereich: Selbst gedreht bleibt der Blick, auch wenn das Blatt zugeht", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t, { ...HANDY, kontext: { ...HANDY.kontext, reducedMotion: "reduce" } });
+  await seite.locator("#ebenen-knopf").click();
+  await seite.locator('[data-region="untere"]').click();
+  await bereich(seite, "knie").click();
+  await seite.mouse.move(120, 300);
+  await seite.mouse.down();
+  await seite.mouse.move(220, 300, { steps: 5 });
+  await seite.mouse.up();
+  await seite.waitForTimeout(900); // Schwung der Drehung läuft aus
+  const ort = () => seite.evaluate(() => window.__atlas.viewer.kameraZustand().position);
+  const vorher = await ort();
+  await seite.locator("#ebenen-knopf").click();
+  await seite.waitForTimeout(400);
+  const weg = Math.hypot(...(await ort()).map((x, i) => x - vorher[i]));
+  assert.ok(weg < 0.01, `Kamera um ${weg} m gewandert`);
+});
+
+test("Bereich: Gefäße, die durch das Knie ziehen, bleiben; ein Treffer von weiter weg hebt den Bereich auf", { timeout: 110_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.evaluate(() => window.__atlas.gefaesse.setze(true));
+  await seite.evaluate(() => window.__atlas.setzeRegion("bereich:knie"));
+  const erlaubt = (id) => seite.evaluate((x) => { const g = window.__atlas.gefaesse; return window.__atlas.zusatzErlaubt(g.struktur(x), g.netz().kasten(x)); }, id);
+  assert.equal(await erlaubt("a-poplitea-r"), true);
+  assert.equal(await erlaubt("a-poplitea-l"), false, "nur die rechte Seite");
+  assert.equal(await erlaubt("a-dorsalis-pedis-r"), false, "liegt am Fuß");
+  await seite.evaluate(() => window.__atlas.gefaesse.waehle("a-poplitea-r"));
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "bereich:knie");
+  await seite.evaluate(() => window.__atlas.gefaesse.waehle("a-dorsalis-pedis-r"));
+  assert.equal(await seite.evaluate(() => window.__atlas.region()), "alle");
+});
+
+test("Bereich: Das Quiz fragt nur daraus, die Suche graut anderes aus, eine Übung stellt ihn danach wieder her", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
+  await seite.locator("#quiz-an").check({ force: true });
+  await seite.waitForFunction(() => /von \d+/.test(document.getElementById("quiz-stand").textContent));
+  const gesamt = async () => Number((await seite.locator("#quiz-stand").textContent()).match(/von (\d+)/)[1]);
+  await seite.evaluate(() => window.__atlas.setzeRegion("untere"));
+  const region = await gesamt();
+  await seite.evaluate(() => window.__atlas.setzeRegion("bereich:knie"));
+  const knie = await gesamt();
+  assert.ok(knie > 10 && knie < region / 2, `${knie} von ${region}`);
+  assert.deepEqual(await seite.evaluate(() => ["femur-r", "calcaneus-r", "talus-r"].map((id) => window.__atlas.regionErlaubt(window.__atlas.struktur(id)))), [true, false, false], "Halt gebende Knochen fragt es nicht");
+  await seite.locator("#quiz-an").uncheck({ force: true });
+  await oeffneSuche(seite);
+  await seite.locator("#suche").fill("talus");
+  await seite.locator("#vorschlaege [role=option].ausserhalb").first().waitFor();
+  assert.equal(await seite.locator("#vorschlaege [role=option]:not(.ausserhalb)").count(), 0, "der Talus liegt außerhalb");
+  await seite.keyboard.press("Escape");
+  await seite.evaluate(() => window.__atlas.bewegung.oeffne("knie-flexion"));
+  await seite.waitForFunction(() => window.__atlas.region() === "alle");
+  await seite.locator("#karte .schliessen").click();
+  await seite.waitForFunction(() => window.__atlas.region() === "bereich:knie");
+});
+
+test("Querformat: Region und Bereiche stehen ohne Rollen im Blatt, das Modell daneben", { timeout: 60_000 }, async (t) => {
+  const { seite } = await oeffne(t, { breite: 852, hoehe: 393, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } });
+  await seite.locator("#ebenen-knopf").click();
+  await seite.locator('[data-region="obere"]').click();
+  await bereich(seite, "hand").click();
+  const lage = await seite.evaluate(() => {
+    const blatt = document.getElementById("ebenen-blatt"), r = blatt.getBoundingClientRect(), hand = document.querySelector('[data-bereich="bereich:hand"]').getBoundingClientRect();
+    return { rollt: blatt.scrollHeight - blatt.clientHeight, hand: hand.bottom <= r.bottom, rechts: r.right, modell: window.__atlas.bildschirmPosition("os-metacarpi-3-r").x };
+  });
+  assert.ok(lage.rollt <= 1 && lage.hand && lage.modell > lage.rechts, JSON.stringify(lage));
+});

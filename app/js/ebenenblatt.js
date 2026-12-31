@@ -8,7 +8,8 @@ const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim 
 /** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), nurDiese(name), isoliere(name), allesZeigen(),
  *  oberste() → Name der obersten eingeschalteten Ebene, stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
  *  regionen() → Set der Gruppen mit Strukturen (leere Gruppen fehlen im Schalter),
- *  region(gruppe) beim Wählen im Regions-Schalter, regionStand() → gewählte Gruppe. `namen`: Ebene → Anzeigename. */
+ *  region(wert) beim Wählen im Regions-Schalter, regionStand() → { gruppe, bereich (ID oder null) }, bereiche(gruppe) → [{ id, titel }].
+ *  zu(): das Blatt ist zu, und es kommt nichts anderes. `namen`: Ebene → Anzeigename. */
 export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
   const fenster = dokument.defaultView;
   const blatt = dokument.getElementById("ebenen-blatt");
@@ -17,6 +18,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
   const regler = dokument.getElementById("blatt-durchsicht");
   const nur = dokument.getElementById("blatt-nur");
   const isolieren = dokument.getElementById("blatt-isolieren");
+  const bereichReihe = dokument.getElementById("blatt-bereiche");
   const leiste = dokument.getElementById("ebenen-feld");
   const durchsichtKnopf = dokument.getElementById("ebenen-knopf");
   let offen = null; // Name der Ebene, deren Blatt offen ist
@@ -36,10 +38,26 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
     wert.textContent = `${prozent} %`;
     isolieren.textContent = isoliert ? "Alles zeigen" : "Isolieren";
     isolieren.setAttribute("aria-pressed", String(isoliert));
-    const gruppe = an.regionStand?.() ?? "alle";
+    const { gruppe, bereich } = an.regionStand?.() ?? { gruppe: "alle", bereich: null };
     const da = an.regionen?.();
     for (const knopf of blatt.querySelectorAll("[data-region]")) if (da) knopf.hidden = knopf.dataset.region !== "alle" && !da.has(knopf.dataset.region);
     for (const knopf of blatt.querySelectorAll("[data-region]")) knopf.setAttribute("aria-checked", String(knopf.dataset.region === gruppe));
+    zeigeBereiche(gruppe, bereich);
+  }
+
+  /** Zweite Reihe: die Bereiche der gewählten Region („Knie“). Noch einmal getippt gilt wieder die ganze Region. */
+  function zeigeBereiche(gruppe, bereich) {
+    const liste = an.bereiche?.(gruppe) ?? [];
+    bereichReihe.hidden = !liste.length;
+    if (bereichReihe.dataset.gruppe !== gruppe) {
+      bereichReihe.dataset.gruppe = gruppe;
+      bereichReihe.replaceChildren(...liste.map(({ id, titel: name }) => {
+        const knopf = Object.assign(dokument.createElement("button"), { type: "button", textContent: name });
+        knopf.dataset.bereich = id;
+        return knopf;
+      }));
+    }
+    for (const knopf of bereichReihe.children) knopf.setAttribute("aria-pressed", String(knopf.dataset.bereich === bereich));
   }
 
   function oeffne(name, von = null, { folge = false } = {}) {
@@ -54,10 +72,11 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
     blatt.toggleAttribute("data-folgt", folge); // über „Durchsicht“ ohne das Zubehör der Ebene (zubehoer.js)
     blatt.hidden = false;
     zeige();
-    rueckweg?.halte("ebenenblatt", () => schliesse());
+    rueckweg?.halte("ebenenblatt", () => schliesse({ platz: true }));
   }
 
-  function schliesse({ fokus = true } = {}) {
+  /** `platz`: Danach kommt nichts anderes, das Modell darf den frei gewordenen Platz füllen (an.zu). */
+  function schliesse({ fokus = true, platz = false } = {}) {
     if (!offen) return;
     offen = null;
     folgt = false;
@@ -66,6 +85,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
     rueckweg?.loese("ebenenblatt");
     if (fokus) ausloeser?.focus?.({ preventScroll: true });
     ausloeser = null;
+    if (platz) an.zu?.();
   }
 
   /** Langer Druck oder Taste: Blatt auf, Symbol glimmt kurz (Ersatz für Haptik). */
@@ -136,6 +156,12 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
       zeige();
     });
   }
+  bereichReihe.addEventListener("click", (e) => {
+    const knopf = e.target.closest("[data-bereich]");
+    if (!knopf) return;
+    an.region(knopf.getAttribute("aria-pressed") === "true" ? bereichReihe.dataset.gruppe : knopf.dataset.bereich);
+    zeige();
+  });
   regler.addEventListener("input", () => {
     if (!offen) return;
     wert.textContent = `${regler.value} %`;
@@ -153,7 +179,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
     dokument.addEventListener("keydown", (e) => {
       if (e.key !== "Escape" || !offen || e.defaultPrevented) return;
       e.preventDefault();
-      schliesse();
+      schliesse({ platz: true });
     });
   }
   // Ein Tipp (kein Drehen oder Ziehen) außerhalb schließt das Blatt; der Tipp wählt dabei wie gewohnt.
@@ -176,7 +202,7 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
   }
   // Kurzes Tippen auf „Durchsicht“: dasselbe Blatt für die oberste eingeschaltete Ebene; noch einmal tippen schließt es.
   durchsichtKnopf.addEventListener("click", (e) => {
-    if (offen && folgt) return schliesse({ fokus: false });
+    if (offen && folgt) return schliesse({ fokus: false, platz: true });
     oeffne(an.oberste(), durchsichtKnopf, { folge: true });
     // Per Tastatur (Enter, Leertaste) geht der Fokus ins Blatt, sonst brauchte man sieben Tab-Schritte dorthin.
     if (e.detail === 0) regler.focus({ preventScroll: true });

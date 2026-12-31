@@ -107,7 +107,9 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   schalter.addEventListener("change", () => setze(schalter.checked));
 
   const zuSehen = () => Boolean(nur) || (an && !ruht());
-  const filtere = (gruppe = atlas.region()) => netz?.zeigeNur((g) => (nur ? nur.has(g.id) : inGruppe(g, gruppe) && (ebene.regel?.(g) ?? true)));
+  /** Zeigt der Regions-Filter es? Beim Bereich („Knie“) zählt die Lage; sie steht erst mit dem Netz fest. */
+  const erlaubt = (g) => atlas.zusatzErlaubt(g, netz?.kasten(g.id));
+  const filtere = () => netz?.zeigeNur((g) => (nur ? nur.has(g.id) : erlaubt(g) && (ebene.regel?.(g) ?? true)));
 
   /** Beim Laden ist der Schalter gesperrt und sagt es; dauert es länger, auch ein Hinweis (das Blatt ist oft zu). */
   function zeigeLaden(laedt) {
@@ -173,7 +175,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     atlas.bewegung?.schliesse();
     atlas.pruefung?.schliesse({ fokus: false });
     if (atlas.isoliert?.()) atlas.allesZeigen();
-    if (!inGruppe(gefaess, atlas.region())) atlas.setzeRegion("alle");
+    if (!erlaubt(gefaess)) atlas.setzeRegion("alle");
     atlas.waehle(null, { karte: false }); // die bisherige Auswahl im Modell; die Karte wechselt gleich darunter
     markiere(id);
     const modell = ebene.karte(gefaess, nachId);
@@ -186,6 +188,7 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
   async function zeigeImModell(id, fliegen, punkt) {
     if (!(an && netz) && !(await setze(true))) return;
     if (auswahl !== id) return; // inzwischen etwas anderes gewählt
+    if (!erlaubt(nachId.get(id))) atlas.setzeRegion("alle"); // erst mit dem Netz zu sehen: Es liegt außerhalb des Bereichs
     netz.markiere(id);
     if (fliegen) atlas.viewer.fliegeZu(netz.rahmen(id));
     else if (punkt) atlas.viewer.rueckeInsFreie(punkt);
@@ -258,9 +261,9 @@ export function erstelleZusatzebene(ebene, { atlas, ui, meldungen, ladeModell, r
     /** Auswahl aufheben, ohne die Karte anzurühren (atlas.waehle wählt gerade etwas anderes). */
     loese: () => auswahl && markiere(null),
     /** Der Regionsfilter hat gewechselt: andere Gefäße verschwinden, ein gewähltes von dort wird abgewählt. */
-    region(gruppe) {
-      filtere(gruppe);
-      if (auswahl && !inGruppe(nachId.get(auswahl), gruppe)) atlas.waehle(null);
+    region() {
+      filtere();
+      if (auswahl && !erlaubt(nachId.get(auswahl))) atlas.waehle(null);
     },
   };
 }
@@ -394,6 +397,8 @@ async function erstelleNetz(viewer, puffer, nachId, sichtbar, { name, titel, for
       uWahl.value = id ? ids.indexOf(id) : -1;
       viewer.zeichneBald();
     },
+    /** Box in Weltkoordinaten, null ohne Netz. */
+    kasten: (id) => kaesten[ids.indexOf(id)] ?? null,
     /** Mitte und Radius für den Kameraflug. */
     rahmen(id) {
       const kugel = kaesten[ids.indexOf(id)].getBoundingSphere(new THREE.Sphere());

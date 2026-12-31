@@ -236,6 +236,7 @@ class Viewer {
   kontextWartezeit = 8000;
   #flug = null;
   #sprang = false; // die Hand auf dem Modell hat den Zoom beim Öffnen übersprungen
+  #letzterFlug = null; // [rahmen, optionen] des letzten Flugs, solange niemand selbst gedreht oder gezoomt hat
   #passend = 0; // Abstand der eingepassten Figur (passeEin): so weit darf man mindestens heraus
   #grenze = null; // weich nachgeführter größter Abstand: ganzes Skelett gerade im freien Bereich
   #drehpunktOffen = false; // Zoomen/Verschieben ist zu Ende, der Drehpunkt muss noch auf die Bildmitte
@@ -350,6 +351,7 @@ class Viewer {
       this.#beiKamera?.();
     });
     this.steuerung.addEventListener("start", () => {
+      this.#letzterFlug = null;
       if (this.#flug?.zoom) {
         this.#zoomSchritt(Infinity); // eingreifen heißt überspringen: nicht auf halbem Weg stehen bleiben
         this.#sprang = true;
@@ -602,6 +604,11 @@ class Viewer {
     this.aktualisiereRand();
   }
 
+  /** Ein Blatt ist zu, es ist mehr Platz: das zuletzt Angeflogene neu einpassen, wenn seither niemand die Kamera bewegt hat. */
+  passeNeuEin() {
+    if (this.#letzterFlug) this.fliegeZu(...this.#letzterFlug);
+  }
+
   /** Ganzes Modell, schräg von vorne. */
   startansicht() {
     const mitte = this.box.getCenter(new THREE.Vector3());
@@ -645,6 +652,7 @@ class Viewer {
   setzeAnsichtZurueck() {
     if (this.heim) return this.heim(); // „Rechts oder links?“: seine eigene Startansicht
     this.#passend = 0;
+    this.#letzterFlug = null;
     this.#pruefRahmen = this.#pruefungOben() === null ? null : "heim"; // ändert das Blatt danach seine Höhe, bleibt es beim ganzen Modell
     this.groesse();
     this.#frei = this.#freiBereich();
@@ -1366,6 +1374,7 @@ class Viewer {
   /** Kamera zu einer Kugel {mitte, radius}: Blickrichtung bleibt, 650 ms ease-in-out; bei reduzierter Bewegung sofort. */
   fliegeZu({ mitte, radius }, { rand = 1.15, richtung: blick = null } = {}) {
     this.#passend = 0;
+    this.#letzterFlug = [{ mitte, radius }, { rand, richtung: blick }];
     this.groesse(); // Layout kann sich gerade geändert haben (Karte auf dem Handy), der ResizeObserver meldet das erst später.
     this.#pruefOben = this.#pruefungOben();
     this.#pruefRahmen = this.#pruefOben === null ? null : [{ mitte, radius }, { rand, richtung: blick }];
@@ -1389,7 +1398,7 @@ class Viewer {
     this.steuerung.update();
     this.steuerung.enableDamping = true;
     // `richtung` (optional): von der Mitte zur Kamera; sonst bleibt die Blickrichtung.
-    const richtung = blick ? blick.clone().normalize() : new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
+    const richtung = blick ? (blick.isVector3 ? blick.clone() : new THREE.Vector3(...blick)).normalize() : new THREE.Vector3().subVectors(this.kamera.position, this.steuerung.target).normalize();
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       this.#flug = null;
       this.#setzeKamera(ziel, richtung, entfernung);
@@ -1887,11 +1896,22 @@ class Viewer {
 
   /** Kugel um die gemeinsame Box dieser Objekte (Ziel des Kameraflugs beim Isolieren); null ohne bekannte ID. */
   rahmenVonObjekten(ids) {
+    return this.rahmenUm(this.kastenVon(ids));
+  }
+
+  /** Gemeinsame Box dieser Objekte und Punkte ([x, y, z], Weltkoordinaten). */
+  kastenVon(ids, punkte = []) {
     const box = new THREE.Box3();
     for (const id of ids) {
       const netz = this.objekte.get(id);
       if (netz) box.expandByObject(netz);
     }
+    for (const p of punkte) box.expandByPoint(new THREE.Vector3(...p));
+    return box;
+  }
+
+  /** Kugel um eine Box, für den Kameraflug; null, wenn sie leer ist. */
+  rahmenUm(box) {
     if (box.isEmpty()) return null;
     const kugel = box.getBoundingSphere(new THREE.Sphere());
     return { mitte: kugel.center, radius: kugel.radius };
@@ -1980,6 +2000,7 @@ class Viewer {
     const gut = (werte) => Array.isArray(werte) && werte.length === 3 && werte.every(Number.isFinite);
     if (!gut(zustand?.position) || !gut(zustand?.ziel)) return false;
     this.#flug = null;
+    this.#letzterFlug = null;
     this.#drehpunktOffen = false; // der gemerkte Drehpunkt gilt, auch wenn eben noch jemand ins Modell getippt hat
     this.steuerung.target.fromArray(zustand.ziel);
     this.kamera.position.fromArray(zustand.position);
