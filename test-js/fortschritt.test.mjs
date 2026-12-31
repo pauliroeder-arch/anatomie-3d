@@ -319,6 +319,20 @@ test("bewerte: Fach, Fälligkeit nach festem Tag, faellige/neue", () => {
   assert.deepEqual(f.faellige(["a"]), ["a"]);
 });
 
+test("merkeTeile: die Karte bleibt heute fällig, der Rest ist offen; Falsches fällt auf Fach 1", () => {
+  let jetzt = START;
+  const f = erstelleFortschritt({ uhr: () => jetzt });
+  f.merkeTeile("neu", ["U", "A"]);
+  assert.deepEqual([f.karte("neu").fach, f.karte("neu").offen, f.faellige(["neu"])], [1, ["U", "A"], ["neu"]]);
+  f.bewerte("alt", "leicht"); // Fach 3
+  jetzt = START + 3 * TAG;
+  f.merkeTeile("alt", ["I"]);
+  assert.deepEqual([f.karte("alt").fach, f.karte("alt").offen, f.faellige(["alt"])], [3, ["I"], ["alt"]]);
+  f.merkeTeile("alt", ["name", "I"], { falsch: true });
+  assert.deepEqual([f.karte("alt").fach, f.karte("alt").offen], [1, ["name", "I"]]);
+  assert.equal(f.hat("alt"), false, "ein Teil allein zählt nicht als geschafft");
+});
+
 test("bewerte: Nochmal liegt in Fach 1 und ist sofort wieder fällig", () => {
   const f = erstelleFortschritt({ uhr: () => START });
   f.bewerte("a", "leicht");

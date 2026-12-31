@@ -255,7 +255,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     haupt.append(knopfMit("heute-haupt", schritt.text, id, fokus, tue[schritt.art]));
     if (schritt.hinweis) haupt.append(bau("p", "", schritt.hinweis));
     if (kurzerEinstieg({ art: schritt.art, antworten: d.stand.antworten, faellig: d.faellig.length, neu })) {
-      const kurz = schritt.art === "neu" ? () => startNeue({ groesse: KURZ }) : () => startFaellig({ groesse: KURZ });
+      const kurz = schritt.art === "neu" ? () => startNeue({ groesse: KURZ, einTeil: true }) : () => startFaellig({ groesse: KURZ, einTeil: true });
       haupt.append(knopfMit("heute-leise", `Nur ${KURZ} Fragen`, "heute-kurz", "kurz", kurz));
     }
     if (schritt.noch) haupt.append(knopfMit("heute-leise", schritt.noch.text, "heute-noch", "noch", tue[schritt.noch.art]));
@@ -553,12 +553,12 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     });
     await atlas.quiz.starteRunde(optionen);
   }
-  const startFaellig = ({ groesse = RUNDE } = {}) => startRunde({ schluessel: lies().faellig, groesse }, "faellig");
-  const startNeue = ({ mehr = false, groesse = RUNDE } = {}) => {
+  const startFaellig = ({ groesse = RUNDE, einTeil = false } = {}) => startRunde({ schluessel: lies().faellig, groesse, einTeil }, "faellig");
+  const startNeue = ({ mehr = false, groesse = RUNDE, einTeil = false } = {}) => {
     const pl = plan();
-    if (pl) return startRunde({ schluessel: pl.neu.slice(0, mehr ? RUNDE : Math.min(RUNDE, pl.neuHeute)), groesse }, "faellig");
+    if (pl) return startRunde({ schluessel: pl.neu.slice(0, mehr ? RUNDE : Math.min(RUNDE, pl.neuHeute)), groesse, einTeil }, "faellig");
     const neue = neueVon();
-    return startRunde(neue.weit ? { schluessel: neue.keys, groesse } : { groesse }, "alle");
+    return startRunde({ ...(neue.weit ? { schluessel: neue.keys } : {}), groesse, einTeil }, "alle");
   };
   const startKapitel = (k) => startRunde({ schluessel: k.schluessel }, k.id);
 

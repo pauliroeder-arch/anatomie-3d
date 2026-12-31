@@ -269,7 +269,7 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
  *  „Weiter üben (n)“ (n = `weitere`, die echte Anzahl). `beiSpiel` (falls da) bietet leise das kurze Spiel an. Ist alles geschafft, gibt es „Von vorn“ mit Rückfrage. */
 export function zeigeStapelEnde(
   element,
-  { ersterVersuchRichtig, anzahl, geschafft, gesamt, allesGeschafft, fehler = [], weitere = 0, zielErreicht = false, fokus = "", beendenText = "" },
+  { ersterVersuchRichtig, anzahl, teile = null, geschafft, gesamt, allesGeschafft, fehler = [], weitere = 0, zielErreicht = false, fokus = "", beendenText = "" },
   { beiNaechste, beiFehler, beiStruktur, beiFertig, beiBeenden, beiVonVorn, beiSpiel },
 ) {
   const neu = baue(element);
@@ -278,7 +278,7 @@ export function zeigeStapelEnde(
   titel.tabIndex = -1;
   kopf.append(titel);
   const zeilen = [];
-  if (!allesGeschafft) zeilen.push(neu("p", "quiz-gesamt", `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
+  if (!allesGeschafft) zeilen.push(neu("p", "quiz-gesamt", teile?.gesamt > anzahl ? `Beim ersten Versuch richtig: ${teile.richtig} von ${teile.gesamt} Antworten` : `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
   if (fehler.length) {
     const ueberschrift = neu("h3", "quiz-fehler-titel", "Das saß noch nicht:");
     const liste = neu("ul", "quiz-fehler");

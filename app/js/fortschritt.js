@@ -1,6 +1,6 @@
 // Merkt, welche Strukturen geschafft sind und in welchem Fach des Wiederholungsplans sie liegen: im privaten
 // Datenbereich der Person (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
-import { MAX_FACH, bewerteKarte, istFaellig, tagVon } from "./leitner.js";
+import { MAX_FACH, bewerteKarte, istFaellig, neuesFach, tagVon } from "./leitner.js";
 import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzePruefung, setzeZiel, terminVon, vereinigeHeute, zaehleNeues } from "./heute.js";
 import { setzeAuswahl } from "./lernauswahl.js";
 import { loescheFrage, setzeFrage } from "./eigenefragen.js";
@@ -431,6 +431,18 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       const neu = bewerteKarte(von, note, tagVon(zeit));
       zaehleWennNeu(schluessel);
       karten.set(schluessel, karteRein({ ...neu, z: zeit, offen }));
+      grab.delete(schluessel);
+      melden();
+      schreibe();
+    },
+    /** Nur ein Teil der Karte wurde gefragt (kurze Runde, mittendrin beendet): Sie bleibt fällig, `offen` sind die
+     *  übrigen Teile. Das Fach bleibt; war etwas falsch, ist es Fach 1. */
+    merkeTeile(schluessel, offen, { ausgang, falsch = false } = {}) {
+      if (!gueltig(schluessel)) return;
+      const zeit = uhr();
+      const von = ausgang === undefined ? karten.get(schluessel) : ausgang;
+      zaehleWennNeu(schluessel);
+      karten.set(schluessel, karteRein({ fach: neuesFach(von?.fach, falsch ? "nochmal" : "schwer"), faellig: tagVon(zeit), z: zeit, offen }));
       grab.delete(schluessel);
       melden();
       schreibe();

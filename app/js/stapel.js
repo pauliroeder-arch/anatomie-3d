@@ -64,12 +64,13 @@ export function offene(stapel) {
 }
 
 /** Fortschritt der Runde, 0…1: jede Antwort bringt ihn voran und nie zurück. Eine richtige Antwort zählt ganz, eine
- *  falsche halb; die andere Hälfte kommt mit ihrer Wiederholung. */
-export function anteil(stapel) {
+ *  falsche halb; die andere Hälfte kommt mit ihrer Wiederholung. `teil` (0…1): so viel der laufenden Frage ist schon
+ *  beantwortet; auch das rückt den Balken vor, höchstens so weit wie eine falsche Antwort. */
+export function anteil(stapel, teil = 0) {
   if (!stapel.anzahl || fertig(stapel)) return 1;
   const erster = stapel.durchgang === 1;
   const halbe = erster ? 2 * stapel.pos - stapel.falsch.length : 2 * stapel.anzahl - (stapel.reihe.length - stapel.pos);
-  return halbe / (2 * stapel.anzahl);
+  return (halbe + teil) / (2 * stapel.anzahl);
 }
 
 /** Fortschrittstext: „Frage 4 von 10“, „Wiederholung · noch 2“ oder „Stapel geschafft“. */

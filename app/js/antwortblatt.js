@@ -96,10 +96,10 @@ export function baueArtWahl(neu, { art, beiWahl, offen = false }) {
 /** Schritte: je Schritt eine Chip-Reihe oder eine Zeigen-Aufgabe, oben Schritt-Tabs (bei mehr als einem Schritt).
  *  `schritte` aus schritte.js; `starteZeigen(schritt, api)` startet die Zeigen-Aufgabe und gibt `{ tippeSchluessel, fertig,
  *  zielZeigen, abbrechen }` zurück, `api` = { fehltipp(name), treffer(), auswahl(anzahl), fertig(ergebnis) };
- *  `beiSchritt(i, ergebnisse)` meldet jeden neuen Schritt; `beiFertig(ergebnisse)` den Abschluss. `ergebnis` je Schritt:
+ *  `beiSchritt(i, ergebnisse)` meldet jeden neuen Schritt, `beiStand(ergebnisse)` jede Antwort; `beiFertig(ergebnisse)` den Abschluss. `ergebnis` je Schritt:
  *  { richtig, antwort, hinweis, eingegeben }; `eingegeben: false` = nichts gewählt oder getippt, nur „Weiß ich nicht“ oder
  *  selbst bewertet (dann nennt die Auflösung keine „Deine Antwort“). */
-export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZeigen, beiSchritt, beiAntwort, beiFertig, nameBekannt = () => true, name = "" }) {
+export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZeigen, beiSchritt, beiStand, beiAntwort, beiFertig, nameBekannt = () => true, name = "" }) {
   const neu = baue(element.ownerDocument);
   const ergebnisse = schritte.map(() => null);
   let aktiv = 0;
@@ -170,6 +170,7 @@ export function zeigeSchritte(element, { untertitel, schritte, artWahl, starteZe
   function schliesse(i, ergebnis) {
     ergebnisse[i] = ergebnis;
     if (i === aktiv) aktualisiereKopf();
+    beiStand?.(ergebnisse);
   }
 
   function naechster() {

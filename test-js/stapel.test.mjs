@@ -83,6 +83,15 @@ test("anteil: jede Antwort bringt den Balken voran, nie zurück, am Ende ist er 
   }
 });
 
+test("anteil: Teilantworten rücken den Balken vor, nie weiter als die Frage selbst", () => {
+  let s = neuerStapel(["a", "b"], () => 0);
+  assert.equal(anteil(s, 0), 0);
+  assert.equal(anteil(s, 0.5), 0.125);
+  const falsch = beantworte(s, false, () => 0);
+  assert.equal(anteil(s, 1), anteil(falsch), "nach einer falschen Antwort steht er, wo die letzte Teilantwort ihn ließ");
+  assert.ok(anteil(beantworte(s, true, () => 0)) > anteil(s, 1));
+});
+
 test("standText: Frage x von n, Wiederholung, noch k", () => {
   const zufall = festerZufall();
   let s = neuerStapel(ids(10), zufall);

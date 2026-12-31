@@ -184,3 +184,80 @@ test("Mündliche Prüfung: Was dort fehlte, steht danach als offener Teil an der
   assert.deepEqual(["U", "A", "I"].filter((f) => !offen.includes(f)), []);
   assert.deepEqual(konsolenfehler, []);
 });
+
+// ---------- Kurzer Einstieg und Abbrechen (Bedienbericht 31.12.) ----------
+
+const chip = async (seite, muster, richtig = true) => {
+  const chips = karte(seite).locator(".antwort-chip");
+  await chips.first().waitFor();
+  const texte = await chips.allTextContents();
+  await chips.nth(texte.findIndex((x) => muster.test(x) === richtig)).click();
+};
+const balken = (seite) => seite.locator("#quiz-balken").evaluate((b) => Number(b.style.getPropertyValue("--anteil")));
+const beende = (seite) => seite.locator("#quiz-ende").click();
+
+test("Mittendrin beendet: Beantwortetes zählt, die Karte bleibt fällig und fragt nur den Rest", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { antwortart: "chips", karten: {} });
+  await runde(seite, [SUPINATOR]);
+  assert.equal(await balken(seite), 0);
+  await chip(seite, /supinator/);
+  const einTeil = await balken(seite);
+  assert.ok(einTeil > 0 && einTeil < 0.5, `schon eine Teilantwort rückt den Balken vor: ${einTeil}`);
+  await karte(seite).locator(".antwort-weiter").click();
+  await chip(seite, /./); // Ursprung: die erste Antwort, richtig oder falsch
+  await beende(seite);
+  const k = await gespeichert(seite, SUPINATOR);
+  assert.equal(k.faellig, HEUTE);
+  assert.equal(k.fach, 1);
+  assert.ok(!k.offen.includes("name"), "der Name saß");
+  assert.deepEqual(k.offen.filter((x) => x !== "U"), ["A", "I", "Funktion"], "nicht Gefragtes bleibt offen");
+  await seite.waitForFunction(() => window.__stand);
+  assert.deepEqual(await seite.evaluate(() => window.__stand.geschafft), [], "nicht als geschafft gezählt");
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("In der Auflösung beendet: die Antwort zählt wie mit „Weiter“, genau einmal", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { antwortart: "chips", karten: { [SUPINATOR]: { ...offenI, fach: 3 } } });
+  await runde(seite, [SUPINATOR]);
+  await chip(seite, /radialis/);
+  await karte(seite).locator(".antwort-weiter").click();
+  await seite.locator('#karte[data-quiz="wertung"]').waitFor();
+  await beende(seite);
+  const k = await gespeichert(seite, SUPINATOR);
+  assert.deepEqual([k.fach, k.offen], [4, undefined]);
+  await seite.waitForFunction(() => window.__stand);
+  assert.deepEqual(await seite.evaluate(() => Object.values(JSON.parse(JSON.stringify(window.__stand)).heute.log).map((x) => x.a)), [1]);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Vor der ersten Antwort beendet: nichts wird gemerkt", { timeout: 60_000 }, async (t) => {
+  const { seite } = await oeffne(t, { antwortart: "chips", karten: {} });
+  await runde(seite, [SUPINATOR]);
+  await karte(seite).locator(".antwort-chip").first().waitFor();
+  await beende(seite);
+  assert.equal(await gespeichert(seite, SUPINATOR) ?? null, null);
+});
+
+test("Kurzer Einstieg: je Karte eine Antwort, Lücken zuerst; der Rest bleibt fällig", { timeout: 90_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t, { antwortart: "chips", karten: { [SUPINATOR]: { ...offenI, offen: ["I", "Funktion"] } } });
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
+  await seite.locator("#quiz-an").check();
+  await seite.evaluate((k) => window.__atlas.quiz.starteRunde({ schluessel: k, groesse: 3, einTeil: true }), [SUPINATOR, "muskel:M. sartorius"]);
+  // zuerst das Fällige: nur seine erste Lücke
+  assert.equal(await karte(seite).locator(".quiz-schritt").count(), 0, "keine weiteren Schritte");
+  await chip(seite, /radialis/);
+  await karte(seite).locator(".antwort-weiter").click();
+  await weiter(seite);
+  let k = await gespeichert(seite, SUPINATOR);
+  assert.deepEqual([k.fach, k.faellig, k.offen], [1, HEUTE, ["Funktion"]]);
+  // dann das Neue: nur der Name
+  await chip(seite, /sartorius/);
+  assert.equal(await karte(seite).locator(".quiz-schritt").count(), 0);
+  await karte(seite).locator(".antwort-weiter").click();
+  await weiter(seite);
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  await karte(seite).getByText("Beim ersten Versuch richtig: 2 von 2").waitFor();
+  k = await gespeichert(seite, "muskel:M. sartorius");
+  assert.deepEqual([k.fach, k.faellig, k.offen], [1, HEUTE, ["U", "A", "I", "Funktion"]]);
+  assert.deepEqual(konsolenfehler, []);
+});

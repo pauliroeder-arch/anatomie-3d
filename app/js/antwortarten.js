@@ -44,11 +44,13 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
   let art = ladeArt(speicher);
   const zeigen = erstelleZeigen({ atlas, nachId: kontext.nachId, idsVon });
   let blatt = null; // das gerade offene Schritt- oder Karteiblatt
+  let beantwortet = () => []; // Wertungen der Schritte, die im offenen Blatt schon beantwortet sind
 
   function abbrechen() {
     atlas.quizUeberblick?.(false);
     blatt?.stoppe?.();
     blatt = null;
+    beantwortet = () => [];
     zeigen.abbrechen();
   }
 
@@ -105,6 +107,8 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
     }
     else zeigeStrukturEinmal();
     const nameIndex = schritte.findIndex((s) => s.name === "name");
+    const wertungenAus = (ergebnisse) =>
+      schritte.flatMap((s, i) => (ergebnisse[i] ? [{ feld: s.name, antwort: ergebnisse[i].antwort, richtig: ergebnisse[i].richtig, hinweis: ergebnisse[i].hinweis ?? "", eingegeben: ergebnisse[i].eingegeben !== false }] : []));
 
     // Markiert ist, was wirklich erscheint: ohne Zeigen-Schritt (freies Üben, Punkte) sind es Chips, nicht „Zeigen“
     if (wirksam === "zeigen" && !schritte.some((s) => s.typ === "zeigen")) artWahl.art = "chips";
@@ -161,6 +165,10 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             if (blattDa && !ergebnisse[i]) atlas.quizUeberblick?.(true);
           } else zeigeStrukturEinmal();
         },
+        beiStand: (ergebnisse) => {
+          beantwortet = () => wertungenAus(ergebnisse);
+          opts.beiStand?.(ergebnisse.filter(Boolean).length / ergebnisse.length);
+        },
         beiAntwort: () => gezeigt && nachAntwort(), // höheres Blatt: das Gefragte neu darüber zeigen
         beiFertig: (ergebnisse) => {
           zeigen.abbrechen();
@@ -172,7 +180,7 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
             else if (!e.richtig) atlas.verwechslungen?.merke(schluessel(struktur), schritte[nameIndex].chips?.find((c) => !c.richtig && c.text === e.antwort)?.key, FALSCHER_NAME);
           }
           beiErgebnis({
-            wertungen: schritte.map((s, i) => ({ feld: s.name, antwort: ergebnisse[i].antwort, richtig: ergebnisse[i].richtig, hinweis: ergebnisse[i].hinweis ?? "", eingegeben: ergebnisse[i].eingegeben !== false })),
+            wertungen: wertungenAus(ergebnisse),
             fragenDaten: { ...fragenDaten, felder: schritte.map((s) => ({ name: s.name, titel: s.titel, loesung: s.loesung, pruefung: "auto" })) },
             // Richtig erst nach Fehltipps: eher „Schwer“ als „Gut“
             note: richtig && fehl ? "schwer" : null,
@@ -203,6 +211,8 @@ export function erstelleAntwortarten({ atlas, ui, strukturen, kontext, idsVon, z
     },
     stelle,
     abbrechen,
+    /** Was an der offenen Frage schon beantwortet ist: [{ feld, richtig, … }]; [] vor der ersten Antwort. */
+    beantwortet: () => beantwortet(),
     zeigen,
     /** Schlüssel einer Struktur (für Tests und die Steuerung). */
     schluesselVon: schluessel,

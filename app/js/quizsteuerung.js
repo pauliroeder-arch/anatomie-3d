@@ -37,6 +37,11 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   // Runde nur für diese Schlüssel (Kapitel oder „fällig“, von der Lernzentrale „Heute“); null = alle offenen der eingeschalteten Ebenen.
   let runden = null;
   let groesse = RUNDE; // Fragen je Runde, bleibt bei „Weiter üben“
+  let einTeil = false; // kurze Runde: je Karte nur ein Teil
+  let gewaehlterTeil = new Map(); // kurze Runde: Schlüssel → Teil (die Wiederholung fragt denselben)
+  let sichern = null; // merkt, was an der laufenden Frage der Runde schon beantwortet ist (wenn die Runde vorher endet)
+  let teilStand = 0; // so viel der laufenden Frage ist beantwortet, 0…1 (Balken)
+  let ersteTeile = { richtig: 0, gesamt: 0 }; // Teile im ersten Durchgang, für die Bilanz am Ende
   let nurTeil = null; // Runde zu einem Teil („Innervation“): wo er offen ist, wird nur er gefragt
   // Von der Lernzentrale „Heute“: Beschriftung des Knopfs am Ende und Rückruf, wenn die Runde endet (Stapelende oder Abbrechen).
   let rundenEnde = null;
@@ -81,7 +86,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const gesamt = gesamtText();
     const text = gesamt === null ? (lernfilter() && Object.values(atlas.ebenenAn()).some(Boolean) ? "Hier ist nichts aus deiner Auswahl. Schalte andere Ebenen ein." : "Schalte eine Ebene ein.") : stapel ? standText(stapel) : runde ? "Alles geschafft" : "Tippe eine Struktur an.";
     const faellig = runde || gesamt === null ? 0 : fortschritt.faellige(vorrat(imVorrat(), atlas.ebenenAn()).map((e) => e.schluessel)).length;
-    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : nurAuswahl() ? `Auswahl: ${nurAuswahl().text}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal?.() ? NUR_SITZUNG : "") });
+    ui.zeigeQuizStand({ bereich: fokus && gesamt !== null ? `Fokus: ${fokus.titel}` : nurAuswahl() ? `Auswahl: ${nurAuswahl().text}` : "", text, zahl: gesamt ?? "", ...(runde ? { anteil: stapel ? anteil(stapel, teilStand) : 1 } : {}), runde, faellig, fokus: Boolean(fokus), laedt: startet, hinweis: meldung || (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal?.() ? NUR_SITZUNG : "") });
   }
   // Der Hörer darf nie werfen: sonst bliebe das Laden des Fortschritts hängen.
   fortschritt.beiAenderung(() => {
@@ -109,7 +114,30 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     return teile.length > 1 ? teile : [];
   }
 
-  /** Wertung zeigen. `fertigMit(richtig, rest)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“
+  /** Für die Bilanz: die Teile einer Antwort im ersten Durchgang. */
+  function zaehleTeile(richtig) {
+    if (stapel?.durchgang !== 1) return;
+    ersteTeile.gesamt += richtig.length;
+    ersteTeile.richtig += richtig.filter(Boolean).length;
+  }
+
+  /** Was an der Karte noch zu fragen ist: ihre offenen Teile; ohne solche alle. */
+  const offeneTeile = (karte, teile) => (karte?.offen?.length ? karte.offen : teile);
+  /** Nur diese Teile wurden gefragt: Die Karte bleibt fällig, der Rest steht als offen da. */
+  function merkeTeile(key, struktur, ausgang, wertungen, falsch) {
+    const teile = teileZu(key, struktur);
+    fortschritt.merkeTeile(key, offenNach(offeneTeile(ausgang, teile), wertungen, teile), { ausgang, falsch });
+  }
+  /** Die Runde endet mitten in einer Frage: Beantwortetes zählt, der Rest bleibt offen. */
+  function sichereTeile(key, struktur, ausgang, wertungen) {
+    const da = wertungen.filter((w) => w.richtig === true || w.richtig === false);
+    if (!da.length || !teileZu(key, struktur).length) return;
+    const falsch = da.some((w) => !w.richtig);
+    merkeTeile(key, struktur, ausgang, da, falsch);
+    fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: !falsch });
+  }
+
+  /** Wertung zeigen. `fertigMit(richtig)` (nur in der Runde) bekommt das Ergebnis, wenn die Person „Weiter“
    *  wählt; „Nochmal“ zählt wie falsch. Die Selbstbewertung ist vorbelegt (falsch → Nochmal, richtig → Gut), bis die
    *  Person selbst wählt. */
   function loeseAuf(struktur, fragenDaten, antworten, fertigMit, vor = {}) {
@@ -124,6 +152,10 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const teile = teileZu(key, struktur);
     /** Bewertung merken, dazu die Teile, die nicht saßen. Gibt zurück, was offen ist und diesmal gar nicht gefragt wurde. */
     const merkeNote = (note) => {
+      if (fertigMit && einTeil) {
+        const rest = ungefragt(offeneTeile(ausgang, teile), wertungen, teile);
+        if (rest.length) return merkeTeile(key, struktur, ausgang, wertungen, note === "nochmal"), rest;
+      }
       const rest = ungefragt(ausgang?.offen, wertungen, teile);
       fortschritt.bewerte(key, noteMitRest(note, rest), { ausgang, offen: teile.length ? offenNach(ausgang?.offen, wertungen, teile) : [] });
       return rest;
@@ -131,6 +163,18 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     const nr = lauf;
     // Freies Üben: die Antwort zählt beim Auflösen (offen = keine Wertung; nur ein klares „falsch“ ist ein Fehler).
     if (!fertigMit) fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: frageRichtig(wertungen) === false ? false : true });
+    /** Runde: die Antwort zählt, einmal. Gibt zurück, ob sie richtig war und was noch offen ist. */
+    const buche = () => {
+      sichern = null;
+      const note = aktuelleNote();
+      const rest = merkeNote(note);
+      const geschafft = frageRichtig(wertungen) === true && note !== "nochmal";
+      fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: geschafft });
+      if (geschafft && !rest.length) fortschritt.merke(key); // geschafft erst, wenn nichts mehr offen ist
+      return { geschafft, rest };
+    };
+    // Endet die Runde, während die Auflösung noch steht, zählt die Antwort trotzdem.
+    if (fertigMit) sichern = () => (frageRichtig(wertungen) === null ? sichereTeile(key, struktur, ausgang, wertungen) : buche());
     atlas.quizZeige?.(null); // nach der Antwort ist die Isolierung wieder aufgehoben
     // Jetzt darf das Namensschild erscheinen.
     atlas.waehle(struktur.id, { fliegen: false, karte: false, schild: true, glimm: Boolean(fokus) });
@@ -161,11 +205,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           aktion: () => {
             // Ein zweiter Klick auf dieselbe Frage tut nichts.
             if (nr !== lauf) return;
-            const note = aktuelleNote();
-            const rest = merkeNote(note);
-            const geschafft = frageRichtig(wertungen) === true && note !== "nochmal";
-            fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: geschafft });
-            fertigMit(geschafft, rest);
+            const { geschafft } = buche();
+            zaehleTeile(wertungen.map((w) => w.richtig === true));
+            fertigMit(geschafft);
           },
         });
       }
@@ -244,6 +286,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
 
   /** Stapel (Zustand und Karte) und Auswahl weg; im freien Üben wählen Tipps wieder. */
   function raeume() {
+    sichern?.();
+    sichern = null;
+    teilStand = 0;
     arten.abbrechen();
     atlas.quizZeige?.(null);
     lauf += 1;
@@ -276,6 +321,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       {
         ersterVersuchRichtig: stapel?.ersterVersuchRichtig ?? 0,
         anzahl: stapel?.anzahl ?? 0,
+        teile: ersteTeile,
         geschafft: fortschritt.anzahlVon(keys),
         gesamt: keys.length,
         allesGeschafft: alles,
@@ -331,6 +377,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   async function stelleFrage() {
     const nr = ++lauf;
     const key = aktuelle(stapel);
+    sichern = null;
+    teilStand = 0;
     if (key === null) return zeigeEnde(false);
     let struktur;
     let fragenDaten;
@@ -354,8 +402,17 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       }
     }
     const ganz = fragenDaten ?? frage(struktur, kontext.nachId);
-    const offen = fortschritt.karte(key)?.offen ?? [];
-    fragenDaten = nurOffene(ganz, nurTeil && offen.includes(nurTeil) ? [nurTeil] : offen, teileZu(key, struktur), struktur.latein);
+    const ausgang = fortschritt.karte(key);
+    const teile = teileZu(key, struktur);
+    let offen = ausgang?.offen ?? [];
+    if (nurTeil && offen.includes(nurTeil)) offen = [nurTeil];
+    else if (einTeil && teile.length) {
+      // Neues beginnt mit dem Namen, Lückenhaftes mit der ersten Lücke, Bekanntes irgendwo
+      if (!gewaehlterTeil.has(key)) gewaehlterTeil.set(key, offen[0] ?? teile[ausgang ? Math.floor(zufall() * teile.length) : 0]);
+      offen = [gewaehlterTeil.get(key)];
+    }
+    fragenDaten = nurOffene(ganz, offen, teile, struktur.latein);
+    sichern = () => sichereTeile(key, struktur, ausgang, arten.beantwortet());
     aktuell = struktur.id;
     gefragt.set(key, { id: struktur.id, text: fragenDaten.ueberschrift ?? struktur.latein });
     // Im Fokus fliegt die Kamera nicht zur Struktur, sondern bleibt auf dem Fokus-Bereich; die Struktur leuchtet.
@@ -378,9 +435,12 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       zeigeStruktur,
       nachBlatt,
       nachAntwort: () => nachBlatt() || atlas.quizRahme?.(struktur),
+      beiStand: (anteilDerFrage) => {
+        teilStand = anteilDerFrage;
+        zeigeStand();
+      },
       beiErgebnis: (ergebnis) => {
-        const weiter = (richtig, rest = []) => {
-          if (richtig && !rest.length) fortschritt.merke(key); // geschafft erst, wenn nichts mehr offen ist
+        const weiter = (richtig) => {
           lauf += 1;
           stapel = beantworte(stapel, richtig, zufall);
           return fertig(stapel) ? zeigeEnde(false) : stelleFrage();
@@ -389,6 +449,9 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
           // Karteikarte: die Note ist die Wertung („Nochmal“ zählt wie falsch)
           fortschritt.bewerte(key, ergebnis.nurNote, { ausgang: fortschritt.karte(key), offen: [] }); // das Urteil gilt für die ganze Karte
           fortschritt.meldeAntwort?.({ kapitel: kapitelId(struktur), richtig: ergebnis.nurNote !== "nochmal" });
+          sichern = null;
+          if (ergebnis.nurNote !== "nochmal") fortschritt.merke(key);
+          zaehleTeile([ergebnis.nurNote !== "nochmal"]);
           return weiter(ergebnis.nurNote !== "nochmal");
         }
         loeseAuf(struktur, fragenDaten, ergebnis.antworten, weiter, ergebnis);
@@ -400,6 +463,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   /** Neuer Stapel aus den offenen Strukturen der eingeschalteten Ebenen. Mit `{ schluessel: [...] }` nur aus diesen
    *  (Kapitel-Quiz, „Wiederholen“); `{ behalte: true }` führt eine solche Runde fort: „Weiter üben“ ohne die Schlüssel in
    *  `ohne`, „Noch mal die Fehler“ nur mit denen in `nur`. `groesse`: so viele Fragen je Runde („3 Fragen“).
+   *  `einTeil`: je Karte nur einen Teil fragen (kurzer Einstieg); der Rest bleibt fällig.
    *  `teil`: nur diesen Teil fragen („I“), wo er offen ist. */
   async function starteRunde(optionen = {}) {
     if (!an || startet) return;
@@ -407,6 +471,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       runden = Array.isArray(optionen.schluessel) ? new Set(optionen.schluessel) : null;
       groesse = optionen.groesse ?? RUNDE;
       nurTeil = optionen.teil ?? null;
+      einTeil = Boolean(optionen.einTeil);
     }
     // Erst den gespeicherten Fortschritt abwarten: sonst würde Geschafftes noch einmal gefragt. Der Knopf zeigt sofort
     // einen Ladezustand; nach `startZeit` ms ohne Antwort bricht der Start mit einem Hinweis ab.
@@ -450,6 +515,8 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     }
     runde = true;
     gefragt = new Map();
+    gewaehlterTeil = new Map();
+    ersteTeile = { richtig: 0, gesamt: 0 };
     zurueckZumEnde = null;
     ui.quizKarte.verberge();
     atlas.setzeTippZiel(() => {}); // Tipps wählen in der Runde nichts
@@ -512,6 +579,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   async function setzeZurueck() {
     await fortschritt.bereit;
     const vorher = fortschritt.momentaufnahme();
+    sichern = null; // alles wird vergessen, auch die halbe Frage
     beendeRunde();
     fortschritt.vergiss([...vorher.geschafft, ...Object.keys(vorher.karten)]); // auch Fokus, Tasten, Fälle, Bewegungen, Ansätze
     zeigeStand();
