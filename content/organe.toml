@@ -82,7 +82,6 @@ deutsch = "Brustfell"
 system = "Brustraum"
 zanatomy = ["Pleura"]
 durchsichtig = true
-suchbegriffe = ["Rippenfell", "Lungenfell", "Pleura parietalis", "Pleura visceralis"]
 karte = [
   { titel = "Lage", text = "seröse Haut des Brustraums aus zwei Blättern: Pleura visceralis (Lungenfell) überzieht die Lunge, Pleura parietalis (Rippenfell) kleidet Thoraxwand und Zwerchfell-Oberseite aus; dazwischen der Pleuraspalt (Cavitas pleuralis) mit wenigen ml seröser Flüssigkeit (DC). Teile der Pleura parietalis: Pars costalis, diaphragmatica, mediastinalis (DC/WP)." },
   { titel = "Skeletotopie", text = "die Pleurakuppel (Cupula pleurae) ragt kranial über die 1. Rippe hinaus (DC); Reserveräume (Recessus), u. a. Recessus costodiaphragmaticus (DC/WP). Sonst keine Rippenhöhen in den Quellen." },
@@ -250,7 +249,6 @@ deutsch = "Dünndarm"
 system = "Darm"
 zanatomy = ["Jejunum"]
 kurve = true
-suchbegriffe = ["Jejunum", "Ileum", "Leerdarm", "Krummdarm"]
 karte = [
   { titel = "Lage", text = "Schlingen im zentralen Teil der Bauchhöhle; an drei Seiten vom Colon eingerahmt, nach unten reicht ein Teil bis unter die Apertura pelvis superior (DC). Jejunum = Leerdarm, Ileum = Krummdarm (DC/WP); die Grenze zwischen beiden ist nicht scharf (DC/WP). Länge: Dünndarm gesamt 5–6 m (DC); WP: Jejunum und Ileum zusammen 3–5 m, Jejunum bis 2 m, Ileum bis 3 m." },
   { titel = "Skeletotopie", text = "Beginn des Jejunums an der Flexura duodenojejunalis in Höhe des 2. Lendenwirbelkörpers (WP); sonst keine Angabe." },
@@ -497,7 +495,7 @@ region = "Hals"
 quelle = "doccheck-larynx"
 zanatomy = ["Thyroid cartilage", "Cricoid cartilage", "Epiglottis", "Arytenoid cartilage.r", "Arytenoid cartilage.l"]
 hinweis = "Im 3D-Modell: Schildknorpel, Ringknorpel, Stellknorpel und Kehldeckel; die Muskeln stehen auf der Muskelebene, die Bänder des Kehlkopfs fehlen."
-suchbegriffe = ["Kehlkopf", "Schildknorpel", "Ringknorpel", "Stellknorpel", "Aryknorpel", "Kehldeckel", "Epiglottis"]
+suchbegriffe = ["Kehlkopf"]
 karte = [
   { titel = "Lage", text = "Der Larynx ist ein aus Knorpelteilen, Muskeln und Faserzügen aufgebauter Verschlussapparat, der die Luftröhre (Trachea) von der Speiseröhre (Ösophagus) trennt. … Dieses Knorpelgerüst ist kranial am Os hyoideum (Zungenbein) aufgehängt." },
   { titel = "Aufbau", text = "Die Form des Larynx wird durch ein Knorpelgerüst vorgegeben, das sich aus 4 Elementen zusammensetzt: … Cartilago cricoidea (Krikoid oder Ringknorpel) … Cartilago thyroidea (Schildknorpel) … Cartilago epiglottica (Kehldeckelknorpel) … Cartilagines arytaenoideae (Stellknorpel oder Aryknorpel)" },
@@ -568,7 +566,7 @@ zanatomy = [
   "Cingulate gyrus and sulcus (Middle posterior part).r", "Cingulate gyrus and sulcus (Posterior dorsal part).r",
 ]
 hinweis = "Im 3D-Modell stark vereinfacht: nur die Rindenwindungen, ohne Mark, Kerngebiete und Ventrikel."
-suchbegriffe = ["Gehirn", "Endhirn", "Telencephalon", "Großhirnrinde"]
+suchbegriffe = ["Endhirn", "Telencephalon"]
 karte = [
   { titel = "Lage", text = "Das Großhirn liegt kranial dem Schädeldach an und kaudal der vorderen und mittleren Schädelgrube auf. Durch den Interhemisphärenspalt (Fissura longitudinalis cerebri) ist es in zwei Halbkugeln (Hemisphären) getrennt." },
   { titel = "Aufbau", text = "Anhand der Windungen und Furchungen lässt sich das Großhirn in einzelne Lobi cerebri gliedern: … Frontallappen (Lobus frontalis) … Parietallappen (Lobus parietalis) … Temporallappen (Lobus temporalis) … Okzipitallappen (Lobus occipitalis) … Insula (Lobus insularis) … Limbischer Lappen (Lobus limbicus)" },
@@ -594,7 +592,7 @@ zanatomy = [
   "Nodule of vermis", "Lingula of cerebellum",
 ]
 hinweis = "Im 3D-Modell stark vereinfacht: nur die Läppchen der Rinde (Hemisphären und Vermis)."
-suchbegriffe = ["Cerebellum", "Kleinhirnwurm", "Vermis"]
+suchbegriffe = ["Cerebellum"]
 karte = [
   { titel = "Lage", text = "Das Kleinhirn liegt in der hinteren Schädelgrube und wird durch das Tentorium cerebelli vom Großhirn getrennt. … Es grenzt an die Medulla oblongata und den Pons und bildet das Dach des 4. Ventrikels." },
   { titel = "Aufbau", text = "Das Kleinhirn ist über die drei Kleinhirnstiele mit dem Hirnstamm verbunden. … Die zwei Kleinhirnhemisphären werden durch zwei Furchen in drei Hauptlappen geteilt: Lobus anterior cerebelli Lobus posterior cerebelli Lobus flocculonodularis" },
@@ -613,7 +611,7 @@ teil = "ZNS"
 quelle = "doccheck-hirnstamm"
 beidseits = true
 zanatomy = ["Midbrain.r", "Pons.r", "Medulla oblongata.r"]
-suchbegriffe = ["Truncus cerebri", "Mittelhirn", "Pons", "Brücke", "Medulla oblongata", "verlängertes Mark"]
+suchbegriffe = ["Truncus cerebri"]
 karte = [
   { titel = "Lage", text = "Als Hirnstamm werden alle unterhalb des Diencephalons liegenden Hirnabschnitte – mit Ausnahme des Cerebellum (Kleinhirn) – bezeichnet. Dazu gehören: … Mesencephalon (Mittelhirn) und … Rhombencephalon (Rautenhirn) mit Pons (Brücke) und Myelencephalon (spätere Medulla oblongata)." },
   { titel = "Aufbau", text = "Im Hirnstamm verlaufen vor allem die Bahnen der protopathischen und epikritischen Sensibilität, die Kleinhirnseitenstrangbahnen sowie die Bahnen des pyramidalen und extrapyramidalen Systems. … In Pons und Medulla oblongata liegen die restlichen Hirnnervenkerne V bis XII." },
@@ -630,7 +628,7 @@ quelle = "doccheck-bulbus-oculi"
 paarig = true
 zanatomy = ["Sclera.r", "Cornea.r"]
 hinweis = "Im 3D-Modell: Lederhaut (Sklera) und Hornhaut (Cornea); Iris, Linse, Glaskörper und Netzhaut fehlen."
-suchbegriffe = ["Auge", "Sklera", "Lederhaut", "Hornhaut", "Cornea"]
+suchbegriffe = ["Auge"]
 karte = [
   { titel = "Lage", text = "Der Bulbus oculi ist ein kugelförmiges, in der Orbita liegendes Organ. Er ist Teil des Sehorgans (Organon visus). Bei einem Erwachsenen beträgt der mittlere Durchmesser etwa 2,5 cm." },
   { titel = "Aufbau", text = "Äußere Augenhaut (Tunica fibrosa bulbi, Tunica externa bulbi) … Sklera (Lederhaut) … Cornea (Hornhaut) … Mittlere Augenhaut oder Uvea (Tunica vasculosa bulbi, Tunica media bulbi) … Innere Augenhaut oder Retina (Tunica interna bulbi)" },
@@ -719,7 +717,7 @@ teil = "ZNS"
 bau = "rueckenmark"
 quelle = "doccheck-rueckenmark"
 hinweis = "Im 3D-Modell folgt das Mark der Achse aus Z-Anatomy (Medulla oblongata bis Conusspitze); die Dicke mit den beiden Verdickungen ist nachempfunden, ohne graue und weiße Substanz."
-suchbegriffe = ["Rückenmark", "Medulla spinalis", "Myelon", "Spinalmark", "Intumescentia cervicalis", "Intumescentia lumbosacralis", "Halsmark", "Lendenmark", "ZNS"]
+suchbegriffe = ["Rückenmark", "Medulla spinalis", "Myelon", "Spinalmark"]
 karte = [
   { titel = "Lage", text = "Das Rückenmark (Medulla spinalis) ist ein Teil des zentralen Nervensystems (ZNS), das innerhalb der Wirbelsäule im Spinalkanal verläuft. Es ist eine Verbindungsstruktur zwischen den Nerven der Körperperipherie und dem Gehirn." },
   { titel = "Segmente", text = "Zervikalmark (Pars cervicalis medullae spinalis): Segmente C1 bis C8 … Thorakalmark (Pars thoracalis medullae spinalis): Segmente Th1 bis Th12 … Lumbalmark (Pars lumbalis medullae spinalis): Segmente L1 bis L5 … Sakralmark (Pars sacralis medullae spinalis): Segmente S1 bis S5" },
@@ -744,7 +742,7 @@ teil = "ZNS"
 bau = "conus"
 quelle = "doccheck-conus-medullaris,wikipedia-rueckenmark"
 hinweis = "Im 3D-Modell endet die Achse aus Z-Anatomy in Höhe des 2. Lendenwirbels; der Kegel ist nachempfunden."
-suchbegriffe = ["Conus", "Markkegel", "Rückenmarksende", "Konus-Syndrom"]
+suchbegriffe = ["Conus", "Markkegel", "Rückenmarksende"]
 karte = [
   { titel = "Lage", text = "Als Conus medullaris bezeichnet man das konisch zulaufende, kaudale Ende des Rückenmarks." },
   { titel = "Höhe", text = "Der Conus medullaris befindet sich beim Erwachsenen meist in Höhe des 1. oder 2. Lendenwirbels. Normvarianten können vom 12. Brustwirbel bis zum 3 Lendenwirbel reichen." },
@@ -769,7 +767,7 @@ teil = "PNS"
 bau = "cauda"
 quelle = "doccheck-cauda-equina,doccheck-rueckenmark"
 hinweis = "Im 3D-Modell: die Wurzelfasern unterhalb des Conus (aus Z-Anatomy, gespiegelt) mit dem mittigen Faden, dem Filum terminale."
-suchbegriffe = ["Cauda", "Pferdeschweif", "Cauda-equina-Syndrom", "Filum terminale", "Lumbalpunktion"]
+suchbegriffe = ["Cauda", "Pferdeschweif"]
 karte = [
   { titel = "Lage", text = "Die Cauda equina ist eine Ansammlung intradural verlaufender Spinalnervenwurzeln am Ende des Rückenmarks." },
   { titel = "Entstehung", text = "Die Cauda equina entsteht durch das ungleiche Längenwachstum von Rückenmark und Wirbelsäule. Das Rückenmark reicht nur bis in Höhe des 1. oder 2. Lendenwirbels. Die Spinalnervenwurzeln der unteren Rückenmarkssegmente verlaufen dadurch wie ein \"Pferdeschweif\" vom unteren Ende des Rückenmarks zu den Foramina intervertebralia, wo sie aus der Wirbelsäule austreten." },

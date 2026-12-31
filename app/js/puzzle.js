@@ -192,7 +192,7 @@ export function baueVerzeichnis(teile, strukturen = [], gruppen = []) {
       if (e && !e.teile.size && !e.sammel) e.fremd ??= s.latein;
     }
   }
-  for (const s of strukturen) for (const n of [...(s.sucheauch ?? []), ...(s.alltag ?? [])]) eintrag(n); // bekannt, benennt aber kein Teil
+  for (const s of strukturen) for (const n of [...(s.sucheauch ?? []), ...(s.alltag ?? []), ...(s.teilnamen ?? [])]) eintrag(n); // bekannt, benennt aber kein Teil
   const alle = [...formen.values()];
   return { alle, formen, vokabeln: new Set(alle.flatMap((e) => e.woerter)) };
 }

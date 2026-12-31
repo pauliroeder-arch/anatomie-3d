@@ -5,7 +5,9 @@ Je Eintrag Begriffe und die Strukturen, die sie meinen. Sie stehen im Feld `stic
 app/js/pruefen.js). Mit `nur_suche = true` („Kaumuskel“ für den M. masseter) kommen sie ins Feld `sucheauch`, das nur die Suche liest. Mit `jede = true` („Innenband“ am Knie und am Sprunggelenk) kommen sie ins Feld `jede`:
 Der Begriff ist für jede der Strukturen ein voller Name. Der linke Zwilling (-r → -l, Punkte:
 Endung -l) bekommt die Begriffe mit. Mit `kein_name = true` („Tennisarm“) kommen sie ins Feld `alltag`: Der Begriff führt zur
-Struktur, ist aber nicht ihr Name, und die Vorschlagsliste schreibt ihn deshalb dazu.
+Struktur, ist aber nicht ihr Name, und die Vorschlagsliste schreibt ihn deshalb dazu. Mit `teil = true` („Epiglottis“ beim Larynx,
+„Lig. conoideum“ beim Lig. coracoclaviculare) kommen sie ins Feld `teilnamen`: Die Suche zeigt sie ebenso, auf „Was ist das?“ sind sie
+nicht genau genug, und wer Bänder eines Gelenks aufzählt, darf sie nennen.
 """
 
 from __future__ import annotations
@@ -23,11 +25,12 @@ class Begriff:
     quelle: str = ""
     kein_name: bool = False
     nur_suche: bool = False
+    teil: bool = False
     jede: bool = False
 
 
-FELDER = ("stichworte", "jede", "sucheauch", "alltag")
-_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool, "nur_suche": bool, "jede": bool}
+FELDER = ("stichworte", "jede", "sucheauch", "alltag", "teilnamen")
+_TYPEN = {"ids": list, "texte": list, "quelle": str, "kein_name": bool, "nur_suche": bool, "teil": bool, "jede": bool}
 
 
 def lade_suchbegriffe(pfad: str | Path) -> list[Begriff]:
@@ -74,5 +77,5 @@ def ergaenze_suchbegriffe(strukturen: list[dict[str, Any]], begriffe: list[Begri
                     if text in vorhanden:
                         fehler.append(f"Suchbegriff „{text}“ steht bei „{ziel}“ schon")
                     else:
-                        struktur.setdefault("alltag" if b.kein_name else "sucheauch" if b.nur_suche else "jede" if b.jede else "stichworte", []).append(text)
+                        struktur.setdefault("teilnamen" if b.teil else "alltag" if b.kein_name else "sucheauch" if b.nur_suche else "jede" if b.jede else "stichworte", []).append(text)
     return fehler

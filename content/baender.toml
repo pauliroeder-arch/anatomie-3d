@@ -83,7 +83,6 @@ karte = [
   { titel = "Lage", text = "liegt hinter dem Lig. sacrospinale; beide begrenzen das Foramen ischiadicum minus" },
   { titel = "Verbindung", text = "geht unten in die Ursprungssehne des Caput longum des M. biceps femoris über" },
 ]
-suchbegriffe = ["Nutation"]
 
 [[band]]
 id = "lig-sacrospinale-r"
@@ -95,7 +94,6 @@ karte = [
   { titel = "Funktion", text = "verhindert mit dem Lig. sacrotuberale, dass das Promontorium nach vorne kippt" },
   { titel = "Lage", text = "liegt vor dem Lig. sacrotuberale" },
 ]
-suchbegriffe = ["Nutation"]
 
 # ================================================================ Hüfte
 
@@ -435,7 +433,7 @@ karte = [
   { titel = "Im Skript", text = "Verbindungen: Art. tibiofibularis (Amphiarthrose), Membrana interossea cruris, Syndesmosis tibiofibularis" },
 ]
 hinweis = "Im 3D-Modell: die Bänder vorne und hinten zwischen den distalen Enden von Tibia und Fibula."
-suchbegriffe = ["Syndesmose", "Lig. tibiofibulare anterius", "Lig. tibiofibulare posterius"]
+suchbegriffe = ["Syndesmose"]
 
 # ================================================================ Sprunggelenke
 
@@ -531,7 +529,6 @@ karte = [
   { titel = "Verlauf", text = "vom Calcaneus aufgeteilt zu Os naviculare und Os cuboideum" },
   { titel = "Funktion", text = "stabilisiert die Verbindung des Calcaneus mit diesen beiden Knochen" },
 ]
-suchbegriffe = ["Lig. calcaneonaviculare", "Lig. calcaneocuboideum"]
 
 # ================================================================ Fuß
 
@@ -600,7 +597,6 @@ karte = [
   { titel = "Verbindung", text = "kann mit dem Hüftgelenk in Verbindung stehen" },
   { titel = "Klinik", text = "Bursitis iliopectinea, zum Beispiel durch Überlastung" },
 ]
-suchbegriffe = ["Bursitis"]
 
 [[band]]
 id = "recessus-suprapatellaris-r"
@@ -655,7 +651,6 @@ karte = [
   { titel = "Verlauf", text = "von der Clavicula zum Proc. coracoideus der Scapula" },
   { titel = "Funktion", text = "bietet die vertikale Stabilität" },
 ]
-suchbegriffe = ["Lig. trapezoideum", "Lig. conoideum"]
 hinweis = "Im 3D-Modell: beide Faserzüge zusammen, das Lig. trapezoideum (vorne) und das Lig. conoideum (hinten)."
 
 [[band]]
@@ -1037,7 +1032,7 @@ karte = [
   { titel = "Zahl", text = "23 Stück, von C2/C3 bis L5/S1" },
   { titel = "Funktion", text = "Verbinden die Wirbel flexibel, wirken als elastisches Druckpolster" },
 ]
-suchbegriffe = ["Zwischenwirbelscheiben", "Bandscheibe", "Anulus fibrosus", "Nucleus pulposus"]
+suchbegriffe = ["Zwischenwirbelscheiben", "Bandscheibe"]
 hinweis = "Im 3D-Modell: alle 23 Bandscheiben (C2/C3 bis L5/S1) als eine Struktur."
 
 
@@ -1154,7 +1149,7 @@ karte = [
   { titel = "Funktion", text = "polstert das Gewebe über der Kniescheibe und hält es beim Beugen verschieblich" },
   { titel = "Klinik", text = "Bursitis praepatellaris, oft durch langes Arbeiten im Knien" },
 ]
-suchbegriffe = ["Bursa prepatellaris", "Bursitis"]
+suchbegriffe = ["Bursa prepatellaris"]
 
 [[band]]
 id = "bursa-subfascialis-praepatellaris-r"
@@ -1192,7 +1187,6 @@ karte = [
   { titel = "Funktion", text = "lässt die Patellarsehne beim Beugen fast reibungsfrei über die Tibia gleiten" },
   { titel = "Klinik", text = "Bursitis infrapatellaris, meist durch langes Arbeiten im Knien" },
 ]
-suchbegriffe = ["Bursitis"]
 
 [[band]]
 id = "bursa-subcutanea-infrapatellaris-r"
@@ -1216,7 +1210,6 @@ karte = [
   { titel = "Lage", text = "einer der drei Hautschleimbeutel des Knies, direkt unter der Haut" },
   { titel = "Klinik", text = "wegen der oberflächlichen Lage anfällig für mechanische Reizung und Infektionen" },
 ]
-suchbegriffe = ["Bursitis"]
 
 [[band]]
 id = "bursa-anserina-r"
@@ -1229,7 +1222,6 @@ karte = [
   { titel = "Lage", text = "zwischen dem Pes anserinus und dem Lig. collaterale tibiale" },
   { titel = "Funktion", text = "hält die Sehnen von M. sartorius, M. gracilis und M. semitendinosus gegen das Innenband verschieblich" },
 ]
-suchbegriffe = ["Pes anserinus"]
 
 [[band]]
 id = "bursa-subtendinea-m-bicipitis-femoris-inferior-r"
@@ -1303,7 +1295,7 @@ karte = [
   { titel = "Funktion", text = "lässt Oberarmkopf und Supraspinatus-Sehne unter dem Schulterdach gleiten; bildet mit der Bursa subdeltoidea das subakromiale Nebengelenk" },
   { titel = "Klinik", text = "Bursitis subacromialis" },
 ]
-suchbegriffe = ["Bursitis", "subakromiales Nebengelenk"]
+suchbegriffe = ["subakromiales Nebengelenk"]
 
 [[band]]
 id = "bursa-subdeltoidea-r"
@@ -1458,7 +1450,7 @@ karte = [
   { titel = "Umfang", text = "schließt die Sehne des Caput longum des M. biceps brachii ein; die beiden Tubercula des Humerus liegen außerhalb" },
   { titel = "Aufbau", text = "außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet" },
 ]
-suchbegriffe = ["Schultergelenkskapsel", "Recessus axillaris", "Gelenkkapsel"]
+suchbegriffe = ["Schultergelenkskapsel", "Gelenkkapsel"]
 
 [[band]]
 id = "capsula-acromioclavicularis-r"
@@ -1503,7 +1495,7 @@ karte = [
   { titel = "Bewegung", text = "In Streckung legt sich die Rückseite in Falten, in Beugung die Vorderseite; Fasern von M. triceps und M. brachialis spannen sie, damit nichts einklemmt" },
   { titel = "Aufbau", text = "außen die derbe Membrana fibrosa, innen die Membrana synovialis, die die Gelenkflüssigkeit bildet" },
 ]
-suchbegriffe = ["Ellenbogenkapsel", "Recessus sacciformis", "Gelenkkapsel"]
+suchbegriffe = ["Ellenbogenkapsel", "Gelenkkapsel"]
 
 [[band]]
 id = "capsula-radiocarpalis-r"
@@ -1580,7 +1572,7 @@ karte = [
   { titel = "Belastung", text = "Beim Stehen wird der Oberrand zusammengedrückt, der Unterrand auseinandergezogen; beim Gehen wirken Scherkräfte" },
   { titel = "Klinik", text = "kann sich in der Schwangerschaft schmerzhaft lockern" },
 ]
-suchbegriffe = ["Symphyse", "Symphysis pubica"]
+suchbegriffe = ["Symphyse"]
 
 [[band]]
 id = "lig-pubicum-superius"
@@ -1617,7 +1609,6 @@ karte = [
   { titel = "Öffnung", text = "Oben bleibt der Canalis obturatorius frei, durch ihn ziehen Gefäße und Nerv zum Oberschenkel" },
   { titel = "Funktion", text = "Ursprung der Mm. obturatorii externus und internus" },
 ]
-suchbegriffe = ["Canalis obturatorius"]
 
 [[band]]
 id = "lig-inguinale-r"
@@ -1806,7 +1797,7 @@ karte = [
   { titel = "Klinik", text = "Wird der N. tibialis darunter eingeengt, entsteht ein Tarsaltunnelsyndrom" },
 ]
 bezug = ["Retinaculum mm. flexorum"]
-suchbegriffe = ["Tarsaltunnel", "Lig. laciniatum", "Halteband"]
+suchbegriffe = ["Lig. laciniatum", "Halteband"]
 
 # ================================================================ Schulter, Ellenbogen und Wirbelsäule, weitere Bänder
 
@@ -1870,7 +1861,6 @@ karte = [
   { titel = "Funktion", text = "verbindet und stabilisiert beide Unterarmknochen und dient Unterarmmuskeln als Ursprung" },
   { titel = "Öffnung", text = "Unten treten Gefäße und Nervus interosseus anterior durch eine Lücke" },
 ]
-suchbegriffe = ["Chorda obliqua"]
 
 [[band]]
 id = "ligg-intertransversaria-r"
@@ -1937,7 +1927,6 @@ karte = [
   { titel = "Verlauf", text = "vom Os pisiforme zum Hamulus ossis hamati" },
   { titel = "Lage", text = "begrenzt die Guyon-Loge" },
 ]
-suchbegriffe = ["Guyon-Loge"]
 
 [[band]]
 id = "lig-pisometacarpale-r"
@@ -2078,7 +2067,6 @@ karte = [
   { titel = "Funktion", text = "spannt die Haut der Hohlhand beim Greifen und schützt Gefäße und Nerven darunter" },
   { titel = "Klinik", text = "Dupuytren-Kontraktur" },
 ]
-suchbegriffe = ["Dupuytren"]
 
 
 # ================================================================ Kiefergelenk und Zungenbein
@@ -2100,7 +2088,7 @@ karte = [
   { titel = "Kapsel", text = "ringsum an die Kapsel geheftet, innen und außen mit ihr verwachsen" },
   { titel = "Verbindung", text = "Fasern des M. pterygoideus lateralis strahlen ein" },
 ]
-suchbegriffe = ["Kiefergelenk", "Discus"]
+suchbegriffe = ["Discus"]
 
 [[band]]
 id = "lig-laterale-temporomandibularis-r"
@@ -2115,7 +2103,6 @@ karte = [
   { titel = "Funktion", text = "verstärkt die Kapsel seitlich, das mechanisch wichtige Band des Kiefergelenks" },
   { titel = "Kapsel", text = "verstärkt sie seitlich" },
 ]
-suchbegriffe = ["Kiefergelenk"]
 
 [[band]]
 id = "lig-sphenomandibulare-r"
@@ -2128,7 +2115,6 @@ karte = [
   { titel = "Funktion", text = "stabilisiert das Kiefergelenk" },
   { titel = "Kapsel", text = "kann oben mit der inneren Kapselwand des Kiefergelenks verschmolzen sein" },
 ]
-suchbegriffe = ["Kiefergelenk"]
 
 [[band]]
 id = "lig-stylomandibulare-r"
@@ -2140,7 +2126,6 @@ karte = [
   { titel = "Verlauf", text = "vom Processus styloideus zum hinteren Rand des Angulus mandibulae" },
   { titel = "Funktion", text = "gehört zu den Sicherungsbändern des Kiefergelenks" },
 ]
-suchbegriffe = ["Kiefergelenk"]
 
 [[band]]
 id = "lig-stylohyoideum-r"
@@ -2152,7 +2137,6 @@ karte = [
   { titel = "Verlauf", text = "vom Processus styloideus zum kleinen Horn des Zungenbeins" },
   { titel = "Klinik", text = "kann im Alter verkalken und Schluckbeschwerden machen (Eagle-Syndrom)" },
 ]
-suchbegriffe = ["Eagle-Syndrom"]
 
 
 # ================================================================ Sehnenscheiden
@@ -2184,7 +2168,7 @@ karte = [
   { titel = "Inhalt", text = "die Sehnen der Mm. flexores digitorum superficialis und profundus im Karpaltunnel (ulnarer Sack)" },
   { titel = "Funktion", text = "mindert die Reibung der Sehnen und schützt sie" },
 ]
-suchbegriffe = ["Karpaltunnel", "ulnarer Sack"]
+suchbegriffe = ["ulnarer Sack"]
 
 [[band]]
 id = "vagina-flexoris-pollicis-longi-r"
@@ -2199,7 +2183,7 @@ karte = [
   { titel = "Inhalt", text = "die Sehne des M. flexor pollicis longus bis kurz vor ihren Ansatz am Daumenendglied (radialer Sack)" },
   { titel = "Funktion", text = "mindert die Reibung der Sehnen und schützt sie" },
 ]
-suchbegriffe = ["Karpaltunnel", "radialer Sack"]
+suchbegriffe = ["radialer Sack"]
 
 [[band]]
 id = "vaginae-digitorum-manus-r"
@@ -2229,7 +2213,7 @@ karte = [
   { titel = "Reihenfolge", text = "von radial nach ulnar: 1. Mm. abductor pollicis longus und extensor pollicis brevis, 2. Mm. extensores carpi radiales, 3. M. extensor pollicis longus, 4. Mm. extensor digitorum und extensor indicis, 5. M. extensor digiti minimi, 6. M. extensor carpi ulnaris" },
   { titel = "Klinik", text = "Tendovaginitis stenosans de Quervain im ersten Fach" },
 ]
-suchbegriffe = ["Strecksehnenfächer", "de Quervain"]
+suchbegriffe = ["Strecksehnenfächer"]
 hinweis = "Im 3D-Modell: alle sechs Sehnenfächer als eine Struktur."
 
 [[band]]
@@ -2259,7 +2243,6 @@ karte = [
   { titel = "Lage", text = "hinter dem Malleolus medialis unter dem Retinaculum musculorum flexorum pedis" },
   { titel = "Reihenfolge", text = "von vorne nach hinten: M. tibialis posterior, M. flexor digitorum longus, M. flexor hallucis longus" },
 ]
-suchbegriffe = ["Tarsaltunnel"]
 
 [[band]]
 id = "vagina-communis-fibularium-r"

@@ -37835,11 +37835,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Nutation"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Nutation"
+   ]
   },
   {
    "id": "lig-sacrotuberale-l",
@@ -37872,11 +37873,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Nutation"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Nutation"
+   ]
   },
   {
    "id": "lig-sacrospinale-r",
@@ -37899,11 +37901,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Nutation"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Nutation"
+   ]
   },
   {
    "id": "lig-sacrospinale-l",
@@ -37926,11 +37929,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Nutation"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Nutation"
+   ]
   },
   {
    "id": "lig-iliofemorale-r",
@@ -39641,14 +39645,16 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Syndesmose",
-    "Lig. tibiofibulare anterius",
-    "Lig. tibiofibulare posterius"
+    "Syndesmose"
    ],
    "im_skript": true,
    "aussehen": "band",
    "stichworte": [
     "tibiofibulare Syndesmose"
+   ],
+   "teilnamen": [
+    "Lig. tibiofibulare anterius",
+    "Lig. tibiofibulare posterius"
    ]
   },
   {
@@ -39674,14 +39680,16 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Syndesmose",
-    "Lig. tibiofibulare anterius",
-    "Lig. tibiofibulare posterius"
+    "Syndesmose"
    ],
    "im_skript": true,
    "aussehen": "band",
    "stichworte": [
     "tibiofibulare Syndesmose"
+   ],
+   "teilnamen": [
+    "Lig. tibiofibulare anterius",
+    "Lig. tibiofibulare posterius"
    ]
   },
   {
@@ -40089,14 +40097,15 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Lig. calcaneonaviculare",
-    "Lig. calcaneocuboideum"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
    "stichworte": [
     "Chopart-Band"
+   ],
+   "teilnamen": [
+    "Lig. calcaneonaviculare",
+    "Lig. calcaneocuboideum"
    ]
   },
   {
@@ -40118,14 +40127,15 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Lig. calcaneonaviculare",
-    "Lig. calcaneocuboideum"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
    "stichworte": [
     "Chopart-Band"
+   ],
+   "teilnamen": [
+    "Lig. calcaneonaviculare",
+    "Lig. calcaneocuboideum"
    ]
   },
   {
@@ -40471,11 +40481,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Bursitis"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-iliopectinea-l",
@@ -40498,11 +40509,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Bursitis"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "recessus-suprapatellaris-r",
@@ -40711,16 +40723,17 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Lig. trapezoideum",
-    "Lig. conoideum"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
    "stichworte": [
     "Schultereckgelenk",
     "AC-Gelenk",
     "Akromioklavikulargelenk"
+   ],
+   "teilnamen": [
+    "Lig. trapezoideum",
+    "Lig. conoideum"
    ]
   },
   {
@@ -40742,16 +40755,17 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Lig. trapezoideum",
-    "Lig. conoideum"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
    "aussehen": "band",
    "stichworte": [
     "Schultereckgelenk",
     "AC-Gelenk",
     "Akromioklavikulargelenk"
+   ],
+   "teilnamen": [
+    "Lig. trapezoideum",
+    "Lig. conoideum"
    ]
   },
   {
@@ -42281,9 +42295,7 @@
    ],
    "suchbegriffe": [
     "Zwischenwirbelscheiben",
-    "Bandscheibe",
-    "Anulus fibrosus",
-    "Nucleus pulposus"
+    "Bandscheibe"
    ],
    "im_skript": true,
    "aussehen": "faserknorpel",
@@ -42292,6 +42304,10 @@
    ],
    "stichworte": [
     "Discus intervertebralis"
+   ],
+   "teilnamen": [
+    "Anulus fibrosus",
+    "Nucleus pulposus"
    ]
   },
   {
@@ -42698,8 +42714,7 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Bursa prepatellaris",
-    "Bursitis"
+    "Bursa prepatellaris"
    ],
    "im_skript": false,
    "aussehen": "schleimbeutel",
@@ -42707,6 +42722,9 @@
     "Schleimbeutel vor der Kniescheibe",
     "Kniescheibenschleimbeutel",
     "Bursa praepatellaris"
+   ],
+   "alltag": [
+    "Bursitis"
    ]
   },
   {
@@ -42731,8 +42749,7 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Bursa prepatellaris",
-    "Bursitis"
+    "Bursa prepatellaris"
    ],
    "im_skript": false,
    "aussehen": "schleimbeutel",
@@ -42740,6 +42757,9 @@
     "Schleimbeutel vor der Kniescheibe",
     "Kniescheibenschleimbeutel",
     "Bursa praepatellaris"
+   ],
+   "alltag": [
+    "Bursitis"
    ]
   },
   {
@@ -42879,11 +42899,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Bursitis"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-infrapatellaris-profunda-l",
@@ -42906,11 +42927,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Bursitis"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-subcutanea-infrapatellaris-r",
@@ -42975,11 +42997,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Bursitis"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-subcutanea-tuberositatis-tibiae-l",
@@ -43000,11 +43023,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Bursitis"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-anserina-r",
@@ -43025,13 +43049,14 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Pes anserinus"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
    "aussehen": "schleimbeutel",
    "stichworte": [
     "Gänsefuß"
+   ],
+   "alltag": [
+    "Pes anserinus"
    ]
   },
   {
@@ -43053,13 +43078,14 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Pes anserinus"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
    "aussehen": "schleimbeutel",
    "stichworte": [
     "Gänsefuß"
+   ],
+   "alltag": [
+    "Pes anserinus"
    ]
   },
   {
@@ -43318,11 +43344,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Bursitis",
     "subakromiales Nebengelenk"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-subacromialis-l",
@@ -43346,11 +43374,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Bursitis",
     "subakromiales Nebengelenk"
    ],
    "im_skript": false,
-   "aussehen": "schleimbeutel"
+   "aussehen": "schleimbeutel",
+   "alltag": [
+    "Bursitis"
+   ]
   },
   {
    "id": "bursa-subdeltoidea-r",
@@ -44015,11 +44045,13 @@
    ],
    "suchbegriffe": [
     "Schultergelenkskapsel",
-    "Recessus axillaris",
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "teilnamen": [
+    "Recessus axillaris"
+   ]
   },
   {
    "id": "capsula-humeri-l",
@@ -44056,11 +44088,13 @@
    ],
    "suchbegriffe": [
     "Schultergelenkskapsel",
-    "Recessus axillaris",
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "teilnamen": [
+    "Recessus axillaris"
+   ]
   },
   {
    "id": "capsula-acromioclavicularis-r",
@@ -44264,11 +44298,13 @@
    ],
    "suchbegriffe": [
     "Ellenbogenkapsel",
-    "Recessus sacciformis",
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "teilnamen": [
+    "Recessus sacciformis"
+   ]
   },
   {
    "id": "capsula-cubiti-l",
@@ -44304,11 +44340,13 @@
    ],
    "suchbegriffe": [
     "Ellenbogenkapsel",
-    "Recessus sacciformis",
     "Gelenkkapsel"
    ],
    "im_skript": false,
-   "aussehen": "kapsel"
+   "aussehen": "kapsel",
+   "teilnamen": [
+    "Recessus sacciformis"
+   ]
   },
   {
    "id": "capsula-radiocarpalis-r",
@@ -44631,11 +44669,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Symphyse",
-    "Symphysis pubica"
+    "Symphyse"
    ],
    "im_skript": false,
-   "aussehen": "faserknorpel"
+   "aussehen": "faserknorpel",
+   "alltag": [
+    "Symphysis pubica"
+   ]
   },
   {
    "id": "lig-pubicum-superius",
@@ -44705,11 +44745,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Canalis obturatorius"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Canalis obturatorius"
+   ]
   },
   {
    "id": "membrana-obturatoria-l",
@@ -44732,11 +44773,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Canalis obturatorius"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Canalis obturatorius"
+   ]
   },
   {
    "id": "lig-inguinale-r",
@@ -45529,12 +45571,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Tarsaltunnel",
     "Lig. laciniatum",
     "Halteband"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Tarsaltunnel"
+   ]
   },
   {
    "id": "retinaculum-flexorum-pedis-l",
@@ -45567,12 +45611,14 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Tarsaltunnel",
     "Lig. laciniatum",
     "Halteband"
    ],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Tarsaltunnel"
+   ]
   },
   {
    "id": "lig-transversum-scapulae-superius-r",
@@ -45800,11 +45846,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Chorda obliqua"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "teilnamen": [
+    "Chorda obliqua"
+   ]
   },
   {
    "id": "membrana-interossea-antebrachii-l",
@@ -45840,11 +45887,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Chorda obliqua"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "teilnamen": [
+    "Chorda obliqua"
+   ]
   },
   {
    "id": "ligg-intertransversaria-r",
@@ -46107,11 +46155,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Guyon-Loge"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Guyon-Loge"
+   ]
   },
   {
    "id": "lig-pisohamatum-l",
@@ -46132,11 +46181,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Guyon-Loge"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Guyon-Loge"
+   ]
   },
   {
    "id": "lig-pisometacarpale-r",
@@ -46669,11 +46719,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Dupuytren"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Dupuytren"
+   ]
   },
   {
    "id": "aponeurosis-palmaris-l",
@@ -46704,11 +46755,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Dupuytren"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Dupuytren"
+   ]
   },
   {
    "id": "discus-temporomandibularis-r",
@@ -46741,7 +46793,6 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Kiefergelenk",
     "Discus"
    ],
    "im_skript": false,
@@ -46749,6 +46800,9 @@
    "kapsel": "verwachsen",
    "kapseln": [
     "capsula-temporomandibularis-r"
+   ],
+   "alltag": [
+    "Kiefergelenk"
    ]
   },
   {
@@ -46782,7 +46836,6 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Kiefergelenk",
     "Discus"
    ],
    "im_skript": false,
@@ -46790,6 +46843,9 @@
    "kapsel": "verwachsen",
    "kapseln": [
     "capsula-temporomandibularis-l"
+   ],
+   "alltag": [
+    "Kiefergelenk"
    ]
   },
   {
@@ -46821,14 +46877,15 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Kiefergelenk"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
    "aussehen": "band",
    "kapsel": "verwachsen",
    "kapseln": [
     "capsula-temporomandibularis-r"
+   ],
+   "alltag": [
+    "Kiefergelenk"
    ]
   },
   {
@@ -46860,14 +46917,15 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Kiefergelenk"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
    "aussehen": "band",
    "kapsel": "verwachsen",
    "kapseln": [
     "capsula-temporomandibularis-l"
+   ],
+   "alltag": [
+    "Kiefergelenk"
    ]
   },
   {
@@ -46891,11 +46949,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Kiefergelenk"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Kiefergelenk"
+   ]
   },
   {
    "id": "lig-sphenomandibulare-l",
@@ -46918,11 +46977,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Kiefergelenk"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Kiefergelenk"
+   ]
   },
   {
    "id": "lig-stylomandibulare-r",
@@ -46943,11 +47003,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Kiefergelenk"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Kiefergelenk"
+   ]
   },
   {
    "id": "lig-stylomandibulare-l",
@@ -46968,11 +47029,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Kiefergelenk"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Kiefergelenk"
+   ]
   },
   {
    "id": "lig-stylohyoideum-r",
@@ -46993,11 +47055,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Eagle-Syndrom"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Eagle-Syndrom"
+   ]
   },
   {
    "id": "lig-stylohyoideum-l",
@@ -47018,11 +47081,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Eagle-Syndrom"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "band"
+   "aussehen": "band",
+   "alltag": [
+    "Eagle-Syndrom"
+   ]
   },
   {
    "id": "vagina-intertubercularis-r",
@@ -47090,11 +47154,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Karpaltunnel",
     "ulnarer Sack"
    ],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "Karpaltunnel"
+   ]
   },
   {
    "id": "vagina-communis-flexorum-l",
@@ -47116,11 +47182,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Karpaltunnel",
     "ulnarer Sack"
    ],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "Karpaltunnel"
+   ]
   },
   {
    "id": "vagina-flexoris-pollicis-longi-r",
@@ -47142,11 +47210,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Karpaltunnel",
     "radialer Sack"
    ],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "Karpaltunnel"
+   ]
   },
   {
    "id": "vagina-flexoris-pollicis-longi-l",
@@ -47168,11 +47238,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Karpaltunnel",
     "radialer Sack"
    ],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "Karpaltunnel"
+   ]
   },
   {
    "id": "vaginae-digitorum-manus-r",
@@ -47242,11 +47314,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Strecksehnenfächer",
-    "de Quervain"
+    "Strecksehnenfächer"
    ],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "de Quervain"
+   ]
   },
   {
    "id": "vaginae-extensorum-manus-l",
@@ -47270,11 +47344,13 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Strecksehnenfächer",
-    "de Quervain"
+    "Strecksehnenfächer"
    ],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "de Quervain"
+   ]
   },
   {
    "id": "vaginae-extensorum-pedis-r",
@@ -47341,11 +47417,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Tarsaltunnel"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "Tarsaltunnel"
+   ]
   },
   {
    "id": "vaginae-flexorum-pedis-l",
@@ -47366,11 +47443,12 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "Tarsaltunnel"
-   ],
+   "suchbegriffe": [],
    "im_skript": false,
-   "aussehen": "sehnenscheide"
+   "aussehen": "sehnenscheide",
+   "alltag": [
+    "Tarsaltunnel"
+   ]
   },
   {
    "id": "vagina-communis-fibularium-r",
@@ -57921,9 +57999,7 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "N. subcostalis"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
    "gebiet": [
     "rectus-abdominis-r",
@@ -57942,6 +58018,9 @@
    "stichworte": [
     "Zwischenrippennerv",
     "Interkostalnerv"
+   ],
+   "teilnamen": [
+    "N. subcostalis"
    ]
   },
   {
@@ -57989,9 +58068,7 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
-    "N. subcostalis"
-   ],
+   "suchbegriffe": [],
    "im_skript": true,
    "gebiet": [
     "rectus-abdominis-l",
@@ -58010,6 +58087,9 @@
    "stichworte": [
     "Zwischenrippennerv",
     "Interkostalnerv"
+   ],
+   "teilnamen": [
+    "N. subcostalis"
    ]
   },
   {
@@ -58588,7 +58668,10 @@
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Augapfelnerv"
+   ]
   },
   {
    "id": "n-ophthalmicus-l",
@@ -58620,7 +58703,10 @@
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Augapfelnerv"
+   ]
   },
   {
    "id": "n-maxillaris-r",
@@ -58645,13 +58731,19 @@
    "suchbegriffe": [
     "maxillaris",
     "Nervus maxillaris",
-    "V2",
-    "N. infraorbitalis"
+    "V2"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Oberkiefernerv"
+   ],
+   "teilnamen": [
+    "Infraorbitalnerv",
+    "N. infraorbitalis"
+   ]
   },
   {
    "id": "n-maxillaris-l",
@@ -58676,13 +58768,19 @@
    "suchbegriffe": [
     "maxillaris",
     "Nervus maxillaris",
-    "V2",
-    "N. infraorbitalis"
+    "V2"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Oberkiefernerv"
+   ],
+   "teilnamen": [
+    "Infraorbitalnerv",
+    "N. infraorbitalis"
+   ]
   },
   {
    "id": "n-mandibularis-r",
@@ -58722,10 +58820,7 @@
    "suchbegriffe": [
     "mandibularis",
     "Nervus mandibularis",
-    "V3",
-    "N. alveolaris inferior",
-    "N. lingualis",
-    "N. mentalis"
+    "V3"
    ],
    "im_skript": false,
    "gebiet": [
@@ -58737,7 +58832,15 @@
     "pterygoideus-lateralis-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Unterkiefernerv"
+   ],
+   "teilnamen": [
+    "N. alveolaris inferior",
+    "N. lingualis",
+    "N. mentalis"
+   ]
   },
   {
    "id": "n-mandibularis-l",
@@ -58777,10 +58880,7 @@
    "suchbegriffe": [
     "mandibularis",
     "Nervus mandibularis",
-    "V3",
-    "N. alveolaris inferior",
-    "N. lingualis",
-    "N. mentalis"
+    "V3"
    ],
    "im_skript": false,
    "gebiet": [
@@ -58792,7 +58892,15 @@
     "pterygoideus-lateralis-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Unterkiefernerv"
+   ],
+   "teilnamen": [
+    "N. alveolaris inferior",
+    "N. lingualis",
+    "N. mentalis"
+   ]
   },
   {
    "id": "n-facialis-r",
@@ -59000,7 +59108,11 @@
     "hyoglossus-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Unterzungennerv",
+    "Zungenschlundnerv"
+   ]
   },
   {
    "id": "n-hypoglossus-l",
@@ -59042,7 +59154,11 @@
     "hyoglossus-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Unterzungennerv",
+    "Zungenschlundnerv"
+   ]
   },
   {
    "id": "n-pudendus-r",
@@ -59080,7 +59196,6 @@
    "suchbegriffe": [
     "pudendus",
     "Nervus pudendus",
-    "Alcock-Kanal",
     "Schamnerv"
    ],
    "im_skript": false,
@@ -59090,7 +59205,10 @@
     "sphincter-ani-externus-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "alltag": [
+    "Alcock-Kanal"
+   ]
   },
   {
    "id": "n-pudendus-l",
@@ -59128,7 +59246,6 @@
    "suchbegriffe": [
     "pudendus",
     "Nervus pudendus",
-    "Alcock-Kanal",
     "Schamnerv"
    ],
    "im_skript": false,
@@ -59138,7 +59255,10 @@
     "sphincter-ani-externus-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "alltag": [
+    "Alcock-Kanal"
+   ]
   },
   {
    "id": "n-cutaneus-brachii-medialis-r",
@@ -59285,13 +59405,18 @@
     "olfactorius",
     "Nervus olfactorius",
     "Riechnerv",
-    "Fila olfactoria",
-    "Bulbus olfactorius"
+    "Fila olfactoria"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Riechfäden"
+   ],
+   "alltag": [
+    "Bulbus olfactorius"
+   ]
   },
   {
    "id": "n-olfactorius-l",
@@ -59318,13 +59443,18 @@
     "olfactorius",
     "Nervus olfactorius",
     "Riechnerv",
-    "Fila olfactoria",
-    "Bulbus olfactorius"
+    "Fila olfactoria"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Riechfäden"
+   ],
+   "alltag": [
+    "Bulbus olfactorius"
+   ]
   },
   {
    "id": "n-opticus-r",
@@ -59349,13 +59479,15 @@
    "suchbegriffe": [
     "opticus",
     "Nervus opticus",
-    "Sehnerv",
-    "Chiasma opticum"
+    "Sehnerv"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "alltag": [
+    "Chiasma opticum"
+   ]
   },
   {
    "id": "n-opticus-l",
@@ -59380,13 +59512,15 @@
    "suchbegriffe": [
     "opticus",
     "Nervus opticus",
-    "Sehnerv",
-    "Chiasma opticum"
+    "Sehnerv"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "alltag": [
+    "Chiasma opticum"
+   ]
   },
   {
    "id": "n-oculomotorius-r",
@@ -59527,7 +59661,10 @@
     "obliquus-superior-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Augenrollnerv"
+   ]
   },
   {
    "id": "n-trochlearis-l",
@@ -59568,7 +59705,10 @@
     "obliquus-superior-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Augenrollnerv"
+   ]
   },
   {
    "id": "n-abducens-r",
@@ -59610,7 +59750,10 @@
     "rectus-lateralis-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Augenabziehnerv"
+   ]
   },
   {
    "id": "n-abducens-l",
@@ -59652,7 +59795,10 @@
     "rectus-lateralis-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Augenabziehnerv"
+   ]
   },
   {
    "id": "n-vestibulocochlearis-r",
@@ -59683,7 +59829,10 @@
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Nervus statoacusticus"
+   ]
   },
   {
    "id": "n-vestibulocochlearis-l",
@@ -59714,7 +59863,10 @@
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "stichworte": [
+    "Nervus statoacusticus"
+   ]
   },
   {
    "id": "n-glossopharyngeus-r",
@@ -59862,9 +60014,7 @@
    "suchbegriffe": [
     "vagus",
     "Nervus vagus",
-    "Vagus",
-    "N. laryngeus recurrens",
-    "Parasympathikus"
+    "Vagus"
    ],
    "im_skript": false,
    "gebiet": [
@@ -59880,7 +60030,13 @@
     "aryepiglotticus-r"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "teilnamen": [
+    "N. laryngeus recurrens"
+   ],
+   "alltag": [
+    "Parasympathikus"
+   ]
   },
   {
    "id": "n-vagus-l",
@@ -59926,9 +60082,7 @@
    "suchbegriffe": [
     "vagus",
     "Nervus vagus",
-    "Vagus",
-    "N. laryngeus recurrens",
-    "Parasympathikus"
+    "Vagus"
    ],
    "im_skript": false,
    "gebiet": [
@@ -59944,7 +60098,13 @@
     "aryepiglotticus-l"
    ],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "teilnamen": [
+    "N. laryngeus recurrens"
+   ],
+   "alltag": [
+    "Parasympathikus"
+   ]
   },
   {
    "id": "n-cutaneus-antebrachii-lateralis-r",
@@ -60029,14 +60189,18 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Grenzstrang",
-    "Sympathikus",
-    "Ganglion stellatum"
+    "Grenzstrang"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "teilnamen": [
+    "Ganglion stellatum"
+   ],
+   "alltag": [
+    "Sympathikus"
+   ]
   },
   {
    "id": "truncus-sympathicus-l",
@@ -60061,14 +60225,18 @@
     "zusammenfassung"
    ],
    "suchbegriffe": [
-    "Grenzstrang",
-    "Sympathikus",
-    "Ganglion stellatum"
+    "Grenzstrang"
    ],
    "im_skript": false,
    "gebiet": [],
    "gebiet_schwach": [],
-   "konstruiert": false
+   "konstruiert": false,
+   "teilnamen": [
+    "Ganglion stellatum"
+   ],
+   "alltag": [
+    "Sympathikus"
+   ]
   },
   {
    "id": "cor",
@@ -60203,14 +60371,15 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
+   "suchbegriffe": [],
+   "im_skript": false,
+   "durchsichtig": true,
+   "teilnamen": [
     "Rippenfell",
     "Lungenfell",
     "Pleura parietalis",
     "Pleura visceralis"
-   ],
-   "im_skript": false,
-   "durchsichtig": true
+   ]
   },
   {
    "id": "trachea",
@@ -60544,15 +60713,16 @@
    "quellen": [
     "zusammenfassung"
    ],
-   "suchbegriffe": [
+   "suchbegriffe": [],
+   "im_skript": false,
+   "sucheauch": [
+    "Darm"
+   ],
+   "teilnamen": [
     "Jejunum",
     "Ileum",
     "Leerdarm",
     "Krummdarm"
-   ],
-   "im_skript": false,
-   "sucheauch": [
-    "Darm"
    ]
   },
   {
@@ -61175,17 +61345,19 @@
     "doccheck-larynx"
    ],
    "suchbegriffe": [
-    "Kehlkopf",
+    "Kehlkopf"
+   ],
+   "im_skript": false,
+   "alltag": [
+    "Adamsapfel"
+   ],
+   "teilnamen": [
     "Schildknorpel",
     "Ringknorpel",
     "Stellknorpel",
     "Aryknorpel",
     "Kehldeckel",
     "Epiglottis"
-   ],
-   "im_skript": false,
-   "alltag": [
-    "Adamsapfel"
    ]
   },
   {
@@ -61285,12 +61457,16 @@
     "doccheck-grosshirn"
    ],
    "suchbegriffe": [
-    "Gehirn",
     "Endhirn",
-    "Telencephalon",
+    "Telencephalon"
+   ],
+   "im_skript": false,
+   "teilnamen": [
     "Großhirnrinde"
    ],
-   "im_skript": false
+   "alltag": [
+    "Gehirn"
+   ]
   },
   {
    "id": "cerebellum",
@@ -61320,11 +61496,13 @@
     "doccheck-kleinhirn"
    ],
    "suchbegriffe": [
-    "Cerebellum",
+    "Cerebellum"
+   ],
+   "im_skript": false,
+   "teilnamen": [
     "Kleinhirnwurm",
     "Vermis"
-   ],
-   "im_skript": false
+   ]
   },
   {
    "id": "truncus-encephali",
@@ -61352,14 +61530,16 @@
     "doccheck-hirnstamm"
    ],
    "suchbegriffe": [
-    "Truncus cerebri",
+    "Truncus cerebri"
+   ],
+   "im_skript": false,
+   "teilnamen": [
     "Mittelhirn",
     "Pons",
     "Brücke",
     "Medulla oblongata",
     "verlängertes Mark"
-   ],
-   "im_skript": false
+   ]
   },
   {
    "id": "bulbus-oculi-r",
@@ -61387,13 +61567,15 @@
     "doccheck-bulbus-oculi"
    ],
    "suchbegriffe": [
-    "Auge",
+    "Auge"
+   ],
+   "im_skript": false,
+   "teilnamen": [
     "Sklera",
     "Lederhaut",
     "Hornhaut",
     "Cornea"
-   ],
-   "im_skript": false
+   ]
   },
   {
    "id": "bulbus-oculi-l",
@@ -61421,13 +61603,15 @@
     "doccheck-bulbus-oculi"
    ],
    "suchbegriffe": [
-    "Auge",
+    "Auge"
+   ],
+   "im_skript": false,
+   "teilnamen": [
     "Sklera",
     "Lederhaut",
     "Hornhaut",
     "Cornea"
-   ],
-   "im_skript": false
+   ]
   },
   {
    "id": "lingua",
@@ -61687,14 +61871,18 @@
     "Rückenmark",
     "Medulla spinalis",
     "Myelon",
-    "Spinalmark",
+    "Spinalmark"
+   ],
+   "im_skript": false,
+   "teilnamen": [
     "Intumescentia cervicalis",
     "Intumescentia lumbosacralis",
     "Halsmark",
-    "Lendenmark",
-    "ZNS"
+    "Lendenmark"
    ],
-   "im_skript": false
+   "alltag": [
+    "ZNS"
+   ]
   },
   {
    "id": "conus-medullaris",
@@ -61733,10 +61921,12 @@
    "suchbegriffe": [
     "Conus",
     "Markkegel",
-    "Rückenmarksende",
-    "Konus-Syndrom"
+    "Rückenmarksende"
    ],
-   "im_skript": false
+   "im_skript": false,
+   "alltag": [
+    "Konus-Syndrom"
+   ]
   },
   {
    "id": "cauda-equina",
@@ -61771,14 +61961,16 @@
    ],
    "suchbegriffe": [
     "Cauda",
-    "Pferdeschweif",
-    "Cauda-equina-Syndrom",
-    "Filum terminale",
-    "Lumbalpunktion"
+    "Pferdeschweif"
    ],
    "im_skript": false,
    "stichworte": [
     "Pferdeschwanz"
+   ],
+   "alltag": [
+    "Cauda-equina-Syndrom",
+    "Filum terminale",
+    "Lumbalpunktion"
    ]
   },
   {

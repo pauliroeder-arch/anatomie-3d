@@ -34,6 +34,13 @@ def test_ungenaue_begriffe_stehen_getrennt_und_zaehlen_als_vorhanden():
     assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["masseter-r"], ["Kaumuskel"], "DC X")])[0]
 
 
+def test_teile_stehen_getrennt_von_den_namen():
+    strukturen = [struktur("larynx")]
+    assert ergaenze_suchbegriffe(strukturen, [Begriff(["larynx"], ["Epiglottis"], "DC X", teil=True)]) == []
+    assert strukturen[0]["teilnamen"] == ["Epiglottis"] and "stichworte" not in strukturen[0]
+    assert "schon" in ergaenze_suchbegriffe(strukturen, [Begriff(["larynx"], ["Epiglottis"], "DC X")])[0]
+
+
 def test_voller_name_mehrerer_strukturen_steht_getrennt():
     strukturen = [struktur("knie-r"), struktur("fuss-r")]
     assert ergaenze_suchbegriffe(strukturen, [Begriff(["knie-r", "fuss-r"], ["Innenband"], "DC X", jede=True)]) == []

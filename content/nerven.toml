@@ -559,7 +559,6 @@ id = "n-intercostales-r"
 latein = "Nn. intercostales"
 plexus = "Rumpf"
 zanatomy = ["Intercostal nerves.r"]
-suchbegriffe = ["N. subcostalis"]
 karte = [
   { titel = "Segmente", text = "Th1–Th11" },
   { titel = "Verlauf", text = "Sie verlaufen im Interkostalraum an der **Unterkante der jeweiligen Rippe** mit Arterie und Vene (WP)." },
@@ -687,7 +686,7 @@ karte = [
 mehr = [
   { titel = "", text = "Der N. infraorbitalis setzt den Stamm fort und tritt durch das **Foramen infraorbitale** aus." },
 ]
-suchbegriffe = ["V2", "N. infraorbitalis"]
+suchbegriffe = ["V2"]
 
 [[nerv]]
 id = "n-mandibularis-r"
@@ -713,7 +712,7 @@ mehr = [
   { titel = "", text = "Der N. alveolaris inferior zieht durch den **Canalis mandibulae**, sein Endast ist der N. mentalis." },
   { titel = "Ausfall", text = "Fallen die Äste zur Kaumuskulatur aus, weicht der Unterkiefer beim Öffnen des Mundes zur geschädigten Seite ab." },
 ]
-suchbegriffe = ["V3", "N. alveolaris inferior", "N. lingualis", "N. mentalis"]
+suchbegriffe = ["V3"]
 
 [[nerv]]
 id = "n-facialis-r"
@@ -772,7 +771,7 @@ mehr = [
   { titel = "Schädigung", text = "Stuhl- oder Harninkontinenz möglich" },
   { titel = "Pudendusneuralgie", text = "Schmerzen, die im Sitzen stärker werden" },
 ]
-suchbegriffe = ["Alcock-Kanal", "Schamnerv"]
+suchbegriffe = ["Schamnerv"]
 
 [[nerv]]
 id = "n-cutaneus-brachii-medialis-r"
@@ -830,7 +829,7 @@ mehr = [
   { titel = "", text = "Kürzester Hirnnerv; streng genommen ein vorgelagerter Hirnteil." },
   { titel = "Schädigung", text = "Geruchssinn vermindert (Hyposmie) oder aufgehoben (Anosmie), etwa durch Abriss bei einem Schädelbasisbruch." },
 ]
-suchbegriffe = ["Riechnerv", "Fila olfactoria", "Bulbus olfactorius"]
+suchbegriffe = ["Riechnerv", "Fila olfactoria"]
 
 [[nerv]]
 id = "n-opticus-r"
@@ -848,7 +847,7 @@ karte = [
 mehr = [
   { titel = "Schädigung", text = "Vollständige Zerstörung: Das betroffene Auge ist blind. Schädigung in der Mitte der Kreuzung: heteronyme Hemianopsie." },
 ]
-suchbegriffe = ["Sehnerv", "Chiasma opticum"]
+suchbegriffe = ["Sehnerv"]
 
 [[nerv]]
 id = "n-oculomotorius-r"
@@ -968,7 +967,7 @@ mehr = [
   { titel = "Schädigung", text = "Gaumensegellähmung; bei Lähmung des N. laryngeus recurrens Heiserkeit, beidseits Atemnot" },
 ]
 hinweis = "In der Modellquelle gehören die Äste am Magen alle zum rechten N. vagus. Der N. laryngeus recurrens ist dort nicht enthalten."
-suchbegriffe = ["Vagus", "N. laryngeus recurrens", "Parasympathikus"]
+suchbegriffe = ["Vagus"]
 
 [[nerv]]
 id = "n-cutaneus-antebrachii-lateralis-r"
@@ -1007,4 +1006,4 @@ mehr = [
   { titel = "", text = "Das unterste Halsganglion ist mit dem ersten Brustganglion zum **Ganglion stellatum** verschmolzen." },
 ]
 hinweis = "Das Modell zeigt den Strang vom Hals bis zum Übergang zur Lendenwirbelsäule, ohne die Ganglien; der untere Teil ist in der Modellquelle nicht enthalten."
-suchbegriffe = ["Grenzstrang", "Sympathikus", "Ganglion stellatum"]
+suchbegriffe = ["Grenzstrang"]

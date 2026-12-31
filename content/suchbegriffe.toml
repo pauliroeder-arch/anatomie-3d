@@ -10,6 +10,8 @@
 #            „ZF“ = content/zusammenfassung.md.
 # kein_name  true, wenn der Begriff die Struktur nicht benennt, sondern eine Beschwerde, Verletzung oder Stelle, die zu ihr
 #            führt („Tennisarm“). Er kommt ins Feld `alltag`; die Vorschlagsliste schreibt dazu, warum der Treffer kommt.
+# teil       true, wenn der Begriff nur einen Teil oder Ast benennt („Epiglottis“ beim Larynx). Er kommt ins Feld `teilnamen`: auf
+#            „Was ist das?“ nicht genau genug, beim Aufzählen von Bändern richtig.
 # nur_suche  true, wenn der Begriff zu ungenau für eine Antwort ist: eine Gruppe („Kaumuskel“), ein Teil („M. vocalis“) oder eine
 #            Umschreibung („Stimmritzenöffner“).
 # jede       true, wenn der Begriff für jede der Strukturen ein voller Name ist („Innenband“ am Knie und am Sprunggelenk).
@@ -638,6 +640,52 @@ quelle = "DC Nervus accessorius"
 ids = ["n-thoracicus-longus-r"]
 texte = ["langer Brustnerv"]
 quelle = "DC Nervus thoracicus longus"
+
+[[begriff]]
+ids = ["n-ophthalmicus-r"]
+texte = ["Augapfelnerv"]
+quelle = "DC Nervus ophthalmicus"
+
+[[begriff]]
+ids = ["n-maxillaris-r"]
+texte = ["Oberkiefernerv"]
+quelle = "DC Nervus maxillaris"
+
+[[begriff]]
+ids = ["n-mandibularis-r"]
+texte = ["Unterkiefernerv"]
+quelle = "DC Nervus mandibularis"
+
+[[begriff]]
+ids = ["n-maxillaris-r"]
+texte = ["Infraorbitalnerv"]
+quelle = "DC Nervus infraorbitalis (Endast)"
+teil = true
+
+[[begriff]]
+ids = ["n-trochlearis-r"]
+texte = ["Augenrollnerv"]
+quelle = "DC Nervus trochlearis"
+
+[[begriff]]
+ids = ["n-abducens-r"]
+texte = ["Augenabziehnerv"]
+quelle = "DC Nervus abducens"
+
+[[begriff]]
+ids = ["n-vestibulocochlearis-r"]
+texte = ["Nervus statoacusticus"]
+quelle = "DC Nervus vestibulocochlearis"
+
+[[begriff]]
+ids = ["n-hypoglossus-r"]
+texte = ["Unterzungennerv", "Zungenschlundnerv"]
+quelle = "DC Nervus hypoglossus"
+
+[[begriff]]
+ids = ["n-olfactorius-r"]
+texte = ["Riechfäden"]
+quelle = "DC Nervus olfactorius"
 
 [[begriff]]
 ids = ["n-intercostales-r"]
@@ -1629,3 +1677,251 @@ quelle = "DC Spina iliaca anterior inferior (englisch: anterior inferior iliac s
 ids = ["plexus-sacralis-r"]
 texte = ["Kreuzgeflecht"]
 quelle = "WP Plexus lumbosacralis"
+
+# ================================================================ Teile, Äste und Stellen: Wer „Epiglottis“ sagt, meint nicht den ganzen Larynx
+
+[[begriff]]
+ids = ["n-intercostales-r"]
+texte = ["N. subcostalis"]
+quelle = "DC Nervus intercostalis (Ast des 12. Thorakalnervs)"
+teil = true
+
+[[begriff]]
+ids = ["n-maxillaris-r"]
+texte = ["N. infraorbitalis"]
+quelle = "DC Nervus maxillaris, DC Nervus infraorbitalis (Endast)"
+teil = true
+
+[[begriff]]
+ids = ["n-mandibularis-r"]
+texte = ["N. alveolaris inferior", "N. lingualis", "N. mentalis"]
+quelle = "DC Nervus mandibularis (Äste)"
+teil = true
+
+[[begriff]]
+ids = ["n-pudendus-r"]
+texte = ["Alcock-Kanal"]
+quelle = "DC Nervus pudendus (Canalis pudendalis)"
+kein_name = true
+
+[[begriff]]
+ids = ["n-olfactorius-r"]
+texte = ["Bulbus olfactorius"]
+quelle = "DC Nervus olfactorius (dort enden die Fila olfactoria)"
+kein_name = true
+
+[[begriff]]
+ids = ["n-opticus-r"]
+texte = ["Chiasma opticum"]
+quelle = "DC Nervus opticus (Ende des Nervs)"
+kein_name = true
+
+[[begriff]]
+ids = ["n-vagus-r"]
+texte = ["N. laryngeus recurrens"]
+quelle = "DC Nervus vagus (Ast)"
+teil = true
+
+[[begriff]]
+ids = ["n-vagus-r"]
+texte = ["Parasympathikus"]
+quelle = "DC Nervus vagus (Hauptnerv des Parasympathikus)"
+kein_name = true
+
+[[begriff]]
+ids = ["truncus-sympathicus-r"]
+texte = ["Ganglion stellatum"]
+quelle = "DC Truncus sympathicus"
+teil = true
+
+[[begriff]]
+ids = ["truncus-sympathicus-r"]
+texte = ["Sympathikus"]
+quelle = "DC Truncus sympathicus"
+kein_name = true
+
+[[begriff]]
+ids = ["syndesmosis-tibiofibularis-r"]
+texte = ["Lig. tibiofibulare anterius", "Lig. tibiofibulare posterius"]
+quelle = "DC Syndesmosis tibiofibularis (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["lig-bifurcatum-r"]
+texte = ["Lig. calcaneonaviculare", "Lig. calcaneocuboideum"]
+quelle = "DC Ligamentum bifurcatum (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["lig-coracoclaviculare-r"]
+texte = ["Lig. trapezoideum", "Lig. conoideum"]
+quelle = "DC Ligamentum coracoclaviculare (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["disci-intervertebrales"]
+texte = ["Anulus fibrosus", "Nucleus pulposus"]
+quelle = "DC Discus intervertebralis (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["bursa-anserina-r"]
+texte = ["Pes anserinus"]
+quelle = "DC Bursa anserina (liegt darunter)"
+kein_name = true
+
+[[begriff]]
+ids = ["capsula-humeri-r"]
+texte = ["Recessus axillaris"]
+quelle = "DC Schultergelenk (Teil der Kapsel)"
+teil = true
+
+[[begriff]]
+ids = ["capsula-cubiti-r"]
+texte = ["Recessus sacciformis"]
+quelle = "DC Ellenbogengelenk (Teil der Kapsel)"
+teil = true
+
+[[begriff]]
+ids = ["discus-interpubicus"]
+texte = ["Symphysis pubica"]
+quelle = "DC Symphysis pubica (das ganze Gelenk)"
+kein_name = true
+
+[[begriff]]
+ids = ["membrana-obturatoria-r"]
+texte = ["Canalis obturatorius"]
+quelle = "DC Membrana obturatoria"
+kein_name = true
+
+[[begriff]]
+ids = ["membrana-interossea-antebrachii-r"]
+texte = ["Chorda obliqua"]
+quelle = "DC Membrana interossea antebrachii (Faserzug)"
+teil = true
+
+[[begriff]]
+ids = ["lig-pisohamatum-r"]
+texte = ["Guyon-Loge"]
+quelle = "DC Ligamentum pisohamatum (begrenzt sie)"
+kein_name = true
+
+[[begriff]]
+ids = ["aponeurosis-palmaris-r"]
+texte = ["Dupuytren"]
+quelle = "DC Palmaraponeurose"
+kein_name = true
+
+[[begriff]]
+ids = ["lig-stylohyoideum-r"]
+texte = ["Eagle-Syndrom"]
+quelle = "DC Ligamentum stylohyoideum"
+kein_name = true
+
+[[begriff]]
+ids = ["vaginae-extensorum-manus-r"]
+texte = ["de Quervain"]
+quelle = "DC Tendovaginitis stenosans de Quervain"
+kein_name = true
+
+[[begriff]]
+ids = ["pleura"]
+texte = ["Rippenfell", "Lungenfell", "Pleura parietalis", "Pleura visceralis"]
+quelle = "DC Pleura (die beiden Blätter)"
+teil = true
+
+[[begriff]]
+ids = ["intestinum-tenue"]
+texte = ["Jejunum", "Ileum", "Leerdarm", "Krummdarm"]
+quelle = "DC Dünndarm (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["larynx"]
+texte = ["Schildknorpel", "Ringknorpel", "Stellknorpel", "Aryknorpel", "Kehldeckel", "Epiglottis"]
+quelle = "DC Kehlkopf (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["cerebrum"]
+texte = ["Großhirnrinde"]
+quelle = "DC Großhirn"
+teil = true
+
+[[begriff]]
+ids = ["cerebrum"]
+texte = ["Gehirn"]
+quelle = "DC Großhirn (sein größter Teil)"
+kein_name = true
+
+[[begriff]]
+ids = ["cerebellum"]
+texte = ["Kleinhirnwurm", "Vermis"]
+quelle = "DC Kleinhirn (Teil)"
+teil = true
+
+[[begriff]]
+ids = ["truncus-encephali"]
+texte = ["Mittelhirn", "Pons", "Brücke", "Medulla oblongata", "verlängertes Mark"]
+quelle = "DC Hirnstamm (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["bulbus-oculi-r"]
+texte = ["Sklera", "Lederhaut", "Hornhaut", "Cornea"]
+quelle = "DC Bulbus oculi (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["medulla-spinalis"]
+texte = ["Intumescentia cervicalis", "Intumescentia lumbosacralis", "Halsmark", "Lendenmark"]
+quelle = "DC Rückenmark (Teile)"
+teil = true
+
+[[begriff]]
+ids = ["medulla-spinalis"]
+texte = ["ZNS"]
+quelle = "DC Rückenmark"
+kein_name = true
+
+[[begriff]]
+ids = ["conus-medullaris"]
+texte = ["Konus-Syndrom"]
+quelle = "DC Conus medullaris"
+kein_name = true
+
+[[begriff]]
+ids = ["cauda-equina"]
+texte = ["Cauda-equina-Syndrom", "Filum terminale", "Lumbalpunktion"]
+quelle = "DC Cauda equina, DC Filum terminale"
+kein_name = true
+
+[[begriff]]
+ids = ["bursa-iliopectinea-r", "bursa-subcutanea-praepatellaris-r", "bursa-infrapatellaris-profunda-r", "bursa-subcutanea-tuberositatis-tibiae-r", "bursa-subacromialis-r"]
+texte = ["Bursitis"]
+quelle = "DC Bursitis"
+kein_name = true
+
+[[begriff]]
+ids = ["lig-sacrotuberale-r", "lig-sacrospinale-r"]
+texte = ["Nutation"]
+quelle = "ZF, DC Nutation"
+kein_name = true
+
+[[begriff]]
+ids = ["discus-temporomandibularis-r", "lig-laterale-temporomandibularis-r", "lig-sphenomandibulare-r", "lig-stylomandibulare-r"]
+texte = ["Kiefergelenk"]
+quelle = "DC Kiefergelenk"
+kein_name = true
+
+[[begriff]]
+ids = ["vagina-communis-flexorum-r", "vagina-flexoris-pollicis-longi-r"]
+texte = ["Karpaltunnel"]
+quelle = "DC Karpaltunnel"
+kein_name = true
+
+[[begriff]]
+ids = ["retinaculum-flexorum-pedis-r", "vaginae-flexorum-pedis-r"]
+texte = ["Tarsaltunnel"]
+quelle = "DC Tarsaltunnel"
+kein_name = true

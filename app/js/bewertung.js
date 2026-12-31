@@ -191,6 +191,7 @@ export function baueBewertungskontext(strukturen) {
   const wortschatz = new Wortschatz();
   for (const liste of proKey.values()) for (const w of liste) w.forEach((x) => wortschatz.add(x));
   for (const g of gruppen) g.woerter.forEach((x) => wortschatz.add(x));
+  for (const name of namen.ungenau) woerter(name).forEach((x) => wortschatz.add(x)); // „Karpaltunnel“ ist kein vertippter Tarsaltunnel
   // Nachbarn: gleiche Region und Art (links/rechts zusammen).
   const nachRegion = new Map();
   for (const [key, s] of nachKey) {
@@ -850,7 +851,8 @@ export function bewerteAntwort({ antwort, feld, struktur, kontext }) {
     const key = schluessel(struktur), form = namensform(text), andere = kontext.namen.meint.get(form);
     // „Langer Kopf vom Bizeps“, „Thyroidea“: ganz genau ein Name der Struktur, auch wenn der Kartenname mehr Wörter hat
     if (kontext.namen.nachSchluessel.get(key)?.includes(form)) return { ...leer, getroffen: pflicht.map((b) => ({ begriff: b.label, pflicht: true })), sicher: true, anteil: 1 };
-    if (kontext.namen.ungenau.has(form)) return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })) };
+    const teil = struktur.teilnamen?.some((n) => namensform(n) === form); // „Epiglottis“ beim Larynx: gehört dazu, ist aber nicht der Name
+    if (kontext.namen.ungenau.has(form)) return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), ...(teil && { teilweise: pflicht.map((b) => ({ begriff: b.label, anteil: 0.5 })) }) };
     if (andere?.has(key) && !kontext.namen.nachSchluessel.get(key).includes(form)) { // Gruppe: „dreiköpfiger Wadenmuskel“ beim Gastrocnemius
       return { ...leer, fehlt: pflicht.map((b) => ({ begriff: b.label })), teilweise: pflicht.map((b) => ({ begriff: b.label, anteil: 0.5 })) };
     }

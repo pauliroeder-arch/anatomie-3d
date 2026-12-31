@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueNamen, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven, grenze, namensform, schluessel } from "../app/js/pruefen.js";
-import { kernWerte } from "../app/js/quiz.js";
+import { bauePruefkontext, kernWerte, namensHinweis } from "../app/js/quiz.js";
 
 const strukturen = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen;
 const namen = baueNamen(strukturen);
@@ -313,4 +313,20 @@ test("pruefeMuskeln und Innervation: Kurzformen, an der Hand gilt der kurze Name
   assert.equal(pruefeMuskeln("Adductor digiti minimi, FCU", hand, namen).richtig, false);
   assert.equal(pruefeInnervation("Radialisnerv", "N. radialis (C6–C8)"), true);
   assert.equal(pruefeInnervation("Ulnarisnerv", "N. radialis (C6–C8)"), false);
+});
+
+test("Ein Teil, eine Krankheit oder ein Ort ist nicht der Name der Struktur; bei Teil und Ast sagt es der Hinweis", () => {
+  const key = (id) => schluessel(strukturen.find((s) => s.id === id));
+  const kontext = bauePruefkontext(strukturen);
+  for (const [antwort, id, hinweis] of [
+    ["Epiglottis", "larynx", "„Epiglottis“ ist nur ein Teil davon"], ["Pons", "truncus-encephali", "„Pons“ ist nur ein Teil davon"],
+    ["Hornhaut", "bulbus-oculi-r", "„Hornhaut“ ist nur ein Teil davon"], ["Jejunum", "intestinum-tenue", "„Jejunum“ ist nur ein Teil davon"],
+    ["Lig. conoideum", "lig-coracoclaviculare-r", "„Lig. conoideum“ ist nur ein Teil davon"], ["N. lingualis", "n-mandibularis-r", "„N. lingualis“ ist nur ein Ast davon"],
+    ["Dupuytren", "aponeurosis-palmaris-r", ""], ["Lumbalpunktion", "cauda-equina", ""], ["Gehirn", "cerebrum", ""], ["Kiefergelenk", "discus-temporomandibularis-r", ""],
+  ]) {
+    assert.equal(pruefeName(antwort, key(id), namen), false, antwort);
+    assert.equal(namensHinweis(antwort, key(id), kontext), hinweis, antwort);
+  }
+  for (const [antwort, id] of [["Kehlkopf", "larynx"], ["Hirnstamm", "truncus-encephali"], ["Auge", "bulbus-oculi-r"], ["Oberkiefernerv", "n-maxillaris-r"], ["Unterkiefernerv", "n-mandibularis-r"], ["Augapfelnerv", "n-ophthalmicus-r"], ["Unterzungennerv", "n-hypoglossus-r"], ["Vagus", "n-vagus-r"], ["Grenzstrang", "truncus-sympathicus-r"], ["Symphyse", "discus-interpubicus"]])
+    assert.equal(pruefeName(antwort, key(id), namen) || /genau genug/.test(namensHinweis(antwort, key(id), kontext)), true, antwort);
 });

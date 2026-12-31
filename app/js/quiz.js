@@ -111,6 +111,8 @@ export function namensHinweis(antwort, key, { namen, nachId }) {
   // „Psoas“ oder „Epicondylus lateralis“: der Anfang des vollen Namens, nur ein Teil davon fehlt
   const kurz = form.length > 3 && (namen.nachSchluessel.get(key) ?? []).some((n) => n.startsWith(`${form} `));
   if (keys.includes(key) || kurz) return `„${name}“ stimmt, ist aber nicht genau genug`;
+  const teil = form && [...nachId.values()].find((s) => schluessel(s) === key)?.teilnamen?.some((n) => namensform(n) === form);
+  if (teil) return `„${name}“ ist nur ein ${key.startsWith("nerv:") ? "Ast" : "Teil"} davon`;
   if (keys.length > 1) return "";
   const andere = [...nachId.values()].find((s) => schluessel(s) === keys[0]);
   return andere ? `„${name}“ ist eine andere Struktur${normalisiere(andere.latein) === normalisiere(name) ? "" : `: ${andere.latein}`}` : "";

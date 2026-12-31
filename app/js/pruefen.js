@@ -110,6 +110,8 @@ function teilnamen(name) {
 
 /** Kurznamen und Synonyme einer Struktur, ohne die ungenauen Suchwörter. */
 export const beinamen = (struktur) => [...(struktur?.suchbegriffe ?? []), ...(struktur?.stichworte ?? []), ...(struktur?.jede ?? [])];
+/** Wer aufzählt, darf auch einen Teil nennen: „Lig. conoideum“ für das Lig. coracoclaviculare. */
+export const aufzaehlnamen = (struktur) => [...beinamen(struktur), ...(struktur?.teilnamen ?? [])];
 
 /** Namen je Schlüssel, alle Namen flach und Gruppen (Suchbegriffe, die mehreren Strukturen derselben Art gehören).
  *  Ein Stichwort der Suche („großer Gesäßmuskel“, „Peroneus longus“) gilt als Name, wenn es nur eine Struktur meint; was in
@@ -156,7 +158,7 @@ export function baueNamen(strukturen) {
   const alle = [];
   for (const [key, liste] of nachSchluessel) for (const name of liste) alle.push({ schluessel: key, name });
   // Suchwörter, die nichts genau benennen: „Kaumuskel“ ist auch kein vertippter „Kammmuskel“
-  const ungenau = new Set(strukturen.flatMap((s) => [...(s.sucheauch ?? []), ...(s.alltag ?? [])]).map(namensform).filter((n) => !meint.has(n)));
+  const ungenau = new Set(strukturen.flatMap((s) => [...(s.sucheauch ?? []), ...(s.alltag ?? []), ...(s.teilnamen ?? [])]).map(namensform).filter((n) => !meint.has(n)));
   // Erste Wörter mehrteiliger Muskelnamen („Rhomboideus“): richtig, aber ungenau, und kein vertipptes „Lig. rhomboideum“
   const staemme = new Set(strukturen.filter((s) => s.typ === "muskel").map((s) => namensform(s.latein).split(" "))
     .filter(([erstes, ...rest]) => rest.length && erstes.length >= 5 && !(meint.has(erstes) && !gruppen.has(erstes))).map(([erstes]) => erstes));

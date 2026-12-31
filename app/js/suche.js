@@ -88,7 +88,7 @@ export function baueIndex(strukturen) {
   const sichtbar = strukturen.filter((struktur) => !["teil", "punkt"].includes(struktur.typ) || struktur.anker?.length);
   const haeufigkeit = new Map();
   for (const struktur of sichtbar) haeufigkeit.set(struktur.latein, (haeufigkeit.get(struktur.latein) ?? 0) + 1);
-  const alltag = new Set(sichtbar.flatMap((struktur) => struktur.alltag ?? []).map((text) => schreibweise(normalisiere(text))));
+  const alltag = new Set(sichtbar.flatMap((struktur) => [...(struktur.alltag ?? []), ...(struktur.teilnamen ?? [])]).map((text) => schreibweise(normalisiere(text))));
   const eintraege = sichtbar.map((struktur) => {
     const namen = [];
     const merke = (text, art, laenge) => {
@@ -101,7 +101,7 @@ export function baueIndex(strukturen) {
     merke(struktur.deutsch, "deutsch");
     for (const begriff of struktur.suchbegriffe ?? []) merke(begriff, "begriff");
     for (const begriff of [...(struktur.stichworte ?? []), ...(struktur.jede ?? []), ...(struktur.sucheauch ?? [])]) merke(begriff, "stichwort");
-    for (const begriff of struktur.alltag ?? []) merke(begriff, "alltag");
+    for (const begriff of [...(struktur.alltag ?? []), ...(struktur.teilnamen ?? [])]) merke(begriff, "alltag");
     if (struktur.typ === "muskel" && kuerzel(struktur.latein)) merke(kuerzel(struktur.latein), "stichwort");
     // Bei „Kapsel“ sind alle gleich gut: kurze lateinische Namen (Hüfte, Knie, Schulter) zuerst.
     for (const begriff of ARTNAMEN[struktur.aussehen] ?? []) merke(begriff, "stichwort", struktur.latein.length);
