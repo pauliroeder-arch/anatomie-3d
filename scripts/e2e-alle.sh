@@ -10,7 +10,7 @@ exec 9>"$AUS/laeuft"; flock -n 9 || { echo "Es läuft schon ein Durchgang." >&2;
 git -C "$REPO" worktree prune
 [ -d "$KOPIE" ] || git -C "$REPO" worktree add -q --detach "$KOPIE"
 git -C "$KOPIE" checkout -q -f --detach "$(git -C "$REPO" rev-parse HEAD)"
-for n in node_modules .venv; do [ -e "$KOPIE/$n" ] || ln -s "$REPO/$n" "$KOPIE/$n"; done
+for n in node_modules .venv; do [ -e "$KOPIE/$n" ] || ln -sfn "$REPO/$n" "$KOPIE/$n"; done
 if [ $# -eq 0 ]; then set -- $(cd "$KOPIE/e2e" && ls ./*.test.mjs | sed 's#^\./##; s/\.test\.mjs$//'); fi
 rm -f "${AUS:?}"/*.log; cd "$KOPIE"; echo "Stand $(git log -1 --format='%h %s'), $# Dateien"
 eine() {
