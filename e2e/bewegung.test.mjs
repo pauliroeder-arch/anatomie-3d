@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche, oeffneUeben } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -230,9 +230,8 @@ test("Zurück-Geste schließt das Blatt, Winkelmesser und Rollen enden", { timeo
 
 test("Heute-Blatt: „Bewegungen üben“ startet eine Runde", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.locator("#heute-chip").click();
-  await seite.locator(".heute-gruppe-kopf", { hasText: "Bewegungen üben" }).click();
-  await seite.locator('[data-bewegung-kapitel="bewegungen|Kniegelenk"]').click();
+  await oeffneUeben(seite, "modell");
+  await seite.locator("#heute .bewegung-zeile").click();
   await karte(seite).waitFor();
-  assert.match(await karte(seite).innerText(), /Frage 1 von 4/);
+  assert.match(await karte(seite).innerText(), /Frage 1 von 5/);
 });

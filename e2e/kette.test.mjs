@@ -1,9 +1,9 @@
-// Übung „Bewegungskette“: Bewegung → Hauptmuskel → Nerv → Ansatz, aus „Quiz und Üben“, danach alles wie vorher, Platz auf jedem Gerät.
+// Übung „Bewegungskette“: Bewegung → Hauptmuskel → Nerv → Ansatz, aus „Üben“, danach alles wie vorher, Platz auf jedem Gerät.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneUeben, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -36,10 +36,10 @@ const zustand = (seite) =>
     return { ebenen: a.ebenenAn(), haut: a.tasten.hautAn(), weg: a.weggenommen(), auswahl: a.auswahl(), kamera: [...a.viewer.kameraZustand().position, ...a.viewer.kameraZustand().ziel].map((x) => Math.round(x * 500) / 500) };
   });
 
-test("Runde aus „Quiz und Üben“: drei Ketten, gewusst, falsch und „Weiß ich nicht“, Tagesziel, danach alles wie vorher", { timeout: 170_000 }, async (t) => {
+test("Runde aus „Üben“: drei Ketten, gewusst, falsch und „Weiß ich nicht“, Tagesziel, danach alles wie vorher", { timeout: 170_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   const vorher = await zustand(seite);
-  await seite.locator("#heute-chip").click();
+  await oeffneUeben(seite, "modell");
   await seite.getByRole("button", { name: /^Bewegungskette/ }).click();
   let gefragt = 0;
   let gewusst = 0;
@@ -194,17 +194,9 @@ test("Andere Übungen, Suche, Prüfung und Quiz beenden die Kette; Haut und Wegg
   assert.equal((await aktiv()).kette, false, "„Bewegungen“");
   await seite.evaluate(() => window.__atlas.bewegung.schliesse());
   await beginne();
-  await seite.evaluate(() => {
-    const q = document.getElementById("quiz-an");
-    q.checked = true;
-    q.dispatchEvent(new Event("change", { bubbles: true }));
-  });
+  await raten(seite);
   assert.equal((await aktiv()).kette, false, "Quiz");
-  await seite.evaluate(() => {
-    const q = document.getElementById("quiz-an");
-    q.checked = false;
-    q.dispatchEvent(new Event("change", { bubbles: true }));
-  });
+  await raten(seite, false);
   await seite.evaluate(async () => {
     await window.__atlas.zeigeEbene("muskeln", true);
     window.__atlas.viewer.nimmWeg("sartorius-r");

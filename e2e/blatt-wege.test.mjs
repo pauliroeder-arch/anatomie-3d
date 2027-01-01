@@ -4,7 +4,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneUeben } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -94,16 +94,16 @@ test("„Heute“ → „Fälle üben“ mit offener Karte: Karte und Aussprache
   assert.deepEqual(konsolenfehler, []);
 });
 
-for (const [kachel, zeile, zu] of [
+for (const [kachel, zeile, zu, ort] of [
   ["Mündliche Prüfung", ".pruefung-zeile", "pruefung-zu"],
-  ["Tasten", ".tast-zeile", null],
-  ["Bewegungen", ".bewegung-zeile", null],
+  ["Tasten", ".tast-zeile", null, "modell"],
+  ["Bewegungen", ".bewegung-zeile", null, "modell"],
 ]) {
   test(`„Heute“ → „${kachel}“ mit offener Karte: die Übung löst sie ab, danach sind Karte und Blick wieder da`, { timeout: 90_000 }, async (t) => {
     const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...GROSS);
     const vorher = await stand(seite);
     await seite.locator("#karte .aussprache-knopf").click();
-    await seite.locator("#heute-chip").click();
+    await oeffneUeben(seite, ort);
     await seite.locator(`#heute ${zeile}`).click();
     await seite.waitForFunction(() => document.getElementById("karte").hidden || document.querySelector("#karte h2").textContent !== "Femur");
     assert.deepEqual(await seite.evaluate(() => [window.__gesprochen[1], window.__atlas.auswahl()]), ["STOPP", null]);
@@ -127,7 +127,7 @@ for (const [breite, hoehe] of [HANDY, GROSS]) {
       await seite.locator("#karte .art-ansaetze").click();
       await seite.waitForFunction(() => document.querySelector(".ansatz-leiste .stand")?.textContent === "");
       const blick = (await stand(seite)).kamera;
-      await seite.locator("#heute-chip").click();
+      await oeffneUeben(seite, blatt ? "start" : "modell");
       await seite.locator(`#heute ${zeile}`).first().click();
       if (blatt) await seite.locator(`#${blatt}.da`).waitFor();
       else await seite.waitForFunction(() => !document.getElementById("karte").hidden);
@@ -169,14 +169,14 @@ for (const [name, id, knopf, schliessen] of [
 
 test("Quiz mit offener Karte: sie weicht und verrät nichts; aus der Prüfung heraus ebenso", { timeout: 90_000 }, async (t) => {
   const { seite } = await mitKarte(t, "femur-r", ...GROSS);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.deepEqual([(await stand(seite)).auswahl, (await stand(seite)).karte], [null, null]);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.evaluate(() => void window.__atlas.waehle("femur-r"));
   await seite.locator("#karte button", { hasText: "Prüfung" }).click();
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.deepEqual([(await stand(seite)).auswahl, (await stand(seite)).karte], [null, null], "die Karte kommt nicht ins Quiz zurück");
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.equal((await stand(seite)).karte, null);
 });
 
@@ -325,7 +325,7 @@ test("Region während der Übung gewählt: Sie gilt auch danach", { timeout: 110
 
 test("Tasten, „Noch eine Runde“: bleibt beim gewählten Kapitel", { timeout: 110_000 }, async (t) => {
   const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...HANDY);
-  const region = await seite.evaluate(() => { const { tasten } = window.__atlas; const k = tasten.kapitel()[0]; tasten.uebeKapitel(k.id); return k.region; });
+  const region = await seite.evaluate(() => { const { tasten } = window.__atlas; const k = tasten.kapitel()[0]; tasten.starte({ aus: tasten.liste().filter((t) => t.region === k.region) }); return k.region; });
   const knopf = (n) => seite.locator("#karte").getByRole("button", { name: n, exact: true });
   await seite.locator('#karte[data-tast="frage"]').waitFor();
   for (let i = 0; i < 12 && !(await knopf("Noch eine Runde").count()); i += 1) {
@@ -348,7 +348,7 @@ test("Aus der Tast-Übung ins Quiz: die ganze Figur bleibt da, damit nichts Unsi
   const { seite, konsolenfehler } = await mitKarte(t, "femur-r", ...GROSS);
   await seite.evaluate(() => { window.__atlas.waehle(null); window.__atlas.setzeRegion("obere"); });
   await seite.evaluate(() => window.__atlas.tasten.starte({ ids: ["trochanter-major"] }));
-  await seite.evaluate(() => { const q = document.getElementById("quiz-an"); q.checked = true; q.dispatchEvent(new Event("change", { bubbles: true })); });
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.deepEqual(await seite.evaluate(() => [window.__atlas.tasten.aktiv(), window.__atlas.region(), window.__atlas.viewer.objekte.get("femur-r").visible]), [false, "alle", true]);
   assert.deepEqual(konsolenfehler, []);
 });

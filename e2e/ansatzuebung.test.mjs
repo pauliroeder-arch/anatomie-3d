@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneUeben } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -76,14 +76,11 @@ test("Muskelkarte → „Am Knochen“ → „Selbst zeigen“: richtig tippen, 
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Heute: Kapitel „Ursprung und Ansatz“ startet eine Runde der Region; Quiz, Tast-Übung und Suche beenden sie", { timeout: 110_000 }, async (t) => {
+test("„Üben“, „Am Modell üben“: „Ursprung & Ansatz“ startet eine Runde; Quiz, Tast-Übung und Suche beenden sie", { timeout: 110_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await seite.locator("#heute-chip").click();
-  const gruppe = seite.locator('.heute-gruppe[data-ebene="ansaetze"]');
-  await gruppe.locator("summary").click();
-  await gruppe.locator("button", { hasText: "Adduktoren" }).click();
+  await oeffneUeben(seite, "modell");
+  await seite.locator("#heute .ansatz-zeile").click();
   await seite.locator("#karte .tast-frage").waitFor();
-  assert.equal(await seite.evaluate(() => window.__atlas.ansatzuebung.frage().struktur.region), "Adduktoren");
   assert.equal(await seite.locator("#heute").isVisible(), false);
   // Nur Knochen sind zu sehen
   const sichtbar = () => seite.evaluate(() => [...new Set([...window.__atlas.viewer.objekte.values()].filter((n) => n.visible).map((n) => n.userData.ebene))]);
@@ -104,7 +101,7 @@ test("Heute: Kapitel „Ursprung und Ansatz“ startet eine Runde der Region; Qu
   assert.equal(await seite.locator("#karte .tast-frage").count(), 0);
   await seite.evaluate(() => window.__atlas.bewegung.schliesse());
   await uebe(seite, {});
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.equal(await seite.evaluate(() => window.__atlas.ansatzuebung.aktiv()), false);
   assert.deepEqual(konsolenfehler, []);
 });

@@ -1,9 +1,9 @@
-// Übung „Kennmuskeln“: Runde aus „Quiz und Üben“, Antippen und Auswahl, Lernstand, danach ist alles wie vorher, Platz auf jedem Gerät.
+// Übung „Kennmuskeln“: Runde aus „Üben“, Antippen und Auswahl, Lernstand, danach ist alles wie vorher, Platz auf jedem Gerät.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
+import { chromium, entsperrt, oeffneApp, oeffneUeben } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -41,14 +41,11 @@ const zustand = (seite) =>
     return { ebenen: a.ebenenAn(), haut: a.tasten.hautAn(), weg: a.weggenommen(), auswahl: a.auswahl(), kamera: [...a.viewer.kameraZustand().position, ...a.viewer.kameraZustand().ziel].map((x) => Math.round(x * 500) / 500) };
   });
 
-test("Runde aus „Quiz und Üben“: fünf Fragen, richtig, falsch und „Weiß ich nicht“, Lernstand, Übersicht, alles wie vorher", { timeout: 170_000 }, async (t) => {
+test("Runde aus „Üben“: fünf Fragen, richtig, falsch und „Weiß ich nicht“, Lernstand, Übersicht, alles wie vorher", { timeout: 170_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   const vorher = await zustand(seite);
-  await seite.locator("#heute-chip").click();
-  const gruppe = seite.locator('.heute-gruppe[data-ebene="kennmuskeln"]');
-  await gruppe.locator("summary").click();
-  assert.match(await gruppe.innerText(), /Kennmuskeln[\s\S]*Arm und Bein[\s\S]*Arm[\s\S]*Bein/);
-  await gruppe.locator('[data-tast-kapitel="kennmuskeln|Bein"]').click();
+  await oeffneUeben(seite, "modell");
+  await seite.locator("#heute .kenn-zeile").click();
   const gesehen = new Set();
   for (let i = 0; i < 5; i += 1) {
     await seite.locator('#karte[data-tast="kenn-frage"]').waitFor();
@@ -143,7 +140,7 @@ test("Haut, Weggenommenes und Ebenen kommen zurück; Quiz, Suche, Prüfung und a
     seiten: () => window.__atlas.seitenuebung.starte(),
     tasten: () => window.__atlas.tasten.starte(),
     puzzle: () => window.__atlas.puzzle.oeffne?.() ?? window.__atlas.puzzle.starte?.(),
-    quiz: () => { const q = document.getElementById("quiz-an"); q.checked = true; q.dispatchEvent(new Event("change", { bubbles: true })); },
+    quiz: () => window.__atlas.setzeQuiz(true),
   })) {
     await starte(seite, ["kennmuskel:S1"]);
     assert.equal(await aktiv(), true, name);

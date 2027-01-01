@@ -181,7 +181,7 @@ test("Tour: „Ausblenden“ lässt die Tour laufen; „Weiter“ und „Zurück
 
 test("Quiz: keine Karte mit „Ausblenden“", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.waitForFunction(() => window.__atlas.quiz.an());
   await waehle(seite, "rectus-femoris-r", { quiz: true });
   assert.equal(await seite.locator("#karte .karte-kopf").count(), 1);

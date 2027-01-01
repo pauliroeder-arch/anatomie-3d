@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -91,7 +91,7 @@ test("Gesten-Hilfe: erscheint nur einmal beim ersten Start, danach erst nach 20 
 
 test("Gesten-Hilfe: nie im Quiz", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await zeiten(seite, { erst: 200, wieder: 200 });
   await seite.waitForTimeout(1500);
   assert.equal(await hilfe(seite).isHidden(), true);

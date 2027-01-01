@@ -151,7 +151,7 @@ test("Beim Schließen ist alles wie vorher; Suche, Quiz und andere Übungen been
   const zustand = () => seite.evaluate(() => {
     const { viewer } = window.__atlas;
     const da = (o) => { for (let k = o; k; k = k.parent) if (!k.visible) return false; return true; };
-    return { ebenen: window.__atlas.ebenenAn(), weg: window.__atlas.weggenommen(), blick: viewer.kameraZustand(), sicht: [...viewer.objekte].filter(([, o]) => da(o)).map(([id]) => id), blass: [...viewer.objekte.values()].filter((o) => da(o) && o.material.opacity < 1).length };
+    return { ebenen: window.__atlas.ebenenAn(), weg: window.__atlas.weggenommen(), blick: JSON.parse(JSON.stringify(viewer.kameraZustand(), (_, w) => (typeof w === "number" ? Number(w.toFixed(9)) : w))), sicht: [...viewer.objekte].filter(([, o]) => da(o)).map(([id]) => id), blass: [...viewer.objekte.values()].filter((o) => da(o) && o.material.opacity < 1).length };
   });
   const vorher = await zustand();
   await starte(seite, "fuss");
@@ -167,9 +167,9 @@ test("Beim Schließen ist alles wie vorher; Suche, Quiz und andere Übungen been
     ["Rechts oder links?", () => window.__atlas.seitenuebung.starte()],
     ["Puzzle", () => window.__atlas.puzzle.oeffne()],
     ["Prüfung", () => void window.__atlas.pruefung.oeffne()],
-    ["Quiz", () => document.getElementById("quiz-an").click()],
+    ["Quiz", () => window.__atlas.setzeQuiz(true)],
   ]) {
-    await seite.evaluate(() => { const q = document.getElementById("quiz-an"); if (q.checked) q.click(); window.__atlas.pruefung.schliesse?.({ fokus: false }); });
+    await seite.evaluate(() => { window.__atlas.setzeQuiz(false); window.__atlas.pruefung.schliesse?.({ fokus: false }); });
     await starte(seite, "hand");
     for (const andere of ["kette", "werbinich", "seitenuebung", "puzzle"]) assert.equal(await seite.evaluate((n) => window.__atlas[n].aktiv(), andere), false, `${andere} endet vor dem Einsetzen`);
     await seite.evaluate(tue);

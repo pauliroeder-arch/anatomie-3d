@@ -23,29 +23,19 @@ async function oeffne(t, optionen) {
   return geoeffnet;
 }
 
-test("Willkommen kommt nicht mehr von selbst; aus dem Info-Dialog des Startbildschirms ist es aufrufbar und führt ins Modell", { timeout: 90_000 }, async (t) => {
+test("Der Startbildschirm empfängt: einmal mit dem Hinweis zu den Quellen, im Info-Dialog steht der Stand der App", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { willkommen: true });
-  const blatt = seite.locator("#willkommen");
   const start = seite.locator("#startseite");
-  assert.equal(await start.isVisible(), true, "der Startbildschirm empfängt");
-  await seite.waitForTimeout(900);
-  assert.equal(await blatt.isVisible(), false);
+  assert.equal(await start.isVisible(), true);
+  assert.match(await seite.locator("#startseite-neu").innerText(), /DocCheck, Wikipedia.*ohne Gewähr/s);
+  assert.equal(await seite.locator("#gesten").isHidden(), true, "Gesten-Hilfe wartet");
   await seite.locator("#startseite-info").click();
   assert.match(await seite.locator("#version").innerText(), /\S/);
-  await seite.locator("#willkommen-nochmal").click();
-  await blatt.waitFor({ state: "visible" });
-  assert.match(await blatt.innerText(), /Physiotherapie-Ausbildung/);
-  assert.match(await blatt.innerText(), /Bewegungsapparat in 3D.*Ursprung, Ansatz, Innervation und Funktion/s);
-  assert.doesNotMatch(await blatt.innerText(), /Becken|Wirbelsäule/);
-  assert.match(await blatt.innerText(), /DocCheck, Wikipedia.*ohne Gewähr/s);
-  assert.equal(await seite.locator("#gesten").isHidden(), true, "Gesten-Hilfe wartet");
-  await seite.locator("#willkommen-zu").click();
-  await blatt.waitFor({ state: "hidden" });
-  assert.equal(await start.isVisible(), true, "✕ führt dahin zurück, wo man war");
-  await seite.locator("#startseite-info").click();
-  await seite.locator("#willkommen-nochmal").click();
-  await seite.locator("#willkommen-los").click();
-  assert.equal(await start.isVisible(), false, "„Los geht’s“ führt ins Modell");
+  await seite.keyboard.press("Escape");
+  await seite.locator("#quellen").waitFor({ state: "hidden" });
+  assert.equal(await start.isVisible(), true, "Schließen führt dahin zurück, wo man war");
+  await seite.locator("#startseite-modell").click();
+  assert.equal(await start.isVisible(), false);
   await seite.reload();
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
   assert.equal(await start.isVisible(), true, "der Startbildschirm kommt jedes Mal");

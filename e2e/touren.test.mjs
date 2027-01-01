@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -189,11 +189,11 @@ test("Touren: mit dem Quiz endet die Tour, und im Quiz gibt es keine Touren in d
   await seite.evaluate(() => window.__atlas.touren.starte("pes-anserinus"));
   await sichtbar(leiste(seite));
   await schrittFertig(seite, x, 0);
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await weg(leiste(seite));
   assert.equal(await stand(seite), null);
   assert.equal(await seite.evaluate(() => window.__atlas.touren.starte("pes-anserinus")), false, "im Quiz startet keine Tour");
-  await seite.locator("#quiz-an").uncheck();
+  await raten(seite, false);
   await seite.locator("#suche").focus();
   await sichtbar(seite.locator("#vorschlaege li.gruppe", { hasText: /touren/i }));
 });

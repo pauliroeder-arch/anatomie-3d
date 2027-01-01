@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit, raten, starteAbfrage } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -40,7 +40,7 @@ const sauber = ({ konsolenfehler, fremde }) => {
   assert.deepEqual(konsolenfehler, []);
   assert.deepEqual(fremde, []);
 };
-const quizAn = (seite) => seite.locator("#quiz-an").check();
+const quizAn = (seite) => raten(seite);
 /** Freies Üben: Muskelfrage (vier Felder) öffnen. */
 async function muskelFrage(seite) {
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
@@ -82,7 +82,7 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer", "iPad Pro 11 hoch"]) {
     const g = await oeffne(t, geraet);
     const { seite } = g;
     await quizAn(seite);
-    await seite.locator("#quiz-start").click();
+    await starteAbfrage(seite);
     await seite.locator("#karte input").first().waitFor({ state: "visible" });
     const leiste = await kasten(seite, "#quizleiste");
     assert.ok(leiste.hoehe <= 64, `Leiste ${leiste.hoehe} px hoch`);
@@ -134,9 +134,9 @@ test("Kein Autofokus: eine neue Frage öffnet die Tastatur nicht (freies Üben u
   await seite.evaluate(() => window.__tastatur(0));
   await seite.waitForFunction(() => !document.body.classList.contains("tastatur"));
   // Runde: auch hier kein Autofokus
-  await seite.locator("#quiz-an").uncheck();
-  await seite.locator("#quiz-an").check();
-  await seite.locator("#quiz-start").click();
+  await raten(seite, false);
+  await raten(seite);
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.notEqual(await fokus(), "INPUT", "Runde: Feld hat den Fokus");
   sauber(g);
@@ -257,10 +257,10 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
     const g = await oeffne(t, geraet, { vorher: mitSpeicher(KNOCHEN) });
     const { seite } = g;
     await quizAn(seite);
-    await seite.waitForFunction(() => /^Tippe eine Struktur an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
+    await seite.waitForFunction(() => /Tippe im Modell etwas an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
     // Raus aus der Quizleiste
     assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
-    assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+    assert.equal(await seite.locator("#raten-ende").isVisible(), true);
     await oeffneEinstellungen(seite);
     const dialog = await kasten(seite, "#einstellungen");
     assert.ok(dialog.oben >= 0 && dialog.unten <= GERAETE[geraet].hoehe && dialog.rechts <= GERAETE[geraet].breite, JSON.stringify(dialog));
@@ -283,7 +283,7 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
     // Ja: gelöscht, Blatt zu, 10 s Rückgängig
     await seite.locator("#zuruecksetzen-start").click();
     await seite.locator("#zuruecksetzen-ja").click();
-    await seite.waitForFunction(() => /^Tippe eine Struktur an\. · 0 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
+    await seite.waitForFunction(() => /Tippe im Modell etwas an\. · 0 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
     await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
     assert.equal(await seite.locator("#einstellungen").isVisible(), false);
     const rueck = seite.locator("#rueckgaengig");
@@ -293,7 +293,7 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
     assert.ok(lage.unten <= GERAETE[geraet].hoehe && lage.oben >= 0 && lage.links >= 0 && lage.rechts <= GERAETE[geraet].breite, JSON.stringify(lage));
     // Rückgängig stellt alles wieder her, auch im Speicher
     await seite.getByRole("button", { name: "Rückgängig" }).click();
-    await seite.waitForFunction(() => /^Tippe eine Struktur an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
+    await seite.waitForFunction(() => /Tippe im Modell etwas an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
     await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 3);
     assert.equal(await rueck.isHidden(), true);
     sauber(g);
@@ -304,7 +304,7 @@ test("Rückgängig verfällt nach 10 Sekunden; die Runde endet beim Zurücksetze
   const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitSpeicher(KNOCHEN) });
   const { seite } = g;
   await quizAn(seite);
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   await seite.clock.install();
   await oeffneEinstellungen(seite);
@@ -332,42 +332,32 @@ const mitHaengendemSpeicher = (seite) =>
     window.claude = { use: () => new Promise(() => {}) };
   });
 
-test("Abfrage starten: sofort Ladezustand, nach 8 s Hinweis und Abbruch", { timeout: 90_000 }, async (t) => {
+test("Abfrage starten: sofort Ladezustand mit Ausgang, nach 8 s Hinweis und Abbruch", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitHaengendemSpeicher });
   const { seite } = g;
-  await quizAn(seite);
+  await quizBereit(seite);
   // Die Uhr steht und läuft nur mit fastForward weiter: sonst zählte die Rechenzeit des Tests zu den 8 s dazu.
   await seite.clock.install();
   await seite.clock.pauseAt(new Date(Date.now() + 10_000));
-  const start = seite.locator("#quiz-start");
-  assert.equal(await start.innerText(), "Abfrage starten");
-  assert.equal(await start.getAttribute("aria-busy"), "false");
-  await start.click();
-  // Sofort: Ring, „Lädt …“, gesperrt
-  assert.equal(await start.getAttribute("aria-busy"), "true");
-  assert.equal(await start.isDisabled(), true);
-  assert.equal(await start.innerText(), "Lädt …");
-  const ring = await start.evaluate((e) => {
-    const stil = getComputedStyle(e, "::before");
-    return { inhalt: stil.content, breite: stil.width };
-  });
-  // (Der Test läuft mit „weniger Bewegung“: der Ring steht dann still, der Text „Lädt …“ bleibt.)
-  assert.deepEqual(ring, { inhalt: '""', breite: "16px" });
-  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  const leiste = seite.locator("#quizleiste");
+  await starteAbfrage(seite);
+  // Sofort: Die Leiste sagt es, „Beenden“ führt jederzeit heraus
+  assert.equal(await leiste.getAttribute("aria-busy"), "true");
+  assert.match(await seite.locator("#quiz-stand").textContent(), /^Abfrage wird geladen …/);
+  assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
   await seite.clock.fastForward(7_500);
-  assert.equal(await start.getAttribute("aria-busy"), "true", "nach 7,5 s wartet er noch");
+  assert.equal(await leiste.getAttribute("aria-busy"), "true", "nach 7,5 s wartet er noch");
   await seite.clock.fastForward(1_000);
-  // Nach 8 s: Hinweis, Knopf wieder frei, keine Runde
-  await seite.waitForFunction(() => document.getElementById("quiz-start").getAttribute("aria-busy") === "false");
-  assert.match(await seite.locator("#quiz-hinweis").innerText(), /^Der Speicher antwortet nicht\. Die Abfrage wurde abgebrochen/);
-  assert.equal(await start.isEnabled(), true);
-  assert.equal(await start.innerText(), "Abfrage starten");
-  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  // Nach 8 s: Hinweis, keine Runde, das Abfragen ist aus
+  await leiste.waitFor({ state: "hidden" });
+  assert.match(await seite.locator("#hinweis").innerText(), /^Der Speicher antwortet nicht\. Die Abfrage wurde abgebrochen/);
+  assert.equal(await seite.evaluate(() => window.__atlas.quiz.an()), false);
   assert.equal(await seite.locator("#karte").isHidden(), true);
-  // Ein neuer Versuch zeigt den Ring wieder und räumt den Hinweis weg
-  await start.click();
-  assert.equal(await start.getAttribute("aria-busy"), "true");
-  assert.doesNotMatch((await seite.locator("#quiz-hinweis").textContent()) ?? "", /abgebrochen/);
+  // Ein neuer Versuch lädt wieder; „Beenden“ bricht ihn sofort ab
+  await starteAbfrage(seite);
+  assert.equal(await leiste.getAttribute("aria-busy"), "true");
+  await seite.locator("#quiz-ende").click();
+  await leiste.waitFor({ state: "hidden" });
   sauber(g);
 });
 
@@ -375,10 +365,10 @@ test("Abfrage starten mit schnellem Speicher: kein hängender Ladezustand", { ti
   const g = await oeffne(t, "iPhone 15 hoch", { vorher: mitSpeicher([]) });
   const { seite } = g;
   await quizAn(seite);
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
-  assert.equal(await seite.locator("#quiz-start").isHidden(), true);
-  assert.equal(await seite.locator("#quiz-start").getAttribute("aria-busy"), "false");
+  assert.equal(await seite.locator("#raten-ende").isHidden(), true);
+  assert.equal(await seite.locator("#quizleiste").getAttribute("aria-busy"), "false");
   assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
   sauber(g);
 });
@@ -400,11 +390,10 @@ for (const [name, breite, hoehe] of SCHMAL) {
     await muskelFrage(seite); // freies Üben
     let leiste = await kasten(seite, "#quizleiste");
     assert.ok(leiste.hoehe <= 60, `freies Üben: Leiste ${leiste.hoehe} px`);
-    assert.equal(await seite.locator("#quiz-start").isVisible(), false);
     // Frage zu: die Leiste ist wieder die volle
     await seite.evaluate(() => window.__atlas.quiz.tipp(null));
-    assert.equal(await seite.locator("#quiz-start").isVisible(), true);
-    await seite.locator("#quiz-start").click(); // Runde
+    assert.equal(await seite.locator("#raten-ende").isVisible(), true);
+    await starteAbfrage(seite); // Runde
     await seite.locator("#karte input").first().waitFor({ state: "visible" });
     leiste = await kasten(seite, "#quizleiste");
     assert.ok(leiste.hoehe <= 60, `Runde: Leiste ${leiste.hoehe} px`);
@@ -424,7 +413,7 @@ test("Ebenen-Leiste: am Handy hoch während Runde und offener Frage weg, danach 
   assert.ok((await kasten(seite, "#karte")).unten >= 852 - 30, "Blatt bleibt über dem unsichtbaren Dock hängen");
   await seite.evaluate(() => window.__atlas.quiz.tipp(null));
   assert.equal(await dockSichtbar(seite), true, "Frage zu");
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await dockSichtbar(seite), false, "Runde");
   // Mitten in der Frage gedreht: quer steht das Dock links, ohne das Blatt zu berühren; zurück wieder weg
@@ -437,9 +426,9 @@ test("Ebenen-Leiste: am Handy hoch während Runde und offener Frage weg, danach 
   await seite.locator("#quiz-ende").click();
   assert.equal(await dockSichtbar(seite), true, "Runde beendet");
   // Quiz mitten in der Runde ausschalten: auch dann ist das Dock wieder da
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
-  await seite.locator("#quiz-an").uncheck();
+  await raten(seite, false);
   assert.equal(await dockSichtbar(seite), true, "Quiz aus");
   sauber(g);
 });
@@ -448,7 +437,7 @@ test("Ebenen-Leiste bleibt auf dem iPad quer immer sichtbar", { timeout: 90_000 
   const g = await oeffneGroesse(t, 1194, 834);
   const { seite } = g;
   await quizAn(seite);
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
   assert.equal(await dockSichtbar(seite), true);
   sauber(g);

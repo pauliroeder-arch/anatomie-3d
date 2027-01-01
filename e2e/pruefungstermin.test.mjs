@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit } from "./hilfen.mjs";
 import { tagVon } from "../app/js/leitner.js";
 import { schluessel } from "../app/js/pruefen.js";
 import { vorrat } from "../app/js/quiz.js";
@@ -40,7 +40,7 @@ async function oeffne(t, { heute, karten = {}, breite = 390, hoehe = 844 } = {})
   });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(g.seite);
   await g.seite.locator("#heute-chip").click();
   await g.seite.locator("#heute.da").waitFor();
   return g;
@@ -49,12 +49,16 @@ const sauber = ({ konsolenfehler, fremde }) => {
   assert.deepEqual(konsolenfehler, []);
   assert.deepEqual(fremde, []);
 };
+/** Im offenen Blatt zu „Mein Stand“ (dort steht der Termin) und zurück. */
+const zuStand = (seite) => seite.locator('#heute [data-fokus="seite-stand"]').click();
+const zumStart = (seite) => seite.locator("#heute-zurueck").click();
 const gespeichert = (seite) => seite.evaluate(() => JSON.parse(localStorage.getItem("atlas.lernstand.v1"))?.heute?.pruefung ?? null);
 const mitTermin = (tage, mehr = {}) => ({ ziel: 10, zielZ: 1, log: {}, zuletzt: null, pruefung: { tag: HEUTE + tage, stoff: [], skript: true, z: 1, ...mehr } });
 
 test("Termin eintragen: Vorschau rechnet mit, Speichern zeigt die Portion, die Runde hat genau so viele Fragen; nach Neuladen noch da", { timeout: 150_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
+  await zuStand(seite);
   await seite.locator("#heute-termin > summary").click();
   assert.equal(await seite.locator("[data-fokus=termin-sichern]").isDisabled(), true);
   await seite.locator("#termin-datum").fill("2027-02-01"); // 48 Tage, davon 45 mit Neuem
@@ -66,11 +70,12 @@ test("Termin eintragen: Vorschau rechnet mit, Speichern zeigt die Portion, die R
   assert.match(await seite.locator("#heute-termin .termin-vorschau").innerText(), new RegExp(`^${arm} noch nie gefragt, das sind etwa ${jeTag} neue am Tag\\.$`));
   await seite.locator("[data-fokus=termin-sichern]").click();
   assert.match(await seite.locator("#heute-termin > summary").innerText(), /^Prüfung am Mo\., 1\. Februar, Arm$/);
+  await zumStart(seite);
   assert.equal(await seite.locator(".heute-faellig p").innerText(), `Noch 48 Tage: heute ${jeTag} neue`);
   assert.deepEqual(await gespeichert(seite), { tag: HEUTE + 48, stoff: ["obere"], skript: true, z: FEST });
   await seite.reload();
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(seite);
   await seite.locator("#heute-chip").click();
   await seite.locator("#heute.da").waitFor();
   await seite.locator("#heute-neu").click();
@@ -96,9 +101,11 @@ test("Zwei Tage vorher: nichts Neues, die wackligsten Karten zum Auffrischen; L�
   const { seite } = g;
   assert.equal(await seite.locator(".heute-faellig p").innerText(), "Noch 2 Tage: jetzt nur noch wiederholen");
   assert.equal(await seite.locator("#heute-auffrischen").innerText(), "3 Fragen auffrischen");
+  await zuStand(seite);
   await seite.locator("#heute-termin > summary").click();
   await seite.locator("#heute-termin .heute-leise").click();
   assert.equal(await seite.locator("#heute-termin > summary").innerText(), "Prüfungstermin eintragen");
+  await zumStart(seite);
   assert.equal(await seite.locator("#heute-neu").innerText(), "Neue Fragen üben");
   assert.equal((await gespeichert(seite)).tag, null);
   sauber(g);
@@ -124,6 +131,7 @@ test("Mit Termin bleiben auf kleinen Handys Lernauswahl, Hauptknopf und „Für 
         return [...document.querySelectorAll('#heute-inhalt :is(#heute-auswahl > summary, .heute-faellig button, [data-block="pruefung"] .heute-art)')].filter((k) => k.getBoundingClientRect().bottom > rand.bottom + 1).map((k) => k.dataset.fokus);
       });
       assert.deepEqual(mass, [], `${breite}×${hoehe} ${JSON.stringify(log)}`);
+      await zuStand(g.seite);
       await g.seite.locator("#heute-termin > summary").click();
       const klein = await g.seite.evaluate(() => {
         const inhalt = document.getElementById("heute-inhalt");

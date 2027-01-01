@@ -119,11 +119,11 @@ test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Lymphknote
   await wirdZuSehen(false);
   await seite.evaluate(() => window.__atlas.allesZeigen());
   await wirdZuSehen(true);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.waitForFunction(() => window.__atlas.quiz.an());
   await wirdZuSehen(false);
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("nodi-axillares-r")), false);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await wirdZuSehen(true);
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   await seite.locator("#pruefung-start").click();
@@ -132,7 +132,7 @@ test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Lymphknote
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("nodi-axillares-r")), false);
   await seite.evaluate(() => window.__atlas.pruefung.schliesse());
   await wirdZuSehen(true);
-  await seite.evaluate(async () => { window.__atlas.waehle(null); await window.__atlas.nurEbene("knochen"); });
+  await seite.evaluate(async () => { window.__atlas.waehle(null); for (const [e, an] of Object.entries(window.__atlas.ebenenAn())) if (an && e !== "knochen") await window.__atlas.zeigeEbene(e, false); });
   assert.equal(await seite.locator("#lymphknoten-an").isChecked(), false);
   await wirdZuSehen(false);
   assert.deepEqual(geraet.konsolenfehler, []);

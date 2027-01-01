@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 import { erstelleFokus } from "../app/js/fokus.js";
 
 const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
@@ -58,9 +58,8 @@ test("Start aus der Knochenkarte: nur Pool, Leiste zeigt den Fokus, Beenden räu
   assert.deepEqual(await wahl.allInnerTexts(), ["Femur", "Hüftgelenk", "Kniegelenk"]);
   await wahl.filter({ hasText: "Femur" }).click();
   await seite.locator("#quiz-ende").waitFor({ state: "visible" });
-  assert.equal(await seite.locator("#quiz-an").isChecked(), true);
-  assert.equal(await seite.locator("#quiz-ende").innerText(), "Fokus beenden");
-  assert.equal(await seite.locator("#quiz-fokus").isHidden(), true);
+  assert.equal(await seite.evaluate(() => window.__atlas.quiz.an()), true);
+  assert.equal(await seite.locator("#quiz-ende").innerText(), "Beenden");
   assert.match(await stand(seite), /^Fokus: Femur · Frage 1 von 10 · \d+ von \d+ geschafft$/);
 
   // Zehn Fragen aus dem Pool: jede Struktur gehört zum Pool des Femur (oder ist eine Fokus-Frage)
@@ -83,30 +82,19 @@ test("Start aus der Knochenkarte: nur Pool, Leiste zeigt den Fokus, Beenden räu
 
   // Beenden räumt auf
   await seite.locator("#quiz-ende").click();
-  await seite.locator("#quiz-start").waitFor({ state: "visible" });
-  assert.equal(await seite.evaluate(() => window.__atlas.quiz.fokusId()), null);
-  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
-  assert.equal(await seite.locator("#quiz-fokus").isVisible(), true);
-  assert.match(await stand(seite), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
+  await seite.locator("#quizleiste").waitFor({ state: "hidden" });
+  assert.deepEqual(await seite.evaluate(() => [window.__atlas.quiz.fokusId(), window.__atlas.quiz.an(), window.__atlas.auswahl()]), [null, false, "femur-r"], "zurück auf der Karte");
+  assert.equal(await seite.locator("#karte h2").innerText(), "Femur");
   const alleSichtbar = await seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([id, netz]) => !netz.visible && !window.__atlas.viewer.istHuelle(id)).length); // Kapseln und Sehnenscheiden sind beim Start aus
   assert.equal(alleSichtbar, 0);
   assert.deepEqual(await seite.evaluate(() => window.__atlas.ebenenAn()), { knochen: true, baender: false, nerven: false, muskeln: false, organe: false });
   sauber(geoeffnet);
 });
 
-test("Fokus wählen: Suche, Gelenk-Fokus, Stand je Fokus und Fokus-Fragen", { timeout: 120_000 }, async (t) => {
+test("Fokus auf ein Gelenk: nur sein Pool, eigener Stand, „Beenden“ führt heraus", { timeout: 120_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
-  await seite.locator("#quiz-an").check();
-  await seite.locator("#quiz-fokus").click();
-  await seite.locator("#fokus-dialog").waitFor({ state: "visible" });
-  await seite.locator("#fokus-suche").fill("knie");
-  const eintraege = seite.locator("#fokus-liste .fokus-eintrag");
-  await eintraege.first().waitFor();
-  assert.equal(await eintraege.first().getAttribute("data-id"), "kniegelenk");
-  assert.match(await eintraege.first().locator(".stand").innerText(), /^0 von \d+$/);
-  assert.deepEqual(await seite.locator("#fokus-liste .fokus-eintrag").evaluateAll((l) => [...new Set(l.map((e) => e.dataset.art))]).then((a) => a.sort()), ["gelenk", "knochen"]);
-  await eintraege.first().click();
+  await seite.evaluate(() => window.__atlas.starteFokus("kniegelenk"));
   await seite.locator("#quiz-ende").waitFor({ state: "visible" });
   assert.match(await stand(seite), /^Fokus: Art\. genus · Frage 1 von 10 · 0 von \d+ geschafft$/);
   const pool = await seite.evaluate(() => {
@@ -119,7 +107,7 @@ test("Fokus wählen: Suche, Gelenk-Fokus, Stand je Fokus und Fokus-Fragen", { ti
     await ueberspringe(seite);
   }
   await seite.locator("#quiz-ende").click();
-  await seite.locator("#quiz-fokus").waitFor({ state: "visible" });
+  await seite.locator("#quizleiste").waitFor({ state: "hidden" });
   sauber(geoeffnet);
 });
 
@@ -140,7 +128,7 @@ test("Fokus-Fragen: „Welcher Muskel entspringt an …?“ und „Mit welchen K
   t.after(() => geoeffnet.kontext.close());
   const { seite } = geoeffnet;
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.starteFokus("femur-r"));
   assert.match(await stand(seite), /Frage 1 von 2 · 66 von 68 geschafft/);
   const gesehen = [];
@@ -166,8 +154,8 @@ test("Fokus-Fragen: „Welcher Muskel entspringt an …?“ und „Mit welchen K
   assert.notEqual(gesehen[0], gesehen[1]);
   await seite.locator("#karte h2", { hasText: "Stapel geschafft" }).waitFor();
   assert.match(await seite.locator("#karte .quiz-stand-gesamt").innerText(), /^Femur: 68 von 68 geschafft$/);
-  await seite.locator("#karte button", { hasText: "Fokus beenden" }).click();
-  await seite.locator("#quiz-start").waitFor({ state: "visible" });
+  await seite.locator("#karte button", { hasText: "Beenden" }).click();
+  await seite.locator("#quizleiste").waitFor({ state: "hidden" });
   assert.equal(await seite.evaluate(() => window.__atlas.quiz.fokusId()), null);
   sauber(geoeffnet);
 });

@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -79,9 +79,8 @@ test("Zurück-Chip: im Quiz nicht sichtbar", { timeout: 90_000 }, async (t) => {
   await seite.evaluate(() => window.__atlas.waehle("psoas-major-r", { fliegen: false }));
   await seite.locator("#karte .eintrag", { hasText: "N. femoralis" }).first().click();
   await sichtbar(chip(seite));
-  await seite.locator("#quiz-an").waitFor({ state: "attached" });
-  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
-  await seite.locator(".quiz-schalter").click();
+  await quizBereit(seite);
+  await raten(seite);
   await weg(chip(seite));
 });
 
@@ -137,8 +136,8 @@ test("Merken: kein Stern im Quiz; getippte Suche zeigt keine Gruppe", { timeout:
   await seite.fill("#suche", "femur");
   await sichtbar(seite.locator("#vorschlaege"));
   assert.equal(await seite.locator("#vorschlaege .gruppe").count(), 0);
-  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
-  await seite.locator(".quiz-schalter").click();
+  await quizBereit(seite);
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.starteRunde());
   await seite.waitForTimeout(500);
   assert.equal(await seite.locator(".merken-knopf").count(), 0, "im Quiz kein Stern");

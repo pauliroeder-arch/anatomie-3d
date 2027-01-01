@@ -7,7 +7,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, bildAuswerten } from "./hilfen.mjs";
+import { bildAuswerten, chromium, oeffneApp, raten, starteAbfrage } from "./hilfen.mjs";
 import { baueWeb } from "../scripts/web.mjs";
 
 let ordner;
@@ -74,7 +74,7 @@ test("ohne window.claude: sofort lokaler Lernstand, kein Warten, Hinweis „in d
   const { seite } = await oeffne(t);
   assert.equal(await seite.evaluate(() => typeof window.claude), "undefined");
   const start = Date.now();
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true); // steht im Info-Blatt, nicht bei jeder Runde
   assert.ok(Date.now() - start < 3000, "wartet auf eine Datenbank, die es nicht gibt");
   // Info-Dialog: Text der Web-Ausgabe, keine Rückmeldung an eine Datenbank, Lizenz-Link.
@@ -88,8 +88,8 @@ test("ohne window.claude: sofort lokaler Lernstand, kein Warten, Hinweis „in d
 
 test("Quiz läuft, der Lernstand bleibt nach dem Neuladen (localStorage)", { timeout: 120_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await seite.locator("#quiz-an").check();
-  await seite.locator("#quiz-start").click();
+  await raten(seite);
+  await starteAbfrage(seite);
   await seite.locator("#quiz-feld-name").waitFor({ state: "visible" });
   const id = await seite.evaluate(() => window.__atlas.quiz.aktuelleId());
   const latein = await seite.evaluate((id) => window.__atlas.struktur(id).latein, id);
@@ -107,7 +107,7 @@ test("Quiz läuft, der Lernstand bleibt nach dem Neuladen (localStorage)", { tim
   assert.equal(JSON.parse(gespeichert ?? "{}").geschafft?.length, 1, `Lernstand lokal nicht gespeichert: ${gespeichert}`);
   await seite.reload();
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.waitForFunction(() => /\b1 von \d+ geschafft/.test(document.getElementById("quiz-stand").textContent));
   assert.deepEqual(konsolenfehler, []);
 });

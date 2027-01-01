@@ -1,10 +1,10 @@
-// Lernauswahl in „Quiz und Üben“ („Ich lerne: Hüfte & Becken“): bleibt gespeichert und gilt für Quiz, Übungen, Prüfung und Fälle.
+// Lernauswahl in „Üben“ („Ich lerne: Hüfte & Becken“): bleibt gespeichert und gilt für Quiz, Übungen, Prüfung und Fälle.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit, raten } from "./hilfen.mjs";
 import { tagVon } from "../app/js/leitner.js";
 import { schluessel as KEY } from "../app/js/pruefen.js";
 import { themenVon } from "../app/js/lernauswahl.js";
@@ -39,7 +39,7 @@ async function oeffne(t, { dokument, breite, hoehe }) {
   });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(g.seite);
   return g;
 }
 const sauber = ({ konsolenfehler }) => assert.deepEqual(konsolenfehler, []);
@@ -56,7 +56,7 @@ async function antworte(seite) {
   return id;
 }
 
-/** Themen antippen und die Auswahl speichern (das Blatt „Quiz und Üben“ ist offen). */
+/** Themen antippen und die Auswahl speichern (das Blatt „Üben“ ist offen). */
 async function waehleThemen(seite, ...ids) {
   await seite.locator("#heute-auswahl > summary").click();
   for (const id of ids) await seite.locator(`[data-fokus="auswahl-${id}"]`).click();
@@ -78,12 +78,13 @@ test("Lernauswahl: „Hüfte“ bleibt nach dem Neuladen gekennzeichnet; Kapitel
   assert.equal(await auswahlZeile(seite), "alles", "erst Speichern ändert etwas");
   await seite.locator('[data-fokus="auswahl-sichern"]').click();
   assert.equal(await auswahlZeile(seite), "Hüfte & Becken");
+  await seite.locator('#heute [data-fokus="seite-stand"]').click();
   const kapitel = await seite.locator("#heute-inhalt [data-kapitel]").evaluateAll((b) => b.map((x) => x.dataset.kapitel));
   assert.deepEqual(kapitel.sort(), ["baender|Hüfte", "baender|ISG", "knochen|Becken", "knochen|Femur", "muskeln|Adduktoren", "muskeln|Hüft- und Gesäßmuskeln", "nerven|Plexus lumbalis", "nerven|Plexus sacralis"]);
 
   await seite.reload();
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(seite);
   await seite.evaluate(() => window.__atlas.startseite?.schliesse?.());
   await bereit();
   await oeffneBlatt(seite);
@@ -106,11 +107,12 @@ test("Lernauswahl: „Hüfte“ bleibt nach dem Neuladen gekennzeichnet; Kapitel
   await seite.locator("#heute-auswahl > summary").click();
   await seite.locator('[data-fokus="auswahl-alles"]').click();
   assert.equal(await auswahlZeile(seite), "alles");
+  await seite.locator('#heute [data-fokus="seite-stand"]').click();
   assert.ok((await seite.locator("#heute-inhalt [data-kapitel]").count()) > 30);
   sauber(g);
 });
 
-test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ grenzt weiter ein; der Quiz-Schalter richtet sich danach", { timeout: 120_000 }, async (t) => {
+test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ grenzt weiter ein; die Abfrage richtet sich danach", { timeout: 120_000 }, async (t) => {
   const FERN = ["os-lunatum-r", "os-hamatum-r"].map((id) => NACH_ID.get(id));
   const nah = NACH_ID.get("os-coxae-r");
   const g = await oeffne(t, { breite: 393, hoehe: 852, dokument: { version: 1, geschafft: [], karten: karten([[nah, 2, HEUTE], ...FERN.map((s) => [s, 2, HEUTE])]) } });
@@ -125,9 +127,14 @@ test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ 
   await seite.locator('[data-fokus="auswahl-sichern"]').click();
   assert.equal(await seite.locator("#heute-auswahl .heute-sub").textContent(), "2 Fällige außerhalb ruhen");
   assert.match(await seite.locator(".heute-haupt").textContent(), /^(1|Eine) Frage wiederholen$/);
-  await seite.locator("#heute-zu").click();
-  await seite.locator(".quiz-schalter").click();
-  const zahl = STRUKTUREN.filter((s) => ["knochen", "teil", "punkt"].includes(s.typ) && THEMA(s.id).includes("huefte"));
+  await seite.locator(".heute-haupt").click();
+  await warteFrage(seite);
+  assert.match(await stand(seite), /^Auswahl: Hüfte & Becken · Frage 1 von 1 /);
+  assert.equal(await seite.evaluate(() => window.__atlas.quiz.aktuelleId()).then((id) => KEY(NACH_ID.get(id))), KEY(nah));
+  await seite.evaluate(() => window.__atlas.quiz.beende());
+  await seite.evaluate(() => void window.__atlas.heute.startRunde({}));
+  await warteFrage(seite);
+  const zahl = STRUKTUREN.filter((s) => THEMA(s.id).includes("huefte"));
   assert.match(await stand(seite), new RegExp(`^Auswahl: Hüfte & Becken.* 0 von ${new Set(zahl.map((s) => KEY(s))).size} geschafft$`));
   sauber(g);
 });
@@ -152,17 +159,18 @@ test("Lernauswahl in Prüfung und Fällen: „Meine Auswahl“ ist vorgewählt, 
   sauber(g);
 });
 
-test("Alle drei Gruppen mit ihren Kacheln auf einen Blick (393×852); ohne Stoff in der Auswahl sagt die Kachel das und fragt trotzdem", { timeout: 120_000 }, async (t) => {
+test("Alles auf einen Blick (393×852); ohne Stoff in der Auswahl sagt die Zeile das und fragt trotzdem", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t, { breite: 393, hoehe: 852 });
   const { seite } = g;
   await seite.waitForFunction(() => window.__atlas.tasten?.liste().length && window.__atlas.bewegung?.liste().length && window.__atlas.faelle?.liste().length);
   await oeffneBlatt(seite);
   const kacheln = await seite.evaluate(() => {
     const unten = document.getElementById("heute-inhalt").getBoundingClientRect().bottom;
-    return [...document.querySelectorAll(".heute-arten")].map((a) => [a.getAttribute("aria-label"), [...a.querySelectorAll(".heute-art")].map((k) => k.dataset.fokus + (k.getBoundingClientRect().bottom > unten + 1 ? " (verdeckt)" : ""))]);
+    return [...document.querySelectorAll(".heute-artenblock")].map((a) => [a.getAttribute("aria-label"), [...a.querySelectorAll(".heute-art")].map((k) => k.dataset.fokus + (k.getBoundingClientRect().bottom > unten + 1 ? " (verdeckt)" : ""))]);
   });
-  assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle", "hoeren"]], ["Am Modell zeigen", ["ansaetze", "seiten", "kennmuskeln", "tasten", "bewegung", "kette"]], ["Spielen", ["werbinich", "puzzle"]]]);
+  assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle", "hoeren"]], ["Mehr", ["seite-modell", "seite-spiele", "seite-stand"]]]);
   await waehleThemen(seite, "kopf");
+  await seite.locator('#heute [data-fokus="seite-spiele"]').click();
   const seiten = seite.locator('.heute-art[data-fokus="seiten"]');
   assert.match(await seiten.textContent(), /Nicht in deiner Auswahl/);
   await seiten.click();

@@ -63,13 +63,13 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
     // Mit vielen Fälligen passt die Zahl darunter, ohne dass der Knopf wächst
     await seite.evaluate(() => (document.getElementById("startseite-ueben-zeile").textContent = "128 fällig"));
     for (const [i, e] of (await messe()).entries()) assert.ok(e.drin && Math.abs(e.h - teile[i].h) < 1 && e.u <= hoehe, `${e.name} mit Zahl: ${JSON.stringify(e)}`);
-    assert.equal(await seite.evaluate(() => ["suche", "suche-knopf", "heute-chip", "quiz-an", "ebenen", "haus-knopf"].filter((id) => document.getElementById(id).checkVisibility({ visibilityProperty: true })).join()), "", "vom Modell ist nichts zu sehen");
+    assert.equal(await seite.evaluate(() => ["suche", "suche-knopf", "heute-chip", "ebenen", "haus-knopf"].filter((id) => document.getElementById(id).checkVisibility({ visibilityProperty: true })).join()), "", "vom Modell ist nichts zu sehen");
     const luecke = await seite.evaluate(() => { const [a, b] = [...document.querySelectorAll(".startseite-knopf")].map((k) => k.getBoundingClientRect()); return Math.max(b.left - a.right, b.top - a.bottom); });
     assert.ok(luecke >= 8, `die Knöpfe stehen einzeln: ${luecke}`);
     // Im Modell: Haus-Knopf groß genug, überlappt nichts in der Kopfzeile
     await seite.locator("#startseite-modell").click();
     assert.equal(await offen(seite), false);
-    const kopf = await seite.evaluate(() => ["#haus-knopf", "#suche-knopf", "#suche", "#heute-chip", ".quiz-schalter", "#quellen-knopf", ".kopf h1"].map((s) => document.querySelector(s)).filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.offsetWidth > 2)
+    const kopf = await seite.evaluate(() => ["#haus-knopf", "#suche-knopf", "#suche", "#heute-chip", "#quellen-knopf", ".kopf h1"].map((s) => document.querySelector(s)).filter((e) => e.checkVisibility({ visibilityProperty: true }) && e.offsetWidth > 2)
       .map((e) => { const r = e.getBoundingClientRect(); return { name: e.id || e.className || e.tagName, x: r.x, y: r.y, r: r.right, u: r.bottom, w: r.width, h: r.height }; }));
     assert.equal(kopf[0].name, "haus-knopf");
     assert.ok(kopf[0].w >= 44 && kopf[0].h >= 44);
@@ -79,7 +79,7 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
   });
 }
 
-test("Die drei Wege: Tipp aufs Modell, Quiz und Üben, Erklärungen; Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
+test("Die drei Wege: Tipp aufs Modell, Üben, Erklärungen; Haus-Knopf führt zurück", { timeout: 100_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   assert.match(await seite.locator("#startseite-neu").innerText(), /DocCheck, Wikipedia.*ohne Gewähr/);
   await seite.locator("#startseite-erklaerungen").click();
@@ -90,7 +90,7 @@ test("Die drei Wege: Tipp aufs Modell, Quiz und Üben, Erklärungen; Haus-Knopf 
   assert.equal(await seite.locator("#startseite-neu").isVisible(), false, "der Hinweis steht nur beim ersten Mal da");
   await seite.locator("#startseite-ueben").click();
   await seite.locator("#heute").waitFor({ state: "visible" });
-  assert.equal(await seite.locator("#heute-titel").innerText(), "Quiz und Üben");
+  assert.equal(await seite.locator("#heute-titel").innerText(), "Üben");
   assert.equal(await offen(seite), false);
   await seite.keyboard.press("Escape");
   await seite.locator("#heute").waitFor({ state: "hidden" });
@@ -256,7 +256,7 @@ test("Zoom: Ein zweiter Tipp überspringt ihn, statt mitten im Modell stehen zu 
 });
 
 for (const [breite, hoehe] of [[393, 852], [852, 393], [375, 667]]) {
-  test(`Quiz und Üben ${breite}×${hoehe}: Die Übungen werden als Karten ausgeteilt und landen auf ihrem Platz`, { timeout: 100_000 }, async (t) => {
+  test(`Üben ${breite}×${hoehe}: Die Übungen werden als Karten ausgeteilt und landen auf ihrem Platz`, { timeout: 100_000 }, async (t) => {
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe, ...bewegt });
     await seite.evaluate(() => document.getElementById("startseite-ueben").click());
     const lage = await seite.evaluate(async () => {

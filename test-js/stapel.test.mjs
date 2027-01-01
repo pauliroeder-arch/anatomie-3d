@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { mische, neuerStapel, aktuelle, anteil, beantworte, fertig, offene, standText } from "../app/js/stapel.js";
+import { mische, neuerStapel, neuerStapelGeordnet, reihum, aktuelle, anteil, beantworte, fertig, offene, standText } from "../app/js/stapel.js";
 
 /** Fester Zufall: wiederholbare Folge in [0, 1). */
 function festerZufall() {
@@ -122,4 +122,20 @@ test("beantworte: verändert das alte Objekt nicht", () => {
   assert.deepEqual(n.falsch, [s.reihe[0]]);
   assert.equal(n.pos, 1);
   assert.equal(n.ersterVersuchRichtig, 0);
+});
+
+test("Reihum: Jede Art kommt gleich dran, Skriptstoff zuerst, nichts geht verloren", () => {
+  const liste = ["knochen:a", "knochen:b", "knochen:c", "knochen:d", "muskel:x", "muskel:y", "nerv:n"];
+  const arten = ["knochen", "muskel", "band", "nerv"];
+  const neu = reihum(liste, () => 0.4, { arten, zuerst: (k) => !["knochen:a", "muskel:y"].includes(k) });
+  assert.deepEqual(neu.map((k) => k.split(":")[0]), ["knochen", "muskel", "nerv", "knochen", "muskel", "knochen", "knochen"]);
+  assert.deepEqual([neu[1], neu[4], neu.at(-1)], ["muskel:x", "muskel:y", "knochen:a"], "was nicht im Skript steht, kommt zuletzt");
+  assert.deepEqual([...neu].sort(), [...liste].sort());
+  assert.deepEqual(reihum([], () => 0.4), []);
+});
+
+test("Geordneter Stapel: erst die Fälligen, dann die Neuen in der gegebenen Folge", () => {
+  const s = neuerStapelGeordnet(["nerv:f"], ["knochen:a", "muskel:b", "knochen:c"], () => 0.4, 3, (liste) => liste);
+  assert.deepEqual(s.reihe, ["nerv:f", "knochen:a", "muskel:b"]);
+  assert.equal(s.anzahl, 3);
 });

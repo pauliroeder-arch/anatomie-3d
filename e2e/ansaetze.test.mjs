@@ -97,7 +97,7 @@ test("Andere Auswahl und Quiz beenden die Ansicht; im Quiz verrät nichts Urspru
   assert.equal(await leiste(seite).count(), 0);
   assert.equal(await seite.locator("#karte h2").innerText(), "Femur");
   await amKnochen(seite, "sartorius-r");
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await leiste(seite).waitFor({ state: "detached" });
   await seite.waitForFunction(() => window.__atlas.viewer.szene.getObjectByName("ansaetze").children.length === 0);
   assert.equal(await seite.locator(".art-ansaetze").count(), 0);

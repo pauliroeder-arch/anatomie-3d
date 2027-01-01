@@ -93,7 +93,7 @@ test("Isoliert: „Nur diese Ebene“ und eine andere Region lassen nie ein leer
   assert.equal(await kasten(seite, "#isoliert"), null, "der Chip „Isoliert“ ist weg");
   await seite.evaluate(() => window.__atlas.setzeRegion("alle"));
   await isoliereFemur();
-  await seite.evaluate(() => window.__atlas.nurEbene("muskeln"));
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.zeigeEbene("knochen", false)));
   assert.ok((await sichtbar(seite)) > 50, "die Muskeln sind da");
 });
 

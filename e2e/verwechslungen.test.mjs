@@ -2,7 +2,7 @@
 import { after, before, test } from "node:test";
 import assert from "node:assert/strict";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneUeben, quizBereit } from "./hilfen.mjs";
 
 let browser, server;
 before(async () => { [browser, server] = await Promise.all([chromium.launch(), starteServer(new URL("../app/", import.meta.url).pathname)]); });
@@ -19,7 +19,7 @@ async function oeffne(t, { breite = 390, hoehe = 844, paare = {} } = {}) {
   });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(async () => { await window.__atlas.bereit; });
-  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(g.seite);
   return g.seite;
 }
 
@@ -51,7 +51,7 @@ for (const [name, breite, hoehe] of [["iPhone hoch", 390, 844], ["iPhone SE", 32
       const v = window.__atlas.viewer, alt = v.zeigeRollen.bind(v);
       v.zeigeRollen = (r) => { window.__rollen = r ? [...r] : []; alt(r); };
     });
-    await seite.locator("#heute-chip").click();
+    await oeffneUeben(seite, "stand");
     const zeile = seite.locator('[data-block="vertauscht"] .heute-zeile');
     assert.match(await zeile.innerText(), /adductor brevis oder M\. adductor longus\s+3-mal verwechselt/);
     await zeile.click();
@@ -68,6 +68,7 @@ for (const [name, breite, hoehe] of [["iPhone hoch", 390, 844], ["iPhone SE", 32
     assert.ok(m.drin && m.quer && m.kopf >= 40, JSON.stringify(m));
     await seite.keyboard.press("Escape");
     await blatt.waitFor({ state: "hidden" });
+    await seite.locator('#heute.da[data-seite="stand"]').waitFor(); // dorthin, wo es begann
     assert.deepEqual(await seite.evaluate(() => [window.__rollen, window.__atlas.ebenenAn().muskeln]), [[], false]);
   });
 }
@@ -75,7 +76,7 @@ for (const [name, breite, hoehe] of [["iPhone hoch", 390, 844], ["iPhone SE", 32
 test("„Beide abfragen“ startet eine Runde mit genau diesen zwei; beide auf Anhieb erkannt räumt das Paar weg", { timeout: 90_000 }, async (t) => {
   const seite = await oeffne(t, { paare: { [PAAR]: { n: 1, w: 2, z: 1, g: [] } } });
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("zeigen"));
-  await seite.locator("#heute-chip").click();
+  await oeffneUeben(seite, "stand");
   await seite.locator('[data-block="vertauscht"] .heute-zeile').click();
   await seite.locator("#vergleich-abfragen").click();
   await seite.locator("#vergleich").waitFor({ state: "hidden" });

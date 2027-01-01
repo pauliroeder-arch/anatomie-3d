@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -30,7 +30,7 @@ async function oeffne(t, { breite = 393, hoehe = 852 } = {}) {
   });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(g.seite);
   return g;
 }
 const sauber = ({ konsolenfehler, fremde }) => {

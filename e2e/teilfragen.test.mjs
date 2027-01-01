@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 import { tagVon } from "../app/js/leitner.js";
 
 let browser;
@@ -42,7 +42,7 @@ async function oeffne(t, { antwortart = "frei", karten, breite = 393, hoehe = 85
 }
 async function runde(seite, schluessel) {
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate((k) => window.__atlas.quiz.starteRunde({ schluessel: k }), schluessel);
   await seite.locator("#karte[data-quiz]").waitFor();
 }
@@ -125,10 +125,10 @@ test("Zeigen: Ist nur ein Teil offen, steht der Name da und nur er wird gefragt;
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Quiz und Üben: „Innervation, bei 3 Muskeln offen“ fragt nur sie, auch wo noch mehr offen ist", { timeout: 60_000 }, async (t) => {
+test("„Üben“, „Mein Stand“: „Innervation, bei 3 Muskeln offen“ fragt nur sie, auch wo noch mehr offen ist", { timeout: 60_000 }, async (t) => {
   const karten = { [SUPINATOR]: { ...offenI, offen: ["U", "I"] }, "muskel:M. sartorius": offenI, "muskel:M. brachialis": offenI };
   const { seite, konsolenfehler } = await oeffne(t, { antwortart: "chips", karten });
-  await seite.evaluate(() => window.__atlas.heute.oeffne());
+  await seite.evaluate(() => window.__atlas.heute.oeffne({ seite: "stand" }));
   const zeile = seite.locator("#heute .luecke");
   assert.match(await zeile.textContent(), /^Innervation\s*Bei 3 Muskeln offen$/);
   await zeile.scrollIntoViewIfNeeded();
@@ -243,7 +243,7 @@ test("Vor der ersten Antwort beendet: nichts wird gemerkt", { timeout: 60_000 },
 test("Kurzer Einstieg: je Karte eine Antwort, Lücken zuerst; der Rest bleibt fällig", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, { antwortart: "chips", karten: { [SUPINATOR]: { ...offenI, offen: ["I", "Funktion"] } } });
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate((k) => window.__atlas.quiz.starteRunde({ schluessel: k, groesse: 3, einTeil: true }), [SUPINATOR, "muskel:M. sartorius"]);
   // zuerst das Fällige: nur seine erste Lücke
   assert.equal(await karte(seite).locator(".quiz-schritt").count(), 0, "keine weiteren Schritte");

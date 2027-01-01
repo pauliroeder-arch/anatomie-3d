@@ -275,10 +275,9 @@ test("Runde aus der Merkliste: nie Gefragtes und am längsten Zurückliegendes z
   assert.equal(amLaengstenHer(Array.from({ length: 14 }, (_, i) => `k${i}`), () => null).length, 10);
 });
 
-test("Kurzer Einstieg: nur vor der ersten Antwort des Tages und nur, wenn der Hauptknopf mehr als drei Fragen hätte", () => {
-  assert.equal(kurzerEinstieg({ art: "faellig", antworten: 0, faellig: 12, neu: 0 }), true);
-  assert.equal(kurzerEinstieg({ art: "neu", antworten: 0, faellig: 0, neu: 4 }), true);
-  assert.equal(kurzerEinstieg({ art: "faellig", antworten: 0, faellig: 3, neu: 50 }), false);
-  assert.equal(kurzerEinstieg({ art: "faellig", antworten: 1, faellig: 12, neu: 0 }), false);
-  assert.equal(kurzerEinstieg({ art: "auffrischen", antworten: 0, faellig: 0, neu: 9 }), false);
+test("Kurzer Einstieg: immer, wenn der Hauptknopf mehr als drei Fragen hätte", () => {
+  assert.equal(kurzerEinstieg({ art: "faellig", faellig: 12, neu: 0 }), true);
+  assert.equal(kurzerEinstieg({ art: "neu", faellig: 0, neu: 4 }), true);
+  assert.equal(kurzerEinstieg({ art: "faellig", faellig: 3, neu: 50 }), false);
+  assert.equal(kurzerEinstieg({ art: "auffrischen", faellig: 0, neu: 9 }), false);
 });

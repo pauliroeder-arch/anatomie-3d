@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten, starteAbfrage } from "./hilfen.mjs";
 import { schluessel } from "../app/js/pruefen.js";
 import { vorrat } from "../app/js/quiz.js";
 import { tagVon } from "../app/js/leitner.js";
@@ -30,7 +30,7 @@ const sauber = ({ konsolenfehler, fremde }) => {
   assert.deepEqual(konsolenfehler, []);
   assert.deepEqual(fremde, []);
 };
-const quizAn = (seite) => seite.locator("#quiz-an").check();
+const quizAn = (seite) => raten(seite);
 const tippe = (seite, id) => seite.evaluate((id) => window.__atlas.quiz.tipp(id), id);
 const position = (seite, id) => seite.evaluate((id) => window.__atlas.bildschirmPosition(id), id);
 const muskelnAn = (seite) => seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
@@ -53,7 +53,7 @@ const alleTexte = (seite) =>
     return teile.join("\n");
   });
 
-test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) => {
+test("„Antippen und raten“ blendet die Suche aus und leert sie", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffne(t);
   const { seite } = geoeffnet;
   await seite.locator("#suche").fill("Troch");
@@ -64,9 +64,9 @@ test("Schalter blendet Suche aus und leert sie", { timeout: 90_000 }, async (t) 
   assert.equal(await seite.locator("#vorschlaege").evaluate((liste) => liste.children.length), 0);
   assert.equal(await seite.locator("#suche").inputValue(), "");
   assert.equal(await seite.locator("#quizleiste").isVisible(), true);
-  assert.match(await seite.locator("#quiz-stand").textContent(), /^Tippe eine Struktur an\. · \d+ von \d+ geschafft$/);
-  // Freies Üben: Start ist da, Ende nicht; „Fortschritt zurücksetzen“ steht nicht mehr in der Leiste (Einstellungen).
-  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.match(await seite.locator("#quiz-stand").textContent(), /^Antippen und raten · Tippe im Modell etwas an\. · \d+ von \d+ geschafft$/);
+  // „Beenden“ ist da; „Fortschritt zurücksetzen“ steht nicht mehr in der Leiste (Einstellungen).
+  assert.equal(await seite.locator("#raten-ende").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
   assert.equal(await seite.locator("#quizleiste").getByText("Fortschritt zurücksetzen").count(), 0);
   assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true); // wo der Lernstand liegt, steht im Info-Blatt
@@ -302,7 +302,7 @@ test("Quiz aus: Suche zurück, Klick öffnet die Infokarte", { timeout: 90_000 }
   await quizAn(seite);
   await tippe(seite, "femur-r");
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
-  await seite.locator("#quiz-an").uncheck();
+  await raten(seite, false);
   assert.equal(await seite.locator("#suchform").isVisible(), true);
   assert.equal(await seite.locator("#quizleiste").isHidden(), true);
   assert.equal(await seite.locator("#karte").isHidden(), true);
@@ -405,7 +405,7 @@ const aktuelleId = (seite) => seite.evaluate(() => window.__atlas.quiz.aktuelleI
 const geschafft = (seite) => seite.evaluate(() => window.__schreibvorgaenge.at(-1)?.geschafft ?? null);
 const startRunde = async (seite) => {
   await quizAn(seite);
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await seite.locator("#karte input").first().waitFor({ state: "visible" });
 };
 const warteStand = (seite, muster) =>
@@ -426,7 +426,7 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
   const geoeffnet = await oeffneRunde(t);
   const { seite } = geoeffnet;
   await startRunde(seite);
-  assert.equal(await seite.locator("#quiz-start").isHidden(), true);
+  assert.equal(await seite.locator("#raten-ende").isHidden(), true);
   assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
   assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
   // Vor dem Auflösen steht der Name der Frage nirgends, auch nicht in der Leiste.
@@ -507,7 +507,7 @@ test("Selbstbewertung: Vorgabe, Wahl, „Nochmal“ lässt eine richtige Frage w
   sauber(geoeffnet);
 });
 
-test("Heute fällig: Pille in der Leiste, Fällige zuerst, danach Neue; Fach und Fälligkeit werden gespeichert", { timeout: 120_000 }, async (t) => {
+test("Fällige zuerst, danach Neue; Fach und Fälligkeit werden gespeichert", { timeout: 120_000 }, async (t) => {
   const FEST = new Date(2026, 11, 14, 12, 0).getTime();
   const heute = tagVon(FEST);
   // 5 Schlüssel: Os coxae, Os sacrum, Os coccygis, Vertebra thoracica XII, Vertebra lumbalis I
@@ -519,11 +519,8 @@ test("Heute fällig: Pille in der Leiste, Fällige zuerst, danach Neue; Fach und
   const geoeffnet = await oeffneRunde(t, { knochenMax: 6, karten, jetzt: FEST });
   const { seite } = geoeffnet;
   await quizAn(seite);
-  await seite.locator("#quiz-faellig").waitFor({ state: "visible" });
-  assert.equal(await seite.locator("#quiz-faellig").innerText(), "Heute fällig: 2");
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await warteFrage(seite);
-  assert.equal(await seite.locator("#quiz-faellig").isHidden(), true, "in der Runde keine Pille");
   assert.match(await stand(seite), /^Frage 1 von 4 /, "2 Fällige + 2 Neue; Os sacrum ist weder fällig noch neu");
   const gefragt = [];
   for (let i = 0; i < 4; i++) {
@@ -541,9 +538,6 @@ test("Heute fällig: Pille in der Leiste, Fällige zuerst, danach Neue; Fach und
   assert.deepEqual(gespeichert["knochen:Os sacrum"], karten["knochen:Os sacrum"], "unberührt");
   assert.equal(gespeichert["knochen:Vertebra lumbalis I"].fach, 2);
   assert.equal(gespeichert["knochen:Vertebra lumbalis I"].faellig, heute + 1);
-  // Zurück ins freie Üben: nichts mehr fällig, die Pille ist weg
-  await seite.locator("#quiz-ende").click();
-  assert.equal(await seite.locator("#quiz-faellig").isHidden(), true);
   sauber(geoeffnet);
 });
 
@@ -578,7 +572,7 @@ test("Gespeicherter Stand erscheint", { timeout: 90_000 }, async (t) => {
   await quizAn(seite);
   await warteStand(seite, new RegExp(`3 von ${N} geschafft`));
   assert.equal(await seite.locator("#quiz-hinweis").isHidden(), true);
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   await warteFrage(seite);
   const gefragt = new Set();
   for (let i = 0; i < 10; i++) {
@@ -638,22 +632,23 @@ test("Tipp während der Runde wählt nichts; Quiz aus beendet die Runde", { time
   assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), auswahl);
   assert.equal(await seite.locator("#karte input").count(), 1);
   // Quiz aus: Runde und Karte weg, Geschafftes bleibt.
-  await seite.locator("#quiz-an").uncheck();
+  await raten(seite, false);
   assert.equal(await seite.locator("#karte").isHidden(), true);
   assert.equal(await aktuelleId(seite), null);
   assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null);
   await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 1);
-  await seite.locator("#quiz-an").check();
-  await warteStand(seite, new RegExp(`^Tippe eine Struktur an\\. · 1 von ${N} geschafft$`));
-  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  await raten(seite);
+  await warteStand(seite, new RegExp(`Tippe im Modell etwas an\\. · 1 von ${N} geschafft$`));
+  assert.equal(await seite.locator("#raten-ende").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
-  // „Abfrage beenden“ geht zurück ins freie Üben, auch der Tipp wählt wieder.
-  await seite.locator("#quiz-start").click();
+  // „Beenden“ beendet auch das Abfragen: Der Tipp wählt wieder, „Antippen und raten“ beginnt neu.
+  await starteAbfrage(seite);
   await warteFrage(seite);
   await seite.locator("#quiz-ende").click();
   assert.equal(await seite.locator("#karte").isHidden(), true);
-  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
-  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#quizleiste").isHidden(), true);
+  assert.equal(await seite.evaluate(() => window.__atlas.quiz.an()), false);
+  await raten(seite);
   await tippe(seite, "femur-r");
   assert.equal(await aktuelleId(seite), "femur-r");
   sauber(geoeffnet);
@@ -681,7 +676,7 @@ test("Alles geschafft: Von vorn fragt nach, dann beginnt eine neue Runde", { tim
   const { seite } = geoeffnet;
   await quizAn(seite);
   await warteStand(seite, new RegExp(`${N} von ${N} geschafft`));
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   const karte = seite.locator("#karte");
   await karte.getByText("Alles geschafft").first().waitFor();
   assert.equal(await seite.locator("#quiz-ende").isVisible(), true);
@@ -702,14 +697,15 @@ test("Keine Ebene an: Hinweis, keine Runde", { timeout: 90_000 }, async (t) => {
   const { seite } = geoeffnet;
   await seite.evaluate(() => window.__atlas.zeigeEbene("knochen", false));
   await quizAn(seite);
-  assert.equal(await stand(seite), "Schalte eine Ebene ein.");
-  await seite.locator("#quiz-start").click();
-  assert.equal(await stand(seite), "Schalte eine Ebene ein.");
+  assert.equal(await stand(seite), "Antippen und raten · Schalte unten eine Ebene ein.");
+  await starteAbfrage(seite);
+  await seite.locator("#hinweis", { hasText: "Dazu gibt es gerade nichts zu fragen." }).waitFor();
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
   assert.equal(await seite.locator("#karte").isHidden(), true);
   // Ebenenwechsel zeigt den Stand neu.
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.zeigeEbene("knochen", true));
-  await warteStand(seite, new RegExp(`^Tippe eine Struktur an\\. · 0 von ${N} geschafft$`));
+  await warteStand(seite, new RegExp(`Tippe im Modell etwas an\\. · 0 von ${N} geschafft$`));
   sauber(geoeffnet);
 });
 
@@ -765,7 +761,7 @@ test("Ebene lässt sich nicht einschalten: Runde endet mit Hinweis", { timeout: 
     await seite.locator("#quiz-hinweis").innerText(),
     "Die Runde wurde beendet, weil eine Ebene nicht geladen werden konnte.",
   );
-  assert.equal(await seite.locator("#quiz-start").isVisible(), true);
+  assert.equal(await seite.locator("#raten-ende").isVisible(), true);
   assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
   assert.equal(await seite.locator("#karte").isHidden(), true);
   assert.equal(await aktuelleId(seite), null);
@@ -789,12 +785,12 @@ test("Karte zeigen in der Runde: Weiter bleibt", { timeout: 90_000 }, async (t) 
   sauber(geoeffnet);
 });
 
-test("Schalter bleibt gesperrt, bis das Modell da ist", { timeout: 90_000 }, async (t) => {
+test("Abfragen ist möglich, sobald Modell und Inhalte da sind", { timeout: 90_000 }, async (t) => {
   const geoeffnet = await oeffneApp(browser, server.url, { kontext: { reducedMotion: "reduce" } });
   t.after(() => geoeffnet.kontext.close());
   const { seite } = geoeffnet;
   await seite.evaluate(() => window.__atlas.bereit);
-  assert.equal(await seite.locator("#quiz-an").isDisabled(), false);
+  assert.equal(await seite.evaluate(() => window.__atlas.quizBereit()), true);
   assert.equal(await seite.evaluate(() => Boolean(window.__atlas.viewer && window.__atlas.quiz)), true);
 });
 
@@ -809,22 +805,20 @@ test("Erneuter Tipp bei offener Frage löscht die Eingaben nicht", { timeout: 90
   sauber(geoeffnet);
 });
 
-test("Quiz-Leiste: „Heute fällig“, „Fokus wählen“ und „Abfrage starten“ überlappen nie, auch mit breiter Schrift", { timeout: 120_000 }, async (t) => {
+test("Quiz-Leiste: Stand und „Beenden“ überlappen nie, auch mit breiter Schrift", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
-  await seite.locator("#quiz-start").waitFor({ state: "visible" });
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.locator("#raten-ende").waitFor({ state: "visible" });
   for (const [width, height] of [[1280, 800], [820, 1180], [393, 852], [320, 568], [844, 390]]) {
     await seite.setViewportSize({ width, height });
     // Windows und Android setzen breitere Schriften als iPhone und Testrechner: mit Laufweite nachgestellt.
     for (const laufweite of ["0px", "0.6px"]) {
-      for (const zahl of [4, 264]) {
+      for (const zahl of ["4 von 9 geschafft", "264 von 1264 geschafft"]) {
         const fehler = await seite.evaluate(([laufweite, zahl]) => {
           const leiste = document.getElementById("quizleiste");
           leiste.style.animation = "none";
           for (const teil of leiste.querySelectorAll("*")) teil.style.letterSpacing = laufweite;
-          const pille = document.getElementById("quiz-faellig");
-          pille.hidden = false;
-          pille.textContent = `Heute fällig: ${zahl}`;
+          leiste.querySelector(".quiz-zahl").textContent = zahl;
           const teile = [...leiste.children].filter((e) => e.getClientRects().length && getComputedStyle(e).display !== "none");
           const kasten = new Map(teile.map((e) => [e.id, e.getBoundingClientRect()]));
           const aussen = leiste.getBoundingClientRect();
@@ -836,7 +830,7 @@ test("Quiz-Leiste: „Heute fällig“, „Fokus wählen“ und „Abfrage start
           for (const e of teile) if (e.scrollWidth > e.clientWidth + 1) funde.push(`${e.id} abgeschnitten`);
           return funde;
         }, [laufweite, zahl]);
-        assert.deepEqual(fehler, [], `${width}×${height}, Laufweite ${laufweite}, ${zahl} fällig`);
+        assert.deepEqual(fehler, [], `${width}×${height}, Laufweite ${laufweite}, ${zahl}`);
       }
     }
   }

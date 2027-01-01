@@ -229,11 +229,11 @@ test("Antippen: Drüsenlappen durch den Brustkörper hindurch, Muskel daneben", 
 
 test("Quiz läuft am weiblichen Körper; der Schalter ruht so lange und die Einstellung bleibt", async () => {
   await setze(true);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.waitForFunction(() => window.__atlas.quiz.an());
   assert.equal(await seite.locator(".koerper-wahl").isVisible(), false);
   assert.equal(await seite.evaluate(() => window.__atlas.weiblich.an()), true);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.waitForFunction(() => !window.__atlas.quiz.an());
   assert.equal(await seite.locator(".koerper-wahl").isVisible(), true);
   assert.deepEqual(geraet.konsolenfehler, []);

@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 import { tagVon } from "../app/js/leitner.js";
 
 let browser;
@@ -62,7 +62,7 @@ const sauber = ({ konsolenfehler, fremde }) => {
 };
 async function runde(seite, schluessel, ebenen = ["knochen"]) {
   await seite.evaluate(async (e) => { for (const x of e) await window.__atlas.zeigeEbene(x, true); }, ebenen);
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate((schluessel) => window.__atlas.quiz.starteRunde({ schluessel }), schluessel);
   await seite.locator('#karte[data-quiz="frage"]').waitFor();
 }
@@ -159,7 +159,7 @@ test("Ende: „Weiter üben (n)“ und „Noch mal …“ nennen die echte Anzah
   await seite.locator('#karte[data-quiz="ende"]').waitFor();
   assert.deepEqual(await karte(seite).locator(".quiz-fuss button").allInnerTexts(), ["Fertig für heute", "Weiter üben (1)"], "der Fehler von vorhin ist nach Plan fällig");
   await knopf(seite, "Fertig für heute").click();
-  assert.equal(await seite.locator("#quiz-an").isChecked(), false);
+  assert.equal(await seite.evaluate(() => window.__atlas.quiz.an()), false);
   assert.equal(await karte(seite).isHidden(), true);
   sauber(g);
 });
@@ -175,7 +175,7 @@ test("Ende vor dem Tagesziel: „Weiter üben (n)“ ist der gefüllte Knopf", {
     await knopf(seite, "Weiter").click();
   }
   await seite.locator('#karte[data-quiz="ende"]').waitFor();
-  assert.deepEqual(await karte(seite).locator(".quiz-fuss button").allInnerTexts(), ["Weiter üben (3)", "Abfrage beenden"]);
+  assert.deepEqual(await karte(seite).locator(".quiz-fuss button").allInnerTexts(), ["Weiter üben (3)", "Beenden"]);
   assert.deepEqual(await hell(karte(seite).locator("button")), ["Weiter üben (3)"]);
   assert.equal(await karte(seite).getByText("Das saß noch nicht:").count(), 0);
   sauber(g);
@@ -330,7 +330,7 @@ for (const [breite, hoehe] of [[393, 659], [320, 568], [844, 390], [667, 375], [
   test(`Fokus Art. tibiofibularis (${breite}×${hoehe}): die Lösung liegt nach jeder Antwortart frei, auch das kleine Band am Sprunggelenk`, { timeout: 180_000 }, async (t) => {
     const g = await oeffne(t, { breite, hoehe, antwortart: null });
     const { seite } = g;
-    await seite.locator("#quiz-an").check();
+    await raten(seite);
     for (const art of ["liste", "zeigen", "chips", "karte", "frei"]) {
       await seite.evaluate(() => window.__atlas.quiz.setzeZurueck()); // Beantwortetes zählt auch beim Beenden: sonst wäre das Band schon geschafft
       await seite.evaluate((a) => window.__atlas.quiz.setzeAntwortart(a), art === "liste" ? "zeigen" : art);
@@ -390,7 +390,7 @@ test("Kleine Strukturen an Fuß, Hand und Sprunggelenk liegen in der Auflösung 
   const g = await oeffne(t, { breite: 320, hoehe: 568, antwortart: "chips" });
   const { seite } = g;
   await seite.evaluate(async () => { for (const e of ["baender", "muskeln"]) await window.__atlas.zeigeEbene(e, true); });
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   const klein = await seite.evaluate(() => {
     const v = window.__atlas.viewer;
     return window.__atlas.daten.strukturen
@@ -467,7 +467,7 @@ for (const [breite, hoehe] of GROESSEN) {
 test("Im Fokus zeigt die Leiste die Frage im Stapel, der Balken läuft auch beim Übergang in die Wiederholung nicht zurück", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.starteFokus("syndesmosis-tibiofibularis"));
   const balken = [];
   for (let i = 0; i < 40; i++) {

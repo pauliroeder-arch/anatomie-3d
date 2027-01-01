@@ -124,3 +124,33 @@ export async function oeffneEbenenBlatt(seite, name) {
   await seite.locator(`.dock-item[data-ebene="${name}"]`).dispatchEvent("contextmenu");
   await seite.locator(`#ebenen-blatt[data-ebene="${name}"]`).waitFor({ state: "visible" });
 }
+
+/** Inhalte und 3D-Ansicht sind da: Abfragen ist möglich. */
+export const quizBereit = (seite) => seite.waitForFunction(() => window.__atlas?.quizBereit?.() === true);
+
+/** „Antippen und raten“ an (wie über Üben → Am Modell üben) oder aus (wie über „Beenden“). */
+export async function raten(seite, an = true) {
+  await quizBereit(seite);
+  await seite.evaluate((an) => window.__atlas.setzeQuiz(an), an);
+}
+
+/** Eine Abfrage zu dem, was gerade zu sehen ist (eingeschaltete Ebenen, gewählte Region); wartet nicht auf die erste Frage. */
+export async function starteAbfrage(seite, optionen = {}) {
+  await quizBereit(seite);
+  await seite.evaluate((optionen) => {
+    const { __atlas: atlas } = window;
+    const ebene = { knochen: "knochen", teil: "knochen", punkt: "knochen", band: "baender", muskel: "muskeln", nerv: "nerven" };
+    const an = atlas.ebenenAn();
+    const schluessel = [...new Set(atlas.daten.strukturen.filter((s) => an[ebene[s.typ]] && atlas.regionErlaubt(s)).map((s) => atlas.quiz.schluesselVon(s)).filter(Boolean))];
+    atlas.setzeQuiz(true);
+    void atlas.quiz.starteRunde({ schluessel, ...optionen });
+  }, optionen);
+}
+
+/** Blatt „Üben“ auf einer seiner Seiten („modell“, „spiele“, „stand“) öffnen, wie mit Chip und Zeile. */
+export async function oeffneUeben(seite, name = "start") {
+  await seite.locator("#heute-chip").click();
+  await seite.locator("#heute.da").waitFor();
+  if (name !== "start") await seite.locator(`#heute [data-fokus="seite-${name}"]`).click();
+  await seite.locator(`#heute[data-seite="${name}"]`).waitFor();
+}

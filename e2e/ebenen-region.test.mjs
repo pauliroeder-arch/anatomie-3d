@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, oeffneSuche } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneSuche, quizBereit, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -82,13 +82,11 @@ test("Regler im Blatt wirkt nur auf diese Ebene", { timeout: 60_000 }, async (t)
   assert.ok(stand.muskeln > 0.95, `Muskeln ${stand.muskeln}`);
 });
 
-test("„Nur diese Ebene“ und „Isolieren“", { timeout: 90_000 }, async (t) => {
+test("Ebenen-Blatt: „Isolieren“", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
   await seite.locator("#ebene-muskeln").focus();
   await seite.keyboard.press("Shift+F10");
-  await seite.locator("#blatt-nur").click();
-  await seite.waitForFunction(() => { const a = window.__atlas.ebenenAn(); return a.muskeln && !a.knochen; });
   await seite.locator("#blatt-isolieren").click();
   await seite.waitForFunction(() => window.__atlas.isoliert()?.length > 0);
   assert.equal(await seite.locator("#isoliert").isVisible(), true);
@@ -184,7 +182,7 @@ test("Chip „Region ✕“ steht nebeneinander mit „Isoliert“; ✕ setzt au
   const chip = seite.locator("#region-chip");
   assert.equal(await chip.isVisible(), true);
   assert.match(await chip.locator("#region-name").textContent(), /Obere Extremität/);
-  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.nurEbene("muskeln")));
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.zeigeEbene("knochen", false)));
   await seite.evaluate(() => window.__atlas.isoliereEbene("muskeln"));
   // Der Chip gleitet beim Erscheinen 10 px herauf: erst messen, wenn er steht
   await seite.evaluate(() => Promise.all(document.getElementById("isoliert").getAnimations().map((a) => a.finished)));
@@ -260,7 +258,7 @@ test("Marker ausgeblendeter Strukturen sind weg und nicht antippbar (Region, Nur
   assert.ok(obere.sichtbar > 0 && obere.sichtbar < alle.gesamt && obere.punkte === obere.sichtbar, JSON.stringify(obere));
   await seite.evaluate(() => window.__atlas.setzeRegion("alle"));
   assert.equal((await stand()).sichtbar, alle.gesamt);
-  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.nurEbene("muskeln")));
+  await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.zeigeEbene("knochen", false)));
   const nurMuskeln = await stand();
   assert.equal(nurMuskeln.sichtbar, 0, "ohne Knochen keine Knochenpunkte");
   assert.equal(nurMuskeln.punkte, 0);
@@ -268,8 +266,8 @@ test("Marker ausgeblendeter Strukturen sind weg und nicht antippbar (Region, Nur
 
 test("Region filtert den Vorrat der Abfrage", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
-  await seite.locator("#quiz-an").check({ force: true });
+  await quizBereit(seite);
+  await raten(seite);
   const gesamt = async () => Number((await seite.locator("#quiz-stand").textContent()).match(/von (\d+)/)[1]);
   await seite.waitForFunction(() => /von \d+/.test(document.getElementById("quiz-stand").textContent));
   const alle = await gesamt();
@@ -444,8 +442,8 @@ test("Bereich: Gefäße, die durch das Knie ziehen, bleiben; ein Treffer von wei
 
 test("Bereich: Das Quiz fragt nur daraus, die Suche graut anderes aus, eine Übung stellt ihn danach wieder her", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
-  await seite.locator("#quiz-an").check({ force: true });
+  await quizBereit(seite);
+  await raten(seite);
   await seite.waitForFunction(() => /von \d+/.test(document.getElementById("quiz-stand").textContent));
   const gesamt = async () => Number((await seite.locator("#quiz-stand").textContent()).match(/von (\d+)/)[1]);
   await seite.evaluate(() => window.__atlas.setzeRegion("untere"));
@@ -454,7 +452,7 @@ test("Bereich: Das Quiz fragt nur daraus, die Suche graut anderes aus, eine Übu
   const knie = await gesamt();
   assert.ok(knie > 10 && knie < region / 2, `${knie} von ${region}`);
   assert.deepEqual(await seite.evaluate(() => ["femur-r", "calcaneus-r", "talus-r"].map((id) => window.__atlas.regionErlaubt(window.__atlas.struktur(id)))), [true, false, false], "Halt gebende Knochen fragt es nicht");
-  await seite.locator("#quiz-an").uncheck({ force: true });
+  await raten(seite, false);
   await oeffneSuche(seite);
   await seite.locator("#suche").fill("talus");
   await seite.locator("#vorschlaege [role=option].ausserhalb").first().waitFor();

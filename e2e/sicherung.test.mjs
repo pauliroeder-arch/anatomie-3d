@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { readFile } from "node:fs/promises";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit } from "./hilfen.mjs";
 import { baueSicherung } from "../app/js/sicherung.js";
 import { tagVon } from "../app/js/leitner.js";
 
@@ -66,7 +66,7 @@ async function oeffne(t, { breite = 393, hoehe = 852, stand = HIER, artifact = f
   t.after(() => g.kontext.close());
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(seite);
   // Weg über Info → „Was gespeichert wird“
   await seite.locator("#quellen-knopf").click();
   await seite.locator("#sicherung-oeffnen").click();

@@ -278,9 +278,9 @@ test("Beim Schließen ist alles wie vorher und still; Suche, Quiz und andere Üb
     ["Einsetzen", () => window.__atlas.wurzel.starte()],
     ["Puzzle", () => window.__atlas.puzzle.oeffne()],
     ["Prüfung", () => void window.__atlas.pruefung.oeffne()],
-    ["Quiz", () => document.getElementById("quiz-an").click()],
+    ["Quiz", () => window.__atlas.setzeQuiz(true)],
   ]) {
-    await seite.evaluate(() => { const q = document.getElementById("quiz-an"); if (q.checked) q.click(); window.__atlas.pruefung.schliesse?.({ fokus: false }); });
+    await seite.evaluate(() => { window.__atlas.setzeQuiz(false); window.__atlas.pruefung.schliesse?.({ fokus: false }); });
     await starte(seite);
     for (const andere of ["kette", "werbinich", "seitenuebung", "wurzel", "puzzle"]) assert.equal(await seite.evaluate((n) => window.__atlas[n].aktiv(), andere), false, `${andere} endet vor der Hör-Runde`);
     const n = (await gesagt(seite)).length;

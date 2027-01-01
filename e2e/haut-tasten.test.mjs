@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, oeffneEbenenBlatt } from "./hilfen.mjs";
+import { chromium, oeffneApp, oeffneEbenenBlatt, oeffneUeben } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -113,8 +113,7 @@ test("Karte einer tastbaren Struktur: Abschnitt „Tasten“ startet die Übung;
 
 test("Heute-Blatt: „Tasten üben“ startet eine Runde", { timeout: 120_000 }, async (t) => {
   const { seite } = await oeffne(t, GERAETE["iPhone 15 hoch"]);
-  await seite.locator("#heute-chip").click();
-  await seite.locator("#heute.da").waitFor();
+  await oeffneUeben(seite, "modell");
   await seite.locator("#heute .tast-zeile").click();
   await seite.locator('#karte[data-tast="frage"]').waitFor({ timeout: 60_000 });
   assert.match(await seite.locator("#karte .tast-runde").innerText(), /Frage 1 von 5/);

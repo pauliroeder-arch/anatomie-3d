@@ -89,31 +89,24 @@ async function pruefeEbenen(t, adresse) {
   await weg(seite.locator("#heute"));
   assert.equal(await imApp(seite, adresse), true);
 
-  // Info-Dialog, darin Willkommen: zwei Ebenen, zwei Zurück
+  // Info-Dialog
   await tippe("#quellen-knopf");
   await sichtbar(seite.locator("#quellen"));
   assert.deepEqual(await offene(seite), ["quellen"]);
   await zurueck(seite);
   await weg(seite.locator("#quellen"));
-  await tippe("#quellen-knopf");
-  await tippe("#willkommen-nochmal");
-  await sichtbar(seite.locator("#willkommen"));
-  assert.deepEqual(await offene(seite), ["willkommen"], "Willkommen löst den Info-Dialog ab");
-  await zurueck(seite);
-  await weg(seite.locator("#willkommen"));
-  assert.equal(await imApp(seite, adresse), true);
 
-  // Fokus-Dialog (Quiz-Leiste)
-  await tippe(".quiz-schalter");
-  await sichtbar(seite.locator("#quiz-fokus"));
-  await tippe("#quiz-fokus");
-  await sichtbar(seite.locator("#fokus-dialog"));
-  assert.deepEqual(await offene(seite), ["fokus-dialog"]);
+  // Abfragen ist keine Ebene, „Mein Stand“ schon: Zurück führt erst zu „Üben“, dann schließt es
+  await tippe("#heute-chip");
+  await tippe('#heute [data-fokus="seite-stand"]');
+  await sichtbar(seite.locator('#heute[data-seite="stand"]'));
+  assert.deepEqual(await offene(seite), ["heute", "heute-seite"]);
   await zurueck(seite);
-  await weg(seite.locator("#fokus-dialog"));
-  assert.equal(await seite.locator("#quizleiste").isVisible(), true, "das Quiz bleibt, nur der Dialog ging zu");
-  await tippe(".quiz-schalter"); // Quiz wieder aus
-  await weg(seite.locator("#quizleiste"));
+  await sichtbar(seite.locator('#heute[data-seite="start"]'));
+  assert.deepEqual(await offene(seite), ["heute"]);
+  await zurueck(seite);
+  await weg(seite.locator("#heute"));
+  assert.equal(await imApp(seite, adresse), true);
 
   // Lähmungsbild (Nerv mit Engstelle): Lähmungsbild-Leiste ist eine Ebene, Zurück beendet sie und zeigt die Karte wieder
   await seite.evaluate(() => window.__atlas.waehle("n-radialis-r", { fliegen: false }));

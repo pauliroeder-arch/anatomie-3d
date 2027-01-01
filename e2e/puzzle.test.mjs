@@ -196,9 +196,9 @@ test("Beim Schließen ist alles wie vorher; Suche, Quiz und andere Übungen been
     ["Wer bin ich?", () => window.__atlas.werbinich.starte()],
     ["Rechts oder links?", () => window.__atlas.seitenuebung.starte()],
     ["Prüfung", () => void window.__atlas.pruefung.oeffne()],
-    ["Quiz", () => document.getElementById("quiz-an").click()],
+    ["Quiz", () => window.__atlas.setzeQuiz(true)],
   ]) {
-    await seite.evaluate(() => { const q = document.getElementById("quiz-an"); if (q.checked) q.click(); window.__atlas.pruefung.schliesse?.({ fokus: false }); });
+    await seite.evaluate(() => { window.__atlas.setzeQuiz(false); window.__atlas.pruefung.schliesse?.({ fokus: false }); });
     await starte(seite, { spiel: "abbauen", thema: "huefte", arten: ["knochen"] });
     assert.equal(await aktiv(), true, was);
     await seite.evaluate(tue);

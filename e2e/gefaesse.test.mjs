@@ -174,7 +174,7 @@ test("Isolieren blendet die Gefäße aus, „Alles zeigen“ holt sie zurück; e
   await seite.evaluate(async () => { await window.__atlas.isoliere(); window.__atlas.waehle("a-femoralis-r"); });
   assert.equal(await seite.locator("#isoliert").isVisible(), false);
   await wirdZuSehen(true);
-  await seite.evaluate(async () => { window.__atlas.waehle(null); await window.__atlas.nurEbene("knochen"); });
+  await seite.evaluate(async () => { window.__atlas.waehle(null); for (const [e, an] of Object.entries(window.__atlas.ebenenAn())) if (an && e !== "knochen") await window.__atlas.zeigeEbene(e, false); });
   assert.equal(await seite.locator("#gefaesse-an").isChecked(), false);
   await wirdZuSehen(false);
   await schalte(true);
@@ -191,13 +191,13 @@ test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße we
   });
   assert.equal(await suchtGefaesse(), true);
   await seite.evaluate(() => window.__atlas.waehle("aorta"));
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.waitForFunction(() => window.__atlas.quiz.an());
   await wirdZuSehen(false);
   assert.equal(await auswahl(), null);
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("aorta")), false);
   assert.equal(await suchtGefaesse(), false);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await wirdZuSehen(true);
   assert.equal(await seite.locator("#gefaesse-an").isChecked(), true);
   const uebungen = {

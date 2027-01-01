@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, bildAuswerten } from "./hilfen.mjs";
+import { bildAuswerten, chromium, oeffneApp, starteAbfrage } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -103,8 +103,7 @@ test("Querformat: iPhone SE (667 × 375) bleibt bedienbar, Quizfrage sichtbar", 
   for (const hoch of await seite.locator(".dock-item").evaluateAll((l) => l.map((e) => e.getBoundingClientRect().height))) {
     assert.ok(hoch >= 44, `Tippfläche ${hoch} px`);
   }
-  await seite.locator("#quiz-an").evaluate((e) => e.click());
-  await seite.locator("#quiz-start").click();
+  await starteAbfrage(seite);
   const eingabe = seite.locator("#karte input").first();
   await eingabe.waitFor({ state: "visible" });
   const leiste = await kasten(seite, "#quizleiste");

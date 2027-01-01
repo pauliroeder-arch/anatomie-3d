@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
+import { chromium, entsperrt, oeffneApp, oeffneUeben, raten } from "./hilfen.mjs";
 import { rollenAus, vorratAus } from "../app/js/werbinich.js";
 
 const daten = (name) => JSON.parse(readFileSync(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
@@ -160,16 +160,19 @@ test("Beim Raten verrät nichts die Lösung; danach ist alles wie vorher", { tim
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Heute: „Wer bin ich?“ in der Kapitelliste, keine neue Kachel; je Region ohne den Region-Hinweis", { timeout: 110_000 }, async (t) => {
+test("„Üben“, „Spiele“: eine Zeile mit Stand, ✕ führt dorthin zurück; je Region ohne den Region-Hinweis", { timeout: 110_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await seite.locator("#heute-chip").click();
-  const gruppe = seite.locator('.heute-gruppe[data-ebene="werbinich"]');
-  assert.match(await gruppe.locator("summary").innerText(), new RegExp(`Wer bin ich\\?\\s+0 von ${ALLE}\\s+sicher`));
-  await gruppe.locator("summary").click();
-  assert.match(await gruppe.locator("button").first().innerText(), /Alle Regionen/);
-  await gruppe.locator("button", { hasText: "Kniegelenkmuskeln" }).click();
+  await oeffneUeben(seite, "spiele");
+  await seite.locator("#heute .werbinich-zeile").click();
   await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
   assert.equal(await seite.locator("#heute").isVisible(), false);
+  await knopf(seite, "Weiß ich nicht").click();
+  await seite.locator("#karte .schliessen").click();
+  await seite.locator('#heute.da[data-seite="spiele"]').waitFor();
+  assert.match(await seite.locator("#heute .werbinich-zeile").innerText(), new RegExp(`Wer bin ich\\?[\\s\\S]*0 von ${ALLE}$`));
+  await seite.locator("#heute-zu").click();
+  await seite.evaluate(() => { const w = window.__atlas.werbinich; w.starte({ aus: w.kapitel().find((k) => k.id === "werbinich|Kniegelenkmuskeln").schluessel, ohneRegion: true }); });
+  await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
   const a = await seite.evaluate(() => window.__atlas.werbinich.aktuell());
   assert.deepEqual([a.von, a.struktur.region], [5, "Kniegelenkmuskeln"]);
   while (await knopf(seite, "Nächster Hinweis").isEnabled()) await knopf(seite, "Nächster Hinweis").click();
@@ -177,32 +180,12 @@ test("Heute: „Wer bin ich?“ in der Kapitelliste, keine neue Kachel; je Regio
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Nach einer geschafften Quizrunde: leiser Knopf startet das Spiel, das Quiz ist aus", { timeout: 170_000 }, async (t) => {
-  const { seite, konsolenfehler } = await oeffne(t);
-  await seite.locator("#quiz-an").check();
-  await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["knochen:Femur"] }));
-  for (let i = 0; i < 2; i += 1) {
-    await seite.locator('#karte[data-quiz="frage"]').waitFor();
-    await knopf(seite, "Weiß ich nicht").click();
-    await knopf(seite, "Weiter").click();
-  }
-  await seite.locator('#karte[data-quiz="ende"]').waitFor();
-  const spiel = knopf(seite, "Kurzes Spiel: Wer bin ich?");
-  await spiel.scrollIntoViewIfNeeded();
-  assert.ok((await spiel.boundingBox()).height >= 44);
-  assert.equal(await spiel.evaluate((k) => k.classList.contains("haupt")), false, "leise, nicht der Hauptknopf");
-  await spiel.click();
-  await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
-  assert.deepEqual(await seite.evaluate(() => [window.__atlas.quiz.an(), window.__atlas.werbinich.aktiv(), window.__atlas.werbinich.aktuell().von]), [false, true, 5]);
-  assert.equal(await seite.locator("#heute").isVisible(), false);
-  assert.deepEqual(konsolenfehler, []);
-});
 
 test("Anderes beendet das Spiel, und das Spiel beendet anderes", { timeout: 170_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   await seite.waitForFunction(() => window.__atlas.physiologie);
   const wege = {
-    Quiz: ["document.getElementById('quiz-an').click()", "a.quiz.an()"],
+    Quiz: ["a.setzeQuiz(true)", "a.quiz.an()"],
     Tasten: ["a.tasten.starte()", "a.tasten.aktiv()"],
     "Am Knochen zeigen": ["a.ansatzuebung.starte({})", "a.ansatzuebung.aktiv()"],
     Prüfung: ["a.pruefung.oeffne()", "a.pruefung.offen()"],

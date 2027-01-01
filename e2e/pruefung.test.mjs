@@ -4,7 +4,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit } from "./hilfen.mjs";
 import { setzeFrage } from "../app/js/eigenefragen.js";
 import { heuteLeer } from "../app/js/heute.js";
 
@@ -44,7 +44,7 @@ async function oeffne(t, { zufall = 0.99, claude = false, breite = 390, hoehe = 
   });
   t.after(() => g.kontext.close());
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await g.seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await quizBereit(g.seite);
   return g;
 }
 const sauber = ({ konsolenfehler, fremde }) => {
@@ -95,7 +95,7 @@ test("Ablauf ohne window.claude: Fragen, freie Antworten, Rückmeldung, Ende-Üb
   assert.equal(await seite.locator("#pruefung").innerText().then((x) => /Note|Punkte/.test(x)), false);
   assert.ok(await seite.locator("#pruefung-wiederholen").isVisible());
   await seite.locator("#pruefung-wiederholen").click();
-  await seite.locator("#quiz-an:checked").waitFor({ state: "attached" });
+  await seite.waitForFunction(() => window.__atlas.quiz.an());
   assert.equal(await seite.locator("#pruefung").isHidden(), true);
   sauber(g);
 });

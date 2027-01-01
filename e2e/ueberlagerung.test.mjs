@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, starteAbfrage } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -40,7 +40,7 @@ test("Durchsicht bei offenem „Heute“: „Heute“ schließt, das Feld liegt 
     await seite.evaluate(() => document.getElementById("ebenen-knopf").click());
     await seite.locator("#ebenen-blatt").waitFor({ state: "visible" });
     assert.equal(await seite.locator("#heute").isHidden(), true, `${width}×${height}: „Heute“ ist zu`);
-    for (const id of ["#blatt-durchsicht", "#blatt-nur"]) assert.equal(await obenauf(seite, id), true, `${width}×${height}: ${id} ist erreichbar`);
+    for (const id of ["#blatt-durchsicht", "#blatt-isolieren"]) assert.equal(await obenauf(seite, id), true, `${width}×${height}: ${id} ist erreichbar`);
     await seite.evaluate(() => document.getElementById("ebenen-knopf").click());
   }
 });
@@ -51,7 +51,7 @@ test("Durchsicht-Feld auf kleinen Handys: beginnt unter den Knöpfen oben, jeder
     await seite.setViewportSize({ width, height });
     await seite.evaluate(() => document.getElementById("ebenen-knopf").click());
     await seite.locator("#ebenen-blatt").waitFor({ state: "visible" });
-    const [feld, kopf] = await seite.evaluate(() => ["ebenen-blatt", "quiz-an"].map((id) => document.getElementById(id).getBoundingClientRect().toJSON()));
+    const [feld, kopf] = await seite.evaluate(() => ["ebenen-blatt", "quellen-knopf"].map((id) => document.getElementById(id).getBoundingClientRect().toJSON()));
     assert.ok(feld.top >= kopf.bottom, `${width}×${height}: Feld ab ${feld.top}, Knöpfe oben bis ${kopf.bottom}`);
     assert.equal(await obenauf(seite, "#blatt-durchsicht"), true, "der Regler ist erreichbar");
     await seite.locator('#ebenen-blatt [data-region="kopf"]').scrollIntoViewIfNeeded();
@@ -75,10 +75,10 @@ test("Schritte einer Muskelfrage (Name bis Funktion) überlappen nie, auch im Qu
   await seite.evaluate(async () => {
     await window.__atlas.zeigeEbene("muskeln", true);
     await window.__atlas.zeigeEbene("knochen", false); // so ist die erste Frage sicher ein Muskel
-    document.getElementById("quiz-an").click();
+    window.__atlas.setzeQuiz(true);
   });
-  await seite.locator("#quiz-start").waitFor({ state: "visible" });
-  await seite.locator("#quiz-start").click();
+  await seite.locator("#raten-ende").waitFor({ state: "visible" });
+  await starteAbfrage(seite);
   await seite.locator(".quiz-schritte").waitFor({ state: "visible" });
   for (const [width, height] of [[844, 390], [667, 375], [393, 852], [320, 568], [1180, 820]]) {
     await seite.setViewportSize({ width, height });
@@ -103,18 +103,3 @@ test("Schritte einer Muskelfrage (Name bis Funktion) überlappen nie, auch im Qu
   }
 });
 
-test("„Fokus wählen“: das Suchfeld ist so breit wie die Liste, rund und mindestens 44 px hoch", { timeout: 60_000 }, async (t) => {
-  const { seite } = await oeffne(t, { breite: 393, hoehe: 852 });
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
-  await seite.locator("#quiz-fokus").click();
-  await seite.locator("#fokus-liste li").first().waitFor({ state: "visible" });
-  for (const [width, height] of [[393, 852], [844, 390], [820, 1180]]) {
-    await seite.setViewportSize({ width, height });
-    const [feld, liste, radius] = await seite.evaluate(() => {
-      const f = document.getElementById("fokus-suche");
-      return [f.getBoundingClientRect().toJSON(), document.getElementById("fokus-liste").getBoundingClientRect().toJSON(), parseFloat(getComputedStyle(f).borderTopLeftRadius)];
-    });
-    assert.ok(Math.abs(feld.width - liste.width) <= 2, `${width}×${height}: Feld ${feld.width}, Liste ${liste.width}`);
-    assert.ok(feld.height >= 44 && radius >= 12, `${width}×${height}: ${feld.height} px hoch, Radius ${radius}`);
-  }
-});

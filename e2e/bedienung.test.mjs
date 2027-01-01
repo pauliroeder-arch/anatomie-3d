@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -29,7 +29,7 @@ const schneidet = (a, b) => a.l < b.r - 0.5 && b.l < a.r - 0.5 && a.o < b.u - 0.
 /** Freies Üben: Frage zum M. gluteus medius. */
 async function muskelFrage(seite) {
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.tipp("gluteus-medius-r"));
 }
 
@@ -155,7 +155,7 @@ for (const breite of [320, 375]) {
       assert.ok(chip.innen <= chip.aussen + 1, `${wann}: Inhalt ${chip.innen} px in ${chip.aussen} px`);
       assert.ok(chip.b >= 44 && chip.h >= 44, `${wann}: Tippfläche ${chip.b}×${chip.h}`);
       const kaesten = [];
-      for (const s of ["#suche-knopf", "#heute-chip", ".quiz-schalter", "#quellen-knopf"]) kaesten.push(await kasten(seite.locator(s)));
+      for (const s of ["#suche-knopf", "#heute-chip", "#quellen-knopf"]) kaesten.push(await kasten(seite.locator(s)));
       kaesten.forEach((a, i) => kaesten.slice(i + 1).forEach((b) => assert.ok(!schneidet(a, b), `${wann}: Kopfzeile übereinander`)));
     };
     await pruefe("neu");

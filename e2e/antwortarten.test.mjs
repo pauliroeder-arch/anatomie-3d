@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten, starteAbfrage } from "./hilfen.mjs";
 import { kernWerte } from "../app/js/quiz.js";
 import { kernWert, kernText } from "../app/js/chips.js";
 
@@ -69,8 +69,8 @@ async function starteRunde(seite, art) {
     await window.__atlas.zeigeEbene("muskeln", true);
     await window.__atlas.zeigeEbene("knochen", false);
   });
-  await seite.locator("#quiz-an").check();
-  await seite.locator("#quiz-start").click();
+  await raten(seite);
+  await starteAbfrage(seite);
   await seite.locator("#karte").waitFor({ state: "visible" });
   await seite.locator("#karte h2").waitFor();
 }
@@ -308,7 +308,7 @@ test("Nerv → Muskeln zeigen: Was er auch versorgt (nicht im Skript), zählt al
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate((a) => window.__atlas.quiz.setzeAntwortart(a), "zeigen");
   await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["nerv:N. accessorius"] }));
   await blatt(seite).locator(".quiz-schritt[data-feld=M]").click();
@@ -327,7 +327,7 @@ test("Nerv → Muskeln: sechs Chips, Mehrfachwahl, „Prüfen“ erst bei richti
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate((a) => window.__atlas.quiz.setzeAntwortart(a), "chips");
   await seite.evaluate(() => window.__atlas.quiz.tipp("n-femoralis-r"));
   await blatt(seite).locator(".quiz-schritt[data-feld=M]").click();
@@ -415,7 +415,7 @@ test("Freies Üben: „Zeigen“ fragt den schon angetippten Muskel als Chips; K
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 2 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
   await blatt(seite).locator(".antwort-chip").first().waitFor();
   assert.equal(await blatt(seite).locator(".quiz-schritt").first().textContent(), "Name");
@@ -492,7 +492,7 @@ test("Knochenfrage: nur der Knochen ist sichtbar; Ende der Runde stellt den Zust
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   const vorher = await sichtbareNetze(seite);
   assert.ok(vorher.length > 20);
   await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
@@ -511,7 +511,7 @@ test("Knochenfrage: nur der Knochen ist sichtbar; Ende der Runde stellt den Zust
   assert.deepEqual((await sichtbareNetze(seite)).length > 20, true);
   // Quiz aus: alles wie vorher
   await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
-  await seite.locator("#quiz-an").uncheck();
+  await raten(seite, false);
   const nachher = new Set(await sichtbareNetze(seite));
   assert.ok(vorher.every((id) => nachher.has(id)), "Sichtbarkeit nicht wie vorher");
   sauber(g);
@@ -521,7 +521,7 @@ test("Punktfrage: zugehöriger Knochen isoliert, der Punkt liegt frei im Bild ü
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 3 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   const punkt = nachId.get("tuberositas-tibiae");
   await seite.evaluate((id) => window.__atlas.quiz.tipp(id), punkt.id);
   await blatt(seite).locator(".antwort-chip").first().waitFor();
@@ -547,10 +547,10 @@ test("Zeigen-Frage wird nicht isoliert (es verriete die Antwort); danach ist der
     await window.__atlas.zeigeEbene("knochen", true);
   });
   const vorher = await sichtbareNetze(seite);
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   // Knochenpunkte lassen sich nicht zeigen (kein eigenes Netz): so lange neu starten, bis ein Knochen drankommt
   for (let i = 0; i < 12; i++) {
-    await seite.locator("#quiz-start").click();
+    await starteAbfrage(seite);
     await blatt(seite).locator("h2").waitFor();
     if (/^Tippe auf: /.test(await blatt(seite).locator("h2").textContent())) break;
     await seite.locator("#quiz-ende").click();
@@ -567,7 +567,7 @@ test("Chips: Beinmuskel mit kurzen Kernen (≤ 52 Zeichen); zu lange Angabe wird
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 2 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
   await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
   for (const feld of ["U", "A", "I", "Funktion"]) {
@@ -600,7 +600,7 @@ test("Chips: nach der Antwort steht die ganze Kartenzeile in der Rückmeldung", 
   const g = await oeffne(t, "iPhone 15 hoch", { saat: 2 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
   await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
   await blatt(seite).locator(".quiz-schritt[data-feld=Funktion]").click();
@@ -612,7 +612,7 @@ test("Chips: nach der Antwort steht die ganze Kartenzeile in der Rückmeldung", 
 test("Quiz: Marker am Knochenpunkt ist Eis-Blau mit Ring, nicht rot", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, "iPhone 15 hoch");
   const { seite } = g;
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
   await seite.evaluate(() => window.__atlas.quiz.tipp("tuberositas-tibiae"));
   await blatt(seite).locator(".antwort-chip").first().waitFor();
@@ -629,7 +629,7 @@ test("Quiz: Marker am Knochenpunkt ist Eis-Blau mit Ring, nicht rot", { timeout:
   assert.ok(farbe.rgb[2] > farbe.rgb[0], `nicht blau: ${farbe.rgb}`);
   assert.equal(farbe.ring, true, "Ring fehlt");
   // außerhalb des Quiz wieder Karmin (Infokarte)
-  await seite.locator("#quiz-an").uncheck();
+  await raten(seite, false);
   await seite.evaluate(() => window.__atlas.waehle("tuberositas-tibiae"));
   const rot = await seite.evaluate((anker) => {
     const v = window.__atlas.viewer;
@@ -646,19 +646,19 @@ test("Quiz: Marker am Knochenpunkt ist Eis-Blau mit Ring, nicht rot", { timeout:
 });
 
 for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer", "iPad Pro 11 hoch"]) {
-  test(`Quizleiste im freien Üben: keine Überlappung, nichts abgeschnitten (${geraet})`, { timeout: 90_000 }, async (t) => {
+  test(`Leiste bei „Antippen und raten“: keine Überlappung, nichts abgeschnitten (${geraet})`, { timeout: 90_000 }, async (t) => {
     const g = await oeffne(t, geraet);
     const { seite } = g;
-    await seite.locator("#quiz-an").check();
+    await raten(seite);
     const k = await seite.evaluate(() => {
       const kasten = (id) => document.getElementById(id).getBoundingClientRect().toJSON();
       const text = document.querySelector(".quiz-anweisung");
-      return { stand: kasten("quiz-stand"), fokus: kasten("quiz-fokus"), start: kasten("quiz-start"), leiste: kasten("quizleiste"), abgeschnitten: text.scrollWidth > text.clientWidth + 1 };
+      return { stand: kasten("quiz-stand"), ende: kasten("raten-ende"), leiste: kasten("quizleiste"), abgeschnitten: text.scrollWidth > text.clientWidth + 1 };
     });
     const schneidet = (a, b) => a.left < b.right && b.left < a.right && a.top < b.bottom && b.top < a.bottom;
-    assert.equal(schneidet(k.stand, k.fokus) || schneidet(k.stand, k.start) || schneidet(k.fokus, k.start), false, JSON.stringify(k));
+    assert.equal(schneidet(k.stand, k.ende), false, JSON.stringify(k));
     assert.equal(k.abgeschnitten, false);
-    assert.ok(k.start.right <= k.leiste.right && k.fokus.left >= k.leiste.left);
+    assert.ok(k.ende.right <= k.leiste.right && k.stand.left >= k.leiste.left);
     sauber(g);
   });
 }
@@ -670,7 +670,7 @@ test("Tiefer Muskel: Hinweis in der Tiefe; Doppeltipp nimmt den davor liegenden 
     await window.__atlas.zeigeEbene("muskeln", true);
     await window.__atlas.zeigeEbene("knochen", false);
   });
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("zeigen"));
   await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["muskel:M. vastus intermedius"] }));
   await blatt(seite).locator("h2").filter({ hasText: /vastus intermedius/ }).waitFor();
@@ -736,7 +736,7 @@ for (const [name, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 375,
     const g = await oeffne(t, name, { saat: 2 });
     const { seite } = g;
     await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-    await seite.locator("#quiz-an").check();
+    await raten(seite);
     await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
     await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
     for (const feld of ["name", "U", "A", "I", "Funktion"]) {
@@ -795,7 +795,7 @@ test("iPad quer: aufgeklappte Rückmeldung steht ganz im Panel, „Weiter“ ble
   const g = await oeffne(t, "iPad quer", { saat: 2 });
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
   await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
   await blatt(seite).locator(".quiz-schritt[data-feld=Funktion]").click();
@@ -809,7 +809,7 @@ test("Chips: lange Wörter werden umbrochen, nicht seitlich abgeschnitten (iPhon
   GERAETE["iPhone SE"] = { breite: 375, hoehe: 667 };
   const g = await oeffne(t, "iPhone SE", { saat: 2 });
   const { seite } = g;
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
   await seite.evaluate(() => window.__atlas.quiz.tipp("femur-r"));
   await blatt(seite).locator(".antwort-chip").first().waitFor();
@@ -825,7 +825,7 @@ for (const [name, breite, hoehe] of [["iPhone 15", 393, 760], ["iPhone SE", 375,
     const g = await oeffne(t, `Lesbar ${name}`, { saat: 3 });
     const { seite } = g;
     await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-    await seite.locator("#quiz-an").check();
+    await raten(seite);
     await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
     let gelesen = 0;
     for (const id of ["psoas-major-r", "gluteus-maximus-r", "soleus-r", "obliquus-internus-abdominis-r", "teres-major-r", "iliocostalis-lumborum-r", "sternocleidomastoideus-r"]) {
@@ -848,7 +848,7 @@ for (const [name, breite, hoehe] of [["iPhone 15", 393, 760], ["iPhone SE", 375,
   });
 }
 
-// Quer am kleinen iPhone lagen zwei der vier Antworten unter dem Rand: In der Runde macht die obere Zeile Platz, beim Antippen die Leiste.
+// Quer am kleinen iPhone lagen zwei der vier Antworten unter dem Rand: In der Runde steht oben nur die Leiste, beim Antippen auch sie nicht.
 test("Chips quer: lange Namen passen in der Runde und beim Antippen, der Ausgang bleibt (iPhone SE)", { timeout: 90_000 }, async (t) => {
   GERAETE["SE quer"] = { breite: 667, hoehe: 375 };
   const g = await oeffne(t, "SE quer", { saat: 5 }); // Saat 5 fragt zuerst den Augenringmuskel, neben „M. levator labii superioris alaeque nasi (…)“
@@ -859,16 +859,16 @@ test("Chips quer: lange Namen passen in der Runde und beim Antippen, der Ausgang
   let m = await passt();
   assert.equal(m.knoepfe, 4);
   assert.ok(m.rollt <= 1, `in der Runde rollt das Blatt um ${m.rollt} px`);
-  assert.equal(await seite.locator("#quiz-ende").isVisible(), true, "„Abfrage beenden“ bleibt");
+  assert.equal(await seite.locator("#quiz-ende").isVisible(), true, "„Beenden“ bleibt");
   await seite.locator("#quiz-ende").click();
-  await seite.locator("#quiz-an").waitFor({ state: "visible" });
+  await seite.locator("#quizleiste").waitFor({ state: "hidden" });
+  await raten(seite);
   await seite.evaluate(() => window.__atlas.quiz.tipp(null));
   for (const id of ["platysma-r", "extensor-carpi-radialis-longus-r", "levator-labii-superioris-alaeque-nasi-r"]) {
     await seite.evaluate((i) => (window.__atlas.quiz.tipp(null), window.__atlas.quiz.tipp(i)), id);
     m = await passt();
     assert.equal(m.knoepfe, 4, id);
     assert.ok(m.rollt <= 1, `${id}: angetippt rollt das Blatt um ${m.rollt} px`);
-    assert.equal(await seite.locator("#quiz-an").isVisible(), true, "der Quiz-Schalter bleibt");
   }
   sauber(g);
 });

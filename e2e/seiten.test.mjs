@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
+import { chromium, entsperrt, oeffneApp, oeffneUeben } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -49,11 +49,8 @@ test("Runde aus „Heute“: richtig, falsch, „Weiß ich nicht“, „Nochmal�
   const { seite, konsolenfehler } = await oeffne(t);
   const vorher = await lagen(seite);
   const kamera = await seite.evaluate(() => window.__atlas.viewer.kameraZustand());
-  await seite.locator("#heute-chip").click();
-  const gruppe = seite.locator('.heute-gruppe[data-ebene="seiten"]');
-  await gruppe.locator("summary").click();
-  assert.match(await gruppe.innerText(), /Rechts oder links\?[\s\S]*Alle Knochen[\s\S]*Arm[\s\S]*Bein/);
-  await gruppe.locator('[data-tast-kapitel="seiten|Bein"]').click();
+  await oeffneUeben(seite, "spiele");
+  await seite.locator("#heute .seiten-zeile").click();
   await seite.locator('#karte[data-tast="seiten-frage"]').waitFor();
   const gesehen = new Set();
   for (let i = 0; i < 5; i += 1) {
@@ -186,7 +183,7 @@ test("Nichts verrät die Seite; Muskeln, Haut und Weggenommenes; Suche, Quiz und
   await beendet("Suche");
   assert.match(await karte(seite).innerText(), /Patella/);
   await starte(seite);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await beendet("Quiz");
   await starte(seite);
   assert.equal(await seite.evaluate(() => window.__atlas.quiz.an()), false, "die Übung schaltet das Quiz aus");

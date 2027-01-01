@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, raten } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -331,7 +331,7 @@ test("7: nicht im Quiz; Quizstart holt alles zurück", { timeout: 120_000 }, asy
   const { seite } = await oeffne(t);
   await doppeltipp(seite, "femur-r");
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 1);
-  await seite.locator("#quiz-an").check();
+  await raten(seite);
   await seite.waitForFunction(() => window.__atlas.weggenommen().length === 0);
   await wegChip(seite).waitFor({ state: "hidden" });
   const q = await treffpunkt(seite, "femur-r");

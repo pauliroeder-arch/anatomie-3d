@@ -4,7 +4,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, quizBereit } from "./hilfen.mjs";
 
 const IPHONE_SE = { breite: 375, hoehe: 667, kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" } };
 let server;
@@ -77,8 +77,8 @@ test("Aussprache: spricht ausgeschrieben, zweites Tippen stoppt, Kartenwechsel u
   await waehle(seite, null);
   assert.equal((await gesprochen()).at(-1), "STOPP");
   // Im Quiz: kein Lautsprecher und kein Link, auch nicht in einer Karte des Quiz.
-  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await quizBereit(seite);
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.evaluate(() => window.__atlas.quiz.starteRunde());
   await seite.locator('#karte[data-quiz="frage"]').waitFor({ state: "visible" });
   assert.equal(await seite.locator(".aussprache-knopf, .karte-link").count(), 0);
@@ -133,8 +133,8 @@ test("Direktlink: öffnet Struktur und Ebene, räumt die Adresse auf; Zurück sc
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
   assert.equal(await auswahl(seite), null);
   // Im Quiz öffnet ein Link nichts.
-  await seite.waitForFunction(() => !document.getElementById("quiz-an").disabled);
-  await seite.evaluate(() => document.getElementById("quiz-an").click());
+  await quizBereit(seite);
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.evaluate(() => (location.hash = "#s=femur-r"));
   await seite.waitForTimeout(300);
   assert.equal(await auswahl(seite), null);
