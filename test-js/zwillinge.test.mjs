@@ -12,6 +12,13 @@ test("Zwillinge: die echten Inhalte kommen Zeichen für Zeichen wieder heraus un
   assert.equal(JSON.stringify(entpackeZwillinge(JSON.parse(gepackt))), vorher);
 });
 
+test("Zwillinge: auch Knochenpunkte teilen sich ihre Texte, obwohl sie rechts ohne „-r“ heißen", async () => {
+  const daten = JSON.parse(await readFile(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
+  const linke = packeZwillinge(daten).strukturen.filter((s) => s.id.endsWith("-l") && daten.strukturen.find((x) => x.id === s.id).typ === "punkt");
+  assert.ok(linke.length > 100);
+  assert.deepEqual(linke.filter((s) => !s.zw).map((s) => s.id), []);
+});
+
 test("Zwillinge: abweichende, fehlende und zusätzliche Felder bleiben erhalten", () => {
   const lang = "Text, der auf beiden Seiten gleich ist. ".repeat(4);
   const daten = {

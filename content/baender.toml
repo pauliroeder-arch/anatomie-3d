@@ -449,8 +449,8 @@ kapsel = "verwachsen"
 karte = [
   { titel = "Verlauf", text = "vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus" },
   { titel = "Funktion", text = "sichert das obere Sprunggelenk in Plantarflexion" },
-  { titel = "Klinik", text = "eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub" },
   { titel = "Kapsel", text = "verstärkt die Kapsel des oberen Sprunggelenks" },
+  { titel = "Klinik", text = "eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub" },
 ]
 suchbegriffe = ["Außenband Sprunggelenk", "Lig. fibulotalare anterius"]
 
