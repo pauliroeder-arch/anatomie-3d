@@ -1467,7 +1467,7 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-hinweis:empty { margin-top: -8px; } /* bleibt für Vorleser da, nimmt aber keinen Platz */
 .pruef-gruppe { display: grid; gap: 8px; }
 .pruef-gruppe h3 { margin: 0; font: 600 14px/1.25 var(--ui); color: var(--leise); }
-.pruef-reihe, .pruef-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
+.pruef-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
 .pruef-wahl { min-height: 44px; min-width: 44px; padding: 0 16px; font-size: 15px; color: var(--leise); background: transparent; }
 .pruef-wahl[aria-pressed="true"] { color: var(--an); background: var(--an-grund); }
 .pruef-auswahl { min-height: 44px; width: 100%; padding: 0 12px; font: 500 15px var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar-2); border-radius: 14px; }
@@ -1555,7 +1555,6 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-meldung:empty { margin-top: -10px; } /* leer nimmt sie keinen Abstand ein */
 @media (max-width: 499.98px) {
   .pruefung[data-phase="wahl"] .pruefung-inhalt { gap: 10px; }
-  .pruefung[data-phase="wahl"] .pruef-reihe { flex-wrap: nowrap; gap: 6px; }
   .pruefung[data-phase="wahl"] .pruef-wahl { flex: 1 1 auto; padding: 0 6px; font-size: 14px; white-space: nowrap; }
 }
 @media (max-width: 499.98px) and (max-height: 720px) { .pruefung[data-phase="wahl"] h3 { display: none; } }
@@ -1586,14 +1585,12 @@ body.tastatur .koerperwahl { display: none; }
   .pruefung[data-phase="wahl"] .pruefung-kopf { min-height: 48px; }
   .pruefung[data-phase="wahl"] .pruef-start { padding-top: 4px; }
   .pruefung[data-phase="wahl"] :is(h3, .pruef-einleitung, .pruef-hinweis) { display: none; } /* die Knöpfe sprechen für sich */
-  .pruefung[data-phase="wahl"] .pruef-reihe { gap: 6px; }
   .pruefung[data-phase="wahl"] .pruef-wahl { flex: 1 0 auto; padding: 0 10px; font-size: 13.5px; }
-  .pruefung[data-phase="wahl"] .pruef-reihe:has([data-dauer]) { flex-wrap: nowrap; gap: 4px; } /* vier Zeiten in einer Reihe, auch am SE */
   .pruefung[data-phase="wahl"] .pruef-wahl[data-dauer] { flex: 1 1 0; padding: 0 2px; }
 }
 /* iPhone SE der ersten Reihe, hoch und quer: „Querbeet“ und „30 min“ ganz zu sehen */
-@media (max-width: 359.98px) { .pruefung[data-phase="wahl"] .pruef-reihe { gap: 4px; } .pruefung[data-phase="wahl"] .pruef-wahl { padding: 0 2px; font-size: 13px; } }
-@media (orientation: landscape) and (max-width: 599.98px) and (max-height: 500px) { .pruefung-kopf h2 { font-size: 15px; } .pruefung[data-phase="wahl"] .pruef-reihe:has([data-dauer]) { gap: 2px; } .pruefung[data-phase="wahl"] .pruef-wahl[data-dauer] { padding: 0; font-size: 13px; } }
+@media (max-width: 359.98px) { .pruefung[data-phase="wahl"] .pruef-wahl { padding: 0 2px; font-size: 13px; } }
+@media (orientation: landscape) and (max-width: 599.98px) and (max-height: 500px) { .pruefung-kopf h2 { font-size: 15px; } .pruefung[data-phase="wahl"] .pruef-wahl[data-dauer] { padding: 0; font-size: 13px; } }
 /* Am Handy und am iPad hoch macht die Ebenen-Leiste dem Gespräch Platz; --dock-h: 0 setzt alles darüber an den Rand */
 @media (orientation: portrait) and (max-width: 899.98px) {
   body:has(#pruefung[data-phase="gespraech"]:not([hidden])) { --dock-h: 0px; }
