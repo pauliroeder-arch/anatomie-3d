@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 1.1.2027, 1:15 Uhr (live ist `5210b13`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 1.1.2027, 1:45 Uhr (live ist `5210b13`; das Paket vom 1.1., Code bis `9bc6a99`, ist fertig getestet und wartet auf ein Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -34,7 +34,7 @@ Gebaut in der Nacht zum 1.1., **nicht live**. Modelle und Tonaufnahmen sind unve
 - **Neuer Film „Wie ein Knochen heilt“** (`dbf7a37`; Entwurf `2027-01-01-film-knochenheilung-design.md`): acht Schritte nach DocCheck, Zeichnung in `physiologie-knochen.js`, neue Gruppe „Knochen“.
 - **Seite 30 KB leichter** (`987cbec`): Die häufigen Anfänge der Quellenadressen stehen nur als Kürzel in der Seite (`jsonFuerSeite`, `liesJson` in `eingebettet.js`).
 - **Hilfe „So geht’s“ kürzer** (`9bc6a99`): Quellen am Handy ohne Rollen, Maus-Hinweise nur mit Maus.
-- **Geprüft:** npm 979 und Python 639 grün. Voller Browserlauf läuft noch (Stand 1:15 Uhr: 35 von 68 Dateien grün; zwei rote Tests behoben in `459e7ba` und `9bc6a99`, diese Dateien laufen am Ende noch einmal).
+- **Geprüft:** npm 979, Python 639, Browser 915 in 68 Dateien, alles grün. Zwei rote Tests unterwegs: die zu lange Hilfe (echter Fehler, behoben in `9bc6a99`) und eine zu frühe Messung im Test (`459e7ba`); beide Dateien danach ganz wiederholt. Seite 2.058.094 Byte (Grenze im Test 2.097.152). Auf einem echten iPhone ungetestet.
 - Bewusst gelassen: „Mach es an dir“ (Idee 13, noch mehr Text in aufgeräumten Blättern) und „Wie sicher bist du?“ (Idee 10, Nutzen nicht belegt).
 
 ### Zuletzt live: Paket Silvester vom 31.12.2026 (`5210b13`, 22:12 Uhr)
