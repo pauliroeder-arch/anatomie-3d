@@ -84,7 +84,7 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
   let fertigRuf = null;
   let merk = "";
   let warm = false; // das Modell wurde einmal gezeichnet: Beim Licht ruckelt dann nichts mehr
-  let sparsam = 1, bilder = [], letztes = 0;
+  let grob = false, bilder = [], letztes = 0;
   let schnitt = 0, rechts = 1e5, staerke = 1, gross = 1, weite = 1;
   renderer.domElement.addEventListener("webglcontextrestored", () => ((merk = ""), (warm = false)));
 
@@ -145,7 +145,8 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
   /** Strichzeichnung der Figur, wie sie gerade steht, in `raum.fertig`. */
   function zeichne(kamera, { neon, ruht }) {
     const b = viewer.container.clientWidth, h = viewer.container.clientHeight;
-    const dichte = ruht ? Math.min(3, Math.sqrt(RUHE_PIXEL / (b * h))) : Math.min(2, fenster.devicePixelRatio || 1, Math.sqrt(BEWEGT_PIXEL / (b * h))) * sparsam;
+    // Nur ganze Zahlen: Dazwischen rundet der Strich auf eine andere Breite, und am Ende des Flugs spränge seine Stärke.
+    const dichte = ruht ? Math.max(1, Math.min(3, Math.round(Math.sqrt(RUHE_PIXEL / (b * h))))) : grob ? 1 : Math.max(1, Math.floor(Math.min(2, fenster.devicePixelRatio || 1, Math.sqrt(BEWEGT_PIXEL / (b * h)))));
     const { roh: tiefen, fertig } = flaechen(Math.round(b * dichte), Math.round(h * dichte));
     figur.updateMatrixWorld(true);
     const u = zeichnung.u;
@@ -203,7 +204,7 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
     if (letztes) bilder.push(jetzt - letztes);
     letztes = jetzt;
     if (bilder.length < 8) return;
-    if (bilder.reduce((a, b) => a + b, 0) / bilder.length > LAHM_MS) sparsam = Math.max(0.5, sparsam * 0.75);
+    if (bilder.reduce((a, b) => a + b, 0) / bilder.length > LAHM_MS) grob = true;
     bilder = [];
   }
 
@@ -299,7 +300,7 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
       if (zustand !== "blatt") return danach?.();
       fertigRuf = danach ?? null;
       merk = "";
-      sparsam = 1;
+      grob = false;
       wechsle("licht");
       viewer.zeichneBald();
     },

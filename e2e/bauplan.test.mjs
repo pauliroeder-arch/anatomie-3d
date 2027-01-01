@@ -57,13 +57,14 @@ test("Einflug: Der erste Tipp stellt das Skelett fertig, der zweite macht das Li
   await seite.evaluate(() => document.getElementById("startseite-modell").click());
   assert.deepEqual(await stand(seite), { offen: true, plan: "blatt", baut: false, blatt: true, klassen: "startseite-offen,blatt-weit" });
   assert.ok(await hell(seite) > 190, "Papier");
-  await seite.evaluate(() => document.getElementById("startseite-modell").click());
+  // Deckkraft im selben Atemzug wie der Tipp lesen: Ein Bildschirmfoto dauert auf einem vollen Rechner länger als das Dunkel
+  const deckkraft = await seite.evaluate((wahlen) => {
+    document.getElementById("startseite-modell").click();
+    return wahlen.map((s) => { for (let e = document.querySelector(s), d = 1; ; e = e.parentElement) { if (!e) return [s, d]; d *= Number(getComputedStyle(e).opacity); } });
+  }, ["#ebenen .dock-glas", ".koerper-wahl", "#haus-knopf"]);
   assert.deepEqual(await stand(seite), { ...IM_MODELL, plan: "licht", klassen: "blatt-weit" });
   assert.ok(await hell(seite) < 90, "das Licht ist aus");
-  for (const wahl of ["#ebenen .dock-glas", ".koerper-wahl", "#haus-knopf"]) {
-    const d = await seite.evaluate((s) => { for (let e = document.querySelector(s), d = 1; ; e = e.parentElement) { if (!e) return d; d *= Number(getComputedStyle(e).opacity); } }, wahl);
-    assert.ok(d < 0.05, `${wahl} leuchtet schon im Dunkeln: ${d}`);
-  }
+  for (const [wahl, d] of deckkraft) assert.ok(d < 0.05, `${wahl} leuchtet schon im Dunkeln: ${d}`);
   await seite.waitForFunction(() => window.__atlas.bauplan.zustand() === "aus", null, { timeout: 15_000 });
   assert.deepEqual(await stand(seite), IM_MODELL);
   assert.deepEqual(konsolenfehler, []);
