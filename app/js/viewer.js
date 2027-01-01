@@ -2745,7 +2745,7 @@ if (uBewegt > 0.5 && uBlass > 0.99 && uGlimm + uWarn + uRolleSt == 0.0 && opacit
 #if NUM_DIR_LIGHTS > 0
   for (int i = 0; i < NUM_DIR_LIGHTS; i++) licht += directionalLights[i].color * max(dot(n, directionalLights[i].direction), 0.0);
 #endif
-  gl_FragColor = vec4((diffuseColor.rgb + 0.016) * licht * RECIPROCAL_PI, opacity); // 0.016: mittlerer Glanz, so bleibt das Bild im Mittel gleich hell
+  gl_FragColor = vec4((diffuseColor.rgb + 0.028) * licht * RECIPROCAL_PI, opacity); // 0.028: mittlerer Glanz, so bleibt das Bild im Mittel gleich hell
 #ifdef TONE_MAPPING
   gl_FragColor.rgb = toneMapping(gl_FragColor.rgb);
 #endif
