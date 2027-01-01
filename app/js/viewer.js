@@ -1308,10 +1308,31 @@ class Viewer {
   #markerEignerSichtbar(marker) {
     if (this.#nur) return false; // im Puzzle zählen nur ganze Teile
     if (!marker.knochen?.length) return true;
-    return marker.knochen.some((id) => {
+    const da = (id) => {
       const netz = this.objekte.get(id);
       return Boolean(netz && netz.visible && this.ebenen.get(netz.userData.ebene)?.visible);
-    });
+    };
+    // Dornfortsätze und Ähnliches liegen auf vielen Knochen: Es zählt der, auf dem dieser eine Punkt sitzt, sonst schwebte er
+    return marker.knochen.some(da) && (marker.knochen.every(da) || da(this.#markerEigner(marker)));
+  }
+
+  /** Der Knochen unter dem Punkt: der mit dem nächsten Netzpunkt. */
+  #markerEigner(marker) {
+    if (marker.eigner) return marker.eigner;
+    let naechster = Infinity;
+    const ecke = new THREE.Vector3();
+    for (const id of marker.knochen) {
+      const netz = this.objekte.get(id);
+      if (!netz) continue;
+      netz.updateWorldMatrix(true, false);
+      if (new THREE.Box3().setFromObject(netz).distanceToPoint(marker.punkt) ** 2 >= naechster) continue;
+      const lage = netz.geometry.getAttribute("position");
+      for (let i = 0; i < lage.count; i += 1) {
+        const d = ecke.fromBufferAttribute(lage, i).applyMatrix4(netz.matrixWorld).distanceToSquared(marker.punkt);
+        if (d < naechster) [naechster, marker.eigner] = [d, id];
+      }
+    }
+    return marker.eigner;
   }
 
   /** Punktwolke der Marker neu bauen, nur mit den sichtbaren; sie sind dann auch nicht antippbar. */

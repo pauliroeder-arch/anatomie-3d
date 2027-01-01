@@ -264,6 +264,24 @@ test("Marker ausgeblendeter Strukturen sind weg und nicht antippbar (Region, Nur
   assert.equal(nurMuskeln.punkte, 0);
 });
 
+test("Ein Wirbel allein: Nur die Punkte, die auf ihm sitzen, bleiben; keiner schwebt im Leeren", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  const stand = () => seite.evaluate(() => {
+    const v = window.__atlas.viewer, netz = v.objekte.get("vertebra-l3");
+    netz.geometry.computeBoundingBox();
+    const box = netz.geometry.boundingBox.clone().applyMatrix4(netz.matrixWorld);
+    return { zahl: v.markerSichtbar.length, weit: Math.max(0, ...v.markerSichtbar.map((m) => box.distanceToPoint(m.punkt))) };
+  });
+  await seite.evaluate(() => window.__atlas.waehle("vertebra-l3", { fliegen: false }));
+  const ganz = await stand();
+  assert.ok(ganz.weit > 0.05, `vorher auch auf den Nachbarn: ${JSON.stringify(ganz)}`);
+  await seite.evaluate(() => window.__atlas.isoliere());
+  const allein = await stand();
+  assert.ok(allein.zahl >= 2 && allein.zahl < ganz.zahl && allein.weit < 0.01, JSON.stringify(allein));
+  await seite.evaluate(() => window.__atlas.allesZeigen());
+  assert.equal((await stand()).zahl, ganz.zahl);
+});
+
 test("Region filtert den Vorrat der Abfrage", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await quizBereit(seite);
