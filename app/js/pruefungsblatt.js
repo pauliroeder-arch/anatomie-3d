@@ -18,7 +18,7 @@ import { wirbelGespraeche } from "./wirbelfragen.js";
 import { schluessel } from "./pruefen.js";
 import { eigeneGespraeche, fragenVon } from "./eigenefragen.js";
 import { erstelleFragenblatt } from "./fragenblatt.js";
-import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
+import { FELD_TITEL, DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
 import { cmText } from "./tasten.js";
@@ -843,7 +843,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function verlaufTeile(a) {
     if (lauf.aufgedeckt === a) return [bau("p", "pruef-hinweis", "Das steht auf der Karte:"), ...urteilTeile(a)];
     const weg = a.schritt.feld === "verlauf";
-    blatt.append(aufdeckFuss(a, weg ? "Verlauf zeigen" : "Funktion zeigen", "pruefung-loesung"));
+    blatt.append(aufdeckFuss(a, `${FELD_TITEL[a.schritt.feld]} zeigen`, "pruefung-loesung"));
     return [bau("p", "pruef-hinweis", weg ? "Erzähle laut oder im Kopf, Station für Station." : "Antworte laut oder im Kopf.")];
   }
 

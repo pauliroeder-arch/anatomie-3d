@@ -11168,6 +11168,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** seitlicher Eckpunkt der Lendenraute, tastbar",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11206,6 +11207,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** seitlicher Eckpunkt der Lendenraute, tastbar",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11244,6 +11246,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** begrenzt die Incisura ischiadica major nach oben",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11282,6 +11285,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** begrenzt die Incisura ischiadica major nach oben",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11552,6 +11556,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** flache Grube auf der Innenseite der Darmbeinschaufel",
     "**U:** Iliopsoas: Iliacus",
     "**Knochen:** Os coxae"
    ],
@@ -11593,6 +11598,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** flache Grube auf der Innenseite der Darmbeinschaufel",
     "**U:** Iliopsoas: Iliacus",
     "**Knochen:** Os coxae"
    ],
@@ -11634,6 +11640,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenkfläche des Darmbeins für das ISG, auf der Innenseite",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11666,6 +11673,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenkfläche des Darmbeins für das ISG, auf der Innenseite",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11698,6 +11706,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** große Rauheit innen am Darmbein zwischen Facies auricularis, SIPS und Crista iliaca; Ursprung der Ligg. sacroiliaca interossea",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11730,6 +11739,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** große Rauheit innen am Darmbein zwischen Facies auricularis, SIPS und Crista iliaca; Ursprung der Ligg. sacroiliaca interossea",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11762,6 +11772,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** abgerundete Kante innen am Darmbein unterhalb der Fossa iliaca; Teil der Linea terminalis zwischen großem und kleinem Becken",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11794,6 +11805,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** abgerundete Kante innen am Darmbein unterhalb der Fossa iliaca; Teil der Linea terminalis zwischen großem und kleinem Becken",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -11998,6 +12010,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Einkerbung am Hinterrand des Hüftbeins zwischen Spina iliaca posterior inferior und Spina ischiadica",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12031,6 +12044,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Einkerbung am Hinterrand des Hüftbeins zwischen Spina iliaca posterior inferior und Spina ischiadica",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12064,6 +12078,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Einkerbung am Hinterrand des Sitzbeinkörpers, unterhalb der Spina ischiadica",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12097,6 +12112,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Einkerbung am Hinterrand des Sitzbeinkörpers, unterhalb der Spina ischiadica",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12130,6 +12146,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** bildet den hinteren Teil der Hüftpfanne",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12163,6 +12180,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** bildet den hinteren Teil der Hüftpfanne",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12196,6 +12214,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** begrenzt zusammen mit den Schambeinästen das Foramen obturatum",
     "**U:** Adductor magnus",
     "**Knochen:** Os coxae"
    ],
@@ -12235,6 +12254,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** begrenzt zusammen mit den Schambeinästen das Foramen obturatum",
     "**U:** Adductor magnus",
     "**Knochen:** Os coxae"
    ],
@@ -12274,6 +12294,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker oben neben der Facies symphysialis, Ansatz des Leistenbands",
     "**A:** M. obliquus externus abdominis",
     "**Knochen:** Os coxae"
    ],
@@ -12315,6 +12336,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker oben neben der Facies symphysialis, Ansatz des Leistenbands",
     "**A:** M. obliquus externus abdominis",
     "**Knochen:** Os coxae"
    ],
@@ -12356,6 +12378,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** scharfe Kante am oberen Schambeinast, setzt die Linea arcuata fort; Teil der Linea terminalis",
     "**U:** Pectineus",
     "**Knochen:** Os coxae"
    ],
@@ -12395,6 +12418,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** scharfe Kante am oberen Schambeinast, setzt die Linea arcuata fort; Teil der Linea terminalis",
     "**U:** Pectineus",
     "**Knochen:** Os coxae"
    ],
@@ -12604,6 +12628,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Fläche am Schambeinkörper; hier verbindet die Symphyse beide Hüftbeine",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12636,6 +12661,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Fläche am Schambeinkörper; hier verbindet die Symphyse beide Hüftbeine",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12750,6 +12776,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** halbmondförmige Gelenkfläche der Hüftpfanne, umgibt die Fossa acetabuli",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12783,6 +12810,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** halbmondförmige Gelenkfläche der Hüftpfanne, umgibt die Fossa acetabuli",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12816,6 +12844,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** flache Grube in der Mitte der Hüftpfanne, kein Teil der Gelenkfläche",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12848,6 +12877,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** flache Grube in der Mitte der Hüftpfanne, kein Teil der Gelenkfläche",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12880,6 +12910,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Spalt am unteren Rand der Hüftpfanne, überbrückt vom Lig. transversum acetabuli",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12912,6 +12943,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Spalt am unteren Rand der Hüftpfanne, überbrückt vom Lig. transversum acetabuli",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12944,6 +12976,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** umlaufende Knochenkante am Außenrand der Hüftpfanne, unten durch die Incisura acetabuli unterbrochen",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -12976,6 +13009,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** umlaufende Knochenkante am Außenrand der Hüftpfanne, unten durch die Incisura acetabuli unterbrochen",
     "**Knochen:** Os coxae"
    ],
    "mehr": [],
@@ -13124,6 +13158,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** zwei Drittel einer Kugel, überknorpelt; bildet mit dem Acetabulum das Hüftgelenk",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -13161,6 +13196,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** zwei Drittel einer Kugel, überknorpelt; bildet mit dem Acetabulum das Hüftgelenk",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -13198,6 +13234,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** kleine Vertiefung im Hüftkopf, Ansatz des Lig. capitis femoris",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -13231,6 +13268,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** kleine Vertiefung im Hüftkopf, Ansatz des Lig. capitis femoris",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -13642,6 +13680,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** hinten am unteren Ende des Oberschenkelhalses, weiter distal und medial als der Trochanter major",
     "**A:** Iliopsoas",
     "**Knochen:** Femur"
    ],
@@ -13679,6 +13718,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** hinten am unteren Ende des Oberschenkelhalses, weiter distal und medial als der Trochanter major",
     "**A:** Iliopsoas",
     "**Knochen:** Femur"
    ],
@@ -13782,6 +13822,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** scharfe Knochenleiste auf der Rückseite, verbindet Trochanter major und minor",
     "**A:** Quadratus femoris",
     "**Knochen:** Femur"
    ],
@@ -13815,6 +13856,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** scharfe Knochenleiste auf der Rückseite, verbindet Trochanter major und minor",
     "**A:** Quadratus femoris",
     "**Knochen:** Femur"
    ],
@@ -13848,6 +13890,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** kurze Leiste auf der Rückseite, läuft auf die Basis des Trochanter minor zu",
     "**A:** Pectineus",
     "**Knochen:** Femur"
    ],
@@ -13881,6 +13924,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** kurze Leiste auf der Rückseite, läuft auf die Basis des Trochanter minor zu",
     "**A:** Pectineus",
     "**Knochen:** Femur"
    ],
@@ -13914,6 +13958,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Rauigkeit zwischen Trochanter major und Linea aspera",
     "**A:** Gluteus maximus (kaudale Fasern)",
     "**Knochen:** Femur"
    ],
@@ -13947,6 +13992,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Rauigkeit zwischen Trochanter major und Linea aspera",
     "**A:** Gluteus maximus (kaudale Fasern)",
     "**Knochen:** Femur"
    ],
@@ -14270,6 +14316,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** innerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14302,6 +14349,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** innerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14334,6 +14382,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** äußerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella",
     "**U:** Popliteus",
     "**Knochen:** Femur"
    ],
@@ -14367,6 +14416,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** äußerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella",
     "**U:** Popliteus",
     "**Knochen:** Femur"
    ],
@@ -14470,6 +14520,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** kleiner Knochenvorsprung an der Außenseite des Condylus lateralis",
     "**U:** Gastrocnemius Caput laterale",
     "**Knochen:** Femur"
    ],
@@ -14505,6 +14556,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** kleiner Knochenvorsprung an der Außenseite des Condylus lateralis",
     "**U:** Gastrocnemius Caput laterale",
     "**Knochen:** Femur"
    ],
@@ -14540,6 +14592,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** überknorpelte Vertiefung vorne zwischen den Kondylen, Gleitlager der Patella",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14572,6 +14625,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** überknorpelte Vertiefung vorne zwischen den Kondylen, Gleitlager der Patella",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14604,6 +14658,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Einsenkung hinten zwischen den Kondylen",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14636,6 +14691,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Einsenkung hinten zwischen den Kondylen",
     "**Knochen:** Femur"
    ],
    "mehr": [],
@@ -14668,6 +14724,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Rückseite der Patella, obere zwei Drittel; die Crista patellae trennt eine große laterale von einer kleineren medialen Facette",
     "**Knochen:** Patella"
    ],
    "mehr": [],
@@ -14700,6 +14757,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Rückseite der Patella, obere zwei Drittel; die Crista patellae trennt eine große laterale von einer kleineren medialen Facette",
     "**Knochen:** Patella"
    ],
    "mehr": [],
@@ -14930,6 +14988,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** raue Mulde vor der Eminentia intercondylaris; hier strahlt das vordere Kreuzband ein",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -14962,6 +15021,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** raue Mulde vor der Eminentia intercondylaris; hier strahlt das vordere Kreuzband ein",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -14994,6 +15054,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** raue Mulde hinter der Eminentia intercondylaris; hier strahlt das hintere Kreuzband ein",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15026,6 +15087,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** raue Mulde hinter der Eminentia intercondylaris; hier strahlt das hintere Kreuzband ein",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15058,6 +15120,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Erhebung zwischen den beiden Kondylen der Tibia, aus einem medialen und einem lateralen Höcker",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15090,6 +15153,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Erhebung zwischen den beiden Kondylen der Tibia, aus einem medialen und einem lateralen Höcker",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15210,6 +15274,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** liegt direkt unter der Haut, bis auf den Pes anserinus nicht von Muskeln bedeckt",
     "**Tastbar:** ja",
     "**Knochen:** Tibia"
    ],
@@ -15243,6 +15308,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** liegt direkt unter der Haut, bis auf den Pes anserinus nicht von Muskeln bedeckt",
     "**Tastbar:** ja",
     "**Knochen:** Tibia"
    ],
@@ -15276,6 +15342,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Vorderkante, zieht von der Tuberositas tibiae zum Vorderrand des Malleolus medialis",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15311,6 +15378,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Vorderkante, zieht von der Tuberositas tibiae zum Vorderrand des Malleolus medialis",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15346,6 +15414,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Vorsprung am distalen Ende der Tibia, bildet mit dem Malleolus lateralis die Malleolengabel",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15385,6 +15454,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Vorsprung am distalen Ende der Tibia, bildet mit dem Malleolus lateralis die Malleolengabel",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15424,6 +15494,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** untere Gelenkfläche der Tibia für die Trochlea tali",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15456,6 +15527,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** untere Gelenkfläche der Tibia für die Trochlea tali",
     "**Knochen:** Tibia"
    ],
    "mehr": [],
@@ -15588,6 +15660,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** verbindet Caput und Corpus fibulae, außen am Knie tastbar",
     "**U:** Soleus",
     "**Knochen:** Fibula"
    ],
@@ -15627,6 +15700,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** verbindet Caput und Corpus fibulae, außen am Knie tastbar",
     "**U:** Soleus",
     "**Knochen:** Fibula"
    ],
@@ -15754,6 +15828,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** distales Ende der Fibula, reicht 1 bis 1,5 cm weiter nach unten als der Malleolus medialis",
     "**Knochen:** Fibula"
    ],
    "mehr": [],
@@ -15792,6 +15867,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** distales Ende der Fibula, reicht 1 bis 1,5 cm weiter nach unten als der Malleolus medialis",
     "**Knochen:** Fibula"
    ],
    "mehr": [],
@@ -15830,6 +15906,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** überknorpelte Gelenkrolle oben auf dem Talus, vorne breiter als hinten; Teil des oberen Sprunggelenks",
     "**Knochen:** Talus"
    ],
    "mehr": [],
@@ -15863,6 +15940,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** überknorpelte Gelenkrolle oben auf dem Talus, vorne breiter als hinten; Teil des oberen Sprunggelenks",
     "**Knochen:** Talus"
    ],
    "mehr": [],
@@ -15996,6 +16074,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** dachförmiger Vorsprung an der medialen Seite des Calcaneus; oben Gelenk mit dem Talus, unten die Rinne für die Sehne des Flexor hallucis longus",
     "**Knochen:** Calcaneus"
    ],
    "mehr": [],
@@ -16028,6 +16107,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** dachförmiger Vorsprung an der medialen Seite des Calcaneus; oben Gelenk mit dem Talus, unten die Rinne für die Sehne des Flexor hallucis longus",
     "**Knochen:** Calcaneus"
    ],
    "mehr": [],
@@ -16060,6 +16140,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker an der medialen Seite des Os naviculare",
     "**A:** Tibialis posterior",
     "**Knochen:** Os naviculare"
    ],
@@ -16098,6 +16179,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker an der medialen Seite des Os naviculare",
     "**A:** Tibialis posterior",
     "**Knochen:** Os naviculare"
    ],
@@ -17454,6 +17536,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenk mit dem Manubrium sterni (Art. sternoclavicularis)",
     "**Knochen:** Clavicula"
    ],
    "mehr": [],
@@ -17486,6 +17569,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenk mit dem Manubrium sterni (Art. sternoclavicularis)",
     "**Knochen:** Clavicula"
    ],
    "mehr": [],
@@ -17518,6 +17602,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenk mit dem Acromion der Scapula (Art. acromioclavicularis)",
     "**Knochen:** Clavicula"
    ],
    "mehr": [],
@@ -17550,6 +17635,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenk mit dem Acromion der Scapula (Art. acromioclavicularis)",
     "**Knochen:** Clavicula"
    ],
    "mehr": [],
@@ -17878,6 +17964,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** ovale, knorpelüberzogene Pfanne am Angulus lateralis, mit dem Humeruskopf das Schultergelenk",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17915,6 +18002,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** ovale, knorpelüberzogene Pfanne am Angulus lateralis, mit dem Humeruskopf das Schultergelenk",
     "**Knochen:** Scapula"
    ],
    "mehr": [],
@@ -17952,6 +18040,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker direkt oberhalb der Cavitas glenoidalis",
     "**U:** Biceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
@@ -17990,6 +18079,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker direkt oberhalb der Cavitas glenoidalis",
     "**U:** Biceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
@@ -18028,6 +18118,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker direkt unterhalb der Cavitas glenoidalis",
     "**U:** Triceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
@@ -18069,6 +18160,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Höcker direkt unterhalb der Cavitas glenoidalis",
     "**U:** Triceps brachii: Caput longum",
     "**Knochen:** Scapula"
    ],
@@ -18194,6 +18286,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** vom Unterrand der Cavitas glenoidalis zum Angulus inferior",
     "**U:** Teres minor",
     "**Knochen:** Scapula"
    ],
@@ -18233,6 +18326,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** vom Unterrand der Cavitas glenoidalis zum Angulus inferior",
     "**U:** Teres minor",
     "**Knochen:** Scapula"
    ],
@@ -18440,6 +18534,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Grube auf der Rückfläche oberhalb der Spina scapulae, die kleinere der beiden",
     "**U:** Supraspinatus",
     "**Knochen:** Scapula"
    ],
@@ -18478,6 +18573,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Grube auf der Rückfläche oberhalb der Spina scapulae, die kleinere der beiden",
     "**U:** Supraspinatus",
     "**Knochen:** Scapula"
    ],
@@ -18516,6 +18612,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Grube auf der Rückfläche unterhalb der Spina scapulae, die größere der beiden",
     "**U:** Infraspinatus",
     "**Knochen:** Scapula"
    ],
@@ -18554,6 +18651,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Grube auf der Rückfläche unterhalb der Spina scapulae, die größere der beiden",
     "**U:** Infraspinatus",
     "**Knochen:** Scapula"
    ],
@@ -18592,6 +18690,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** große konkave Grube der Vorderfläche (den Rippen zugewandt)",
     "**U:** Subscapularis",
     "**Knochen:** Scapula"
    ],
@@ -18630,6 +18729,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** große konkave Grube der Vorderfläche (den Rippen zugewandt)",
     "**U:** Subscapularis",
     "**Knochen:** Scapula"
    ],
@@ -18668,6 +18768,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** halbkugelig, bildet mit der Cavitas glenoidalis das Schultergelenk",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -18704,6 +18805,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** halbkugelig, bildet mit der Cavitas glenoidalis das Schultergelenk",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -18740,6 +18842,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** leicht eingezogen direkt unter dem Kopf, Ansatz der Gelenkkapsel",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -18776,6 +18879,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** leicht eingezogen direkt unter dem Kopf, Ansatz der Gelenkkapsel",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -18812,6 +18916,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** unterhalb der Tubercula; chirurgisch bedeutsame **„Sollbruchstelle“**",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -18844,6 +18949,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** unterhalb der Tubercula; chirurgisch bedeutsame **„Sollbruchstelle“**",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -18956,6 +19062,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** springt nach vorn vor, medial vom Sulcus intertubercularis",
     "**A:** Supraspinatus, Subscapularis",
     "**Knochen:** Humerus"
    ],
@@ -18995,6 +19102,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** springt nach vorn vor, medial vom Sulcus intertubercularis",
     "**A:** Supraspinatus, Subscapularis",
     "**Knochen:** Humerus"
    ],
@@ -19124,6 +19232,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Knochenleiste, die vom Tuberculum majus nach distal zieht",
     "**A:** Pectoralis major",
     "**Knochen:** Humerus"
    ],
@@ -19165,6 +19274,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Knochenleiste, die vom Tuberculum majus nach distal zieht",
     "**A:** Pectoralis major",
     "**Knochen:** Humerus"
    ],
@@ -19566,6 +19676,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Rinne auf der Rückseite des Epicondylus medialis, darin der **N. ulnaris**",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19602,6 +19713,7 @@
    ],
    "radius": 0.02,
    "kern": [
+    "**Beschreibung:** Rinne auf der Rückseite des Epicondylus medialis, darin der **N. ulnaris**",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19638,6 +19750,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** halbkugelige Gelenkfläche, artikuliert mit dem Caput radii",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19671,6 +19784,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** halbkugelige Gelenkfläche, artikuliert mit dem Caput radii",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19704,6 +19818,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenkrolle, artikuliert mit der Incisura trochlearis der Ulna",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19737,6 +19852,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** Gelenkrolle, artikuliert mit der Incisura trochlearis der Ulna",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19770,6 +19886,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** nimmt bei Streckung das Olecranon auf",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19802,6 +19919,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** nimmt bei Streckung das Olecranon auf",
     "**Knochen:** Humerus"
    ],
    "mehr": [],
@@ -19834,6 +19952,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** überknorpelter Kopf wie ein Rad auf dem Hals (Collum radii)",
     "**Knochen:** Radius"
    ],
    "mehr": [],
@@ -19870,6 +19989,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** überknorpelter Kopf wie ein Rad auf dem Hals (Collum radii)",
     "**Knochen:** Radius"
    ],
    "mehr": [],
@@ -19990,6 +20110,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Vorsprung am lateralen distalen Rand",
     "**A:** Brachioradialis",
     "**Knochen:** Radius"
    ],
@@ -20029,6 +20150,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Vorsprung am lateralen distalen Rand",
     "**A:** Brachioradialis",
     "**Knochen:** Radius"
    ],
@@ -20252,6 +20374,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Rauigkeit an der Unterseite des Proc. coronoideus",
     "**A:** Brachialis",
     "**Knochen:** Ulna"
    ],
@@ -20290,6 +20413,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Rauigkeit an der Unterseite des Proc. coronoideus",
     "**A:** Brachialis",
     "**Knochen:** Ulna"
    ],
@@ -20328,6 +20452,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** distaler Gelenkkopf, steht über den Discus articularis (nicht direkt) mit der Handwurzel in Kontakt",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -20365,6 +20490,7 @@
    ],
    "radius": 0.025,
    "kern": [
+    "**Beschreibung:** distaler Gelenkkopf, steht über den Discus articularis (nicht direkt) mit der Handwurzel in Kontakt",
     "**Knochen:** Ulna"
    ],
    "mehr": [],
@@ -20402,6 +20528,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** medial vom Caput, reicht weiter distal; tastbarer „Handknöchel“ an der Kleinfingerseite",
     "**Tastbar:** ja",
     "**Knochen:** Ulna"
    ],
@@ -20436,6 +20563,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** medial vom Caput, reicht weiter distal; tastbarer „Handknöchel“ an der Kleinfingerseite",
     "**Tastbar:** ja",
     "**Knochen:** Ulna"
    ],
@@ -20625,6 +20753,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** zapfenförmiger Fortsatz, senkrecht nach oben",
     "**Knochen:** Axis"
    ],
    "mehr": [],
@@ -20657,6 +20786,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** langer Proc. spinosus, der im Nacken meist gut **tastbar** ist und **nicht gespalten** ist",
     "**Knochen:** Vertebra cervicalis VII"
    ],
    "mehr": [],
@@ -20689,6 +20819,7 @@
    ],
    "radius": 0.01,
    "kern": [
+    "**Beschreibung:** Einkerbung am oberen Rand des Manubrium, **gut tastbar** zwischen den medialen Schlüsselbeinenden",
     "**Tastbar:** ja",
     "**Knochen:** Manubrium sterni"
    ],
@@ -39711,10 +39842,10 @@
    "kern": [
     "**Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus",
     "**Funktion:** sichert das obere Sprunggelenk in Plantarflexion",
-    "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks"
    ],
    "mehr": [
-    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks",
+    "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub",
     "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],
@@ -39747,10 +39878,10 @@
    "kern": [
     "**Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus",
     "**Funktion:** sichert das obere Sprunggelenk in Plantarflexion",
-    "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub"
+    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks"
    ],
    "mehr": [
-    "**Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks",
+    "**Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub",
     "**Gruppe:** Sprunggelenke",
     "**Klinik:** Außenbandruptur OSG: Häufigste Bandverletzung; entsteht bei starker Adduktion + Supination (Umknicken nach außen): zuerst reißt das Lig. talofibulare anterius, bei schwererer Verletzung auch das Lig. calcaneofibulare, alle drei sehr selten; „Krachen“, Schwellung, Hämatom, Auftreten kaum möglich"
    ],

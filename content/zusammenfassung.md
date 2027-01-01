@@ -2543,3 +2543,66 @@ Ergänzt Abschnitt 5, aus DocCheck. Ausfälle stehen in Abschnitt 8.
 - **N. fibularis superficialis**: **Segmente:** L5–S1. **Verlauf:** zwischen den Mm. fibulares und dem Extensor digitorum longus nach unten, durchbricht im unteren Drittel des Unterschenkels die **Fascia cruris** und teilt sich in zwei Hautäste. **Haut:** Haut des Fußrückens, außer zwischen 1. und 2. Zehe und am lateralen Fußrand. [DC: Nervus fibularis communis](https://flexikon.doccheck.com/de/Nervus_fibularis_communis), [DC: Nervus fibularis superficialis](https://flexikon.doccheck.com/de/Nervus_fibularis_superficialis)
 - **N. fibularis profundus**: **Segmente:** L4–S1. **Verlauf:** durch das vordere Septum intermusculare cruris, dann vor der **Membrana interossea cruris** mit der A. tibialis anterior nach unten. **Verlauf:** Teilt sich am Sprunggelenk unter dem Retinaculum musculorum extensorum inferius in zwei Endäste. [DC: Nervus fibularis communis](https://flexikon.doccheck.com/de/Nervus_fibularis_communis), [DC: Nervus fibularis profundus](https://flexikon.doccheck.com/de/Nervus_fibularis_profundus)
 - **N. suralis**: **Verlauf:** in der Rinne zwischen den Köpfen des Gastrocnemius nach unten, dann am lateralen Rand der Achillessehne. **Haut:** Ferse und lateraler Fußrand. Rein sensibel. [DC: Nervus suralis](https://flexikon.doccheck.com/de/Nervus_suralis)
+
+## 14. Knochenpunkte: Lage und Form (Nachtrag 02.01.2027)
+
+Ergänzt die Abschnitte 2 und 2b, aus DocCheck.
+
+### Becken
+
+- **Spina iliaca posterior superior**: seitlicher Eckpunkt der Lendenraute, tastbar. [DC: Os ilium](https://flexikon.doccheck.com/de/Os_ilium)
+- **Spina iliaca posterior inferior**: begrenzt die Incisura ischiadica major nach oben. [DC: Incisura ischiadica major](https://flexikon.doccheck.com/de/Incisura_ischiadica_major)
+- **Fossa iliaca**: flache Grube auf der Innenseite der Darmbeinschaufel. [DC: Os ilium](https://flexikon.doccheck.com/de/Os_ilium)
+- **Facies auricularis**: Gelenkfläche des Darmbeins für das ISG, auf der Innenseite. [DC: Os ilium](https://flexikon.doccheck.com/de/Os_ilium)
+- **Tuberositas iliaca**: große Rauheit innen am Darmbein zwischen Facies auricularis, SIPS und Crista iliaca; Ursprung der Ligg. sacroiliaca interossea. [DC: Tuberositas iliaca](https://flexikon.doccheck.com/de/Tuberositas_iliaca)
+- **Linea arcuata**: abgerundete Kante innen am Darmbein unterhalb der Fossa iliaca; Teil der Linea terminalis zwischen großem und kleinem Becken. [DC: Linea arcuata ossis ilii](https://flexikon.doccheck.com/de/Linea_arcuata_ossis_ilii)
+- **Incisura ischiadica major**: Einkerbung am Hinterrand des Hüftbeins zwischen Spina iliaca posterior inferior und Spina ischiadica. [DC: Incisura ischiadica major](https://flexikon.doccheck.com/de/Incisura_ischiadica_major)
+- **Incisura ischiadica minor**: Einkerbung am Hinterrand des Sitzbeinkörpers, unterhalb der Spina ischiadica. [DC: Os ischii](https://flexikon.doccheck.com/de/Os_ischii)
+- **Corpus ossis ischii**: bildet den hinteren Teil der Hüftpfanne. [DC: Os ischii](https://flexikon.doccheck.com/de/Os_ischii)
+- **Ramus ossis ischii**: begrenzt zusammen mit den Schambeinästen das Foramen obturatum. [DC: Os ischii](https://flexikon.doccheck.com/de/Os_ischii)
+- **Tuberculum pubicum**: Höcker oben neben der Facies symphysialis, Ansatz des Leistenbands. [DC: Os pubis](https://flexikon.doccheck.com/de/Os_pubis)
+- **Pecten ossis pubis**: scharfe Kante am oberen Schambeinast, setzt die Linea arcuata fort; Teil der Linea terminalis. [DC: Pecten ossis pubis](https://flexikon.doccheck.com/de/Pecten_ossis_pubis)
+- **Facies symphysialis**: Fläche am Schambeinkörper; hier verbindet die Symphyse beide Hüftbeine. [DC: Os pubis](https://flexikon.doccheck.com/de/Os_pubis)
+- **Limbus acetabuli**: umlaufende Knochenkante am Außenrand der Hüftpfanne, unten durch die Incisura acetabuli unterbrochen. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+- **Facies lunata**: halbmondförmige Gelenkfläche der Hüftpfanne, umgibt die Fossa acetabuli. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+- **Fossa acetabuli**: flache Grube in der Mitte der Hüftpfanne, kein Teil der Gelenkfläche. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+- **Incisura acetabuli**: Spalt am unteren Rand der Hüftpfanne, überbrückt vom Lig. transversum acetabuli. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+
+### Femur und Patella
+
+- **Caput femoris**: zwei Drittel einer Kugel, überknorpelt; bildet mit dem Acetabulum das Hüftgelenk. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Fovea capitis**: kleine Vertiefung im Hüftkopf, Ansatz des Lig. capitis femoris. [DC: Fovea capitis femoris](https://flexikon.doccheck.com/de/Fovea_capitis_femoris)
+- **Trochanter minor**: hinten am unteren Ende des Oberschenkelhalses, weiter distal und medial als der Trochanter major. [DC: Trochanter minor](https://flexikon.doccheck.com/de/Trochanter_minor)
+- **Crista intertrochanterica**: scharfe Knochenleiste auf der Rückseite, verbindet Trochanter major und minor. [DC: Crista intertrochanterica](https://flexikon.doccheck.com/de/Crista_intertrochanterica)
+- **Linea pectinea**: kurze Leiste auf der Rückseite, läuft auf die Basis des Trochanter minor zu. [DC: Linea pectinea](https://flexikon.doccheck.com/de/Linea_pectinea)
+- **Tuberositas glutea**: Rauigkeit zwischen Trochanter major und Linea aspera. [DC: Tuberositas glutea](https://flexikon.doccheck.com/de/Tuberositas_glutea)
+- **Condylus medialis femoris**: innerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Condylus lateralis femoris**: äußerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Epicondylus lateralis**: kleiner Knochenvorsprung an der Außenseite des Condylus lateralis. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Facies patellaris**: überknorpelte Vertiefung vorne zwischen den Kondylen, Gleitlager der Patella. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Fossa intercondylaris**: Einsenkung hinten zwischen den Kondylen. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Facies articularis patellae**: Rückseite der Patella, obere zwei Drittel; die Crista patellae trennt eine große laterale von einer kleineren medialen Facette. [DC: Patella](https://flexikon.doccheck.com/de/Patella)
+
+### Unterschenkel und Fuß
+
+- **Area intercondylaris anterior**: raue Mulde vor der Eminentia intercondylaris; hier strahlt das vordere Kreuzband ein. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Area intercondylaris posterior**: raue Mulde hinter der Eminentia intercondylaris; hier strahlt das hintere Kreuzband ein. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Eminentia intercondylaris**: Erhebung zwischen den beiden Kondylen der Tibia, aus einem medialen und einem lateralen Höcker. [DC: Eminentia intercondylaris](https://flexikon.doccheck.com/de/Eminentia_intercondylaris)
+- **Facies medialis tibiae**: liegt direkt unter der Haut, bis auf den Pes anserinus nicht von Muskeln bedeckt. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Margo anterior tibiae**: Vorderkante, zieht von der Tuberositas tibiae zum Vorderrand des Malleolus medialis. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Malleolus medialis**: Vorsprung am distalen Ende der Tibia, bildet mit dem Malleolus lateralis die Malleolengabel. [DC: Malleolus medialis](https://flexikon.doccheck.com/de/Malleolus_medialis)
+- **Facies articularis inferior**: untere Gelenkfläche der Tibia für die Trochlea tali. [DC: Talus](https://flexikon.doccheck.com/de/Talus)
+- **Collum fibulae**: verbindet Caput und Corpus fibulae, außen am Knie tastbar. [DC: Fibula](https://flexikon.doccheck.com/de/Fibula)
+- **Malleolus lateralis**: distales Ende der Fibula, reicht 1 bis 1,5 cm weiter nach unten als der Malleolus medialis. [DC: Malleolus lateralis](https://flexikon.doccheck.com/de/Malleolus_lateralis)
+- **Trochlea tali**: überknorpelte Gelenkrolle oben auf dem Talus, vorne breiter als hinten; Teil des oberen Sprunggelenks. [DC: Talus](https://flexikon.doccheck.com/de/Talus)
+- **Sustentaculum tali**: dachförmiger Vorsprung an der medialen Seite des Calcaneus; oben Gelenk mit dem Talus, unten die Rinne für die Sehne des Flexor hallucis longus. [DC: Sustentaculum tali](https://flexikon.doccheck.com/de/Sustentaculum_tali)
+- **Tuberositas ossis navicularis**: Höcker an der medialen Seite des Os naviculare. [DC: Os naviculare](https://flexikon.doccheck.com/de/Os_naviculare)
+
+### Schulter und Arm
+
+- **Fossa supraspinata**: Grube auf der Rückfläche oberhalb der Spina scapulae, die kleinere der beiden. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Fossa infraspinata**: Grube auf der Rückfläche unterhalb der Spina scapulae, die größere der beiden. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Tuberculum supraglenoidale**: Höcker direkt oberhalb der Cavitas glenoidalis. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Tuberculum infraglenoidale**: Höcker direkt unterhalb der Cavitas glenoidalis. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Tuberculum minus**: springt nach vorn vor, medial vom Sulcus intertubercularis. [DC: Humerus](https://flexikon.doccheck.com/de/Humerus)
+- **Crista tuberculi majoris**: Knochenleiste, die vom Tuberculum majus nach distal zieht. [DC: Crista tuberculi majoris](https://flexikon.doccheck.com/de/Crista_tuberculi_majoris)

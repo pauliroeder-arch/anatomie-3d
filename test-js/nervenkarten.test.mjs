@@ -1,4 +1,4 @@
-// Nervenkarten des Beins und Funktion der Bänder: vollständig, in sich stimmig und im Prüfungsgespräch fragbar.
+// Nervenkarten des Beins, Funktion der Bänder und Lage der Knochenpunkte: vollständig, in sich stimmig und im Prüfungsgespräch fragbar.
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
@@ -71,4 +71,18 @@ test("Wichtige Bänder haben eine Funktion, und das Gespräch fragt danach", () 
     assert.equal(wert({ kern: b.kern }, "Funktion").length, 1, b.id);
     assert.ok(schritteFuer(b, { kontext, nachId, verlauf: true, zufall: () => 0 }).some((x) => x.id === "funktion"), `${b.id}: keine Frage nach der Funktion`);
   }
+});
+
+test("Knochenpunkte ohne Muskeln: das Gespräch lässt Lage und Form beschreiben, sonst fragt es nach den Muskeln", () => {
+  const punkte = strukturen.filter((x) => x.typ === "punkt" && wert(x, "Beschreibung").length);
+  assert.ok(punkte.length >= 140, `${punkte.length} Punkte mit Beschreibung`);
+  let beschreiben = 0;
+  for (const p of punkte) {
+    const ids = schritteFuer(p, { kontext, nachId, verlauf: true, zufall: () => 0 }).map((x) => x.id);
+    assert.equal(ids.includes("beschreibung"), !ids.includes("U") && !ids.includes("A"), `${p.id}: ${ids}`);
+    beschreiben += ids.includes("beschreibung");
+  }
+  assert.ok(beschreiben >= 60, `nur ${beschreiben}`);
+  const dens = schritteFuer(s("dens-axis"), { kontext, nachId, verlauf: true, zufall: () => 0 }).at(-1);
+  assert.deepEqual([dens.frage, dens.zeilen], ["Beschreiben Sie Lage und Form.", ["Zapfenförmiger Fortsatz, senkrecht nach oben"]]);
 });

@@ -25,7 +25,7 @@ export const ZUGABE_MAX = 3;
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
 const LAGE = "Lage"; // „Zeigen Sie …“: Den Namen nennt die Frage, gewertet wird die Stelle
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", beschreibung: "Beschreibung", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
   aufbau: "Aufbau", hilfen: "Hilfsstrukturen", gelenkart: "Gelenkart", zeichen: "Unterschied", arten: "Unechte Gelenke", knochenform: "Knochenform", abschnitte: "Abschnitte", schichten: "Schichten", schlinge: "Muskelschlinge", ausfall: "Ausfall",
   muskeln: "Muskeln", insuffizienz: "Insuffizienz", stellung: "Stellung", halten: "Halten", absetzen: "Absetzen", anheben: "Anheben", eigen: "Eigene Frage" };
 /** Felder aus grundfragen.js: Aufzählungen und Entweder-oder. */
@@ -236,6 +236,8 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     for (const f of ["U", "A"]) {
       if (struktur.abfrage?.[f]?.length) schritte.push({ id: f, art: "frei", felder: [f], frage: f === "U" ? "Welche Muskeln entspringen hier?" : "Welche Muskeln setzen hier an?" });
     }
+    const wo = verlauf && schritte.length === 1 ? zeilenVon(struktur, "Beschreibung") : []; // kein Muskel zu nennen: frei beschreiben
+    if (wo.length) schritte.push({ id: "beschreibung", art: "verlauf", feld: "beschreibung", sekunden: SEKUNDEN.funktion, zeilen: wo, frage: "Beschreiben Sie Lage und Form." });
   } else if (struktur.typ === "nerv") {
     const weg = verlauf ? verlaufVon(struktur) : [];
     if (weg.length) schritte.push({ id: "verlauf", art: "verlauf", feld: "verlauf", zeilen: weg, frage: "Beschreiben Sie seinen Verlauf." });
