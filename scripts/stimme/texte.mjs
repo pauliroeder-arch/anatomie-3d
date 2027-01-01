@@ -1,10 +1,11 @@
 // Alle Sätze der Hör-Runde zum Einsprechen: [{ kennung, text, gesprochen }] nach daten/stimme/texte.json. `text` ist, was die App sagen
 // will (Schlüssel der Aufnahme), `gesprochen` dasselbe ausgeschrieben: „1. Rippe“ → „erste Rippe“, „C 5“ → „C fünf“.
-// Aufruf: node scripts/stimme/texte.mjs [ziel]
+// Was schon in den Paketen der App steckt, trägt `gepackt`: sprechen.py lässt es aus, packen.mjs übernimmt es. Mit --alle (andere Stimme,
+// andere Aussprache) gilt nichts als gepackt. Aufruf: node scripts/stimme/texte.mjs [ziel] [--alle]
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { RUNDE, endeText, vorratAus } from "../../app/js/hoerrunde.js";
-import { kennung } from "../../app/js/stimme.js";
+import { kennung, liesVerzeichnis } from "../../app/js/stimme.js";
 
 const BIS_ZWOELF = ["null", "eins", "zwei", "drei", "vier", "fünf", "sechs", "sieben", "acht", "neun", "zehn", "elf", "zwölf"];
 const ZEHNER = { 1: "zehn", 2: "zwanzig", 3: "dreißig", 4: "vierzig", 5: "fünfzig", 6: "sechzig", 7: "siebzig", 8: "achtzig", 9: "neunzig" };
@@ -51,10 +52,11 @@ export function alleTexte(strukturen) {
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
-  const ziel = process.argv[2] ?? fileURLToPath(new URL("../../daten/stimme/texte.json", import.meta.url));
+  const ziel = process.argv.slice(2).find((a) => !a.startsWith("--")) ?? fileURLToPath(new URL("../../daten/stimme/texte.json", import.meta.url));
   const { strukturen } = JSON.parse(await readFile(new URL("../../app/data/strukturen.json", import.meta.url), "utf8"));
-  const texte = alleTexte(strukturen);
+  const da = process.argv.includes("--alle") ? new Map() : liesVerzeichnis(JSON.parse(await readFile(new URL("../../app/data/stimme.json", import.meta.url), "utf8")));
+  const texte = alleTexte(strukturen).map((t) => (da.has(t.kennung) ? { ...t, gepackt: true } : t));
   await mkdir(new URL(".", new URL(ziel, "file:///")), { recursive: true });
   await writeFile(ziel, JSON.stringify(texte, null, 1));
-  console.log(`${texte.length} Sätze, ${texte.reduce((n, t) => n + t.gesprochen.length, 0)} Zeichen → ${ziel}`);
+  console.log(`${texte.length} Sätze, ${texte.reduce((n, t) => n + t.gesprochen.length, 0)} Zeichen, ${texte.filter((t) => !t.gepackt).length} davon neu → ${ziel}`);
 }

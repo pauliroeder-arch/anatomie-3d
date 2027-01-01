@@ -1,12 +1,15 @@
 // Packt die eingesprochenen Sätze (daten/stimme/klips/<kennung>.wav, aus sprechen.py) in MP3-Pakete app/stimme/NN.mp3 und schreibt
 // das Verzeichnis app/data/stimme.json. Benachbarte Muskeln liegen im selben Paket: Wer nur die Hüfte lernt, lädt wenig.
-// Fehlt zu einem Satz die Aufnahme, bricht das Packen ab (mit --unvollstaendig nicht: dann liest dort die Stimme des Geräts).
+// Liegt zu einem Satz mit `gepackt` keine WAV-Datei da, kommt sein Stück unverändert aus dem bisherigen Paket.
+// Fehlt auch das, bricht das Packen ab (mit --unvollstaendig nicht: dann liest dort die Stimme des Geräts).
 // Aufruf: node scripts/stimme/packen.mjs [--unvollstaendig]
 import { execFile } from "node:child_process";
 import { existsSync } from "node:fs";
 import { mkdir, readFile, readdir, rm, writeFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { promisify } from "node:util";
+
+import { liesVerzeichnis } from "../../app/js/stimme.js";
 
 const PAKET = 500_000; // Bytes, ab da beginnt ein neues Paket
 const starte = promisify(execFile);
@@ -25,6 +28,12 @@ export async function alsMp3(wav) {
     if (stdout?.length) return stdout;
   }
   throw new Error(`${wav} lässt sich nicht umwandeln`);
+}
+
+/** Die Stücke der bisherigen Pakete: Kennung → MP3. lies(url) gibt die Bytes eines Pakets. */
+export async function bisherige(verzeichnis, lies) {
+  const pakete = new Map(await Promise.all(verzeichnis.pakete.map(async ({ url }) => [url, await lies(url)])));
+  return new Map([...liesVerzeichnis(verzeichnis)].map(([k, { url, von, bis }]) => [k, pakete.get(url).subarray(von, bis)]));
 }
 
 /** [{ kennung, mp3 }] in Reihenfolge → { dateien: [{ name, bytes }], verzeichnis }. */
@@ -49,11 +58,14 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const kennungen = texte.map((t) => t.kennung);
   if (new Set(kennungen).size !== kennungen.length) throw new Error("Zwei Sätze haben dieselbe Kennung");
   const pfad = (k) => fileURLToPath(new URL(`klips/${k}.wav`, quelle));
-  const fehlend = texte.filter((_, i) => !existsSync(pfad(kennungen[i])));
+  const alt = JSON.parse(await readFile(new URL("../../app/data/stimme.json", import.meta.url), "utf8"));
+  const vorrat = await bisherige(alt, (url) => readFile(new URL(`../../app/${url}`, import.meta.url)));
+  const gepackt = new Set(texte.filter((t) => t.gepackt && vorrat.has(t.kennung)).map((t) => t.kennung));
+  const fehlend = texte.filter(({ kennung: k }) => !existsSync(pfad(k)) && !gepackt.has(k));
   if (fehlend.length && !process.argv.includes("--unvollstaendig")) throw new Error(`${fehlend.length} Sätze sind nicht eingesprochen, z. B. „${fehlend[0].text}“`);
-  const da = kennungen.filter((k) => existsSync(pfad(k)));
+  const da = kennungen.filter((k) => existsSync(pfad(k)) || gepackt.has(k));
   const klips = [];
-  for (let i = 0; i < da.length; i += 4) klips.push(...(await Promise.all(da.slice(i, i + 4).map(async (k) => ({ kennung: k, mp3: await alsMp3(pfad(k)) })))));
+  for (let i = 0; i < da.length; i += 4) klips.push(...(await Promise.all(da.slice(i, i + 4).map(async (k) => ({ kennung: k, mp3: existsSync(pfad(k)) ? await alsMp3(pfad(k)) : vorrat.get(k) })))));
   const { dateien, verzeichnis } = packe(klips);
   await mkdir(ziel, { recursive: true });
   for (const alt of await readdir(ziel)) if (/^\d\d\.mp3$/.test(alt)) await rm(new URL(alt, ziel));

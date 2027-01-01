@@ -4,9 +4,10 @@ Werkzeug: Chatterbox Multilingual V3 (Resemble AI, MIT), läuft ohne Grafikkarte
 kurzen Aufnahme (daten/stimme/referenz.wav, etwa 10 Sekunden). Für eine andere Stimme: Referenz austauschen, klips/ leeren, neu starten.
 
 Eigene Umgebung (nicht .venv): chatterbox-tts, Modelldateien der Version 3 aus https://huggingface.co/ResembleAI/chatterbox nach
-daten/stimme/modell/. Aufruf:
+daten/stimme/modell/. Stimme A: scripts/stimme/referenz-stimme-a.wav (Datensatz Thorsten-Voice, CC0) nach daten/stimme/referenz.wav
+kopieren. Aufruf:
     python -I scripts/stimme/sprechen.py <daten/stimme> [--teil 1/2] [--versuch N]
-Ohne --versuch: alles, was noch fehlt. Mit --versuch N: die Sätze aus nochmal.json mit neuem Zufall nach versuch-N/.
+Ohne --versuch: alles, was noch fehlt und nicht schon `gepackt` in der App steckt. Mit --versuch N: die Sätze aus nochmal.json mit neuem Zufall nach versuch-N/.
 """
 
 import argparse
@@ -57,7 +58,8 @@ def main() -> None:
     ziel = a.ordner / (f"versuch-{a.versuch}" if a.versuch else "klips")
     ziel.mkdir(exist_ok=True)
     i, n = map(int, a.teil.split("/"))
-    offen = [s for s in saetze[i - 1 :: n] if not (ziel / f"{s['kennung']}.wav").exists()]
+    offen = [s for s in saetze if a.versuch or not s.get("gepackt")][i - 1 :: n]
+    offen = [s for s in offen if not (ziel / f"{s['kennung']}.wav").exists()]
     tts = lade(a.ordner / "modell")
     tts.prepare_conditionals(str(a.ordner / "referenz.wav"), exaggeration=RUHE)
     beginn, laenge = time.time(), 0.0

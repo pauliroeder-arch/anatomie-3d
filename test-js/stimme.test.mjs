@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { vorratAus } from "../app/js/hoerrunde.js";
 import { erstelleStimme, kennung, ladeVerzeichnis, liesVerzeichnis } from "../app/js/stimme.js";
-import { packe } from "../scripts/stimme/packen.mjs";
+import { bisherige, packe } from "../scripts/stimme/packen.mjs";
 import { alleTexte, ausgeschrieben, zahlwort } from "../scripts/stimme/texte.mjs";
 
 const { strukturen } = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
@@ -49,6 +49,13 @@ test("Pakete: neue Datei ab der Grenze, das Verzeichnis findet jedes Stück wied
     assert.deepEqual(dateien.find((d) => `stimme/${d.name}` === url).bytes.subarray(von, bis), mp3);
   }
   assert.equal(liesVerzeichnis(null).size, 0);
+});
+
+test("Neu packen ohne die alten Aufnahmen: jedes Stück kommt unverändert aus dem bisherigen Paket", async () => {
+  const klips = ["Eins", "Zwei", "Drei"].map((text, i) => ({ kennung: kennung(text), mp3: Buffer.alloc(40 + i, i + 1) }));
+  const { dateien, verzeichnis } = packe(klips, 60);
+  const alt = await bisherige(verzeichnis, async (url) => dateien.find((d) => `stimme/${d.name}` === url).bytes);
+  assert.deepEqual(packe(klips.map(({ kennung: k }) => ({ kennung: k, mp3: alt.get(k) })), 60), { dateien, verzeichnis });
 });
 
 test("Das Verzeichnis der App passt zu ihren Paketen", () => {
