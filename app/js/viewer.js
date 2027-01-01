@@ -101,7 +101,8 @@ const WARN = 0xff8a3d; // Lähmungsbild: ausfallende Muskeln leuchten in dieser 
 export const MAX_ANKER = 8;
 const BLAESSE = 0.55;
 // Von der Modellmitte zur Kamera: rechts vorne, leicht von oben (App-Achsen: y oben, z vorne, Körper rechts = −x).
-const BLICK = [-0.45, 0.12, 1]; // als Zahlen: THREE gibt es erst nach ladeDrei()
+const BLICK = [-0.232, 0.12, 1.072]; // als Zahlen: THREE gibt es erst nach ladeDrei()
+const BLATTBLICK = [-0.45, 0.12, 1]; // Startblatt: 12° mehr von der Seite; beim Öffnen dreht sich das Modell dorthin
 
 /** Gerät oder Browser bieten kein WebGL 2 (three.js braucht es): kein Fehler der App, die Oberfläche sagt es so. */
 export class KeinWebGL extends Error {
@@ -235,6 +236,9 @@ class Viewer {
   /** So lange darf der Kontext fehlen, bevor „Neu laden“ erscheint (ms). */
   kontextWartezeit = 8000;
   #flug = null;
+  #vorhang = null; // Startblatt, siehe setzeVorhang
+  #vorhangLaeuft = false;
+  #blattVersatz = null; // Bildversatz des Startblatts in px, siehe rahmeBlatt
   #sprang = false; // die Hand auf dem Modell hat den Zoom beim Öffnen übersprungen
   #letzterFlug = null; // [rahmen, optionen] des letzten Flugs, solange niemand selbst gedreht oder gezoomt hat
   #passend = 0; // Abstand der eingepassten Figur (passeEin): so weit darf man mindestens heraus
@@ -309,18 +313,18 @@ class Viewer {
     container.append(renderer.domElement);
     this.#baueSchild();
 
-    // Licht wie in einer Vitrine: warmes Hauptlicht von oben vorn, kühles Kantenlicht von hinten, dunkler Boden;
-    // alle gehen mit der Kamera mit, das Präparat ist also von jeder Seite gleich gut ausgeleuchtet.
-    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.95));
+    // Licht wie in einer Vitrine: warmes Hauptlicht von rechts oben, kühle Kante von hinten, ruhige Schattenseite; alle gehen mit der
+    // Kamera mit, das Präparat ist also von jeder Seite gleich gut ausgeleuchtet. Mehr Blau in Kante und Füllung machte gewählte Muskeln violett.
+    this.szene.add(new THREE.HemisphereLight(0xe6edf5, 0x2b241f, 0.55));
     const ziel = new THREE.Object3D();
     ziel.position.set(0, 0, -1);
-    const haupt = new THREE.DirectionalLight(0xfff0dc, 2.7);
-    haupt.position.set(1.1, 1.7, 1.3);
+    const haupt = new THREE.DirectionalLight(0xffe9cf, 3.4);
+    haupt.position.set(1.6, 1.5, 1.1);
     haupt.target = ziel;
-    const fuell = new THREE.DirectionalLight(0xdfe6f0, 0.55);
+    const fuell = new THREE.DirectionalLight(0xffe3cf, 0.55);
     fuell.position.set(-1.4, -0.2, 0.8);
     fuell.target = ziel;
-    const kante = new THREE.DirectionalLight(0xa9d2ff, 2.1);
+    const kante = new THREE.DirectionalLight(0x9db8ff, 2);
     kante.position.set(-0.9, 1.0, -2.4);
     kante.target = ziel;
     this.kamera.add(ziel, haupt, fuell, kante);
@@ -582,8 +586,8 @@ class Viewer {
     const breite = this.container.clientWidth;
     if (!hoehe || !breite) return;
     const { links, rechts } = this.#seitenRand();
-    let x = (rechts - links) / 2;
-    let y = this.#frei ? (this.#frei.unten - this.#frei.oben) / 2 : 0;
+    let x = this.#blattVersatz ? this.#blattVersatz.x : (rechts - links) / 2;
+    let y = this.#blattVersatz ? this.#blattVersatz.y : this.#frei ? (this.#frei.unten - this.#frei.oben) / 2 : 0;
     if (von) [x, y] = [THREE.MathUtils.lerp(von.x, x, weiter), THREE.MathUtils.lerp(von.y, y, weiter)];
     if (x || y) {
       this.kamera.setViewOffset(breite, hoehe, x, y, breite, hoehe);
@@ -648,6 +652,30 @@ class Viewer {
     );
   }
 
+  /** Startblatt: Das Skelett steht ohne Flug so, dass der Scheitel bei (`mitte`, `scheitel`) liegt und der ganze Körper `hoehe` px hoch wäre. */
+  rahmeBlatt({ mitte, scheitel, hoehe }) {
+    this.#flug = null;
+    this.#frei = null;
+    this.#blattVersatz = { x: 0, y: 0 };
+    this.groesse();
+    const { clientWidth: breite, clientHeight: hoch } = this.container;
+    if (!breite || !hoch) return;
+    const ziel = this.box.getCenter(new THREE.Vector3());
+    const abstand = ((this.box.max.y - this.box.min.y) * hoch) / (2 * Math.tan(THREE.MathUtils.degToRad(this.kamera.fov / 2)) * hoehe);
+    this.kamera.clearViewOffset();
+    this.#setzeKamera(ziel, new THREE.Vector3(...BLATTBLICK).normalize(), abstand);
+    this.kamera.updateMatrixWorld();
+    const kopf = new THREE.Vector3(ziel.x, this.box.max.y, ziel.z).project(this.kamera);
+    this.#blattVersatz = { x: ((kopf.x + 1) / 2) * breite - mitte, y: ((1 - kopf.y) / 2) * hoch - scheitel };
+    this.#wendeFreiAn();
+    this.zeichneBald();
+  }
+
+  /** Das Startblatt geht zu: Ab jetzt gilt wieder der freie Teil der Bühne. */
+  verlasseBlatt() {
+    this.#blattVersatz = null;
+  }
+
   /** Zurück zur Startansicht, mit Kameraflug (ohne Bewegung sofort). Auswahl und Isolierung bleiben. */
   setzeAnsichtZurueck() {
     if (this.heim) return this.heim(); // „Rechts oder links?“: seine eigene Startansicht
@@ -704,7 +732,7 @@ class Viewer {
       const tiefe = ecke.dot(richtung);
       entfernung = Math.max(entfernung, tiefe + Math.abs(ecke.dot(rechts)) / tanH, tiefe + Math.abs(ecke.dot(oben)) / tanV);
     }
-    return entfernung * 1.06;
+    return entfernung * 1.11;
   }
 
   /** Drehpunkt auf den Modellpunkt in der Mitte des freien Bereichs setzen (der Strahl der optischen Achse; das
@@ -778,6 +806,24 @@ class Viewer {
    *  gewählt, gefragt oder nicht blass ist, wird immer gezeichnet. `visible` gilt nur für diesen Aufruf: Tipps,
    *  Isolierung und Wegnehmen merken nichts davon. */
   #male(grob) {
+    if (!this.#vorhang) return this.#maleModell(grob);
+    this.#vorhangLaeuft = Boolean(this.#vorhang.male({ modell: () => this.#maleModell(false), kamera: this.kamera, jetzt: performance.now() }));
+  }
+
+  /** three.js selbst; es gibt es erst mit der Ansicht (ladeDrei). */
+  get drei() {
+    return THREE;
+  }
+
+  /** Startblatt (bauplan.js): `vorhang.male` zeichnet statt des Modells oder darüber, bis null gesetzt wird; true: Es geht weiter.
+   *  `vorhang.neu` (optional): Die Form der Knochen hat sich geändert. */
+  setzeVorhang(vorhang) {
+    this.#vorhang = vorhang;
+    this.#vorhangLaeuft = false;
+    this.zeichneBald();
+  }
+
+  #maleModell(grob) {
     BEWEGT.value = grob ? 1 : 0;
     const aus = grob ? this.#entbehrlich() : [];
     for (const objekt of aus) objekt.visible = false;
@@ -914,7 +960,7 @@ class Viewer {
       this.#setzeSchild();
       this.#beiBild?.();
     for (const f of this.#beiBilder) f();
-      if (blendet && !weiter) this.zeichneBald();
+      if ((blendet || this.#vorhangLaeuft) && !weiter) this.zeichneBald();
       if (weiter) {
         this.zeichneBald();
         this.#ausSchleife = true;
@@ -1871,6 +1917,7 @@ class Viewer {
     this.#sichtbarkeitNeu();
     this.#markiere();
     this.#baueMarker();
+    this.#vorhang?.neu?.();
     this.zeichneBald();
   }
 
@@ -1979,14 +2026,14 @@ class Viewer {
   /** Öffnen vom Startbildschirm: Die Kamera fährt von `von` (zoomStart) ruhig zu dem Blick, der gerade gesetzt oder angeflogen wird;
    *  langsam los, langsam an. Beim ersten Öffnen heißt das: herauszoomen, bis das ganze Modell in der Mitte steht. Eine Berührung
    *  überspringt den Rest; bei reduzierter Bewegung bleibt es beim Ziel. */
-  zoomeAuf(von, { zeit = ZOOMZEIT } = {}) {
+  zoomeAuf(von, { zeit = ZOOMZEIT, ab = 0 } = {}) {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     const pose = (position, ziel) => ({ ziel, kugel: new THREE.Spherical().setFromVector3(position.clone().sub(ziel)) });
     const f = this.#flug;
     const nach = f ? pose(f.ziel.clone().addScaledVector(f.richtung, f.entfernung), f.ziel.clone()) : pose(this.kamera.position, this.steuerung.target.clone());
     const start = pose(new THREE.Vector3(...von.position), new THREE.Vector3(...von.ziel));
     const drehung = THREE.MathUtils.euclideanModulo(nach.kugel.theta - start.kugel.theta + Math.PI, 2 * Math.PI) - Math.PI; // kürzester Weg herum
-    this.#flug = { zoom: { start, nach, drehung, zeit, versatz: von.versatz }, beginn: performance.now() };
+    this.#flug = { zoom: { start, nach, drehung, zeit, versatz: von.versatz }, beginn: performance.now() + ab };
     this.#zoomSchritt(this.#flug.beginn);
     this.zeichneBald();
   }
