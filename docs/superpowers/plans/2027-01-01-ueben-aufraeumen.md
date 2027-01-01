@@ -15,9 +15,9 @@
 4. Vorlesehilfe und Tastatur: Der Fokus geht beim Seitenwechsel auf die Überschrift, zurück auf die Zeile.
 
 ## Schritte
-- [ ] **1. Fragen vom Modell lösen**, reihum über die Ebenen, „Nur 3 Fragen“ immer.
-- [ ] **2. Rückweg aus jeder Runde**, Ebenen zurückstellen.
-- [ ] **3. „Abfragen“ auf allen Karten**, „Antippen und raten“, Schalter und „Fokus wählen“ weg.
-- [ ] **4. Blatt „Üben“ mit Seiten**, Doppeltes weg.
-- [ ] **5. „Willkommen“, Spiel am Rundenende, „Nur diese Ebene“ weg.**
+- [x] **1. Fragen vom Modell lösen**, reihum über die Ebenen, „Nur 3 Fragen“ immer.
+- [x] **2. Rückweg aus jeder Runde**, Ebenen zurückstellen.
+- [x] **3. „Abfragen“ auf allen Karten**, „Antippen und raten“, Schalter und „Fokus wählen“ weg.
+- [x] **4. Blatt „Üben“ mit Seiten**, Doppeltes weg.
+- [x] **5. „Willkommen“, Spiel am Rundenende, „Nur diese Ebene“ weg.**
 - [ ] **6. Ansehen auf Handy und iPad**, Designregeln, voller Testlauf.
