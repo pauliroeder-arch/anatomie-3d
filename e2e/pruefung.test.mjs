@@ -675,6 +675,9 @@ test("Am Knochen: Eingeschaltete Haut ruht nur bei dieser Frage, danach und nach
   await seite.locator("#pruefung").waitFor({ state: "hidden" });
   await bisKnochen();
   assert.deepEqual(await haut(), [true, false], "zweites Gespräch");
+  await seite.keyboard.press("Escape"); // wie „Beenden“: erst die Übersicht, nichts geht verloren
+  await seite.locator('#pruefung[data-phase="ende"]').waitFor();
+  assert.deepEqual(await haut(), [true, true], "Übersicht");
   await seite.keyboard.press("Escape");
   await seite.waitForFunction(() => !window.__atlas.pruefung.offen());
   assert.deepEqual(await haut(), [true, true], "geschlossen");

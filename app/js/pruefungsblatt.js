@@ -2,6 +2,7 @@
 // hier nur Darstellung und Verdrahtung (Zeigen aus zeigen.js, Leitner/Heute über fortschritt). Texte nur per textContent.
 // Claude-Fähigkeiten (tts, dictation, sample) nur, wo `window.claude.use` sie liefert; nie Pflicht.
 import { baueMikrofon } from "./mikrofon.js";
+import { idAusHash } from "./direktlink.js";
 import { baueMuskelnamen, bewegungsgruppen, erkenneMuskeln, muskelgruppen } from "./aufzaehlen.js";
 import { baueBewertungskontext } from "./bewertung.js";
 import { ladeEngstellen } from "./engstellen.js";
@@ -1166,9 +1167,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // ---------- Öffnen und Schließen ----------
   /** Escape und die Zurück-Geste: mitten im Gespräch wie „Beenden“ zur Übersicht, sonst geht das Blatt zu. */
   function zurueckSchritt() {
-    if (!lauf || blatt.dataset.phase === "ende" || !lauf.p.uebersicht().zeilen.length) return schliesse();
-    vorzeitig();
-    atlas.rueckweg?.halte("pruefung", zurueckSchritt); // die Übersicht ist noch offen
+    const mitten = lauf && blatt.dataset.phase !== "ende";
+    const perLink = mitten && idAusHash(fenster.location?.hash); // ein Link von außen sieht im Verlauf aus wie „Zurück“: Die Frage bleibt
+    if (!mitten || (!perLink && !lauf.p.uebersicht().zeilen.length)) return schliesse();
+    if (!perLink) vorzeitig();
+    atlas.rueckweg?.halte("pruefung", zurueckSchritt); // das Blatt ist noch offen
   }
   fenster.addEventListener?.("pagehide", () => lauf && blatt.dataset.phase !== "ende" && buche()); // Neuladen oder App zu
   function oeffne(optionen = {}) {
