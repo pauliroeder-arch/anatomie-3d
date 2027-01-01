@@ -71,18 +71,18 @@ const SVG = "http://www.w3.org/2000/svg";
 export const STIL = `
 .winkel-ebene { position: absolute; inset: 0; z-index: 3; overflow: hidden; pointer-events: none; }
 .winkel-ebene svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
-.winkel-ebene .w-spur { fill: none; stroke: rgb(236 242 248 / .22); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+.winkel-ebene .w-spur { fill: none; stroke: rgb(237 241 252 / .22); stroke-width: 1.4; stroke-linecap: round; vector-effect: non-scaling-stroke; }
 .winkel-ebene .w-fuell { fill: rgb(143 208 245 / .12); stroke: none; }
 .winkel-ebene .w-bogen { fill: none; stroke: rgb(143 208 245 / .85); stroke-width: 3; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.winkel-ebene .w-spanne { fill: none; stroke: rgb(230 246 255 / .95); stroke-width: 7; stroke-linecap: butt; opacity: .55; vector-effect: non-scaling-stroke; }
-.winkel-ebene .w-strich { stroke: rgb(236 242 248 / .55); stroke-width: 1; vector-effect: non-scaling-stroke; }
-.winkel-ebene .w-null { stroke: rgb(236 242 248 / .8); stroke-width: 1.6; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
+.winkel-ebene .w-spanne { fill: none; stroke: rgb(239 243 254 / .95); stroke-width: 7; stroke-linecap: butt; opacity: .55; vector-effect: non-scaling-stroke; }
+.winkel-ebene .w-strich { stroke: rgb(237 241 252 / .55); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.winkel-ebene .w-null { stroke: rgb(237 241 252 / .8); stroke-width: 1.6; stroke-dasharray: 5 4; vector-effect: non-scaling-stroke; }
 .winkel-ebene .w-zeiger { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgb(143 208 245 / .9)); }
 .winkel-ebene .w-nabe { fill: #fff; filter: drop-shadow(0 0 5px rgb(143 208 245 / .9)); }
-.winkel-ebene .w-achse { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 16 5 1 5; filter: drop-shadow(0 0 3px rgb(8 14 18 / .8)); }
-.winkel-ebene .w-achse-name { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 999px; font: 600 13px/1.3 var(--ui); white-space: nowrap; color: var(--text, #eee8dc); background: rgb(22 30 36 / .82); }
-.winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; font: 700 15px/1.2 var(--ui); font-variant-numeric: tabular-nums; color: var(--voll-text, #0d2838); background: var(--voll, #8fd0f5); box-shadow: 0 2px 10px rgb(4 10 16 / .5); white-space: nowrap; }
-.winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; font: 600 12px/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(22 29 36 / .7); white-space: nowrap; }
+.winkel-ebene .w-achse { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 16 5 1 5; filter: drop-shadow(0 0 3px rgb(10 13 22 / .8)); }
+.winkel-ebene .w-achse-name { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 999px; font: 600 13px/1.3 var(--ui); white-space: nowrap; color: var(--text, #eee8dc); background: rgb(24 29 41 / .82); }
+.winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; font: 700 15px/1.2 var(--ui); font-variant-numeric: tabular-nums; color: var(--voll-text, #0d2838); background: var(--voll, #8fd0f5); box-shadow: 0 2px 10px rgb(5 9 20 / .5); white-space: nowrap; }
+.winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; font: 600 12px/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(23 28 40 / .7); white-space: nowrap; }
 `;
 
 /** Winkelmesser-Overlay im Container des Viewers. `viewer` braucht `container`, `bildschirmPosition(p)`, `seitenRand()` und `beiBildZusatz(f)`.

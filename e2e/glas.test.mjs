@@ -85,7 +85,7 @@ for (const flaeche of Object.keys(OEFFNEN)) {
     await OEFFNEN[flaeche](seite);
     await seite.waitForTimeout(700);
     const knochen = await glasFarbe(seite, flaeche, "rgb(228, 214, 184)");
-    const leer = await glasFarbe(seite, flaeche, "rgb(27, 35, 43)");
+    const leer = await glasFarbe(seite, flaeche, "rgb(17, 24, 45)");
     // Die Farben, die auf dieser Fläche wirklich gelten (nicht abgeschrieben), auch die farbige Schrift.
     const farben = await seite.evaluate((sel) => {
       const probe = document.createElement("i");

@@ -39,7 +39,7 @@ await mitApp(async ({ browser, server }) => {
     await seite.addScriptTag({ content: axeQuelle });
     const mobil = GERAETE[k].mobil;
     await zustaende(seite, mobil, async (z) => {
-      const dunkel = await messeKontrast(seite, "#1b232b");
+      const dunkel = await messeKontrast(seite, "#11182d");
       const hell = await messeKontrast(seite, "#f2ead8");
       aus.kontrast[`${k}/${z}`] = { dunkel: dunkel.filter((x) => !x.ok), hell: hell.filter((x) => !x.ok && !dunkel.find((d) => d.el === x.el && d.text === x.text && !d.ok)), gemessen: dunkel.length };
       const r = await seite.evaluate(async () => { const x = await axe.run(document, { runOnly: { type: "tag", values: ["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "best-practice"] }, resultTypes: ["violations"] }); return x.violations.map((v) => ({ id: v.id, impact: v.impact, hilfe: v.help, knoten: v.nodes.length, beispiele: v.nodes.slice(0, 3).map((n) => n.target.join(" ") + " :: " + (n.failureSummary || "").split("\n").slice(1, 3).join(" ")) })); });

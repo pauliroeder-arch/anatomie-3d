@@ -69,12 +69,12 @@ const STIL = `
 .physio-zahl { flex: none; font-size: 13px; font-weight: 600; color: var(--leise); font-variant-numeric: tabular-nums; }
 .physio-kopf .schliessen { flex: none; margin: 0 -8px 0 0; }
 .physio-rumpf { flex: 1 1 auto; min-height: 0; display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; overflow-y: auto; overscroll-behavior: contain; }
-.physio-bild { position: relative; height: clamp(118px, 21svh, 240px); border-radius: 14px; overflow: hidden; background: rgb(12 17 22 / .42); }
+.physio-bild { position: relative; height: clamp(118px, 21svh, 240px); border-radius: 14px; overflow: hidden; background: rgb(13 16 25 / .42); }
 .ps { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
 .physio-bogen { list-style: none; margin: 6px 0 6px; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
 .physio-bogen li { position: relative; padding-top: 15px; text-align: center; font-size: 11.5px; line-height: 1.25; color: var(--leise); }
-.physio-bogen li::before { content: ""; position: absolute; left: 50%; top: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #64717c; z-index: 1; transition: background-color 200ms, transform 300ms var(--feder); }
-.physio-bogen li + li::after { content: ""; position: absolute; right: 50%; top: 6px; width: 100%; height: 2px; background: #64717c; }
+.physio-bogen li::before { content: ""; position: absolute; left: 50%; top: 3px; width: 8px; height: 8px; margin-left: -4px; border-radius: 50%; background: #666f84; z-index: 1; transition: background-color 200ms, transform 300ms var(--feder); }
+.physio-bogen li + li::after { content: ""; position: absolute; right: 50%; top: 6px; width: 100%; height: 2px; background: #666f84; }
 .physio-bogen li:is(.war, .ist)::before, .physio-bogen li:is(.war, .ist)::after { background: var(--ton, var(--an)); }
 .physio-bogen li:is(.war, .ist) { color: var(--text); }
 .physio-bogen li.ist { font-weight: 700; }
@@ -120,10 +120,10 @@ const STIL = `
 .physio-liste button:first-of-type { border-radius: 20px 20px 0 0; } .physio-liste button:last-of-type { border-radius: 0 0 20px 20px; }
 .physio-liste strong { font: 600 16.5px/1.25 var(--ui); }
 
-.ps text { font: 600 calc(12px / var(--ps-s, 1)) var(--ui); fill: var(--text); paint-order: stroke; stroke: rgb(12 17 22 / .9); stroke-width: calc(3px / var(--ps-s, 1)); stroke-linejoin: round; }
-.ps text.ps-klein { font-size: calc(11.5px / var(--ps-s, 1)); font-weight: 500; fill: #cbd4db; }
-.ps-linie { fill: none; stroke: rgb(222 234 245 / .75); stroke-width: calc(1px / var(--ps-s, 1)); }
-.ps-haut { fill: rgb(222 234 245 / .07); stroke: rgb(222 234 245 / .28); stroke-width: 1.5; }
+.ps text { font: 600 calc(12px / var(--ps-s, 1)) var(--ui); fill: var(--text); paint-order: stroke; stroke: rgb(13 16 25 / .9); stroke-width: calc(3px / var(--ps-s, 1)); stroke-linejoin: round; }
+.ps text.ps-klein { font-size: calc(11.5px / var(--ps-s, 1)); font-weight: 500; fill: #cdd3e1; }
+.ps-linie { fill: none; stroke: rgb(224 232 253 / .75); stroke-width: calc(1px / var(--ps-s, 1)); }
+.ps-haut { fill: rgb(224 232 253 / .07); stroke: rgb(224 232 253 / .28); stroke-width: 1.5; }
 .ps-knochen { fill: var(--knochen); stroke: #8f8267; stroke-width: 1; }
 .ps-muskel { fill: #d0655b; stroke: #7c312a; stroke-width: 1; }
 .ps-muskel.ps-hell { fill: #ec8076; }

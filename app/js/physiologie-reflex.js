@@ -49,7 +49,7 @@ const HALB = "M467 140L444 138C432 124 420 106 404 98C396 96 391 103 396 110C410
 const STAMM = "M246 116C264 118 266 150 286 152"; // gemischter Nerv zwischen Muskel und Wurzeln
 export const GERUEST = `
 <g data-teil="knie">
-  <rect x="120" y="452" width="288" height="24" rx="9" fill="#33404b"/><rect x="60" y="476" width="14" height="260" fill="#263039"/>
+  <rect x="120" y="452" width="288" height="24" rx="9" fill="#353e53"/><rect x="60" y="476" width="14" height="260" fill="#282e3f"/>
   <path class="ps-haut" d="M70 300C70 350 66 400 82 432C100 450 200 450 402 450C416 450 420 430 440 424L494 430C512 392 500 350 470 338C400 318 320 312 250 312Z"/>
   <g data-n="beuger"></g>
   <path class="ps-knochen" d="M176 376A17 17 0 1 0 196 402L214 396C290 398 350 398 414 404C420 420 452 424 466 404C474 384 462 366 440 368C420 370 412 378 400 379C340 380 280 378 216 376C206 366 192 366 188 376Z"/>
@@ -61,7 +61,7 @@ export const GERUEST = `
     <path class="ps-knochen" d="M428 644C420 660 424 672 436 672L504 672C506 662 486 658 468 646Z"/>
   </g>
   <g data-n="strecker"></g>
-  <g data-n="hammer"><path d="M512 418L640 380" stroke="#aeb9c2" stroke-width="7" stroke-linecap="round"/><path d="M491 402L520 400L526 432L497 440C489 430 487 412 491 402Z" fill="#3d4a55" stroke="#8b99a5" stroke-width="1.5"/></g>
+  <g data-n="hammer"><path d="M512 418L640 380" stroke="#b0b7c9" stroke-width="7" stroke-linecap="round"/><path d="M491 402L520 400L526 432L497 440C489 430 487 412 491 402Z" fill="#3f485d" stroke="#8d97ae" stroke-width="1.5"/></g>
   <circle data-n="treffer" cx="484" cy="420" r="10" fill="none" stroke="${EIS}" stroke-width="3"/>
 </g>
 <g data-teil="spindel">
@@ -181,7 +181,7 @@ export function erstelleMaler(n) {
     n.biceps.innerHTML = mitGegner ? muskel(200, { schlaff: z.schlaff }) : "";
     for (const [name, p] of [["weg-auf", z.auf], ["weg-ab", z.ab], ["mark-auf", z.markAuf], ["mark-ab", z.markAb], ["zweig", z.zweig], ["hemmung", z.hemmung]]) spur(name, p);
     for (const name of ["inter", "gegen"]) n[name].style.visibility = mitGegner ? "" : "hidden";
-    n.inter.setAttribute("fill", z.zweig >= 1 ? "#f0ece4" : "#4c5964");
+    n.inter.setAttribute("fill", z.zweig >= 1 ? "#f0ece4" : "#4e576c");
     n["hemm-ende"].setAttribute("opacity", z.hemmung >= 1 ? 1 : 0);
     n.moto.setAttribute("fill", z.markAb > 0 || mitGegner ? GELB : "#6b5f43");
     n.synapse.setAttribute("opacity", z.synapse > 0 ? 1 - z.synapse * 0.5 : 0);

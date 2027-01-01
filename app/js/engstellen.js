@@ -52,7 +52,7 @@ const STIL = `
 }
 .engstelle-marker::before {
   content: ""; width: 18px; height: 18px; border-radius: 50%; border: 3px solid var(--marke, #8fd0f5); background: rgb(13 40 56 / .35);
-  box-shadow: 0 0 0 1.5px rgb(19 26 33 / .9), 0 0 10px rgb(143 208 245 / .8);
+  box-shadow: 0 0 0 1.5px rgb(20 25 37 / .9), 0 0 10px rgb(143 208 245 / .8);
 }
 .engstelle-marker::after {
   content: ""; position: absolute; width: 18px; height: 18px; border-radius: 50%; border: 2px solid var(--marke, #8fd0f5);
@@ -70,21 +70,21 @@ const STIL = `
 .laehmung-leiste {
   position: fixed; z-index: 30; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem;
   margin: 0 auto; padding: 12px 14px; border-radius: 18px; max-height: 52svh; overflow: auto; padding-bottom: 26px; -webkit-mask-image: linear-gradient(#000 calc(100% - 24px), transparent); mask-image: linear-gradient(#000 calc(100% - 24px), transparent); overscroll-behavior: contain;
-  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
+  background: var(--glas-flaeche, rgb(20 25 37 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
   color: var(--text, #eee8dc);
 }
 .engstelle-karte { hyphens: manual; }
 .engstelle-karte header { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; }
 .engstelle-karte h2 { margin: 0; font: 600 17px/1.25 var(--ui); color: var(--an, #fff); }
-.engstelle-karte h3 { margin: 12px 0 4px; font: 600 13px/1.2 var(--ui, system-ui, sans-serif); color: var(--leise, #9aa4ad); }
+.engstelle-karte h3 { margin: 12px 0 4px; font: 600 13px/1.2 var(--ui, system-ui, sans-serif); color: var(--leise, #9ba2b4); }
 .engstelle-karte p { margin: 6px 0 0; font-size: 14px; line-height: 1.4; }
-.engstelle-karte .quelle, .engstelle-karte .ungefaehr, .laehmung-leiste .bild-hinweis { display: block; color: var(--leise, #9aa4ad); font-size: 12px; }
+.engstelle-karte .quelle, .engstelle-karte .ungefaehr, .laehmung-leiste .bild-hinweis { display: block; color: var(--leise, #9ba2b4); font-size: 12px; }
 .engstelle-karte button, .laehmung-leiste button, .engstellen-liste button { min-height: 44px; }
 .engstelle-karte .eng-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; list-style: none; }
 .engstelle-karte .eng-chips li { position: static; margin: 0; }
 .engstelle-karte .eng-chip {
   position: static; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 4px 12px 4px 10px; border-radius: 16px; white-space: normal; text-align: left;
-  font: 600 13px/1.2 var(--ui); color: var(--an, #fff); background: var(--glas-hell, rgb(236 242 248 / .07)); border: 1px solid var(--haar, rgb(222 234 245 / .1));
+  font: 600 13px/1.2 var(--ui); color: var(--an, #fff); background: var(--glas-hell, rgb(237 241 252 / .07)); border: 1px solid var(--haar, rgb(224 232 253 / .1));
 }
 .engstelle-karte .eng-chip::before { content: ""; flex: none; width: 8px; height: 8px; border-radius: 50%; background: var(--muskel, #d0645b); }
 .engstelle-karte .eng-chip[data-schwach] { opacity: .75; }
@@ -92,8 +92,8 @@ const STIL = `
 .laehmung-leiste { max-height: none; overflow: visible; border-color: rgb(255 138 61 / .7); }
 .laehmung-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .laehmung-leiste strong { font: 600 20px/1.2 var(--ui); color: #ffa766; }
-.laehmung-leiste p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--leise, #9aa4ad); }
-.laehmung-leiste p + p { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--haar, rgb(222 234 245 / .1)); }
+.laehmung-leiste p { margin: 6px 0 0; font-size: 13px; line-height: 1.4; color: var(--leise, #9ba2b4); }
+.laehmung-leiste p + p { margin-top: 8px; padding-top: 8px; border-top: 1px solid var(--haar, rgb(224 232 253 / .1)); }
 :is(.laehmung-leiste, .engstelle-karte) .zurueck-knopf { display: inline-flex; align-items: center; gap: 6px; flex: none; min-width: 44px; min-height: 44px; padding: 0 14px; border-radius: 22px; font-weight: 600; }
 :is(.laehmung-leiste, .engstelle-karte) .zurueck-knopf svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
 .engstellen-liste ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; }

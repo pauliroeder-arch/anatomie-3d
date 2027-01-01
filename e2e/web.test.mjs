@@ -156,7 +156,7 @@ test("App-Modus (Home-Bildschirm): Dokument fordert den ganzen Bildschirm an, oh
   assert.equal(stil.body, "visible");
   assert.match(stil.min, /min\(852px, .*59px/, `min-height: ${stil.min}`);
   assert.equal(stil.scroll, 852, "höher als der Bildschirm: die Seite ließe sich verschieben");
-  assert.equal(await seite.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(27, 35, 43)", "Bühnenfarbe (viewer.js liest sie vom body)");
+  assert.equal(await seite.evaluate(() => getComputedStyle(document.body).backgroundColor), "rgb(17, 24, 45)", "Bühnenfarbe (viewer.js liest sie vom body)");
   const u = await unterkanten(seite);
   assert.equal(u.html, 852);
   assert.equal(u.buehne, 852);

@@ -8,7 +8,7 @@ const CALCIUM = "#ffd65e";
 const BOTE = "#a6e3a1"; // Acetylcholin
 const ATP = "#ffb067";
 const TROPONIN = "#d9c4f2";
-const Z_SCHEIBE = "#e8edf1";
+const Z_SCHEIBE = "#e9ecf4";
 
 /** Alle Werte 0…1. `mArm` Beugung; `mStufe` Aufbau von außen nach innen; `mSignal`, `mBote`, `mErregt` an der Endplatte;
  *  `mCa` Calcium am Troponin, `mFrei` Bindungsstellen frei, `mGriff` Köpfchen am Aktin, `mZug` Kraftschlag, `mAtp` ATP kommt an,
@@ -89,8 +89,8 @@ function aufbau({ mStufe }) {
     `<ellipse cx="200" cy="51" rx="6" ry="10" fill="#f0b3ab" stroke="#7c312a"/>` + [[0, 0], [0, -5], [0, 5]].map(([x, y]) => kreis(200 + x, 51 + y, 2, "#c9574c")).join("");
   const fibrille = `<path d="M200 44H354V58H200Z" fill="#f3c9c3" stroke="#7c312a"/>` +
     reihe(5, (i) => `<rect x="${212 + i * 30}" y="44.5" width="16" height="13" fill="#b8473d"/>` + (i < 5 ? strich(`M${205 + i * 30} 44.500V57.5`, "#40272a", 2) : ""));
-  const lupe = `<path d="M265 60L66 104H296L295 60Z" fill="rgb(222 234 245 / .1)"/><rect x="265" y="41" width="30" height="20" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/>`;
-  const innen = `<rect x="50" y="104" width="260" height="66" rx="10" fill="rgb(222 234 245 / .1)" stroke="rgb(222 234 245 / .4)"/>` + filamente2({ halb: 116, mitte: 137, zeilen: 2, abstand: 30 });
+  const lupe = `<path d="M265 60L66 104H296L295 60Z" fill="rgb(224 232 253 / .1)"/><rect x="265" y="41" width="30" height="20" rx="3" fill="none" stroke="#fff" stroke-width="1.8"/>`;
+  const innen = `<rect x="50" y="104" width="260" height="66" rx="10" fill="rgb(224 232 253 / .1)" stroke="rgb(224 232 253 / .4)"/>` + filamente2({ halb: 116, mitte: 137, zeilen: 2, abstand: 30 });
   return muskel + `<g opacity="${sicht(1)}">${faser}</g><g opacity="${sicht(2)}">${fibrille}</g><g opacity="${sicht(3)}">${lupe}${innen}</g>`;
 }
 

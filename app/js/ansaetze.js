@@ -32,7 +32,7 @@ const STIL = `
 .ansatz-leiste {
   position: fixed; z-index: 7; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem; margin: 0 auto; padding: 10px 14px 12px;
   border-radius: 18px; max-height: 44svh; overflow: auto; overscroll-behavior: contain; color: var(--text, #eee8dc);
-  background: var(--glas-flaeche, rgb(19 26 33 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
+  background: var(--glas-flaeche, rgb(20 25 37 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
 }
 .ansatz-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ansatz-leiste h2 { margin: 0; font: 600 17px/1.25 var(--ui); color: var(--an, #fff); }
@@ -44,7 +44,7 @@ const STIL = `
 .ansatz-leiste dl > div[data-fehlt]::before { background: none; box-shadow: inset 0 0 0 1.5px var(--flaeche); }
 .ansatz-leiste dt { font: 600 14px/1.3 var(--ui, system-ui, sans-serif); }
 .ansatz-leiste dd { grid-column: 2; margin: 0; font-size: 13px; line-height: 1.35; }
-.ansatz-leiste dd + dd, .ansatz-leiste .stand { color: var(--leise, #9aa4ad); font-size: 12px; }
+.ansatz-leiste dd + dd, .ansatz-leiste .stand { color: var(--leise, #9ba2b4); font-size: 12px; }
 .ansatz-leiste .stand { margin: 6px 0 0; }
 .ansatz-leiste .stand:empty { display: none; }
 body:has(.ansatz-leiste) .gesten { visibility: hidden; } /* die Gesten-Hilfe läge am Handy auf den Flächen */

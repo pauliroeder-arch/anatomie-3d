@@ -4,8 +4,8 @@
 import { writeFile } from "node:fs/promises";
 import { chromium } from "../e2e/hilfen.mjs";
 
-const SCHIEFER = "#1b232b";
-const EIS = "#8fd0f5";
+const SCHIEFER = "#11182d";
+const EIS = "#8daffe";
 // Knochen quer (zwei Wülste je Ende), um 35° gedreht; `rand`: Anteil des Bildes, der frei bleibt (maskable: Sicherheitszone).
 const KNOCHEN =
   "M172.2 232A42 42 0 1 0 110.4 256A42 42 0 1 0 172.2 280L339.8 280A42 42 0 1 0 401.6 256A42 42 0 1 0 339.8 232Z";

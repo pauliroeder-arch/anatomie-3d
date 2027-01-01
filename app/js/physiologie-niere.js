@@ -167,7 +167,7 @@ function niere(schritt, { pBlut, pLupe, pAb }) {
     const [[ax, ay], [bx, by]] = [LUPE.von, LUPE.nach];
     const [x, y, r] = [zwischen(ax, bx, pLupe), zwischen(ay, by, pLupe), zwischen(5, LUPE.r, pLupe)];
     bild += strich(`M${rund(ax)} ${rund(ay - 5)}L${rund(x - r * 0.25)} ${rund(y - r * 0.97)}M${rund(ax)} ${rund(ay + 5)}L${rund(x - r * 0.25)} ${rund(y + r * 0.97)}`, "rgb(255 255 255 / .55)", 1.2) +
-      kreis(ax, ay, 5, "none", 'stroke="#fff" stroke-width="1.500"') + kreis(x, y, r, "#1d262e", 'stroke="#fff" stroke-width="2"') +
+      kreis(ax, ay, 5, "none", 'stroke="#fff" stroke-width="1.500"') + kreis(x, y, r, "#1f2433", 'stroke="#fff" stroke-width="2"') +
       deckt(teil(pLupe, 0.55, 1), `<g transform="translate(${rund(x - 74)} ${rund(y - 45)}) scale(.43)">${umriss(WAND, 13) + umriss(HOHL, 8) + kreis(56, 68, 25, HOHL, `stroke="${WAND}" stroke-width="3"`) + strich(KNAEUEL, BLUT, 6)}</g>`);
   }
   return bild;

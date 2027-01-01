@@ -1,6 +1,6 @@
 // Kontrast-Messung (WCAG 2.1): berechnet für jedes sichtbare Textelement und jedes Symbol die Kontrastzahl.
 // Hintergrund: Farbschichten (background-color + letzte Farbe je Verlauf) aller Vorfahren, gestapelt über eine Grundfläche.
-// Die Glasflächen liegen über dem 3D-Bild: darum zwei Grundflächen: Bühne dunkel (#1b232b) und der ungünstige Fall helles Knochenbild (#f2ead8).
+// Die Glasflächen liegen über dem 3D-Bild: darum zwei Grundflächen: Bühne dunkel (#11182d) und der ungünstige Fall helles Knochenbild (#f2ead8).
 export function messeKontrast(seite, grundHex) {
   return seite.evaluate((grund) => {
     const par = (c) => { const m = c.match(/rgba?\(([^)]+)\)/); if (!m) return null; const p = m[1].replace(/\//g, " ").split(/[ ,]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p[3] ?? 1 }; };

@@ -6,7 +6,7 @@ const ARM = "#6fa8e8"; // sauerstoffarm
 const REICH = "#e8695e"; // sauerstoffreich
 const KNOCHEN = "#e6d9bd";
 const LUFT = "#3f9fd6";
-const VERBRAUCHT = "#8a9aa8";
+const VERBRAUCHT = "#8d97b2";
 
 /** Alle Werte 0…1. `aBild` Aufbau der Atemwege; `aZwerch` Zwerchfell angespannt, `aRippe` Rippen gehoben; `aEin` Luft strömt ein,
  *  `aAus` hinaus; `aHaft` Pleuraspalt hervorgehoben; `aTausch` Weg der Atemgase; `aPhase` 1: Einatmen. */
@@ -76,13 +76,13 @@ function brustkorb(schritt, { aBild, aZwerch, aRippe, aEin, aAus, aHaft }) {
     const zwischenrippen = orte.slice(1).map((q, i) => strich(`M${orte[i].map(rund).join(" ")}L${q.map(rund).join(" ")}`, mische([128, 62, 57], [240, 112, 100], muskel), 5)).join("");
     const knochen = orte.map(([x, y]) => `<ellipse cx="${rund(x)}" cy="${rund(y)}" rx="4.6" ry="5.8" fill="${KNOCHEN}" stroke="#5a4c33" stroke-width="1"/>`).join("");
     const fluegel = `<path d="${glatt(lunge.map((q) => bei(s, q)), true).d}Z" fill="#a9625d" stroke="${mische([222, 160, 152], [255, 226, 122], aHaft)}" stroke-width="${rund(1.6 + 2.4 * aHaft)}"/>`;
-    return strich(linie.d, "rgb(222 234 245 / .12)", 17) + zwischenrippen + knochen + fluegel;
+    return strich(linie.d, "rgb(224 232 253 / .12)", 17) + zwischenrippen + knochen + fluegel;
   };
   const boden = glatt([...kuppel.slice(1).reverse().map((q) => bei(-1, q)), ...kuppel.map((q) => bei(1, q))]);
 
   // Atemwege: strecken sich mit der Lunge
   const ast = (s, x, y) => [MITTE + s * x * (1 + 0.09 * aRippe), 50 + (y - 50) * (1 + 0.3 * aZwerch)];
-  const rohr = (punkte, breite, p) => (p <= 0 ? "" : `<g opacity="${rund(p)}">${strich(glatt(punkte).d, "#23343f", breite + 3)}${strich(glatt(punkte).d, "#bfdcea", breite)}</g>`);
+  const rohr = (punkte, breite, p) => (p <= 0 ? "" : `<g opacity="${rund(p)}">${strich(glatt(punkte).d, "#283147", breite + 3)}${strich(glatt(punkte).d, "#bfdcea", breite)}</g>`);
   const [stamm, aeste, enden] = [teil(aBild, 0, 0.3), teil(aBild, 0.35, 0.6), teil(aBild, 0.68, 1)];
   const wege = [-1, 1].map((s) => [[MITTE, -8], [MITTE, 24], [MITTE, 46], ast(s, 26, 64), ast(s, 50, 90)]);
   const baum = [-1, 1].map((s) => rohr([ast(s, 27, 65), ast(s, 48, 56), ast(s, 60, 52)], 3, aeste) + rohr([ast(s, 38, 76), ast(s, 58, 76), ast(s, 72, 82)], 3, aeste) + rohr([[MITTE, 44], ast(s, 26, 64), ast(s, 50, 90)], 5, aeste)).join("") + rohr([[MITTE, -8], [MITTE, 24], [MITTE, 47]], 9, stamm);

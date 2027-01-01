@@ -25,7 +25,7 @@ export const SYMBOLE = [
   { src: "symbol-512.png", sizes: "512x512", purpose: "any" },
   { src: "symbol-maskable-512.png", sizes: "512x512", purpose: "maskable" },
 ];
-const SCHIEFER = "#1b232b";
+const SCHIEFER = "#11182d";
 
 const MANIFEST = {
   name: "Lernatlas Bewegungsapparat",
@@ -91,8 +91,8 @@ export const NOT_FOUND = `<!doctype html>
 location.replace(location.pathname.startsWith("/lernatlas/") ? "/lernatlas/" : "/");
 </script>
 <noscript><meta http-equiv="refresh" content="0; url=./"></noscript>
-</head><body style="background:${SCHIEFER};color:#eee8dc;font:16px system-ui,sans-serif;padding:2rem">
-<p>Diese Seite gibt es nicht. <a href="./" style="color:#8fd0f5">Zum Lernatlas</a></p></body></html>
+</head><body style="background:${SCHIEFER};color:#fbfaf6;font:16px system-ui,sans-serif;padding:2rem">
+<p>Diese Seite gibt es nicht. <a href="./" style="color:#8daffe">Zum Lernatlas</a></p></body></html>
 `;
 
 /** Alle Dateien unter `ordner` als relative Pfade. */

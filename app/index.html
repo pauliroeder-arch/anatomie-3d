@@ -6,7 +6,7 @@
 <meta name="version" content="entwicklung">
 <meta name="claude:search" content="Drehbares 3D-Modell von Becken, Lendenwirbelsäule und beiden Beinen zum Lernen für die Physiotherapie-Prüfung: Knochen mit 176 geprüften Knochenpunkten (88 je Seite) eine zuschaltbare Bandebene mit 42 Bändern, Menisken und Schleimbeuteln je Bein samt vereinfachtem Gelenkknorpel und eine zuschaltbare Muskelebene mit 52 Muskeln je Bein, die Sehnen silbrig-weiß vom roten Muskelbauch abgesetzt. Knochen, Punkt, Band oder Muskel antippen oder suchen: Eine Karte zeigt zuerst den lateinischen Namen, dazu Ursprung, Ansatz und Innervation, Gelenkpartner und Merkhilfen aus der eigenen Zusammenfassung. Die Auswahl lässt sich isoliert ansehen und von allen Seiten drehen.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#1b232b">
+<meta name="theme-color" content="#11182d">
 <link rel="icon" href="data:,">
 <script>
 if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches) document.documentElement.setAttribute("data-app", "");
@@ -14,7 +14,8 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
 <style>
 /* VITRINE  Das Präparat steht in einer beleuchteten Vitrine; alles Bedienbare schwebt als mattes Glas darüber.
    LEITSATZ Farbe gehört dem Körper, die Bedienung ist klares Glas (docs/superpowers/specs/2026-12-26-klarer-look-design.md).
-   FARBE    Schiefer #1b232b (Bühne), klares Glas (siehe „Glas“), Etikett #fffdf9 (Text), Grau #b6c0c8. Gewebe warm: Knochen #e4d6b8, Band #cdd7de,
+   FARBE    Drei Farben, ein Farbton (OKLCH 266–268°, das Blau der Skelettzeichnung): Papier #fbfaf6 (Text, heller Start), Nacht #11182d (Bühne),
+            Skelettblau als Akzent: #213791 auf Papier, #8daffe (--voll) auf Nacht. Alle Grautöne tragen denselben Farbton. Gewebe warm: Knochen #e4d6b8, Band #cdd7de,
             Nerv #e8c14a, Muskel #d0645b, Organ #d98a8f. Voll gefüllt (--voll) ist je Blatt nur der nächste Schritt, Auswahl ist helleres Glas.
             Blau #8fd0f5 (--marke) nur für Markierungen am Modell: Im Körper kommt es nicht vor, darum fällt es dort auf.
    SCHRIFT  Nur die Systemschrift (SF), aufrecht. Der Name einer Struktur trägt die Farbe seines Gewebes.
@@ -24,21 +25,21 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
    BEWEGUNG Nur als Antwort: kurz eindrücken (Antizipation), Feder mit Nachschwingen, nie linear. */
 :root {
   color-scheme: dark;
-  --vitrine: #1b232b;
-  --vitrine-tief: #0c1116;
-  --glas: rgb(222 231 238 / .15); /* Liquid Glass: ohne eigene Farbe; Lesbarkeit sichert der Filter, siehe „Glas“ */
-  --glas-dicht: rgb(24 31 39 / .94);
-  --glas-hell: rgb(244 247 250 / .11);
-  --glas-hell-2: rgb(244 247 250 / .19);
-  --haar: rgb(230 241 250 / .32);
-  --haar-2: rgb(230 241 250 / .38);
-  --text: #fffdf9;
-  --leise: #b6c0c8;
-  --an: #fff; /* Bedienbares auf Glas: Schrift, Symbole */
-  --an-grund: rgb(244 247 250 / .27); /* gewählt: helleres Glas */
-  --voll: #f6f3ec; /* der eine nächste Schritt */
-  --voll-2: #fff;
-  --voll-text: #1b2025;
+  --vitrine: #11182d; /* oklch(.215 .042 268) */
+  --vitrine-tief: #060a18; /* oklch(.15 .03 268) */
+  --glas: linear-gradient(180deg, rgb(40 78 215 / .19), rgb(20 48 160 / .2)); /* Liquid Glass in Nachtblau: getönt, aber durchsichtig; Lesbarkeit sichert der Filter, siehe „Glas“ */
+  --glas-dicht: rgb(20 28 50 / .94);
+  --glas-hell: rgb(226 234 255 / .11);
+  --glas-hell-2: rgb(226 234 255 / .19);
+  --haar: rgb(208 221 255 / .32);
+  --haar-2: rgb(208 221 255 / .38);
+  --text: #fbfaf6; /* oklch(.985 .006 95) */
+  --leise: #b6bed0; /* oklch(.80 .028 268) */
+  --an: #fbfaf6; /* Bedienbares auf Glas: Schrift, Symbole */
+  --an-grund: rgb(141 175 254 / .34); /* gewählt: Glas im Akzent */
+  --voll: #8daffe; /* Akzent, der eine nächste Schritt: oklch(.76 .125 266) */
+  --voll-2: #aec7fe;
+  --voll-text: #0a1026;
   --marke: #8fd0f5; /* Markierung am Modell */
   --knochen: #f1e8d2;
   --band: #e0e8ee;
@@ -48,7 +49,7 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
   --karmin: #ff776b;
   --richtig: #a9e8bd;
   --falsch: #ffb3ab;
-  --schatten: 0 18px 48px -12px rgb(4 10 16 / .6), 0 2px 6px rgb(4 10 16 / .35);
+  --schatten: 0 18px 48px -12px rgb(5 9 20 / .6), 0 2px 6px rgb(5 9 20 / .35);
   --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
   --rund: 22px;
   --rasch: 160ms;
@@ -61,7 +62,7 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
   --feder-ruhig: cubic-bezier(.3, 1.25, .5, 1);
   --d-feder: 500ms;
   --d-farbe: 160ms;
-  --lichtkante: inset 0 1px 0 rgb(255 255 255 / .58), inset 1px 0 0 rgb(255 255 255 / .18), inset -1px 0 0 rgb(255 255 255 / .1), inset 0 -1px 0 rgb(255 255 255 / .24), inset 0 0 22px rgb(222 240 255 / .11);
+  --lichtkante: inset 0 1px 0 rgb(255 255 255 / .58), inset 1px 0 0 rgb(255 255 255 / .18), inset -1px 0 0 rgb(255 255 255 / .1), inset 0 -1px 0 rgb(255 255 255 / .24), inset 0 0 22px rgb(206 220 255 / .11);
   --glanz: linear-gradient(180deg, rgb(255 255 255 / .09), transparent 46px);
   --glas-flaeche: var(--glanz), var(--glas);
   --glas-dicht-flaeche: var(--glanz), linear-gradient(var(--glas-dicht), var(--glas-dicht));
@@ -86,7 +87,7 @@ html { background: var(--vitrine); } /* Sicherheitsnetz: eine Lücke unten zeigt
    Dokument nicht höher ist (WebKit 301108); alles darunter bleibt ein leerer Balken. Darum fordert html die volle Höhe an und ist NICHT
    gesperrt (ein Dokument mit overflow: hidden zählt nicht). 100lvh als Deckel: Ist die Fläche einmal voll, gibt es nichts zu scrollen.
    Hintergrund wie der untere Bühnenrand: Bliebe doch ein Rest, wäre er nicht als Balken zu sehen. */
-html[data-app] { height: auto; min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); overflow: visible; background: #11171d; }
+html[data-app] { height: auto; min-height: min(100lvh, calc(100% + env(safe-area-inset-top, 0px))); overflow: visible; background: #0b1020; }
 html[data-app] body { height: auto; overflow: visible; } /* seine Farbe behält er: js/viewer.js liest sie für die Bühne */
 .anzeige-werte { font: 12px/1.5 ui-monospace, monospace; display: grid; grid-template-columns: auto 1fr; gap: 0 12px; margin: 8px 0 0; }
 .anzeige-werte dt { color: var(--leise); } .anzeige-werte dd { margin: 0; }
@@ -110,7 +111,7 @@ em { font-style: normal; font-weight: 600; } /* lateinische Namen: gerade, etwas
    brightness() heben die dunkle Bühne an und dämpfen hellen Knochen – so ist das Glas hell und trotzdem bleibt Text vor Knochen lesbar (e2e/glas.test.mjs misst das).
    Die Werte stehen ausgeschrieben: Safari vor 18 nimmt in -webkit-backdrop-filter keine Variablen. */
 .glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen, .rueckgaengig {
-  --leise: #e6edf2;
+  --leise: #e3e9f7;
   -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55);
 }
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) { :root { --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); } }
@@ -118,7 +119,7 @@ em { font-style: normal; font-weight: 600; } /* lateinische Namen: gerade, etwas
    (.98), damit heller Knochen dahinter nicht stärker durchkommt als vorher mit Filter; Fußzeilen decken jetzt ganz statt zu verwischen. */
 @media (prefers-contrast: more) { button { border-color: var(--haar-2); } button:is([aria-pressed="true"], [aria-checked="true"], [aria-current="step"]) { border-color: #fff; } }
 @media (prefers-reduced-transparency: reduce), (prefers-contrast: more) {
-  :root { --glas-dicht: rgb(24 31 39 / .98); --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); --fuss-glas: rgb(43 50 60); }
+  :root { --glas-dicht: rgb(20 28 50 / .98); --glas: linear-gradient(var(--glas-dicht), var(--glas-dicht)); --fuss-glas: rgb(38 46 70); }
   *, *::before, *::after, *::backdrop { -webkit-backdrop-filter: none !important; backdrop-filter: none !important; }
 }
 button {
@@ -138,15 +139,15 @@ input[type="search"], .quiz-feld input, #fehlerzeile {
   font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
 }
 input, textarea { hyphens: manual; } /* beim Tippen trennt nichts */
-input::placeholder, textarea::placeholder { color: #a3acb4; opacity: 1; } /* QA B13: ≥ 4,5:1 auf Glas */
+input::placeholder, textarea::placeholder { color: #a6aec2; opacity: 1; } /* QA B13: ≥ 4,5:1 auf Glas */
 /* Schalter: Schiene mit Knopf, der Knopf federt mit Nachschwingen */
 input[type="checkbox"][role="switch"] {
   appearance: none; -webkit-appearance: none; flex: none; position: relative; width: 44px; height: 26px; margin: 0;
-  border-radius: 999px; background: rgb(222 234 245 / .2); cursor: pointer; transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
+  border-radius: 999px; background: rgb(224 232 253 / .2); cursor: pointer; transition: background-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
 }
 input[type="checkbox"][role="switch"]::after {
-  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #f4f1ea;
-  box-shadow: 0 2px 5px rgb(4 10 16 / .45), inset 0 1px 0 rgb(255 255 255 / .6); transition: transform var(--d-feder) var(--feder);
+  content: ""; position: absolute; top: 3px; left: 3px; width: 20px; height: 20px; border-radius: 50%; background: #f2f0e9;
+  box-shadow: 0 2px 5px rgb(5 9 20 / .45), inset 0 1px 0 rgb(255 255 255 / .6); transition: transform var(--d-feder) var(--feder);
 }
 input[type="checkbox"][role="switch"]:checked { background: var(--voll); }
 input[type="checkbox"][role="switch"]:checked::after { transform: translateX(18px); background: var(--voll-text); }
@@ -159,11 +160,11 @@ input[type="range"] { accent-color: var(--an); }
 /* --frei-links/--frei-rechts: Teile der Bühne, die Dock bzw. Kartenspalte (Handy quer) verdecken; als Innenabstand, damit js/viewer.js sie als px ausliest. */
 .buehne::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 38%, rgb(12 17 22 / 0) 42%, rgb(12 17 22 / .55) 78%, rgb(8 12 16 / .85) 100%);
+  background: radial-gradient(120% 90% at 50% 38%, rgb(6 10 24 / 0) 42%, rgb(6 10 24 / .55) 78%, rgb(4 7 18 / .85) 100%);
 }
 .ansicht { position: absolute; inset: 0; }
 .ansicht canvas { display: block; width: 100%; height: 100%; touch-action: none; }
-.lage { margin: 0; padding: 0 1rem; text-align: center; color: var(--leise); font-size: 13px; text-shadow: 0 1px 8px rgb(4 10 16 / .8); }
+.lage { margin: 0; padding: 0 1rem; text-align: center; color: var(--leise); font-size: 13px; text-shadow: 0 1px 8px rgb(5 9 20 / .8); }
 /* Erster Eindruck (js/start.js, html[data-start]): Poster-Silhouette mit Ladelinie, dann eine Bewegung: Poster aus, Modell fährt heran. */
 .ansicht { overflow: hidden; }
 .poster {
@@ -309,13 +310,13 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 /* Ladezustand von „Abfrage starten“: Ring vor dem Text */
 #quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
 #quiz-start.laedt::before {
-  content: ""; width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid rgb(11 38 56 / .25); border-top-color: var(--voll-text);
+  content: ""; width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid rgb(10 16 38 / .25); border-top-color: var(--voll-text);
   animation: quiz-ring 800ms linear infinite;
 }
 @keyframes quiz-ring { to { transform: rotate(360deg); } }
 .quiz-anweisung { font-weight: 600; font-size: 16px; line-height: 1.25; }
 .quiz-zahl { color: var(--leise); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.quiz-balken { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgb(222 234 245 / .12); overflow: hidden; }
+.quiz-balken { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgb(224 232 253 / .12); overflow: hidden; }
 .quiz-balken i {
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
   background: var(--voll); transition: width 520ms var(--feder-ruhig);
@@ -505,7 +506,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 }
 .schliessen::before { content: ""; position: absolute; inset: -6px; }
 .fokus-ring { position: fixed; left: 0; top: 0; width: 0; height: 0; z-index: 5; pointer-events: none; }
-.fokus-ring i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--marke); box-shadow: 0 0 0 2px rgb(13 40 56 / .9), 0 0 14px rgb(143 208 245 / .6); animation: fokus-puls 1.6s ease-out 3; }
+.fokus-ring i { position: absolute; left: -24px; top: -24px; width: 48px; height: 48px; border-radius: 50%; border: 2px solid var(--marke); box-shadow: 0 0 0 2px rgb(10 18 44 / .9), 0 0 14px rgb(143 208 245 / .6); animation: fokus-puls 1.6s ease-out 3; }
 @keyframes fokus-puls { 0% { transform: scale(.6); opacity: .95; } 70% { transform: scale(1.25); opacity: .4; } 100% { transform: scale(1.4); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .fokus-ring i { animation: none; } }
 .karte-aktionen { grid-column: 1 / -1; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 1px; margin-top: 14px; }
@@ -524,7 +525,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte > .fest {
   position: sticky; bottom: calc(var(--zug-unten, 0px) - var(--karte-fussrand, 18px)); z-index: 1; margin: 2px calc(var(--karte-rand, 20px) * -1) 0; padding: 12px var(--karte-rand, 20px) 14px;
 }
-.karte > .fest.klebt { background: linear-gradient(rgb(46 51 61 / 0), rgb(46 51 61) 12px); }
+.karte > .fest.klebt { background: linear-gradient(rgb(40 48 74 / 0), rgb(40 48 74) 12px); }
 .karte > .fest .aktion-knopf { display: flex; flex-direction: column; justify-content: center; gap: 3px; min-height: 48px; padding: 4px 2px; hyphens: none; }
 .karte > .fest .aktion-knopf svg { width: 18px; height: 18px; }
 .karte > .fest ~ .karte-auswahl { margin: 0 0 8px; }
@@ -875,7 +876,7 @@ body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100
   background: var(--glas-flaeche); border: 1px solid var(--haar); border-radius: 26px; box-shadow: var(--schatten-glas);
   font: 400 16px/1.55 var(--ui); animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
-.quellen::backdrop { background: rgb(8 12 16 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.quellen::backdrop { background: rgb(9 11 19 / .55); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
 .quellen-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 8px; align-items: start; }
 #einstellungen-knopf { grid-column: 2; }
 .einstellungen { width: min(26rem, calc(100vw - 20px)); }
@@ -1126,7 +1127,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 .tour-stand { margin: 0; min-width: 0; display: flex; align-items: baseline; gap: 10px; }
 .tour-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 15px; }
 .tour-zahl { flex: none; color: var(--leise); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
-.tour-balken { height: 4px; margin-right: 6px; border-radius: 99px; background: rgb(222 234 245 / .12); overflow: hidden; }
+.tour-balken { height: 4px; margin-right: 6px; border-radius: 99px; background: rgb(224 232 253 / .12); overflow: hidden; }
 .tour-balken i {
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 4px; border-radius: inherit;
   background: var(--voll); transition: width 520ms var(--feder-ruhig);
@@ -1135,7 +1136,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 .tour button { min-height: 44px; font-size: 14px; padding: 0 16px; white-space: nowrap; }
 .tour-knoepfe button { flex: 1 1 0; }
 .tour-weiter { font-weight: 600; color: var(--voll-text); background: var(--voll); border-color: transparent; }
-.tour-weiter:hover { background: #a6dbf8; }
+.tour-weiter:hover { background: var(--voll-2); }
 .tour button:disabled { opacity: .4; cursor: default; }
 #tour-ende { flex: none; padding: 0 8px; color: var(--leise); }
 .tour.glimmt { animation: tour-glimmen 700ms var(--aus); }
@@ -1183,7 +1184,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Ring: Spur und Füllung (Eis), Zahl in der Mitte; die Füllung läuft mit der ruhigen Feder auf ihren Stand */
 .ring { position: relative; flex: none; width: var(--ring, 44px); height: var(--ring, 44px); display: grid; place-items: center; }
 .ring svg { position: absolute; inset: 0; width: 100%; height: 100%; transform: rotate(-90deg); fill: none; stroke-linecap: round; }
-.ring-spur { stroke: rgb(222 234 245 / .16); }
+.ring-spur { stroke: rgb(224 232 253 / .16); }
 .ring-fuell { stroke: var(--an); stroke-dasharray: calc(var(--a, 0) * 100) 100; transition: stroke-dasharray 700ms var(--feder-ruhig); }
 .ring-zahl { position: relative; font: 600 var(--ring-schrift, 15px)/1 var(--ui); font-variant-numeric: tabular-nums; }
 .ring.klein { --ring: 26px; }
@@ -1244,7 +1245,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .auswahl-text .heute-sub[hidden] { display: none; }
 .auswahl-aendern { flex: none; padding: 7px 12px; border-radius: 99px; color: var(--an); font: 600 13px/1.2 var(--ui); }
 .heute-auswahl[open] .auswahl-aendern { opacity: .5; }
-.auswahl-fuss { position: sticky; bottom: 0; display: grid; gap: 8px; margin: 0 -14px; padding: 10px 14px; border-top: 1px solid var(--haar); background: rgb(75 80 87); }
+.auswahl-fuss { position: sticky; bottom: 0; display: grid; gap: 8px; margin: 0 -14px; padding: 10px 14px; border-top: 1px solid var(--haar); background: rgb(68 77 106); }
 .auswahl-gruppe { display: grid; gap: 6px; }
 .auswahl-gruppe h4 { margin: 0; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .termin-feld { display: grid; gap: 8px; padding: 10px 14px 14px; border-radius: 18px; background: var(--glas-hell); }
@@ -1551,7 +1552,7 @@ body.tastatur .koerperwahl { display: none; }
 .pruef-marken li[data-stand="sicher"] { color: #0f1a16; background: #a9dcc0; border-color: transparent; font-weight: 600; }
 .pruef-marken li[data-stand="sicher"]::before { content: "✓"; }
 .pruef-symbol.luecke, .pruef-symbol.teilweise, .pruef-symbol.ueberzaehlig { color: #e8c170; }
-.pruef-symbol.nicht, .pruef-symbol.verwechslung { color: #f0907e; }
+.pruef-symbol.nicht, .pruef-symbol.verwechslung { color: var(--falsch); }
 .pruef-karte { font-size: 14px; color: var(--leise); }
 .pruef-karte summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; }
 .pruef-karte p { margin: 0 0 6px; }
@@ -1676,7 +1677,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle-frage { margin: 0; font: 600 18px/1.35 var(--ui); color: var(--an); }
 .faelle-meldung { margin: 0; font-size: 14px; line-height: 1.35; color: var(--leise); }
 .faelle-meldung:empty { margin-top: -8px; } /* bleibt für Vorleser da, nimmt aber keinen Platz */
-.faelle-meldung[data-art="nein"] { color: #f0907e; font-weight: 600; }
+.faelle-meldung[data-art="nein"] { color: var(--falsch); font-weight: 600; }
 .faelle-gruppe { display: grid; gap: 8px; }
 .faelle-gruppe h3, .faelle-ergebnis h3 { margin: 0; font: 600 14px/1.25 var(--ui); color: var(--leise); }
 .faelle-reihe { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -1698,7 +1699,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle-ergebnis { display: grid; gap: 8px; padding-bottom: 10px; border-bottom: 1px solid var(--haar); animation: licht 220ms var(--aus); }
 .faelle-urteil { margin: 0; font: 600 19px/1.3 var(--ui); }
 .faelle-urteil[data-richtig="ja"] { color: var(--richtig, #7fd19a); }
-.faelle-urteil[data-richtig="nein"] { color: #f0907e; }
+.faelle-urteil[data-richtig="nein"] { color: var(--falsch); }
 .faelle-urteil[data-richtig="gezeigt"] { color: var(--an); }
 .faelle-loesung { margin: 0; font-size: 16px; line-height: 1.4; }
 .faelle-loesung strong { font: 600 16px/1.4 var(--ui); color: var(--an); }
@@ -1804,7 +1805,7 @@ body.startseite-offen .spalte, body.startseite-offen .spalte *, body.startseite-
 .startseite-modell:active .startseite-tipp { scale: .95; }
 .startseite-knopf small:empty { display: none; }
 .startseite-knopf[aria-busy="true"] { opacity: .7; }
-.startseite-neu { text-wrap: balance; margin: 0 6px; padding: 2px 0; font-size: 13px; line-height: 1.35; color: var(--leise); text-align: center; background: linear-gradient(90deg, transparent, rgb(17 24 30 / .78) 14% 86%, transparent); } /* Schleier: lesbar auch vor hellem Knochen */
+.startseite-neu { text-wrap: balance; margin: 0 6px; padding: 2px 0; font-size: 13px; line-height: 1.35; color: var(--leise); text-align: center; background: linear-gradient(90deg, transparent, rgb(18 23 34 / .78) 14% 86%, transparent); } /* Schleier: lesbar auch vor hellem Knochen */
 html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility: hidden; }
 @keyframes startseite-ein { from { opacity: 0; translate: 0 22px; } }
 @media (prefers-reduced-motion: no-preference) {
@@ -1829,7 +1830,7 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
   .startseite-knopf { min-height: 72px; font-size: 19px; }
 }
 /* Öffnen (oeffnen.js): ausgeteilte Karten und Herzschlag-Linie, nur für die Dauer der Bewegung da */
-.oeffnen-karte { position: fixed; border-radius: 16px; background: linear-gradient(160deg, rgb(98 104 110 / .97), rgb(66 71 77 / .97)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .16), 0 12px 26px rgb(4 10 16 / .5); overflow: hidden; }
+.oeffnen-karte { position: fixed; border-radius: 16px; background: linear-gradient(160deg, rgb(99 103 114 / .97), rgb(66 70 81 / .97)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .16), 0 12px 26px rgb(5 9 20 / .5); overflow: hidden; }
 .oeffnen-karte span { position: absolute; inset: 0; display: grid; place-items: center start; padding: 0 12px; font: 600 15px/1.2 var(--ui); letter-spacing: -.01em; color: var(--text); }
 .oeffnen-karte span:last-child { place-items: center; font-size: 24px; background: repeating-linear-gradient(45deg, rgb(255 255 255 / .07) 0 5px, transparent 5px 11px); }
 .oeffnen-schild { position: fixed; z-index: 40; }
@@ -2035,9 +2036,9 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
     </div>
     <div id="ebenen-feld" class="dock-leiste">
       <div class="dock-form" aria-hidden="true">
-        <svg class="dock-schatten" focusable="false"><defs><filter id="dock-schatten-filter" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="weit"/><feOffset in="weit" dy="16" result="weitVersetzt"/><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="eng"/><feOffset in="eng" dy="2" result="engVersetzt"/><feComponentTransfer in="weitVersetzt" result="weitDunkel"><feFuncA type="linear" slope=".62"/></feComponentTransfer><feComponentTransfer in="engVersetzt" result="engDunkel"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge result="summe"><feMergeNode in="weitDunkel"/><feMergeNode in="engDunkel"/></feMerge><feFlood flood-color="#040a10" result="farbe"/><feComposite in="farbe" in2="summe" operator="in" result="tonig"/><feComposite in="tonig" in2="SourceAlpha" operator="out"/></filter></defs><path data-teil="rahmen" d=""/></svg>
+        <svg class="dock-schatten" focusable="false"><defs><filter id="dock-schatten-filter" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="weit"/><feOffset in="weit" dy="16" result="weitVersetzt"/><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="eng"/><feOffset in="eng" dy="2" result="engVersetzt"/><feComponentTransfer in="weitVersetzt" result="weitDunkel"><feFuncA type="linear" slope=".62"/></feComponentTransfer><feComponentTransfer in="engVersetzt" result="engDunkel"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge result="summe"><feMergeNode in="weitDunkel"/><feMergeNode in="engDunkel"/></feMerge><feFlood flood-color="#050914" result="farbe"/><feComposite in="farbe" in2="summe" operator="in" result="tonig"/><feComposite in="tonig" in2="SourceAlpha" operator="out"/></filter></defs><path data-teil="rahmen" d=""/></svg>
         <div class="dock-glas"></div>
-        <svg class="dock-kante" focusable="false"><defs><linearGradient id="dock-kante-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dee9f4" stop-opacity=".08"/></linearGradient></defs><path class="umriss" data-teil="rahmen" d=""/><path class="grat" data-teil="grat" d=""/></svg>
+        <svg class="dock-kante" focusable="false"><defs><linearGradient id="dock-kante-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dfe7fb" stop-opacity=".08"/></linearGradient></defs><path class="umriss" data-teil="rahmen" d=""/><path class="grat" data-teil="grat" d=""/></svg>
       </div>
       <label class="dock-item" data-ebene="knochen"><input type="checkbox" role="switch" id="ebene-knochen" aria-haspopup="dialog" checked><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.2" cy="6.4" r="2.7"/><path d="M13.4 8.1 16.6 10c.5-1.5 2.4-2.1 3.6-1.1 1.1.9 1 2.6-.2 3.3l-1.3 12.3c1.2 0 2.3.8 2.4 2 .2 1.5-1.2 2.6-2.7 2.3-.7-.1-1.2-.6-1.5-1.1-.4.6-1.1.9-1.9.9-1.5-.1-2.5-1.5-2-2.9.3-.8 1-1.3 1.8-1.4l1.1-11.6-3.1-1.8"/></svg><span>Knochen</span></label>
       <label class="dock-item" data-ebene="baender"><input type="checkbox" role="switch" id="ebene-baender" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.5v7c0 2.4 1.7 3.7 3.4 3.7.9 0 1.8-.5 2.4-1.2.3-.4.8-.6 1.2-.6s.9.2 1.2.6c.6.7 1.5 1.2 2.4 1.2 1.7 0 3.4-1.3 3.4-3.7v-7"/><path d="M8.5 28.5v-6.3c0-1.5 1.2-2.7 2.7-2.7h9.6c1.5 0 2.7 1.2 2.7 2.7v6.3"/><path d="M13 14.3l5.6 5.2M19 14.3l-5.6 5.2"/></svg><span>Bänder</span></label>

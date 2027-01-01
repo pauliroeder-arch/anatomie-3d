@@ -67,7 +67,7 @@ const ROHR = Array.from({ length: 60 }, (_, i) => {
   return strich(`M${rund(a[0])} ${rund(a[1])}L${rund(b[0])} ${rund(b[1])}`, mische(gemischt((i + 0.5) / 60), 0.55), 9);
 }).join("");
 function kreislauf({ hKreis }) {
-  const feld = (x, y, b, h) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${h / 2}" fill="rgb(222 234 245 / .1)" stroke="rgb(222 234 245 / .35)"/>`;
+  const feld = (x, y, b, h) => `<rect x="${x}" y="${y}" width="${b}" height="${h}" rx="${h / 2}" fill="rgb(224 232 253 / .1)" stroke="rgb(224 232 253 / .35)"/>`;
   const zellen = Array.from({ length: 30 }, (_, i) => { const p = (i / 30 + hKreis * 0.5) % 1; const [x, y] = RUNDE.ort(p); return kreis(x, y, 3.3, mische(gemischt(p)), 'stroke="#fff" stroke-width=".7"'); }).join("");
   const herz = `<path d="M181 74C168 58 132 62 134 92C136 116 164 130 184 138C214 130 234 112 230 88C226 62 194 60 181 74Z" fill="#5d2b28" stroke="#93403a" stroke-width="2"/>` + strich("M181 78C182 96 182 114 183 134", "#93403a", 3);
   return feld(112, 4, 136, 40) + feld(112, 152, 136, 36) + herz + ROHR + zellen;

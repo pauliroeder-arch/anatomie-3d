@@ -68,7 +68,7 @@ test("Manifest und Symbole: 192, 512, maskable; Apple-Symbol 180 px", async () =
   assert.equal(await breite("symbol-512.png"), 512);
   assert.equal(await breite("symbol-maskable-512.png"), 512);
   assert.equal(await breite("apple-touch-icon.png"), 180);
-  assert.match(seite, /<meta name="theme-color" content="#1b232b">/);
+  assert.match(seite, /<meta name="theme-color" content="#11182d">/);
   assert.match(seite, /<meta name="apple-mobile-web-app-capable" content="yes">/);
   assert.match(seite, /<link rel="apple-touch-icon" href="apple-touch-icon\.png">/);
 });

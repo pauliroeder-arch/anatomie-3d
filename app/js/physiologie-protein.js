@@ -6,7 +6,7 @@ const DNA_A = "#8fc7f0";
 const DNA_B = "#b9a8ea";
 const RNA = "#ffb067";
 const TRNA = "#9fd8a0";
-const GRAU = "#7f8c98";
+const GRAU = "#818aa0";
 const BASE = { A: "#7fd88f", C: "#6fa8e8", G: "#ffd65e", U: "#e8695e", T: "#e8695e" };
 const PAAR = { A: "T", T: "A", G: "C", C: "G" };
 export const ABSCHRIFT = { A: "U", T: "A", G: "C", C: "G" }; // DNA-Base → Base der RNA
@@ -55,7 +55,7 @@ function zelle(schritt, { pReise }) {
   const [x, y] = REISE.ort(pReise);
   const bote = strich(`M${rund(x - 13)} ${rund(y + 3)}q4 -8 8 -2t8 -2t8 -2`, RNA, 3.6);
   const kette = Array.from({ length: 5 }, (_, i) => deckt(teil(pReise, 0.9 + i * 0.02, 0.92 + i * 0.02), kreis(278 + i * 8, 108 - i * 5, 4, ["#ffd65e", "#e27b71", "#8fd0f5"][i % 3], 'stroke="#fff" stroke-width=".7"'))).join("");
-  return `<rect x="24" y="8" width="312" height="162" rx="62" fill="rgb(222 234 245 / .07)" stroke="rgb(222 234 245 / .45)" stroke-width="2"/>` +
+  return `<rect x="24" y="8" width="312" height="162" rx="62" fill="rgb(224 232 253 / .07)" stroke="rgb(224 232 253 / .45)" stroke-width="2"/>` +
     `<circle cx="112" cy="88" r="50" fill="rgb(143 199 240 / .14)" stroke="${DNA_A}" stroke-width="2.500" stroke-dasharray="26 7"/>` +
     strich("M78 74q9 -16 18 0t18 0t18 0t12 2", DNA_A, 3) + strich("M78 74q9 16 18 0t18 0t18 0t12 -2", DNA_B, 3) + strich("M84 110q9 -14 18 0t18 0t18 0", DNA_A, 3) + strich("M84 110q9 14 18 0t18 0t18 0", DNA_B, 3) +
     RIBOSOMEN.map(ribosomKlein).join("") + bote + kette;
@@ -175,7 +175,7 @@ function ribosom(schritt, { pStart, pKette, pEnde }) {
   bild += deckt(runde === 0 && f === 0 ? erste : 1, faden + perlen.map((q) => perle(q.x, q.y, q.codon)).join(""));
   if (f > 0 && ueber > 0 && SAEURE[neu]) bild += perle(P_PLATZ + WEITE - rueckt * WEITE, 58, neu);
   // Freisetzungsfaktor am Stoppcodon
-  if (pEnde > 0) bild += deckt(teil(pEnde, 0, 0.12) * (1 - los), schiebe(P_PLATZ + WEITE + 60 * (1 - weich(teil(pEnde, 0, 0.3))), -24 * (1 - weich(teil(pEnde, 0, 0.3))), `<path d="M-13 112V84C-13 66 13 66 13 84V112Z" fill="#d7dee5" stroke="#5b6670" stroke-width="1.200"/>`));
+  if (pEnde > 0) bild += deckt(teil(pEnde, 0, 0.12) * (1 - los), schiebe(P_PLATZ + WEITE + 60 * (1 - weich(teil(pEnde, 0, 0.3))), -24 * (1 - weich(teil(pEnde, 0, 0.3))), `<path d="M-13 112V84C-13 66 13 66 13 84V112Z" fill="#d8ddea" stroke="#5d6477" stroke-width="1.200"/>`));
   return bild;
 }
 
