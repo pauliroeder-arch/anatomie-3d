@@ -43,7 +43,7 @@ test("Reihenfolge: Name, U, A, I, Knöpfe, Funktion, Nerv, mehr, ganz unten Fehl
       soll: s.kern.map((z) => z.replaceAll("**", "").replace(" (DC, WP)", "").replace(/\s+/g, " ").trim()), // ohne das Quellenkürzel, sonst Wort für Wort
     };
   });
-  assert.deepEqual(stand.folge.slice(0, 10), ["M. rectus femoris", "U:", "A:", "I:", "Am Knochen", "Isolieren", "Bewegung", "Ausblenden", "Funktion:", "Nerv"]);
+  assert.deepEqual(stand.folge.slice(0, 11), ["M. rectus femoris", "U:", "A:", "I:", "Abfragen", "Am Knochen", "Isolieren", "Bewegung", "Ausblenden", "Funktion:", "Nerv"]);
   assert.deepEqual(stand.folge.slice(-3), ["mehr", "Fehler melden", "Link kopieren"]);
   assert.deepEqual(stand.zeilen, stand.soll);
   assert.deepEqual(konsolenfehler, []);
@@ -78,9 +78,9 @@ for (const [breite, hoehe] of [[393, 852], [320, 568], [375, 667], [844, 390], [
           };
         }, id);
         const { anzahl, ...rest } = lage;
-        // Vier Knöpfe passen auf dem schmalsten quer gehaltenen Handy nur in 2 × 2
-        const reihen = breite === 667 && anzahl === 4 ? 2 : 1;
-        assert.deepEqual(rest, { gerollt: 0, quer: 0, namen: [isoliert ? "Alles zeigen" : "Isolieren", "Ausblenden"], reihen, klein: [], draussen: [], verdeckt: [], ueber: [], frei: true }, `${id}${isoliert ? " isoliert" : ""}`);
+        // Vier Knöpfe passen auf dem schmalsten quer gehaltenen Handy nur in 2 × 2, fünf auf kleinen und quer gehaltenen Handys in zwei Reihen
+        const reihen = (breite === 667 && anzahl === 4) || (anzahl === 5 && (breite < 390 || hoehe <= 500)) ? 2 : 1;
+        assert.deepEqual(rest, { gerollt: 0, quer: 0, namen: ["Abfragen", isoliert ? "Alles zeigen" : "Isolieren", "Ausblenden"], reihen, klein: [], draussen: [], verdeckt: [], ueber: [], frei: true }, `${id}${isoliert ? " isoliert" : ""}`);
       }
       await seite.evaluate(() => window.__atlas.allesZeigen());
     }
@@ -238,7 +238,7 @@ test("Ohne die drei Zeilen U, A, I (Achillessehne, Tractus iliotibialis …): Ka
     assert.deepEqual(stand.zeilen, stand.soll, id);
     assert.equal(stand.leer, 0, id);
     assert.equal(stand.darunter, true, id);
-    assert.deepEqual([stand.namen[0], stand.namen.at(-1)], ["Isolieren", "Ausblenden"], id);
+    assert.deepEqual([stand.namen[0], stand.namen.at(-1)], ["Abfragen", "Ausblenden"], id);
   }
   assert.deepEqual(konsolenfehler, []);
 });

@@ -504,6 +504,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 /* Muskelkarte: Ursprung, Ansatz, Innervation, darunter die Knöpfe. Ist der Text länger als das Blatt, kleben sie unten, mit dichtem Grund */
 .karte:has(> .fest) { scroll-padding-bottom: 80px; }
 @media (orientation: portrait) and (max-width: 899.98px) { .karte:has(> .fest):not(.voll) { max-height: min(50svh, 30rem); } } /* etwas höher als die übrigen: Innervation und Knöpfe sollen beide passen */
+@media (orientation: portrait) and (max-width: 359.98px) { .karte:has(> .fest):not(.voll) { max-height: 56svh; } } /* zwei Knopfreihen: die Innervation bleibt zu lesen */
 .karte > .fest {
   position: sticky; bottom: calc(var(--zug-unten, 0px) - var(--karte-fussrand, 18px)); z-index: 1; margin: 2px calc(var(--karte-rand, 20px) * -1) 0; padding: 12px var(--karte-rand, 20px) 14px;
 }
