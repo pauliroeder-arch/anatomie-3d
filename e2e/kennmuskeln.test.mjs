@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -61,6 +61,7 @@ test("Runde aus „Quiz und Üben“: fünf Fragen, richtig, falsch und „Weiß
       await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
       assert.match(await karte(seite).innerText(), /Genau/);
       await seite.locator("#karte [role=status]", { hasText: /^Genau\. .+\.$/ }).waitFor({ state: "attached" });
+      await entsperrt(seite);
       assert.equal(await seite.evaluate(() => document.activeElement.textContent), "Weiter");
     } else if (i === 1 && f.art === "wahl") {
       await knopf(seite, f.wahl.find((x) => x !== f.richtig)).click();

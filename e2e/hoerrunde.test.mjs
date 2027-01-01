@@ -5,7 +5,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
 import { kennung } from "../app/js/stimme.js";
 import { alleTexte } from "../scripts/stimme/texte.mjs";
 
@@ -119,6 +119,7 @@ test("Knöpfe: Antwort hören, Saß, Nochmal, Pause und Weiter; am Ende das Erge
   assert.equal((await gesagt(seite)).at(-1), erste.antwort);
   await knopf(seite, "Pause").click();
   assert.equal(await seite.evaluate(() => window.speechSynthesis.speaking), false);
+  await entsperrt(seite);
   assert.ok(await knopf(seite, "Weiter").evaluate((k) => k === document.activeElement), "der Fokus bleibt in der Knopfreihe");
   await knopf(seite, "Weiter").click();
   assert.equal((await gesagt(seite)).at(-1), erste.antwort, "die Antwort kommt noch einmal");

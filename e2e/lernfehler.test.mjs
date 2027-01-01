@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -110,9 +110,10 @@ test("Doppeltipp auf „Weiß ich nicht“ zeigt die Lösung und überspringt si
   const doppelt = async (knopf) => {
     const b = await knopf.boundingBox();
     const [x, y] = [b.x + b.width / 2, b.y + b.height / 2];
-    await seite.touchscreen.tap(x, y);
-    await seite.touchscreen.tap(x, y);
+    await Promise.all([seite.touchscreen.tap(x, y), seite.touchscreen.tap(x, y)]); // ohne Pause dazwischen, auch wenn der Rechner lahmt
     await seite.waitForTimeout(450);
+    await entsperrt(seite, "#karte");
+    await entsperrt(seite, "#pruefung");
   };
   const weiss = seite.locator("#karte button", { hasText: /^Weiß ich nicht$/ });
   const art = () => seite.locator("#karte").getAttribute("data-tast");
@@ -126,12 +127,12 @@ test("Doppeltipp auf „Weiß ich nicht“ zeigt die Lösung und überspringt si
   ]) {
     await seite.evaluate(start);
     await weiss.waitFor();
-    await seite.waitForTimeout(450);
+    await entsperrt(seite);
     await doppelt(weiss);
     assert.equal(await art(), loesung, name);
   }
   await starteGespraech(seite);
-  await seite.waitForTimeout(450);
+  await entsperrt(seite, "#pruefung");
   const frage = await seite.locator("#pruefung-frage").innerText();
   await doppelt(seite.locator("#pruefung-weiss-nicht"));
   assert.ok(await seite.locator("#pruefung-rueck").isVisible(), "die Rückmeldung steht noch da");

@@ -68,6 +68,7 @@ test("Runde aus „Heute“: richtig, falsch, „Weiß ich nicht“, „Nochmal�
       await seite.locator('#karte .tast-ergebnis[data-richtig="ja"]').waitFor();
       assert.match(await karte(seite).innerText(), new RegExp(`Genau[\\s\\S]*${f.latein}, ${f.seite === "rechts" ? "rechte" : "linke"} Körperseite`));
       await seite.locator("#karte [role=status]", { hasText: /^Genau\. .+, (rechte|linke) Körperseite\.$/ }).waitFor({ state: "attached" });
+      await entsperrt(seite);
       assert.equal(await seite.evaluate(() => document.activeElement.textContent), "Weiter");
       assert.ok((await zuSehen(seite)).length > 150, "das Skelett ist wieder da");
       assert.deepEqual(await lagen(seite), vorher, "er sitzt genau an seinem Platz");
