@@ -1,5 +1,6 @@
 // Gemeinsame Bühne der Übungen, die in der Karte laufen: Bausteine der Karte, „alles andere schließen“ davor, „alles wie vorher“ danach.
 // Genutzt von „Kennmuskeln“, „Bewegungskette“, „Knochen einsetzen“ und „Hör-Runde“; Aussehen wie in der Tast-Übung (tastmodus.js).
+import { sperreKnoepfe } from "./antwortblatt.js";
 import { raeumeLage, stelleLageHer } from "./lage.js";
 
 const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
@@ -41,7 +42,9 @@ export function erstelleBuehne({ atlas, ui, name, vorsilbe, beende, dokument = d
     }, () => beende());
     const k = dokument.getElementById("karte");
     k.scrollTop = 0;
-    k.querySelector(fokus)?.focus({ preventScroll: true });
+    const ziel = k.querySelector(fokus);
+    sperreKnoepfe(k, ziel); // ein schneller Doppeltipp überspringt die Lösung nicht
+    ziel?.focus({ preventScroll: true });
   }
   /** Unsichtbarer Satz für die Vorlesehilfe: Der Fokus geht auf einen Knopf, darum eigens angesagt. */
   function ansage(text) {

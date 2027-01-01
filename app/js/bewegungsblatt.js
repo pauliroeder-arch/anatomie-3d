@@ -96,6 +96,7 @@ const NOTEN_TEXT = Object.fromEntries(NOTEN.map((n) => [n.id, n.text]));
 export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, fenster = window, zufall = Math.random }) {
   let alle = [];
   let offen = false;
+  let offeneWertung = null; // Lösung steht da, „Weiter“ kommt noch: bucht die Antwort
   let aktuell = null; // Bewegung in der Ansicht
   let runde = null; // { ids, i, ergebnisse: [] }
   let lauf = 0; // verspätete Rückrufe tun nichts
@@ -175,6 +176,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   function beende({ zurueck = true } = {}) {
     if (!offen) return;
     offen = false;
+    offeneWertung?.(); // bei der Lösung geschlossen: Die Antwort zählt trotzdem
     stoppe3d();
     runde = null;
     aktuell = null;
@@ -460,6 +462,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
   }
   function starteRunde(bewegungen) {
     if (!bewegungen.length || !bereit()) return false;
+    offeneWertung?.();
     runde = { liste: bewegungen, i: 0, richtig: 0 };
     return starteUeben(bewegungen[0], { ausRunde: true });
   }
@@ -587,9 +590,13 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
       k.dataset.note = n.id;
       noten.append(k);
     }
-    const weiter = knopf("Weiter", () => {
+    offeneWertung = () => {
+      offeneWertung = null;
       fortschritt.bewerte(schluesselVon(b.id), note ?? vorgabe(richtig), { ausgang });
       if (richtig) fortschritt.merke(schluesselVon(b.id));
+    };
+    const weiter = knopf("Weiter", () => {
+      offeneWertung?.();
       if (runde) {
         runde.richtig += richtig ? 1 : 0;
         runde.letzte = richtig;

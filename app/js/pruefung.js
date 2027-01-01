@@ -810,7 +810,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const zeilen = [];
     let treffer = 0;
     let gesamt = 0;
-    for (const p of protokoll) {
+    for (const [nr, p] of protokoll.entries()) {
       if (!p.eintraege.length) continue;
       const felder = p.eintraege.flatMap((e) => e.felder);
       const t = felder.reduce((n, f) => n + f.treffer, 0);
@@ -824,7 +824,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const alleSicher = felder.every((f) => f.sicher);
       const nachgehakt = felder.some((f) => f.nachgehakt);
       const status = alleSicher && !nachgehakt ? "sicher" : anteil >= LUECKE_AB ? "luecke" : "nicht";
-      zeilen.push({ key: p.key, struktur: p.struktur, status, nurNachgehakt: alleSicher && nachgehakt, anteil, treffer: t, gesamt: g, luecken: felder.filter((f) => !f.sicher).map((f) => f.titel), teile: felder.flatMap((f) => (f.gemeinsam ?? [f.feld]).map((feld) => ({ feld, richtig: f.sicher }))) });
+      zeilen.push({ nr, key: p.key, struktur: p.struktur, status, nurNachgehakt: alleSicher && nachgehakt, anteil, treffer: t, gesamt: g, luecken: felder.filter((f) => !f.sicher).map((f) => f.titel), teile: felder.flatMap((f) => (f.gemeinsam ?? [f.feld]).map((feld) => ({ feld, richtig: f.sicher }))) });
     }
     const rang = { nicht: 0, luecke: 1, sicher: 2 };
     const wiederholen = zeilen.filter((z) => z.status !== "sicher" && hatKarte(z.struktur)).sort((a, b) => rang[a.status] - rang[b.status] || a.anteil - b.anteil).slice(0, 3);

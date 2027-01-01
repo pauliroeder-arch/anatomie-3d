@@ -19,10 +19,11 @@ import { schluessel } from "./pruefen.js";
 import { eigeneGespraeche, fragenVon } from "./eigenefragen.js";
 import { erstelleFragenblatt } from "./fragenblatt.js";
 import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
-import { EBENE_DER_ART } from "./quiz.js";
+import { EBENE_DER_ART, kernWerte } from "./quiz.js";
 import { gruppeVon } from "./region.js";
 import { cmText } from "./tasten.js";
 import { noteMitRest, offenNach, ungefragt } from "./teile.js";
+import { sperreKurz } from "./antwortblatt.js";
 import { ROLLE, vergleichstabelle } from "./vergleichblatt.js";
 import { erstelleZeigen } from "./zeigen.js";
 
@@ -548,7 +549,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.viewer?.setzeMarkStil?.("eis");
     ebenenVorher ??= { ebenen: { ...(atlas.ebenenAn?.() ?? {}) }, huellen: atlas.huellenAn?.() };
     atlas.huellenRuhen?.("pruefung", true); // Kapseln und ihre Bandfarbe verrieten die Lösung
-    lauf = { p: erstellePruefung({ plan, dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, nachhaken: !zuZweit, mitZugabe: !zuZweit }), dauer, zuZweit, nurFeld, zaehlt: !zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null };
+    lauf = { p: erstellePruefung({ plan, dauer, uhr, kontext, quellen: atlas.daten?.quellen ?? {}, nachhaken: !zuZweit, mitZugabe: !zuZweit }), dauer, zuZweit, nurFeld, zaehlt: !zuZweit || wahl.zaehlt, takt: null, aktuell: null, rueck: null, mic: null, gebucht: new Set(), luecken: false };
     lauf.aktuell = lauf.p.aktuell();
     sperreTipps();
     lauf.takt = fenster.setInterval(zeitBand, 1000);
@@ -671,6 +672,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     inhalt.replaceChildren(...teile);
     inhalt.scrollTop = 0;
     if (lauf.rueck) blatt.append(fussZeile(lauf.rueck, a));
+    else for (const reihe of blatt.querySelectorAll(".pruef-knoepfe")) sperreKurz(reihe); // und einer auf „Weiter“ beantwortet nichts mit
     el("pruefung-titel").textContent = "Mündliche Prüfung";
     zeitBand();
     const gruppe = a.schritt.art === "gruppe";
@@ -965,7 +967,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     if (sample) reihe.append(sample);
     const weiter = knopf(lauf.p.letzteZugabe() ? "Zur Übersicht" : "Weiter", "pruef-haupt", naechster, { id: "pruefung-weiter" });
     reihe.append(weiter);
-    fenster.setTimeout(() => weiter.focus({ preventScroll: true }), 0);
+    sperreKurz(reihe, () => weiter.focus({ preventScroll: true })); // ein Doppeltipp auf „Weiß ich nicht“ überspringt die Rückmeldung nicht
     return reihe;
   }
   function zeile(art, text) {
@@ -1022,6 +1024,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     lauf.mic?.beenden?.();
     stoppeSprache();
     lauf.aktuell = lauf.p.weiter();
+    buche({ ohne: lauf.aktuell && !lauf.aktuell.zugabe ? lauf.aktuell.nr - 1 : null }); // jedes fertige Thema gleich: Neuladen kostet höchstens das laufende
     zeichneGespraech();
   }
 
@@ -1038,10 +1041,48 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   // ---------- Ende ----------
   /** Note für ein Thema mit Karte; bei Muskeln dazu, welche Teile fehlten: Das Quiz fragt danach nur sie. */
   function bewerteThema(z) {
-    if (z.struktur.typ !== "muskel") return fortschritt.bewerte(z.key, NOTE[z.status]);
+    const sicher = z.status === "sicher";
+    if (z.struktur.typ !== "muskel") {
+      fortschritt.bewerte(z.key, NOTE[z.status]);
+      if (sicher) fortschritt.merke(z.key);
+      return;
+    }
     const alt = fortschritt.karte(z.key)?.offen;
     const wertungen = z.teile.map(({ feld, richtig }) => ({ feld: feld === "funktion" ? "Funktion" : feld, richtig }));
-    fortschritt.bewerte(z.key, noteMitRest(NOTE[z.status], ungefragt(alt, wertungen)), { offen: offenNach(alt, wertungen) });
+    const offen = offenNach(alt, wertungen);
+    fortschritt.bewerte(z.key, noteMitRest(NOTE[z.status], ungefragt(alt, wertungen)), { offen });
+    // „sicher gewusst“ wie im Quiz erst, wenn Ursprung, Ansatz und Nerv dran waren und nichts mehr offen ist
+    const ganz = Object.keys(kernWerte(z.struktur.kern)).every((feld) => wertungen.some((w) => w.feld === feld));
+    if (sicher && ganz && !offen.length) fortschritt.merke(z.key);
+  }
+
+  /** Besprochene Themen in den Lernstand, jedes einmal. `ohne`: die Nummer des Themas, das noch läuft. */
+  function buche({ ohne = null, zeilen = lauf.p.uebersicht().zeilen } = {}) {
+    for (const z of lauf.zaehlt ? zeilen : []) {
+      if (z.nr === ohne || lauf.gebucht.has(z.nr)) continue;
+      lauf.gebucht.add(z.nr);
+      if (z.struktur.typ === "tasten") { // dieselbe Karte wie in der Tast-Übung
+        fortschritt.bewerte(z.key, NOTE[z.status]);
+        if (z.status === "sicher") fortschritt.merke(z.key);
+        fortschritt.meldeAntwort({ kapitel: `tasten|${z.struktur.region}`, richtig: z.status === "sicher" });
+        continue;
+      }
+      if (z.struktur.typ === "eigen") { // zählt für das Tagesziel, gehört aber zu keinem Kapitel
+        fortschritt.meldeAntwort({ kapitel: null, richtig: z.status === "sicher" });
+        continue;
+      }
+      const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
+      if (!gruppe && !lauf.nurFeld) bewerteThema(z); // eine einzelne Frage sagt nichts über die ganze Karte
+      fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : (z.struktur.alsTyp ?? "muskel"), region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
+    }
+  }
+  /** Das Gespräch ist zu Ende, egal wodurch: den Rest buchen und die Lücken dieses Gesprächs merken. */
+  function bucheEnde() {
+    buche();
+    if (lauf.luecken || lauf.zuZweit || lauf.nurFeld) return;
+    lauf.luecken = true;
+    const neu = zaehleLuecken(lauf.p.protokoll());
+    schreib(LUECKEN_KEY, JSON.stringify(mitGespraech(leseLuecken(lies(LUECKEN_KEY)), neu)));
   }
 
   function zeichneEnde() {
@@ -1061,24 +1102,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     const u = lauf.p.uebersicht();
     blatt.dataset.phase = "ende";
     const teile = [];
-    if (!lauf.gemeldet) {
-      lauf.gemeldet = true;
-      if (!lauf.zuZweit && !lauf.nurFeld) schreib(LUECKEN_KEY, JSON.stringify(mitGespraech(leseLuecken(lies(LUECKEN_KEY)), zaehleLuecken(lauf.p.protokoll()))));
-      for (const z of lauf.zaehlt ? u.zeilen : []) {
-        if (z.struktur.typ === "tasten") { // dieselbe Karte wie in der Tast-Übung
-          fortschritt.bewerte(z.key, NOTE[z.status]);
-          fortschritt.meldeAntwort({ kapitel: `tasten|${z.struktur.region}`, richtig: z.status === "sicher" });
-          continue;
-        }
-        if (z.struktur.typ === "eigen") { // zählt für das Tagesziel, gehört aber zu keinem Kapitel
-          fortschritt.meldeAntwort({ kapitel: null, richtig: z.status === "sicher" });
-          continue;
-        }
-        const gruppe = !hatKarte(z.struktur); // zählt für das Tagesziel, hat aber keine eigene Karteikarte
-        if (!gruppe && !lauf.nurFeld) bewerteThema(z); // eine einzelne Frage sagt nichts über die ganze Karte
-        fortschritt.meldeAntwort({ kapitel: kapitelId(gruppe ? { typ: z.struktur.typ === "gelenk" ? "band" : (z.struktur.alsTyp ?? "muskel"), region: z.struktur.region } : z.struktur), richtig: z.status === "sicher" });
-      }
-    }
+    bucheEnde();
     teile.push(bau("p", "pruef-prozent", lauf.zuZweit ? `${u.fragen.sass} von ${u.fragen.gesamt} Fragen saßen` : `Kernbegriffe getroffen: ${u.getroffenProzent}\u00a0%`));
     teile.push(bau("p", "pruef-sub", u.besprochen ? `${u.besprochen} ${u.besprochen === 1 ? "Thema" : "Themen"} besprochen` : "Noch nichts besprochen."));
     if (u.zugabe) teile.push(bau("p", "pruef-sub pruef-zugabe", `Noch einmal versucht: ${u.zugabe.sass} von ${u.zugabe.von} ${u.zugabe.von === 1 ? "saß" : "saßen"} jetzt.`));
@@ -1140,6 +1164,13 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
 
   // ---------- Öffnen und Schließen ----------
+  /** Escape und die Zurück-Geste: mitten im Gespräch wie „Beenden“ zur Übersicht, sonst geht das Blatt zu. */
+  function zurueckSchritt() {
+    if (!lauf || blatt.dataset.phase === "ende" || !lauf.p.uebersicht().zeilen.length) return schliesse();
+    vorzeitig();
+    atlas.rueckweg?.halte("pruefung", zurueckSchritt); // die Übersicht ist noch offen
+  }
+  fenster.addEventListener?.("pagehide", () => lauf && blatt.dataset.phase !== "ende" && buche()); // Neuladen oder App zu
   function oeffne(optionen = {}) {
     if (atlas.quiz?.an?.()) {
       const an = el("quiz-an");
@@ -1166,6 +1197,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       blatt.hidden = false;
       void blatt.offsetWidth;
       blatt.classList.add("da");
+      atlas.rueckweg?.halte("pruefung", zurueckSchritt);
     }
     if (lauf) zeichneGespraech();
     else zeichneWahl();
@@ -1175,7 +1207,8 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   function schliesse({ fokus = true, zurueck = true } = {}) {
     if (!offen) return;
     if (lauf && blatt.dataset.phase !== "ende") {
-      // Schließen mitten im Gespräch beendet es (Zeigen aufräumen)
+      // Schließen mitten im Gespräch beendet es (Zeigen aufräumen); was schon besprochen ist, zählt
+      bucheEnde();
       fenster.clearInterval(lauf.takt);
       lauf.mic?.beenden?.();
       lauf = null;
@@ -1192,6 +1225,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     atlas.quizZeige?.(null);
     stelleEbenenWiederHer();
     offen = false;
+    atlas.rueckweg?.loese("pruefung");
     atlas.karteKehrtZurueck?.(zurueck);
     passeTastaturAn();
     blatt.classList.remove("da");
@@ -1224,7 +1258,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   dokument.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && offen && !e.defaultPrevented && !dokument.querySelector("dialog[open]")) {
       e.preventDefault();
-      schliesse();
+      if (!atlas.rueckweg?.schliesseOberste()) zurueckSchritt();
     }
   });
   el("quiz-an")?.addEventListener("change", () => {

@@ -118,6 +118,10 @@ export function namensHinweis(antwort, key, { namen, nachId }) {
   return andere ? `„${name}“ ist eine andere Struktur${normalisiere(andere.latein) === normalisiere(name) ? "" : `: ${andere.latein}`}` : "";
 }
 
+/** Was an einer Aufzählung nicht stimmte: nur zu grob benannt oder wirklich fremd. */
+const danebenText = ({ ungenau, fremd }) =>
+  `${ungenau.length ? `; nicht genau genug: ${ungenau.join(", ")}` : ""}${fremd.length ? `; gehört nicht hierher: ${fremd.join(", ")}` : ""}`;
+
 /** Wertung je Feld. Selbstprüfung: leer ist falsch, sonst offen (`null`), bis die Person entscheidet. */
 export function werte(frageDaten, antworten, struktur, kontext) {
   return frageDaten.felder.map((feld) => {
@@ -133,7 +137,7 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       const ergebnis = pruefeMuskeln(antwort, feld.erwartet, kontext.namen, feld.praefix);
       wertung.richtig = ergebnis.richtig;
       wertung.hinweis = `${ergebnis.gefunden.length} von ${feld.erwartet.length} genannt`;
-      if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
+      wertung.hinweis += danebenText(ergebnis);
     } else if (feld.pruefung === "gebiet") {
       const erwartet = gebietMuskeln(struktur, kontext.nachId).map((m) => m.schluessel);
       const dazu = auchVersorgt(struktur, kontext.nachId);
@@ -141,7 +145,7 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       wertung.richtig = ergebnis.richtig;
       wertung.hinweis = `${ergebnis.gefunden.length} von ${erwartet.length} genannt (ab ${ergebnis.noetig} gilt als richtig)`;
       if (ergebnis.dazu.length) wertung.hinweis += `; stimmt auch: ${dazu.filter((m) => ergebnis.dazu.includes(m.schluessel)).map((m) => m.name).join(", ")}`;
-      if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
+      wertung.hinweis += danebenText(ergebnis);
     } else if (feld.name === "I") {
       wertung.richtig = pruefeInnervation(antwort, feld.loesung);
     } else {
@@ -149,7 +153,7 @@ export function werte(frageDaten, antworten, struktur, kontext) {
       const ergebnis = pruefeMuskeln(antwort, erwartet, kontext.namen);
       wertung.richtig = ergebnis.richtig;
       wertung.hinweis = `${ergebnis.gefunden.length} von ${erwartet.length} genannt`;
-      if (ergebnis.fremd.length) wertung.hinweis += `; gehört nicht hierher: ${ergebnis.fremd.join(", ")}`;
+      wertung.hinweis += danebenText(ergebnis);
     }
     return wertung;
   });

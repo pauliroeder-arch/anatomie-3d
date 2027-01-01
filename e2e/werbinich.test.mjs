@@ -51,7 +51,7 @@ const hinweise = (seite) => seite.locator("#karte .wbi-frage dd").allInnerTexts(
 
 test("Runde: Hinweise einzeln, falscher Tipp nennt nur den Namen, „Passt auch“, Treffer, „Weiß ich nicht“, Übersicht, Lernstand", { timeout: 170_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
-  await starte(seite, { aus: ["muskel:M. vastus medialis", "muskel:M. rhomboideus major"] });
+  await starte(seite, { aus: ["werbinich:M. vastus medialis", "werbinich:M. rhomboideus major"] });
   const reihe = await seite.evaluate(() => window.__atlas.werbinich.aktuell().von);
   assert.equal(reihe, 2);
   const gesehen = new Set();
@@ -93,7 +93,7 @@ test("Runde: Hinweise einzeln, falscher Tipp nennt nur den Namen, „Passt auch�
   assert.match(ende, /M\. vastus medialis\s+mit 1 Hinweis\b/);
   assert.match(ende, /M\. rhomboideus major\s+aufgelöst/);
   const { karten, heute } = await lernstand(seite);
-  assert.deepEqual([karten["muskel:M. vastus medialis"].fach > 1, karten["muskel:M. rhomboideus major"].fach], [true, 1]);
+  assert.deepEqual([karten["werbinich:M. vastus medialis"].fach > 1, karten["werbinich:M. rhomboideus major"].fach], [true, 1]);
   assert.deepEqual(Object.values(heute.log).map((x) => x.a), [2], "beide zählen für das Tagesziel");
   await knopf(seite, "Noch eine Runde").click();
   await seite.locator('#karte[data-tast="wbi-frage"]').waitFor();
@@ -105,7 +105,7 @@ test("Runde: Hinweise einzeln, falscher Tipp nennt nur den Namen, „Passt auch�
 
 test("Alle Hinweise nacheinander, dann ist der Knopf aus; jeder Muskel des Vorrats liegt im Modell", { timeout: 110_000 }, async (t) => {
   const { seite } = await oeffne(t);
-  await starte(seite, { aus: ["muskel:M. sartorius"] });
+  await starte(seite, { aus: ["werbinich:M. sartorius"] });
   const titel = () => seite.locator("#karte .wbi-frage dt").allInnerTexts();
   const groesse = () => seite.locator("#karte .wbi-frage dd").evaluateAll((alle) => alle.map((d) => parseFloat(getComputedStyle(d).fontSize)));
   assert.deepEqual(await hinweise(seite), ["Kniegelenk: Flexion"], "zuerst nur eine Bewegung");
@@ -146,7 +146,7 @@ test("Beim Raten verrät nichts die Lösung; danach ist alles wie vorher", { tim
     return JSON.parse(JSON.stringify({ e: a.ebenenAn(), h: a.huellenAn(), haut: a.tasten.hautAn(), weg: a.weggenommen(), r: a.region(), tipp: a.tippZiel() === null, k }, (_, w) => (typeof w === "number" ? Math.round(w * 1000) / 1000 : w)));
   });
   const vorher = await zustand();
-  await starte(seite, { aus: ["muskel:M. sartorius"] });
+  await starte(seite, { aus: ["werbinich:M. sartorius"] });
   const waehrend = await seite.evaluate(() => {
     const a = window.__atlas;
     const sichtbar = [...a.viewer.objekte.values()].filter((n) => n.visible && a.viewer.ebenen.get(n.userData.ebene).visible).map((n) => n.userData.ebene);
@@ -246,7 +246,7 @@ for (const [breite, hoehe] of [[320, 568], [390, 844], [844, 390], [667, 375], [
       if (breite < 700 && hoehe > breite) assert.ok(m.hoehe <= hoehe * 0.55, `${was}: Das Modell bleibt zu sehen ${JSON.stringify(m)}`);
       for (const b of m.knoepfe) assert.ok(b.w >= 44 && b.h >= 44 && b.drin && b.frei, `${was}: ${JSON.stringify(b)}`);
     };
-    await starte(seite, { aus: ["muskel:M. extensor carpi radialis longus"] });
+    await starte(seite, { aus: ["werbinich:M. extensor carpi radialis longus"] });
     await pruefe("ein Hinweis");
     while (await knopf(seite, "Nächster Hinweis").isEnabled()) await knopf(seite, "Nächster Hinweis").click();
     await pruefe("alle Hinweise");

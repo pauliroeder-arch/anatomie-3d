@@ -34,11 +34,32 @@ function knopf(neu, text, aktion, klasse = "") {
 
 /** Knöpfe, die gerade erst unter dem Finger aufgetaucht sind, kurz stilllegen (Doppeltipp). */
 export function sperreKurz(knoten, danach) {
+  const ab = performance.now() + SPERRE_MS;
   knoten.inert = true;
+  // Rechnet das Gerät gerade am Modell, kommt der zweite Tipp erst nach der Sperre an: Es zählt, wann getippt wurde
+  knoten.addEventListener("click", (e) => {
+    if (!e.detail || e.timeStamp >= ab) return; // detail 0: Tastatur
+    e.preventDefault();
+    e.stopPropagation();
+  }, true);
   setTimeout(() => {
     knoten.inert = false;
     if (knoten.isConnected) danach?.();
   }, SPERRE_MS);
+}
+
+/** Dasselbe für eine ganze Karte, die an die Stelle einer anderen tritt: alle Knöpfe außer dem Kopf (✕). `fokus`: dieser Knopf
+ *  bekommt danach den Fokus, wenn ihn inzwischen nichts anderes hat. */
+export function sperreKnoepfe(karte, fokus = null) {
+  const knoepfe = [...karte.querySelectorAll("button")].filter((k) => !k.closest("header"));
+  const reihen = new Set(knoepfe.map((k) => (k.parentElement === karte ? k : k.parentElement)));
+  for (const reihe of reihen) {
+    sperreKurz(reihe, () => {
+      if (!fokus || !reihe.contains(fokus)) return;
+      const da = karte.ownerDocument.activeElement;
+      if (!da || da === karte.ownerDocument.body || da.matches("#karte h2")) fokus.focus({ preventScroll: true });
+    });
+  }
 }
 
 /** Auswahl der Antwortart: ein kleiner Knopf zeigt die aktuelle Art (`art`) und öffnet die vier Arten darunter

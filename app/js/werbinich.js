@@ -9,6 +9,8 @@ import { schluessel } from "./pruefen.js";
 import { normalisiere } from "./text.js";
 
 export const RUNDE = 5;
+/** Eigene Karte im Lernstand, wie bei Ansätzen und Seiten: Wer den Muskel erkennt, weiß noch nicht Ursprung, Ansatz und Nerv. */
+export const schluesselVon = (struktur) => `werbinich:${struktur.latein}`;
 export const MAX_PUNKTE = 5; // mit dem ersten Hinweis erkannt; jeder weitere kostet einen, einer bleibt immer
 export const MIN_HINWEISE = 4; // weniger wäre kein Spiel
 const TITEL = { haupt: "Hauptbewegung", weitere: "Auch Hauptmuskel bei", hilft: "Hilft mit bei", funktion: "Funktion", merkmal: "Merkmal", I: "Innervation", A: "Ansatz", U: "Ursprung", region: "Region", buchstaben: "Anfangsbuchstaben" };
@@ -186,13 +188,13 @@ export function passtAuf(struktur, hinweise, rollen = new Map()) {
 
 // ---------- Vorrat, Kapitel, Runde ----------
 /** Muskeln, nach denen gefragt werden kann, einer je Schlüssel (links und rechts zählen gleich): genug Hinweise, und
- *  zusammen passen sie (auch ohne die Region) auf keinen anderen. [{ schluessel, struktur, hinweise }] */
+ *  zusammen passen sie (auch ohne die Region) auf keinen anderen. [{ schluessel (im Lernstand), muskel (im Modell), struktur, hinweise }] */
 export function vorratAus(strukturen, rollen = new Map()) {
   const muskeln = new Map();
   for (const s of strukturen) if (s.typ === "muskel" && wirdGefragt(s) && !muskeln.has(schluessel(s))) muskeln.set(schluessel(s), s);
   const alle = [...muskeln.values()];
   return alle
-    .map((struktur) => ({ schluessel: schluessel(struktur), struktur, hinweise: hinweiseVon(struktur, { verwandte: alle.filter((s) => grundform(s) === grundform(struktur)), rollen }) }))
+    .map((struktur) => ({ schluessel: schluesselVon(struktur), muskel: schluessel(struktur), struktur, hinweise: hinweiseVon(struktur, { verwandte: alle.filter((s) => grundform(s) === grundform(struktur)), rollen }) }))
     .filter(({ struktur, hinweise }) => {
       const ohneRegion = hinweise.filter((h) => h.feld !== "region"); // zuletzt entscheiden die Anfangsbuchstaben (Soleus oder Gastrocnemius)
       return hinweise.length >= MIN_HINWEISE && hinweise.filter((h) => !OHNE_BELEG.has(h.feld)).length >= 2 && !alle.some((s) => s !== struktur && passtAuf(s, ohneRegion, rollen));
@@ -254,14 +256,14 @@ export function erstelleSpiel(fragen, { ohneRegion = false, rollen = new Map() }
   weiter();
   return {
     /** Der laufende Muskel, null nach dem letzten. */
-    aktuell: () => a && { nr: i + 1, von: fragen.length, schluessel: a.schluessel, struktur: a.struktur, hinweise: a.hinweise.slice(0, a.gezeigt), mehr: a.gezeigt < a.hinweise.length, moeglich: moeglich(), ergebnis: a.ergebnis },
+    aktuell: () => a && { nr: i + 1, von: fragen.length, schluessel: a.schluessel, muskel: a.muskel, struktur: a.struktur, hinweise: a.hinweise.slice(0, a.gezeigt), mehr: a.gezeigt < a.hinweise.length, moeglich: moeglich(), ergebnis: a.ergebnis },
     /** Nächster Hinweis; false, wenn es keinen mehr gibt oder schon aufgelöst ist. */
     hinweis: () => Boolean(a && !a.ergebnis) && zeige(),
     /** Tipp auf eine Struktur: „treffer“, „passt“ (alle Hinweise gelten auch für sie: Der nächste kommt geschenkt),
      *  „fehl“ oder „anderes“ (kein Muskel, zählt nicht). null, wenn schon aufgelöst ist. */
     tippe(struktur) {
       if (!a || a.ergebnis) return null;
-      if (schluessel(struktur) === a.schluessel) return schliesseAb(true), "treffer";
+      if (schluessel(struktur) === a.muskel) return schliesseAb(true), "treffer";
       if (struktur.typ !== "muskel" || !wirdGefragt(struktur)) return "anderes";
       if (passtAuf(struktur, a.hinweise.slice(0, a.gezeigt), rollen) && zeige()) return (a.geschenkt += 1), "passt";
       a.fehl += 1;

@@ -268,15 +268,37 @@ function welcheGruppe(teil, gruppen) {
   return treffer;
 }
 
-/** Muskeln an einem Knochenpunkt (mit `praefix` „knochen:“ auch Knochen, z. B. Gelenkpartner): Rohantwort an `, ; + und` und Zeilenumbruch geteilt. */
+const MUSKELTEIL = /\b(?:caput|pars)\b/i;
+/** Rohantwort in Namen geteilt, an `, ; + und` und Zeilenumbruch. Köpfe und Anteile gehören zum Muskel davor, so wie sie auf der
+ *  Karte stehen: „M. biceps brachii, Caput longum“, „M. deltoideus, Pars clavicularis, Pars acromialis“. */
+function teileAntwort(antwort, namen) {
+  const aus = [];
+  let muskel = ""; // der zuletzt genannte, ohne Kopf oder Anteil
+  for (const teil of String(antwort ?? "").split(/[,;+\n]|\bund\b/i).map((t) => t.trim()).filter(Boolean)) {
+    const ganz = `${muskel} ${teil}`;
+    if (muskel && /^(?:caput|pars)\b/i.test(teil) && namen.meint.has(namensform(ganz))) {
+      if (aus.at(-1) === muskel) aus.pop();
+      aus.push(ganz);
+      continue;
+    }
+    aus.push(teil);
+    muskel = teil.split(MUSKELTEIL)[0].trim();
+  }
+  // „Iliopsoas: Psoas major“ (so steht die Lösung da): Der Muskel nach dem Doppelpunkt ist gemeint
+  return aus.map((teil) => (teil.includes(":") && !namen.meint.has(namensform(teil)) ? teil.slice(teil.indexOf(":") + 1).trim() || teil : teil));
+}
+
+/** Muskeln an einem Knochenpunkt (mit `praefix` „knochen:“ auch Knochen, z. B. Gelenkpartner). `ungenau`: ein Muskel, von dem nur
+ *  ein Teil hierher gehört („M. biceps brachii“ statt seines langen Kopfes); er zählt nicht, ist aber auch nicht fremd. */
 export function pruefeMuskeln(antwort, erwartet, namen, praefix = "muskel:") {
   const gefunden = new Set();
   const fremd = [];
-  const teile = String(antwort ?? "").split(/[,;+\n]|\bund\b/i).map((teil) => teil.trim()).filter(Boolean);
-  for (const teil of teile) {
+  const ungenau = [];
+  for (const teil of teileAntwort(antwort, namen)) {
     const gruppe = welcheGruppe(teil, namen.gruppen);
     if (gruppe) {
       if (gruppe.every((key) => erwartet.includes(key))) gruppe.forEach((key) => gefunden.add(key));
+      else if (gruppe.some((key) => erwartet.includes(key))) ungenau.push(teil);
       else fremd.push(teil);
       continue;
     }
@@ -287,15 +309,15 @@ export function pruefeMuskeln(antwort, erwartet, namen, praefix = "muskel:") {
     else fremd.push(teil);
   }
   const fehlend = erwartet.filter((key) => !gefunden.has(key));
-  return { richtig: fehlend.length === 0 && fremd.length === 0, gefunden: [...gefunden], fehlend, fremd };
+  return { richtig: fehlend.length === 0 && fremd.length === 0 && ungenau.length === 0, gefunden: [...gefunden], fehlend, fremd, ungenau };
 }
 
 /** Versorgungsgebiet eines Nervs: richtig, wenn mindestens die Hälfte der Muskeln genannt ist (Fremdes zählt nicht
  *  dagegen, wird aber im Ergebnis gemeldet). `noetig` = die Mindestzahl. `auch` = Muskeln, die ebenso stimmen, aber nicht
  *  verlangt sind (Äste, nicht im Skript): sie zählen mit und stehen in `dazu`. */
 export function pruefeGebiet(antwort, erwartet, namen, auch = []) {
-  const { gefunden: alle, fremd } = pruefeMuskeln(antwort, [...erwartet, ...auch], namen);
+  const { gefunden: alle, fremd, ungenau } = pruefeMuskeln(antwort, [...erwartet, ...auch], namen);
   const gefunden = alle.filter((key) => erwartet.includes(key));
   const noetig = Math.max(1, Math.ceil(erwartet.length / 2));
-  return { gefunden, dazu: alle.filter((key) => !erwartet.includes(key)), fehlend: erwartet.filter((key) => !gefunden.includes(key)), fremd, noetig, richtig: alle.length >= noetig };
+  return { gefunden, dazu: alle.filter((key) => !erwartet.includes(key)), fehlend: erwartet.filter((key) => !gefunden.includes(key)), fremd, ungenau, noetig, richtig: alle.length >= noetig };
 }

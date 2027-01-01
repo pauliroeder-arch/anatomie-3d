@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { baueNamen, pruefeName, pruefeInnervation, pruefeMuskeln, pruefeGebiet, genannteNerven, grenze, namensform, schluessel } from "../app/js/pruefen.js";
-import { bauePruefkontext, kernWerte, namensHinweis } from "../app/js/quiz.js";
+import { bauePruefkontext, frage, gebietMuskeln, kernWerte, namensHinweis, werte, wirdGefragt } from "../app/js/quiz.js";
 
 const strukturen = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8")).strukturen;
 const namen = baueNamen(strukturen);
@@ -329,4 +329,36 @@ test("Ein Teil, eine Krankheit oder ein Ort ist nicht der Name der Struktur; bei
   }
   for (const [antwort, id] of [["Kehlkopf", "larynx"], ["Hirnstamm", "truncus-encephali"], ["Auge", "bulbus-oculi-r"], ["Oberkiefernerv", "n-maxillaris-r"], ["Unterkiefernerv", "n-mandibularis-r"], ["Augapfelnerv", "n-ophthalmicus-r"], ["Unterzungennerv", "n-hypoglossus-r"], ["Vagus", "n-vagus-r"], ["Grenzstrang", "truncus-sympathicus-r"], ["Symphyse", "discus-interpubicus"]])
     assert.equal(pruefeName(antwort, key(id), namen) || /genau genug/.test(namensHinweis(antwort, key(id), kontext)), true, antwort);
+});
+
+test("pruefeMuskeln: Der Name, wie er auf der Karte steht, gilt auch mit Komma oder Doppelpunkt", () => {
+  const LANG = "muskel:M. biceps brachii, Caput longum";
+  const DELTA = ["muskel:M. deltoideus, Pars clavicularis", "muskel:M. deltoideus, Pars acromialis"];
+  for (const antwort of ["M. biceps brachii, Caput longum", "Biceps brachii: Caput longum", "M. biceps brachii, caput longum", "M. biceps brachii Caput longum"]) assert.equal(pruefeMuskeln(antwort, [LANG], namen).richtig, true, antwort);
+  assert.equal(pruefeMuskeln("M. deltoideus, Pars clavicularis, Pars acromialis", DELTA, namen).richtig, true, "zwei Teile desselben Muskels");
+  assert.equal(pruefeMuskeln("M. deltoideus, Pars clavicularis und M. deltoideus, Pars acromialis", DELTA, namen).richtig, true);
+  assert.equal(pruefeMuskeln("Iliopsoas: Psoas major", ["muskel:M. psoas major"], namen).richtig, true);
+  assert.equal(pruefeMuskeln("Quadriceps: Rectus femoris", ["muskel:M. rectus femoris"], namen).richtig, true);
+  assert.equal(pruefeMuskeln("M. biceps brachii, Caput breve", [LANG], namen).richtig, false, "der falsche Kopf bleibt falsch");
+  assert.equal(pruefeMuskeln("M. triceps brachii, Caput longum", [LANG], namen).richtig, false, "der falsche Muskel auch");
+});
+test("pruefeMuskeln: Der ganze Muskel statt des Kopfes ist ungenau, nicht fremd", () => {
+  const e = pruefeMuskeln("M. biceps brachii, Sartorius", ["muskel:M. biceps brachii, Caput longum"], namen);
+  assert.deepEqual([e.richtig, e.ungenau, e.fremd], [false, ["M. biceps brachii"], ["Sartorius"]]);
+});
+test("Freitext: Jedes Aufzählfeld nimmt die Namen an, die auf den Karten stehen", () => {
+  const kontext = bauePruefkontext(strukturen);
+  let felder = 0;
+  for (const s of strukturen.filter(wirdGefragt)) {
+    const daten = frage(s, kontext.nachId);
+    for (const feld of daten.felder) {
+      const ids = feld.pruefung === "gebiet" ? gebietMuskeln(s, kontext.nachId).map((m) => m.schluessel) : Array.isArray(s.abfrage?.[feld.name]) ? s.abfrage[feld.name].map((id) => schluessel(kontext.nachId.get(id))) : null;
+      if (!ids) continue;
+      felder += 1;
+      const antwort = [...new Set(ids)].map((key) => key.replace(/^[a-z]+:/, "")).join(", ");
+      const w = werte({ ...daten, felder: [feld] }, { [feld.name]: antwort }, s, kontext)[0];
+      assert.ok(w.richtig === true && !/hierher|genau genug/.test(w.hinweis), `${s.latein}: ${antwort} → ${w.hinweis}`);
+    }
+  }
+  assert.ok(felder > 100, `${felder} Felder geprüft`);
 });

@@ -1,5 +1,6 @@
 // Übung „Rechts oder links?“: ein loser, zufällig gedrehter Knochen, zwei Knöpfe, zur Auflösung gleitet er an seinen Platz im
 // Skelett. Auswahl und Lage in seiten.js, das Lösen aus dem Skelett in viewer.js, Aussehen wie in der Tast-Übung (tastmodus.js).
+import { sperreKnoepfe } from "./antwortblatt.js";
 import { NOTEN, tagVon, vorgabe, zaehltFuerPlan } from "./leitner.js";
 import { RUNDE, kapitelSeiten, vorratAus, zufallsLage, zufallsSeite } from "./seiten.js";
 import { waehleRunde } from "./werbinich.js";
@@ -89,7 +90,9 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     }, () => beende());
     const k = dokument.getElementById("karte");
     k.scrollTop = 0;
-    k.querySelector(fokus)?.focus({ preventScroll: true });
+    const ziel = k.querySelector(fokus);
+    sperreKnoepfe(k, ziel); // ein schneller Doppeltipp überspringt die Lösung nicht
+    ziel?.focus({ preventScroll: true });
   }
   function name(struktur) {
     const n = neu("strong", "", struktur.latein);

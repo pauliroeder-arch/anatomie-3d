@@ -1,5 +1,6 @@
 // Spiel „Wer bin ich?“: Karte mit den Hinweisen, Tipp ins Modell, Auflösung, Übersicht. Regeln in werbinich.js, Tippen und
 // Doppeltipp wie im Quiz (zeigen.js), Aussehen wie in der Tast-Übung (tastmodus.js). Alles Sichtbare per textContent.
+import { sperreKnoepfe } from "./antwortblatt.js";
 import { schluessel } from "./pruefen.js";
 import { tagVon } from "./leitner.js";
 import { UMFELD, erstelleZeigen } from "./zeigen.js";
@@ -117,6 +118,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
       karte.replaceChildren(...kinder);
       karte.dataset.tast = `wbi-${art}`;
     }, () => beende());
+    sperreKnoepfe(dokument.getElementById("karte"));
     dokument.querySelector("#karte h2")?.focus({ preventScroll: true });
   }
   /** Kasten, der als Einziges scrollt; Kopf und Knöpfe bleiben stehen. */
@@ -164,7 +166,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     zeigeKarte("frage", [kopf("Wer bin ich?", { unter: f.stand }), f.hinweise, f.meldung, aktionen(f.mehr, knopf("Weiß ich nicht", () => (lauf.spiel.weissNicht(), loese())))]);
     atlas.quizUeberblick(true); // immer die ganze Figur: Der Blick verrät nichts
     zeigen.zeigeAuf({
-      ziele: new Set([a.schluessel]),
+      ziele: new Set([a.muskel]),
       beiFehl: ({ id, name }) => getippt(id, name),
       beiFertig: ({ richtig }) => {
         if (!richtig || !lauf) return;
@@ -223,6 +225,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     atlas.quizUeberblick(false);
     fortschritt.meldeAntwort?.({ kapitel: e.kapitel, richtig: e.gewusst });
     fortschritt.bewerte(e.schluessel, e.note, { ausgang: fortschritt.karte(e.schluessel) });
+    if (e.gewusst) fortschritt.merke(e.schluessel);
     const ergebnis = neu("p", "tast-ergebnis");
     ergebnis.setAttribute("role", "status");
     if (e.gewusst) ergebnis.dataset.richtig = "ja";
