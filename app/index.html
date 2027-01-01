@@ -297,7 +297,7 @@ body:has(#quizleiste:not([hidden])) #quellen-knopf { display: none; }
 /* „Antippen und raten“: Name, Anweisung und Stand, rechts „Beenden“, darunter der Balken */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
 #quiz-ende, #raten-ende { grid-column: 2; grid-row: 1; }
-.quiz-anweisung { font-weight: 600; font-size: 16px; line-height: 1.25; }
+.quiz-anweisung { font-weight: 600; font-size: 16px; line-height: 1.25; hyphens: none; }
 .quiz-zahl { color: var(--leise); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quiz-balken { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgb(224 232 253 / .12); overflow: hidden; }
 .quiz-balken i {
@@ -1190,7 +1190,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-zeile.zur-seite::after { content: ""; width: 8px; height: 8px; border-right: 1.75px solid var(--leise); border-top: 1.75px solid var(--leise); transform: rotate(45deg); margin-right: 3px; }
 .heute-stand { color: var(--leise); font: 500 13px/1.3 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .heute-zurueck { margin-right: 4px !important; }
-.heute-kopf h2 { flex: 1 1 auto; } .heute-kopf h2:focus { outline: none; }
+.heute-kopf h2 { flex: 1 1 auto; } .heute-kopf h2:focus { outline: none; } #heute-zurueck:not([hidden]) + h2 { margin-left: 8px; }
 .heute-zeile.heute-art:active { transform: none; background: var(--an-grund); }
 .heute-zeile.heute-art:focus-visible { outline-offset: -3px; }
 .heute-zeile.heute-art strong { font-size: 16px; }
@@ -1235,7 +1235,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .eigene-liste li + li { border-top: 1px solid var(--haar); }
 .eigene-liste button { width: 100%; min-height: 48px; padding: 10px 0; text-align: left; font-size: 15px; font-weight: 400; line-height: 1.35; white-space: normal; color: var(--text); background: none; border: 0; border-radius: 0; overflow-wrap: anywhere; }
 .eigene-liste button[aria-current] { color: var(--an); font-weight: 600; }
-.heute-faellig { display: flex; flex-wrap: wrap; gap: 8px; }
+.heute-faellig { display: flex; flex-wrap: wrap; gap: 8px; } .heute-faellig .heute-leise { flex: 1 1 auto; }
 .heute-faellig p { flex: 1 0 100%; margin: 0; color: var(--leise); font-size: 14px; }
 .heute-haupt { flex: 999 1 auto; min-height: 52px; padding-inline: 14px; font-size: 16px; color: var(--voll-text); background: var(--voll); border-color: transparent; }
 .heute-haupt:hover { background: var(--voll-2); }
@@ -1311,7 +1311,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* 320×568 und iPhone SE quer (schmal und flach): Kacheln einzeilig und so flach, dass „Für die Prüfung“ ganz hineinpasst */
 @media (orientation: portrait) and (max-height: 600px), (orientation: landscape) and (max-height: 500px) and (max-width: 700px) {
   .heute-inhalt { gap: 4px; }
-  .heute-faellig button { min-height: 46px; }
+  .heute-faellig button { min-height: 46px; padding-inline: 10px; font-size: 14.5px; }
   .heute-zeile.heute-art { min-height: 44px; padding: 2px 7px; }
   .heute-zeile.heute-art .heute-sub { font-size: 12px; }
   .heute-zeile.heute-art .heute-sub::before { display: none; } /* Platz für eine Zeile */
@@ -1346,7 +1346,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .heute { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
-  .heute-faellig button { flex: 1 1 0; min-width: 0; min-height: 46px; padding-inline: 8px; white-space: normal; line-height: 1.2; } /* flach: beide Knöpfe nebeneinander */
+  .heute-faellig { flex-wrap: nowrap; } .heute-faellig button { flex: 1 1 auto; min-width: 0; min-height: 46px; padding-inline: 8px; white-space: normal; line-height: 1.2; hyphens: none; } /* flach: beide Knöpfe nebeneinander */
   .heute-faellig p { display: none; } /* die Kacheln sollen ohne Rollen da sein */
 }
 /* ===== Ende P2 Heute ===== */
@@ -1755,7 +1755,7 @@ html[data-blatt]:is(:not([data-start]), [data-start="zeichnet"], [data-start="la
 html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .feldlinie { --feldlinie: clamp(0, calc((var(--zeichnung, 0) - .7) / .2), 1); }
 .startseite-knoepfe { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; width: 100%; max-width: 30rem; margin: 0 auto; }
 .startseite-knopf {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 60px; padding: 6px 10px; border: 1.5px solid var(--tinte); border-radius: 999px;
+  --knopfrand: 1.5px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 60px; padding: 6px 10px; border: var(--knopfrand) solid var(--tinte); border-radius: 999px;
   font: 600 17px/1.2 var(--ui); letter-spacing: -.01em; text-align: center; white-space: nowrap; color: var(--tinte); background: var(--papier); box-shadow: none;
 }
 .startseite-knopf.voll { color: var(--papier); background: var(--tinte); }

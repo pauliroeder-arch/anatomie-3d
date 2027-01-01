@@ -298,7 +298,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       weiter && block("weiter", weiter),
       liste("pruefung", "Für die Prüfung", [
         atlas.pruefung && uebungsZeile({ name: "pruefung", titel: "Mündliche Prüfung", satz: "Frei antworten wie am Prüfungstag", klasse: "pruefung-zeile", aktion: () => mitRueckkehr(() => atlas.pruefung.oeffne()) }),
-        faelle.length && uebungsZeile({ name: "faelle", titel: "Fälle", satz: "Beschwerden lesen, Ursache finden", klasse: "faelle-zeile", stand: fallStand(), aktion: () => mitRueckkehr(() => atlas.faelle.oeffne()) }),
+        faelle.length && uebungsZeile({ name: "faelle", titel: "Fälle", satz: "Beschwerden deuten", klasse: "faelle-zeile", stand: fallStand(), aktion: () => mitRueckkehr(() => atlas.faelle.oeffne()) }),
         atlas.hoeren?.moeglich() && uebungsZeile({ name: "hoeren", titel: "Hör-Runde", satz: "Fragen anhören, laut antworten", klasse: "hoer-zeile" }),
       ]),
       liste("seiten", "Mehr", [
@@ -313,7 +313,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
 
   // ---------- Seiten „Am Modell üben“ und „Spiele“ ----------
   const modellUebungen = () => [
-    atlas.ansatzuebung?.liste().length && { name: "ansaetze", titel: "Ursprung & Ansatz", satz: "Zeige, an welchem Knochen der Muskel sitzt", klasse: "ansatz-zeile" },
+    atlas.ansatzuebung?.liste().length && { name: "ansaetze", titel: "Ursprung & Ansatz", satz: "Zeige, wo der Muskel sitzt", klasse: "ansatz-zeile" },
     atlas.bewegung?.liste?.().length && { name: "bewegung", titel: "Bewegungen", satz: "Welche Muskeln arbeiten?", klasse: "bewegung-zeile" },
     atlas.kette?.vorrat().length && { name: "kette", titel: "Bewegungskette", satz: "Bewegung, Muskel, Nerv, Ansatz", klasse: "kette-zeile" },
     atlas.tasten?.liste().length && { name: "tasten", titel: "Tasten", satz: "Wo liegt es unter der Haut?", klasse: "tast-zeile" },

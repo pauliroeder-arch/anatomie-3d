@@ -738,7 +738,7 @@ class Viewer {
       const tiefe = ecke.dot(richtung);
       entfernung = Math.max(entfernung, tiefe + Math.abs(ecke.dot(rechts)) / tanH, tiefe + Math.abs(ecke.dot(oben)) / tanV);
     }
-    return entfernung * 1.11;
+    return entfernung * 1.1;
   }
 
   /** Drehpunkt auf den Modellpunkt in der Mitte des freien Bereichs setzen (der Strahl der optischen Achse; das
@@ -1696,6 +1696,7 @@ class Viewer {
     this.steuerung.minDistance = bekannt ? NAH_ISOLIERT : NAH;
     this.#baueMarker();
     this.#materialien();
+    if (bekannt && this.#roentgen.size) this.#fuehreRoentgenAus(); // allein im Bild verdeckt nichts mehr: kein Röntgenblick, kein Leuchten
     return true;
   }
 
