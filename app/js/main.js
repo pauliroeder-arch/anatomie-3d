@@ -344,8 +344,8 @@ atlas.zeigeEbene = async (name, an) => {
   }
   ui.setzeEbene(name, anzeige[name]);
   atlas.viewer.zeigeEbene(name, anzeige[name]);
-  // Geht mit der Ebene alles Isolierte weg, endet die Isolierung: Sonst bliebe das Bild leer, auch wenn andere Ebenen an sind
-  if (!anzeige[name] && isolierung.an && !isolierung.ids.some((id) => anzeige[atlas.viewer.objekte.get(id)?.userData.ebene])) atlas.allesZeigen();
+  // Geht mit der Ebene alles Isolierte weg, obwohl andere Ebenen an sind, endet die Isolierung: Sonst bliebe das Bild leer
+  if (!anzeige[name] && isolierung.an && Object.values(anzeige).some(Boolean) && !isolierung.ids.some((id) => anzeige[atlas.viewer.objekte.get(id)?.userData.ebene])) atlas.allesZeigen();
   weiblich.filtere(); // seine Organe gehen mit den Organen, die Brust mit den Muskeln
   return true;
 };
