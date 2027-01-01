@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 1.1.2027, 1:45 Uhr (live ist `5210b13`; das Paket vom 1.1., Code bis `9bc6a99`, ist fertig getestet und wartet auf ein Ja).
+Stand: 1.1.2027, 17:00 Uhr (live ist `9bc6a99`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -19,15 +19,15 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 
 | Was | Wo |
 |---|---|
-| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `5210b13`) |
-| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `9b88768`, aus `5210b13`) |
-| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798751514-3a3c`, dazu 35 Tondateien `stimme/NN.mp3`) |
+| Code | Repo `pauliroeder-arch/anatomie-3d`, **Branch `claude/trusting-sagan-npan40`** (enthält `claude/sleepy-sagan-jx6fj9` ganz; live gebaut aus `9bc6a99`) |
+| Webseite | https://pauliroeder-arch.github.io/lernatlas/ (Repo `lernatlas`, `main`, Stand `533da14`, aus `9bc6a99`) |
+| Claude-Artifact | https://claude.ai/artifact/VaFkcn2ykSft8P1g7vDeJq (Version `1798818464-5e6f`, dazu 35 Tondateien `stimme/NN.mp3`) |
 
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
-### Fertig gebaut, wartet auf ein Ja: Nachtrunde vom 1.1.2027
-Gebaut in der Nacht zum 1.1., **nicht live**. Modelle und Tonaufnahmen sind unverändert (beim Live-Stellen trotzdem `index.html` und alle `stimme/*.mp3` senden, mode `replace`).
+### Live seit 1.1.2027: Neujahrspaket
+Gebaut in der Nacht zum 1.1., live gestellt am 1.1. nach dem Ja im Chat. Modelle und Tonaufnahmen unverändert (beim Live-Stellen trotzdem immer `index.html` und alle `stimme/*.mp3` senden, mode `replace`).
 - **Filter für Gelenke** (`4a23736`, Idee i2 aus dem Widget; Entwurf `2027-01-01-gelenkfilter-design.md`): „Durchsicht“ → Region → Bereich (Hüfte, Knie … Hals). `app/js/bereich.js`; der Filterwert heißt `bereich:<Thema>`.
 - **Mündliche Prüfung, Kennmuskeln** (`0072d97`): Ein weiterer Kennmuskel ist nicht mehr falsch, die Prüfung fragt nach dem wichtigsten.
 - **Quiz, Namen** (`abbeffa`): Teile, Krankheiten und Orte gelten nicht mehr als Name; neues Feld `teilnamen` (in `suchbegriffe.toml`: `teil = true`). Dazu deutsche Namen der Hirnnerven.
