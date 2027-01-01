@@ -10,6 +10,8 @@ import { SPIELE, baueTeile, baueVerzeichnis, erstellePuzzle, puzzleSpeicher, sta
 const STANDARD_ARTEN = ["knochen", "muskeln"];
 const MEINE = "meine", GANZ = "ganz";
 const LEUCHTET_MS = 1600; // so lange leuchtet ein neues Teil
+const VERWEILT_MS = 650; // so lange bleibt die Kamera noch bei dem fertigen Muskel
+const NAH_MINDEST = 0.15; // m: näher geht sie nicht heran, sonst fehlt bei kleinen Muskeln die Umgebung
 const TYP_EBENE = { knochen: "knochen", muskel: "muskeln", band: "baender", nerv: "nerven" };
 const STIL = `
 .karte[data-tast^="puzzle"] { display: flex; flex-direction: column; overflow: hidden; max-height: min(46svh, 27rem); }
@@ -204,24 +206,53 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     atlas.viewer.zeigeMarkierung({ eis: ids });
     if (dauer) lauf.glimm = fenster.setTimeout(() => lauf && leuchte(tippIds()), dauer);
   }
-  /** Genannte Muskeln entstehen vor dem Modell aus ihren Fasern und fliegen an ihren Platz, die andere Seite blendet dabei ein.
-   *  Alles andere (und bei „Bewegung reduzieren“ auch die Muskeln) ist gleich da. Danach leuchtet es kurz. */
+  /** Genannte Muskeln: Die Kamera fliegt an ihren Platz, dort wachsen sie aus ihren Fasern vom Ursprung zum Ansatz, dann geht es
+   *  zurück zum ganzen Puzzle, und die andere Seite ist auch da. Alles andere (und bei „Bewegung reduzieren“ auch die Muskeln) ist
+   *  gleich da. Danach leuchtet es kurz. true, wenn die Kamera unterwegs ist. */
   function setzeEin(teile) {
     const mein = lauf;
     const ids = teile.flatMap((t) => t.ids);
-    const danach = () => lauf === mein && !mein.zuEnde && leuchte(ids, LEUCHTET_MS);
-    const muskeln = teile.filter((t) => t.typ === "muskel").flatMap((t) => t.ids);
-    const eine = muskeln.filter((id) => !id.endsWith("-l"));
+    const muskeln = teile.filter((t) => t.typ === "muskel").flatMap((t) => t.ids).filter((id) => atlas.viewer.objekte.has(id));
+    const rechts = muskeln.filter((id) => !id.endsWith("-l"));
+    const eine = rechts.length ? rechts : muskeln;
+    let nah = null;
+    const danach = () => {
+      if (lauf !== mein) return;
+      if (!mein.zuEnde) leuchte(ids, LEUCHTET_MS);
+      if (nah) mein.heimweg = fenster.setTimeout(() => lauf === mein && mein.nah === nah && zurueck(), VERWEILT_MS);
+    };
     leuchte([]);
-    if (!atlas.viewer.baueAuf(eine.length ? eine : muskeln, { mit: eine.length ? muskeln.filter((id) => id.endsWith("-l")) : [], fertig: danach })) danach();
+    const basis = (atlas.viewer.stehtEingepasst() && lauf.heim) || atlas.viewer.blickrichtung(); // auch mitten im Flug: der Blick aufs Ganze
+    const { blick, heim } = eine.length ? atlas.viewer.blickAuf(eine, basis) : {};
+    if (!atlas.viewer.baueAuf(eine, { mit: eine === rechts ? muskeln.filter((id) => id.endsWith("-l")) : [], fertig: danach, blick })) {
+      danach();
+      return false;
+    }
+    lauf.nah = nah = { ids: eine, blick, heim };
+    rahme();
+    return true;
+  }
+  /** Vom einzelnen Muskel zurück zum ganzen Puzzle; hat jemand selbst gedreht oder gezoomt, bleibt dessen Blick (außer `immer`). */
+  function zurueck({ immer = false } = {}) {
+    const { nah } = lauf;
+    if (!nah) return;
+    fenster.clearTimeout(lauf.heimweg);
+    lauf.nah = null;
+    atlas.viewer.hebeSchleier();
+    if (immer || atlas.viewer.stehtEingepasst()) rahme(nah.heim);
   }
   const tippIds = () => lauf.puzzle.tipp()?.teil.ids ?? lauf.ziel?.ids ?? [];
-  /** Das ganze Puzzle so groß wie möglich in den freien Teil neben der Karte; ohne `richtung` bleibt der Blickwinkel. */
+  /** Das ganze Puzzle (oder der Muskel, der gerade wächst) so groß wie möglich in den freien Teil neben der Karte; ohne `richtung`
+   *  bleibt der Blickwinkel. */
   const rahme = (richtung = null) => {
     if (!lauf?.alles.length) return;
     const frei = freierTeil(dokument, fenster);
     if (!dokument.querySelector(".kopf").offsetHeight) frei.oben = Math.round(fenster.visualViewport?.offsetTop ?? 0) + 12; // Tastatur offen: ohne Kopfzeile
-    atlas.viewer.passeEin(lauf.alles, { frei, richtung });
+    if (lauf.nah) atlas.viewer.passeEin(lauf.nah.ids, { frei, rand: 22, richtung: lauf.nah.blick, mindest: NAH_MINDEST });
+    else {
+      lauf.heim = richtung ?? atlas.viewer.blickrichtung();
+      atlas.viewer.passeEin(lauf.alles, { frei, richtung });
+    }
   };
   /** Liegt das Teil auf der abgewandten Seite, dreht sich das Modell; sonst bleibt der Blick, wie er ist. */
   function zeigeSeite(teil) {
@@ -326,8 +357,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     if (lauf.puzzle.fertig()) return zeigeEnde(teile);
     zeichneModell();
     if (lauf.spiel === "aufbauen") {
-      setzeEin(teile);
-      zeigeSeite(letztes);
+      if (!setzeEin(teile) && !lauf.nah) zeigeSeite(letztes);
     } else leuchte([]);
     melde(geloest ? ["Das war ", ...satz.slice(1)] : satz.filter(Boolean), "da");
     zeichneStand();
@@ -336,6 +366,8 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
   function hilf() {
     const tipp = lauf.puzzle.hilf(lauf.ziel);
     if (!tipp) return;
+    atlas.viewer.beendeBau();
+    zurueck({ immer: true });
     lauf.ziel = null;
     if (tipp.stufe === 3) {
       fortschritt.meldeAntwort({ richtig: false });
@@ -357,7 +389,8 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
 
   /** Abbauen: Ein angetipptes Teil leuchtet und ist das nächste für den Tipp. Aufbauen: Was dasteht, sagt seinen Namen. */
   function getippt(id) {
-    if (atlas.viewer.beendeBau() || !lauf || lauf.zuEnde) return; // ein Tipp kürzt den Aufbau ab
+    if (atlas.viewer.beendeBau()) return void (lauf && zurueck({ immer: true })); // ein Tipp kürzt den Aufbau ab
+    if (!lauf || lauf.zuEnde) return;
     const teil = grund.vonId.get(id);
     if (!teil) return;
     const gefragt = lauf.umfang.teile.includes(teil), da = lauf.puzzle.genannt().includes(teil.id);
@@ -449,6 +482,8 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     speicher.merkeWahl(wahl);
     lauf?.mic?.beenden();
     fenster.clearTimeout(lauf?.glimm);
+    fenster.clearTimeout(lauf?.heimweg);
+    atlas.viewer.hebeSchleier({ sofort: true });
     zeigeKarte("laedt", [kopf(SPIELE[wahl.spiel]), neu("p", "puzzle-meldung", "Einen Moment …")]);
     const noetig = new Set([...u.teile.map((t) => TYP_EBENE[t.typ]), ...(u.geruest.length ? ["knochen"] : [])]);
     atlas.viewer.zeigeNur([]); // erst leer: Kein Name soll beim Laden kurz zu sehen sein
@@ -481,6 +516,8 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     vorher = null;
     lauf?.mic?.beenden();
     fenster.clearTimeout(lauf?.glimm);
+    fenster.clearTimeout(lauf?.heimweg);
+    atlas.viewer.hebeSchleier({ sofort: true });
     lauf = null;
     atlas.setzeTippZiel(alt.tipp);
     atlas.viewer.zeigeMarkierung();

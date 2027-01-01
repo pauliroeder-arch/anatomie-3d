@@ -1,8 +1,10 @@
-// Faseraufbau im Körper-Puzzle: Fasern auf der Oberfläche, Zeitplan, Lage vor der Kamera. Ohne Browser.
+// Faseraufbau im Körper-Puzzle: Fasern auf der Oberfläche, Weg vom Ursprung zum Ansatz, Zeitplan. Ohne Browser.
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFile } from "node:fs/promises";
 import * as THREE from "three";
-import { bauStand, erstelleFaserbau, faserBahnen, flaeche, folge, hatFasern, lageVorne, PLAN, schlaeuche } from "../app/js/faserbau.js";
+import { bauStand, erstelleFaserbau, faserBahnen, flaeche, folge, hatFasern, laufWeg, PLAN, schlaeuche, stellenVon } from "../app/js/faserbau.js";
+import { baueAnsatzorte } from "../scripts/ansatzorte.mjs";
 
 const R = 0.02, L = 0.3;
 /** Walze entlang y als Muskel: Faserrichtung (0, 1, 0), an den Enden Sehne. `kipp`: Vorzeichen der Richtung je Ecke gemischt. */
@@ -13,7 +15,6 @@ function walze({ kipp = false } = {}) {
   for (let i = 0; i < p.count; i += 1) farbe.set([Math.abs(p.getY(i)) > L * 0.42 ? 1 : 0, 0.5, kipp && i % 2 ? 0 : 1, 0.5], i * 4);
   g.setAttribute("color", new THREE.BufferAttribute(farbe, 4));
   const netz = new THREE.Mesh(g, new THREE.MeshStandardMaterial());
-  netz.material.userData.uniforms = { uHeim: { value: new THREE.Matrix4() } };
   Object.assign(netz.userData, { id: "walze-r", gewebe: "muskel" });
   return netz;
 }
@@ -62,31 +63,46 @@ test("ohne Fläche gibt es keine Fasern und keinen Fehler", () => {
 
 test("Schläuche: gültige Zahlen und Verweise, Sehne hell", () => {
   const { bahnen, dicke } = faserBahnen(daten(walze()), { zufall: folge("a") });
-  const s = schlaeuche(bahnen, dicke, { mitte: [0, 0, 0], weit: 0.02, muskel: [0.3, 0, 0], sehne: [0.8, 0.8, 0.8], zufall: folge("b") });
+  const s = schlaeuche(bahnen, dicke, { mitte: [0, 0, 0], weit: 0.02, muskel: [0.3, 0, 0], sehne: [0.8, 0.8, 0.8], zufall: folge("b"), wege: bahnen.map(() => new Float32Array(22).fill(0.5)) });
   const ecken = s.position.length / 3;
   for (const feld of [s.position, s.normal, s.color, s.aMitte, s.aWeg, s.aLauf]) assert.ok(feld.every(Number.isFinite));
   assert.ok(s.index.every((i) => i < ecken));
   assert.ok(s.color[1] > 0.4 && s.color[Math.floor(22 / 2) * 5 * 3 + 1] < 0.1, "Ende Sehne, Mitte Muskel");
 });
 
-test("Zeitplan: Fasern, dann Muskel, dann Flug, zuletzt fertig", () => {
-  assert.deepEqual(bauStand(0), { fasern: 0, koerper: 0, duenn: 0, flug: 0, fertig: false });
-  const vorFlug = bauStand(PLAN.flugAb);
-  assert.deepEqual([vorFlug.fasern, vorFlug.koerper, vorFlug.duenn, vorFlug.flug], [1, 1, 1, 0]);
+test("Zeitplan: erst die Kamera, dann Fasern, dann Muskel, zuletzt fertig", () => {
+  assert.deepEqual(bauStand(0), { fasern: 0, koerper: 0, duenn: 0, fertig: false });
+  assert.equal(bauStand(PLAN.fasernAb).fasern, 0);
   assert.equal(bauStand(PLAN.ende - 1).fertig, false);
-  assert.deepEqual(bauStand(PLAN.ende), { fasern: 1, koerper: 1, duenn: 1, flug: 1, fertig: true });
-  assert.ok(PLAN.ende <= 2500, "hält nicht auf");
+  assert.deepEqual(bauStand(PLAN.ende), { fasern: 1, koerper: 1, duenn: 1, fertig: true });
+  assert.ok(PLAN.koerperAb > PLAN.fasernAb && PLAN.ende <= 2000, "hält nicht auf");
 });
 
-test("vor der Kamera passt der Muskel in den freien Teil", () => {
-  for (const halb of [[0.02, 0.2], [0.2, 0.02], [0.005, 0.005]]) {
-    const { tiefe, mass } = lageVorne({ abstand: 2, halb, tan: [0.1, 0.2] });
-    assert.ok(halb[0] * mass <= 0.1 * tiefe * 0.8 && halb[1] * mass <= 0.2 * tiefe * 0.81);
-    assert.ok(halb[0] * mass > 0.1 * tiefe * 0.77 || halb[1] * mass > 0.2 * tiefe * 0.79);
-  }
+test("Weg: vom Ursprung zum Ansatz, mit einer bekannten Seite, ohne beides von den Enden zur Mitte", () => {
+  const orte = new Float32Array([0, 1, 0, 0, 0.75, 0, 0, 0.5, 0, 0, 0.25, 0, 0, 0, 0]); // von oben nach unten
+  const gerundet = (stellen) => [...laufWeg(orte, stellen)].map((w) => Math.round(w * 100) / 100);
+  const hin = [0, 0.25, 0.5, 0.75, 1];
+  assert.deepEqual(gerundet({ u: [0, 1, 0], a: [0, 0, 0] }), hin);
+  assert.deepEqual(gerundet({ u: [0, 0, 0], a: [0, 1, 0] }), hin.toReversed());
+  assert.deepEqual(gerundet({ u: [0, 1, 0] }), hin);
+  assert.deepEqual(gerundet({ a: [0, 0, 0] }), hin);
+  assert.deepEqual(gerundet({}), [0, 0.5, 1, 0.5, 0]);
+  assert.deepEqual([...laufWeg(new Float32Array(0))], []);
 });
 
-test("Bild: beginnt vor der Kamera, endet genau am Platz und räumt auf", () => {
+test("Ursprung und Ansatz: rechts wie in der Tabelle, links gespiegelt, unbekannt leer", () => {
+  const rechts = stellenVon("gluteus-maximus-r"), links = stellenVon("gluteus-maximus-l");
+  assert.ok(rechts.u[1] > rechts.a[1], "Gluteus maximus beginnt oben am Becken");
+  assert.deepEqual(links.u, [-rechts.u[0], rechts.u[1], rechts.u[2]]);
+  assert.equal(stellenVon("latissimus-dorsi-r").a, null);
+  assert.deepEqual(stellenVon("gibt-es-nicht-r"), { u: null, a: null });
+});
+
+test("Die Tabelle app/js/ansatzorte.js passt zu den Flächen im Modell (sonst: node scripts/ansatzorte.mjs)", async () => {
+  assert.equal(await readFile(new URL("../app/js/ansatzorte.js", import.meta.url), "utf8"), await baueAnsatzorte());
+});
+
+test("Bild: Fasern sitzen am Platz des Muskels und räumen sich auf", () => {
   const netz = walze();
   netz.position.set(0.1, 0.9, 0.05);
   netz.updateMatrixWorld(true);
@@ -95,23 +111,12 @@ test("Bild: beginnt vor der Kamera, endet genau am Platz und räumt auf", () => 
   assert.ok(bild.fasern >= 20);
   const szene = new THREE.Scene();
   szene.add(bild.gruppe);
-  const kamera = new THREE.PerspectiveCamera(30, 0.5, 0.01, 10);
-  kamera.position.set(0, 1, 3);
-  kamera.lookAt(0, 1, 0);
-  const blick = { tan: [0.1, 0.2], abstand: 3 };
-  const kopie = bild.gruppe.children.at(-1);
-  const uHeim = netz.material.userData.uniforms.uHeim.value;
-  bild.zeige(bauStand(200), kamera, blick);
-  assert.equal(kopie.visible, false);
-  assert.ok(bild.gruppe.position.distanceTo(new THREE.Vector3(0, 1, 1.5)) < 1e-6);
-  bild.zeige(bauStand(PLAN.flugAb + 200), kamera, blick);
-  assert.equal(kopie.visible, true);
-  // Muster fest auf dem Muskel: Kopie zurückgerechnet = Platz des echten Netzes
-  const nah = (a, b) => a.elements.every((w, i) => Math.abs(w - b.elements[i]) < 1e-5);
-  assert.ok(nah(uHeim.clone().multiply(kopie.matrixWorld), netz.matrixWorld));
-  bild.zeige(bauStand(PLAN.ende), kamera, blick);
-  assert.ok(nah(kopie.matrixWorld, netz.matrixWorld), "am Platz");
+  szene.updateMatrixWorld(true);
+  const kasten = new THREE.Box3().setFromObject(bild.gruppe), platz = new THREE.Box3().setFromObject(netz);
+  assert.ok(platz.expandByScalar(0.006).containsBox(kasten), "nichts ragt heraus");
+  const weg = bild.gruppe.children[0].geometry.getAttribute("aLauf");
+  for (let i = 0; i < weg.count; i += 1) assert.ok(weg.getX(i) >= 0 && weg.getX(i) <= 1);
+  bild.zeige(bauStand(PLAN.ende));
   bild.weg();
   assert.equal(szene.children.length, 0);
-  assert.ok(nah(uHeim, new THREE.Matrix4()));
 });

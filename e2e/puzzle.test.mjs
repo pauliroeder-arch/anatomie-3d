@@ -228,9 +228,16 @@ const bau = (seite) => seite.evaluate(() => window.__atlas.viewer.bauLaeuft());
 const reste = (seite) => seite.evaluate(() => {
   const { viewer } = window.__atlas;
   const netze = [...viewer.objekte.values()];
-  return { gruppe: Boolean(viewer.szene.getObjectByName("faserbau")), blass: netze.filter((n) => (n.userData.fade ?? 1) !== 1).length, verdreht: netze.filter((n) => n.material.userData.uniforms?.uHeim && n.material.userData.uniforms.uHeim.value.elements.some((w, i) => w !== (i % 5 ? 0 : 1))).length };
+  return { gruppe: Boolean(viewer.szene.getObjectByName("faserbau")), blass: netze.filter((n) => n.visible && ((n.userData.fade ?? 1) !== 1 || n.material.transparent)).length };
 });
-const AUFGERAEUMT = { gruppe: false, blass: 0, verdreht: 0 };
+const AUFGERAEUMT = { gruppe: false, blass: 0 };
+/** Nach Rückflug und Überblenden ist nichts mehr blass oder übrig. */
+async function aufgeraeumt(seite) {
+  for (let i = 0; i < 40 && JSON.stringify(await reste(seite)) !== JSON.stringify(AUFGERAEUMT); i += 1) await seite.waitForTimeout(150);
+  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+}
+/** Wie viel Platz das Modell im Bild hat und was die Kamera anschaut. */
+const lage = (seite) => seite.evaluate(() => { const { position, ziel } = window.__atlas.viewer.kameraZustand(); return { ziel, weit: Math.hypot(...position.map((w, i) => w - ziel[i])) }; });
 
 test("Aufbauen: Ein Muskel entsteht aus Fasern, sitzt danach am Platz und leuchtet; Knochen sind gleich da", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, bewegt);
@@ -238,6 +245,7 @@ test("Aufbauen: Ein Muskel entsteht aus Fasern, sitzt danach am Platz und leucht
   await starte(seite, { spiel: "aufbauen", thema: "huefte", arten: ["knochen", "muskeln"] });
   await sag(seite, "Femur");
   assert.equal(await bau(seite), null);
+  const ganz = await lage(seite);
   await sag(seite, "Gluteus maximus");
   const laeuft = await bau(seite);
   assert.deepEqual([laeuft.ids, laeuft.mit], [["gluteus-maximus-r"], ["gluteus-maximus-l"]]);
@@ -246,10 +254,13 @@ test("Aufbauen: Ein Muskel entsteht aus Fasern, sitzt danach am Platz und leucht
   assert.match(await meldung(seite), /gluteus maximus/i);
   assert.equal(await seite.evaluate(() => document.activeElement?.id), "puzzle-feld");
   await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
+  const nah = await lage(seite);
+  assert.ok(nah.weit < ganz.weit * 0.75 && nah.ziel[0] < -0.03, `die Kamera ist beim Muskel rechts: ${JSON.stringify({ ganz, nah })}`);
   assert.deepEqual(await zuSehen(seite), ["Femur", "M. gluteus maximus"]);
-  assert.equal(await seite.evaluate(() => window.__atlas.viewer.objekte.get("gluteus-maximus-r").material.userData.uniforms.uGlimm.value), 1);
+  await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("gluteus-maximus-r").material.userData.uniforms.uGlimm.value === 1);
+  await seite.waitForFunction((weit) => { const { position, ziel } = window.__atlas.viewer.kameraZustand(); return Math.abs(Math.hypot(...position.map((w, i) => w - ziel[i])) - weit) < weit * 0.05; }, ganz.weit, { timeout: 20_000 }); // zurück beim Ganzen
   await seite.waitForFunction(() => window.__atlas.viewer.objekte.get("gluteus-maximus-l").userData.fade === undefined || window.__atlas.viewer.objekte.get("gluteus-maximus-l").userData.fade === 1);
-  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+  await aufgeraeumt(seite);
   sauber(g);
 });
 
@@ -279,8 +290,33 @@ test("Aufbauen: Der nächste Name, ein Tipp aufs Modell und Schließen kürzen d
   await seite.evaluate(() => window.__atlas.puzzle.beende());
   assert.equal(await bau(seite), null);
   await halte(false);
-  await seite.waitForTimeout(700);
-  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+  await aufgeraeumt(seite);
+  sauber(g);
+});
+
+test("Faseraufbau: Was davorliegt, tritt zurück und kommt wieder; wer selbst dreht, behält seinen Blick", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, bewegt);
+  const { seite } = g;
+  const deckkraft = (soll) => seite.waitForFunction((soll) => { const w = window.__atlas.viewer.objekte.get("gluteus-medius-r").material.opacity; return soll ? w === 1 : w < 0.2; }, soll, { timeout: 20_000 });
+  await starte(seite, { spiel: "aufbauen", thema: "huefte", arten: ["knochen", "muskeln"] });
+  for (const name of ["Femur", "Os coxae", "Gluteus medius"]) {
+    await sag(seite, name);
+    await seite.evaluate(() => window.__atlas.viewer.beendeBau());
+  }
+  await deckkraft(1);
+  await sag(seite, "Gluteus minimus"); // liegt unter dem medius
+  await deckkraft(0);
+  await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
+  await deckkraft(1);
+  await seite.waitForTimeout(900);
+  await sag(seite, "Piriformis");
+  await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
+  await seite.evaluate(() => { const { viewer } = window.__atlas; viewer.steuerung.dispatchEvent({ type: "start" }); viewer.kamera.position.x += 0.4; });
+  const selbst = await lage(seite);
+  await seite.waitForTimeout(1600);
+  const danach = await lage(seite);
+  assert.ok(Math.abs(danach.weit - selbst.weit) < 0.1 * selbst.weit, JSON.stringify({ selbst, danach }));
+  await aufgeraeumt(seite);
   sauber(g);
 });
 
@@ -296,8 +332,7 @@ test("Faseraufbau: Weibliche Form mittendrin, letzter Name und Abbauen", { timeo
   await sag(seite, "Gluteus medius");
   assert.ok(await bau(seite), "auch in der weiblichen Form");
   await seite.waitForFunction(() => !window.__atlas.viewer.bauLaeuft(), null, { timeout: 20_000 });
-  await seite.waitForTimeout(500);
-  assert.deepEqual(await reste(seite), AUFGERAEUMT);
+  await aufgeraeumt(seite);
   await seite.evaluate(() => window.__atlas.puzzle.beende());
   await starte(seite, { spiel: "abbauen", thema: "huefte", arten: ["muskeln"] });
   await sag(seite, "Gluteus maximus");

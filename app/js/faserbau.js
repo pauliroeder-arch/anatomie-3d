@@ -1,29 +1,64 @@
-// Körper-Puzzle: Ein Muskel baut sich aus einzelnen Fasern zusammen und fliegt an seinen Platz.
+// Körper-Puzzle: Ein Muskel wächst an seinem Platz aus einzelnen Fasern, vom Ursprung zum Ansatz.
 // Die Fasern folgen der Faserrichtung, die das Modell je Ecke trägt (COLOR_0: Sehnenanteil, Richtung; pipeline/fasern.py), und
 // liegen auf der Oberfläche des Muskels: Es kommt keine Form dazu. Rechnen ohne DOM; THREE kommt als Parameter.
+import { ANSATZORTE } from "./ansatzorte.js";
 
-/** Zeitplan in ms. Fasern fliegen heran, der Muskel schließt sich, dann der Flug an seinen Platz. */
-export const PLAN = { fasern: 1150, koerperAb: 900, koerperBis: 1300, duennAb: 1200, duennBis: 1450, flugAb: 1550, ende: 2150 };
+/** Zeitplan in ms. Erst fliegt die Kamera heran (viewer.js), dann laufen die Fasern los, zuletzt schließt sich der Muskel. */
+export const PLAN = { fasernAb: 380, fasernBis: 1620, koerperAb: 1180, koerperBis: 1680, duennAb: 1560, duennBis: 1850, ende: 1900 };
 export const HOECHSTENS = 6; // so viele Netze entstehen zugleich aus Fasern
 const FASERN = 105; // zusammen für alle Netze
 const FASERN_MIN = 24;
 const PROBEN = 3600; // Punkte auf der Oberfläche, an denen Faserrichtung und Lage abgelesen werden
 const PUNKTE = 22; // je Faser
 const ECKEN = 5; // Querschnitt einer Faser
-const VERZUG = 0.75; // die letzte Faser startet so viel später als die erste (Anteil ihrer eigenen Dauer)
+const VERZUG = 0.22; // so weit liegt die letzte Faser hinter der ersten (Anteil des Wegs)
+const SPITZE = 0.1; // so weit vor dem Ende wird eine wachsende Faser dünn (Anteil des Wegs)
 
 const klemme = (w, von = 0, bis = 1) => Math.min(bis, Math.max(von, w));
 const weich = (t) => t * t * (3 - 2 * t);
 const anteil = (ms, von, bis) => klemme((ms - von) / (bis - von));
 
-/** Stand nach `ms`: Fasern (0–1), Deckkraft des Muskels, wie weit die Fasern wieder verschwunden sind, Flug (0 vor der Kamera, 1 am Platz). */
+/** Stand nach `ms`: wie weit die Fasern gelaufen sind (0–1), Deckkraft des Muskels, wie weit die Fasern wieder verschwunden sind. */
 export const bauStand = (ms) => ({
-  fasern: anteil(ms, 0, PLAN.fasern),
+  fasern: weich(anteil(ms, PLAN.fasernAb, PLAN.fasernBis)),
   koerper: weich(anteil(ms, PLAN.koerperAb, PLAN.koerperBis)),
   duenn: anteil(ms, PLAN.duennAb, PLAN.duennBis),
-  flug: weich(anteil(ms, PLAN.flugAb, PLAN.ende)),
   fertig: ms >= PLAN.ende,
 });
+
+/** Wo der Muskel beginnt (`u`) und endet (`a`), x, y, z in m; null, wo es keine geprüfte Fläche gibt. */
+export function stellenVon(id) {
+  const spiegel = id.endsWith("-l") ? -1 : 1;
+  const [u = null, a = null] = (ANSATZORTE[id.replace(/-[rl]$/, "")] ?? []).map((cm) => (cm.length ? [(cm[0] / 100) * spiegel, cm[1] / 100, cm[2] / 100] : null));
+  return { u, a };
+}
+
+/** Weg vom Ursprung (0) zum Ansatz (1) für die Punkte `orte` (x, y, z hintereinander). Ist nur eines von beiden bekannt, liegt das
+ *  andere dort, wo der Muskel am weitesten davon weg ist; ohne beides wächst er von seinen Enden zur Mitte und behauptet nicht,
+ *  wo er beginnt. */
+export function laufWeg(orte, { u = null, a = null } = {}) {
+  const n = orte.length / 3;
+  const ort = (i) => [orte[i * 3], orte[i * 3 + 1], orte[i * 3 + 2]];
+  const fernVon = (p) => {
+    let ziel = p, weit = -1;
+    for (let i = 0; i < n; i += 1) {
+      const d = Math.hypot(...ort(i).map((w, j) => w - p[j]));
+      if (d > weit) [ziel, weit] = [ort(i), d];
+    }
+    return ziel;
+  };
+  if (!n) return new Float32Array(0);
+  const ende = u || a ? null : fernVon(ort(0));
+  const von = u ?? fernVon(a ?? ende), nach = a ?? ende ?? fernVon(u);
+  const achse = nach.map((w, j) => w - von[j]);
+  const weg = Float32Array.from({ length: n }, (_, i) => ort(i).reduce((s, w, j) => s + w * achse[j], 0));
+  const normiert = (feld) => {
+    let klein = Infinity, gross = -Infinity;
+    for (const w of feld) [klein, gross] = [Math.min(klein, w), Math.max(gross, w)];
+    return feld.map((w) => (w - klein) / (gross - klein || 1));
+  };
+  return ende ? normiert(normiert(weg).map((w) => -Math.abs(w - 0.5))) : normiert(weg);
+}
 
 /** Zufallsfolge mit festem Anfang: Derselbe Muskel baut sich immer gleich auf. */
 export function folge(samen) {
@@ -181,18 +216,19 @@ function gleichmaessig(roh) {
   return { orte, normalen, sehne };
 }
 
-/** Schläuche um die Bahnen, relativ zu `mitte`. `aMitte` Achse, `aWeg` woher die Faser kommt, `aLauf` Ort auf der Faser und ihr Verzug. */
-export function schlaeuche(bahnen, dicke, { mitte, weit, muskel, sehne, zufall }) {
+/** Schläuche um die Bahnen, relativ zu `mitte`. `aMitte` Achse, `aWeg` wohin sich die wachsende Spitze abhebt, `aLauf` Ort auf dem
+ *  Weg vom Ursprung zum Ansatz (`wege`, je Bahn), Verzug der Faser und Ort auf der Faser. */
+export function schlaeuche(bahnen, dicke, { mitte, weit, muskel, sehne, zufall, wege }) {
   const jeFaser = PUNKTE * ECKEN;
   const n = bahnen.length * jeFaser;
-  const feld = { position: new Float32Array(n * 3), normal: new Float32Array(n * 3), color: new Float32Array(n * 3), aMitte: new Float32Array(n * 3), aWeg: new Float32Array(n * 3), aLauf: new Float32Array(n * 2) };
+  const feld = { position: new Float32Array(n * 3), normal: new Float32Array(n * 3), color: new Float32Array(n * 3), aMitte: new Float32Array(n * 3), aWeg: new Float32Array(n * 3), aLauf: new Float32Array(n * 3) };
   const index = new Uint32Array(bahnen.length * (PUNKTE - 1) * ECKEN * 6);
   let v = 0, d = 0;
-  for (const { orte, normalen, sehne: weiss } of bahnen) {
+  for (const [nr, { orte, normalen, sehne: weiss }] of bahnen.entries()) {
     const erste = v;
     const halb = Math.floor(PUNKTE / 2) * 3;
-    const fern = weit * (0.55 + 0.75 * zufall());
-    const weg = [0, 1, 2].map((a) => normalen[halb + a] * fern + (zufall() - 0.5) * weit * 0.7);
+    const fern = weit * (0.1 + 0.26 * zufall());
+    const weg = [0, 1, 2].map((a) => normalen[halb + a] * fern + (zufall() - 0.5) * weit * 0.16);
     const verzug = zufall(), hell = 0.86 + 0.28 * zufall();
     for (let i = 0; i < PUNKTE; i += 1) {
       const a = Math.max(0, i - 1) * 3, b = Math.min(PUNKTE - 1, i + 1) * 3;
@@ -212,8 +248,7 @@ export function schlaeuche(bahnen, dicke, { mitte, weit, muskel, sehne, zufall }
           feld.aWeg[v * 3 + j] = weg[j];
           feld.color[v * 3 + j] = (muskel[j] * (1 - weiss[i]) + sehne[j] * weiss[i]) * hell;
         }
-        feld.aLauf[v * 2] = i / (PUNKTE - 1);
-        feld.aLauf[v * 2 + 1] = verzug;
+        feld.aLauf.set([wege[nr][i], verzug, i / (PUNKTE - 1)], v * 3);
         v += 1;
       }
     }
@@ -230,29 +265,24 @@ const einheit = (v) => {
   return v.map((w) => w / l);
 };
 
-/** Lage vor der Kamera: wie weit vor ihr (`tiefe`) und wievielfach vergrößert, damit `halb` (halbe Breite, halbe Höhe in m) den freien
- *  Teil des Bildes gut füllt. `tan` = Tangens des halben freien Blickwinkels [quer, hoch], `abstand` = Kamera bis Modellmitte. */
-export function lageVorne({ abstand, halb, tan }) {
-  const tiefe = abstand * 0.5;
-  const mass = Math.min((0.78 * tan[0] * tiefe) / Math.max(halb[0], 1e-4), (0.8 * tan[1] * tiefe) / Math.max(halb[1], 1e-4));
-  return { tiefe, mass };
-}
-
 /** Farbe und Zeit der Fasern im Programm des Standardmaterials. */
 function faserMaterial(THREE, vorlage, uniforms) {
   const material = new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.5, metalness: 0, envMap: vorlage.envMap ?? null, envMapIntensity: vorlage.envMapIntensity ?? 1 });
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms);
     shader.vertexShader = shader.vertexShader
-      .replace("#include <common>", "#include <common>\nattribute vec3 aMitte;\nattribute vec3 aWeg;\nattribute vec2 aLauf;\nuniform float uBau;\nuniform float uDuenn;")
+      .replace("#include <common>", "#include <common>\nattribute vec3 aMitte;\nattribute vec3 aWeg;\nattribute vec3 aLauf;\nuniform float uBau;\nuniform float uDuenn;\nvarying float vGlanz;")
       .replace("#include <begin_vertex>", `#include <begin_vertex>
-float faser = clamp(uBau * ${(1 + VERZUG).toFixed(2)} - aLauf.y * ${VERZUG.toFixed(2)}, 0.0, 1.0);
-float heran = pow(1.0 - faser, 3.0);
-float spitze = 1.18 * smoothstep(0.0, 0.8, faser);
-float dick = (1.0 - smoothstep(spitze - 0.18, spitze, abs(aLauf.x * 2.0 - 1.0))) * step(0.001, faser) * (1.0 - uDuenn);
-transformed = aMitte + (position - aMitte) * dick + aWeg * heran;`);
+float front = uBau * ${(1 + VERZUG + SPITZE).toFixed(2)} - aLauf.y * ${VERZUG.toFixed(2)};
+float nahe = smoothstep(front - 0.3, front, aLauf.x);
+float dick = (1.0 - smoothstep(front - ${SPITZE.toFixed(2)}, front, aLauf.x)) * (1.0 - smoothstep(0.85, 1.0, abs(aLauf.z * 2.0 - 1.0))) * (1.0 - uDuenn);
+vGlanz = nahe * (1.0 - smoothstep(0.8, 1.0, uBau));
+transformed = aMitte + (position - aMitte) * dick + aWeg * nahe * nahe * smoothstep(0.0, 0.25, aLauf.x) * (1.0 - smoothstep(0.55, 0.95, aLauf.x));`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", "#include <common>\nvarying float vGlanz;")
+      .replace("#include <emissivemap_fragment>", "#include <emissivemap_fragment>\ndiffuseColor.rgb *= 1.0 - 0.75 * vGlanz;\ntotalEmissiveRadiance += vec3(0.20, 0.46, 1.0) * vGlanz;");
   };
-  material.customProgramCacheKey = () => "faserbau-1";
+  material.customProgramCacheKey = () => "faserbau-4";
   return material;
 }
 
@@ -274,17 +304,12 @@ function lesbar(THREE, netz) {
 /** Trägt das Netz eine Faserrichtung (Muskeln)? */
 export const hatFasern = (netz) => netz.userData.gewebe === "muskel" && netz.geometry.getAttribute("color")?.itemSize === 4;
 
-/** Der Aufbau als Bild: Fasern und eine Kopie jedes Netzes, zusammen vor der Kamera. `farben` = { muskel, sehne } (Hex). */
+/** Der Aufbau als Bild: die Fasern aller Netze, an ihrem Platz. `farben` = { muskel, sehne } (Hex). */
 export function erstelleFaserbau(THREE, netze, farben) {
   for (const netz of netze) netz.updateWorldMatrix(true, false);
   const teile = netze.map((netz) => ({ netz, daten: lesbar(THREE, netz) }));
   for (const t of teile) t.flaeche = flaeche(t.daten);
   const alles = teile.reduce((s, t) => s + t.flaeche, 0);
-  const box = new THREE.Box3();
-  const punkt = new THREE.Vector3();
-  for (const { daten } of teile) for (let i = 0; i < daten.ecken.length; i += 3) box.expandByPoint(punkt.fromArray(daten.ecken, i));
-  const mitte = box.getCenter(new THREE.Vector3());
-  const mass = box.getSize(new THREE.Vector3()).toArray().sort((a, b) => a - b);
   const farbe = (hex) => new THREE.Color(hex).toArray();
   const uniforms = { uBau: { value: 0 }, uDuenn: { value: 0 } };
   const gruppe = new THREE.Group();
@@ -296,56 +321,34 @@ export function erstelleFaserbau(THREE, netze, farben) {
     const { bahnen, dicke } = faserBahnen(daten, { hoechstens: Math.max(FASERN_MIN, Math.round((FASERN * f) / alles)), zufall, proben: Math.round(PROBEN / Math.sqrt(teile.length)) });
     fasern += bahnen.length;
     if (!bahnen.length) continue;
-    const s = schlaeuche(bahnen, dicke, { mitte: mitte.toArray(), weit: 0.5 * (mass[0] + mass[1]), muskel: farbe(farben.muskel), sehne: farbe(farben.sehne), zufall });
+    const box = new THREE.Box3().setFromArray(daten.ecken);
+    const mitte = box.getCenter(new THREE.Vector3());
+    const mass = box.getSize(new THREE.Vector3()).toArray().sort((a, b) => a - b);
+    // Der Weg zählt über den ganzen Muskel, nicht je Faser: Auch kurze, schräge Fasern kommen der Reihe nach.
+    const punkte = new Float32Array(bahnen.length * PUNKTE * 3);
+    for (const [i, b] of bahnen.entries()) punkte.set(b.orte, i * PUNKTE * 3);
+    const weg = laufWeg(punkte, stellenVon(netz.userData.id));
+    const wege = bahnen.map((_, i) => weg.subarray(i * PUNKTE, (i + 1) * PUNKTE));
+    const s = schlaeuche(bahnen, dicke, { mitte: mitte.toArray(), weit: 0.5 * (mass[0] + mass[1]), muskel: farbe(farben.muskel), sehne: farbe(farben.sehne), zufall, wege });
     const geometrie = new THREE.BufferGeometry();
-    for (const [name, groesse] of [["position", 3], ["normal", 3], ["color", 3], ["aMitte", 3], ["aWeg", 3], ["aLauf", 2]]) geometrie.setAttribute(name, new THREE.BufferAttribute(s[name], groesse));
+    for (const name of ["position", "normal", "color", "aMitte", "aWeg", "aLauf"]) geometrie.setAttribute(name, new THREE.BufferAttribute(s[name], 3));
     geometrie.setIndex(new THREE.BufferAttribute(s.index, 1));
     const bild = new THREE.Mesh(geometrie, material);
-    bild.frustumCulled = false; // die Fasern fliegen von außerhalb ihrer Grenzen heran
+    bild.position.copy(mitte);
+    bild.frustumCulled = false; // die Spitzen heben sich aus ihren Grenzen ab
     gruppe.add(bild);
   }
-  // Kopien der Netze: dieselbe Form und dasselbe Material, nur vor der Kamera. Relativ zur Mitte, damit die Gruppe sie trägt.
-  const zurMitte = new THREE.Matrix4().makeTranslation(-mitte.x, -mitte.y, -mitte.z);
-  const zurueck = new THREE.Matrix4().makeTranslation(mitte.x, mitte.y, mitte.z);
-  const kopien = teile.map(({ netz }) => {
-    const kopie = new THREE.Mesh(netz.geometry, netz.material);
-    kopie.matrixAutoUpdate = false;
-    kopie.matrix.multiplyMatrices(zurMitte, netz.matrixWorld);
-    kopie.visible = false;
-    gruppe.add(kopie);
-    return kopie;
-  });
-  /** Das Fasermuster hängt am Ort im Raum. `uHeim` rechnet ihn zurück: So sitzt es auch im Flug fest auf dem Muskel. */
-  const heim = netze.map((netz) => netz.material.userData.uniforms.uHeim.value);
-  const vorn = new THREE.Vector3(), quer = new THREE.Vector3(), hoch = new THREE.Vector3(), ecke = new THREE.Vector3();
   return {
     gruppe,
     fasern,
-    /** Fasern, Muskel und Lage für den Stand `s` (bauStand). `tan` und `abstand` wie bei lageVorne. */
-    zeige(s, kamera, { tan, abstand }) {
+    /** Fasern für den Stand `s` (bauStand); den Muskel selbst blendet die Ansicht ein. */
+    zeige(s) {
       uniforms.uBau.value = s.fasern;
       uniforms.uDuenn.value = s.duenn;
-      for (const kopie of kopien) kopie.visible = s.koerper > 0;
-      kamera.updateMatrixWorld();
-      quer.setFromMatrixColumn(kamera.matrixWorld, 0);
-      hoch.setFromMatrixColumn(kamera.matrixWorld, 1);
-      kamera.getWorldDirection(vorn);
-      const halb = [0, 0];
-      for (let i = 0; i < 8; i += 1) {
-        ecke.set(i & 1 ? box.max.x : box.min.x, i & 2 ? box.max.y : box.min.y, i & 4 ? box.max.z : box.min.z).sub(mitte);
-        halb[0] = Math.max(halb[0], Math.abs(ecke.dot(quer)));
-        halb[1] = Math.max(halb[1], Math.abs(ecke.dot(hoch)));
-      }
-      const lage = lageVorne({ abstand, halb, tan });
-      gruppe.position.copy(kamera.position).addScaledVector(vorn, lage.tiefe).lerp(mitte, s.flug);
-      gruppe.scale.setScalar(lage.mass + (1 - lage.mass) * s.flug);
-      gruppe.updateMatrixWorld(true);
-      for (const m of heim) m.copy(gruppe.matrixWorld).invert().premultiply(zurueck);
     },
     weg() {
-      for (const m of heim) m.identity();
       gruppe.removeFromParent();
-      for (const kind of gruppe.children) if (!kopien.includes(kind)) kind.geometry.dispose();
+      for (const bild of gruppe.children) bild.geometry.dispose();
       material.dispose();
     },
   };

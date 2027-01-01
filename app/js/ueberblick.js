@@ -1,6 +1,7 @@
 // Quiz „Tippe auf …“: die ganze Figur zwischen Kopfleiste und Quizkarte einpassen und vier Knöpfe zum Heranfahren
 // (Kopf, Arm, Rumpf, Bein). Die Person wählt selbst: Knöpfe, Reihenfolge und Kamera hängen nie vom Gefragten ab.
 import { gruppeVon } from "./region.js";
+import { BLICK as VORN } from "./viewer.js"; // Blick der Startansicht: schräg von vorne
 
 export const TEILE = [
   { id: "kopf", text: "Kopf", gruppe: "kopf" },
@@ -9,7 +10,6 @@ export const TEILE = [
   { id: "bein", text: "Bein", gruppe: "untere" },
 ];
 const RAND = 10; // px Luft um die Figur
-const VORN = [-0.45, 0.12, 1]; // Blick der Startansicht: schräg von vorne
 
 /** Knochen eines Körperteils (IDs). */
 export const knochenVon = (teil, knochen) => knochen.filter((s) => gruppeVon(s) === teil.gruppe && (!teil.seite || teil.seite.test(s.id))).map((s) => s.id);
