@@ -132,8 +132,10 @@ zanatomy = [
   "Posterior root of posterior femoral cutaneous nerve.r",
 ]
 karte = [
+  { titel = "Segmente", text = "S1–S3" },
   { titel = "Verlauf", text = "durch das Foramen infrapiriforme" },
-  { titel = "Haut", text = "Haut an der Rückseite des Oberschenkels" },
+  { titel = "Verlauf", text = "unter dem Gluteus maximus und der Fascia lata zur Kniekehle" },
+  { titel = "Haut", text = "Haut an der Rückseite des Oberschenkels, dazu unteres Gesäß, hinterer Damm und obere Wade" },
 ]
 
 [[nerv]]
@@ -158,11 +160,14 @@ plexus = "Plexus sacralis"
 eltern = "n-ischiadicus-r"
 zanatomy = ["Tibial nerve.r", "Medial sural cutaneous nerve.r"]
 karte = [
+  { titel = "Segmente", text = "L4–S3" },
   { titel = "Verlauf", text = "mittig durch die **Fossa poplitea**, unter dem Sehnenbogen des Soleus in die Tiefe" },
+  { titel = "Verlauf", text = "mit der A. tibialis posterior zwischen Soleus und tiefen Flexoren nach unten" },
   { titel = "Verlauf", text = "Hinter dem Malleolus medialis durch den **Tarsaltunnel**" },
+  { titel = "Haut", text = "Wade (N. cutaneus surae medialis), Ferse und Fußsohle (Nn. plantares)" },
 ]
 mehr = [
-  { titel = "", text = "Dort teilt er sich in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
+  { titel = "", text = "Teilt sich im Tarsaltunnel in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln" },
 ]
 
 [[nerv]]
@@ -177,6 +182,7 @@ zanatomy = [
 ]
 karte = [
   { titel = "Versorgt", text = "kurze Fußsohlenmuskeln" },
+  { titel = "Haut", text = "Fußsohle, dazu Großzehe bis mediale Seite der 4. Zehe" },
 ]
 
 [[nerv]]
@@ -190,7 +196,9 @@ zanatomy = [
   "Proper plantar digital branches of lateral plantar nerve.r",
 ]
 karte = [
+  { titel = "Verlauf", text = "mit der A. plantaris lateralis zwischen Flexor digitorum brevis und Quadratus plantae zur lateralen Seite des Fußes, dort Teilung in einen oberflächlichen und einen tiefen Ast" },
   { titel = "Versorgt", text = "kurze Fußsohlenmuskeln" },
+  { titel = "Haut", text = "5. Zehe, laterale Hälfte der 4. Zehe und Fußsohle proximal der 5. Zehe" },
 ]
 
 [[nerv]]
@@ -200,7 +208,9 @@ plexus = "Plexus sacralis"
 eltern = "n-ischiadicus-r"
 zanatomy = ["Common fibular nerve.r", "Sural communicating branch of common fibular nerve.r"]
 karte = [
+  { titel = "Segmente", text = "L4–S2" },
   { titel = "Verlauf", text = "in der Kniekehle medial am Biceps femoris entlang, **windet sich um das Collum fibulae** (dort tastbar und druckgefährdet)" },
+  { titel = "Haut", text = "Haut außen am Unterschenkel, zum Teil auch hinten (N. cutaneus surae lateralis)" },
 ]
 mehr = [
   { titel = "", text = "Teilt sich in **N. fibularis superficialis** (Fibularis longus + brevis, Haut des Fußrückens) und **N. fibularis profundus** (Extensoren vorne am Unterschenkel, kurze Fußrückenmuskeln, Haut zwischen 1. und 2. Zehe)." },
@@ -219,7 +229,9 @@ zanatomy = [
   "Dorsal digital branches of superficial fibular nerve.r",
 ]
 karte = [
-  { titel = "Haut", text = "Haut des Fußrückens" },
+  { titel = "Segmente", text = "L5–S1" },
+  { titel = "Verlauf", text = "zwischen den Mm. fibulares und dem Extensor digitorum longus nach unten, durchbricht im unteren Drittel des Unterschenkels die **Fascia cruris** und teilt sich in zwei Hautäste" },
+  { titel = "Haut", text = "Haut des Fußrückens, außer zwischen 1. und 2. Zehe und am lateralen Fußrand" },
 ]
 
 [[nerv]]
@@ -233,6 +245,9 @@ zanatomy = [
   "Dorsal digital branches of deep fibular nerve.r",
 ]
 karte = [
+  { titel = "Segmente", text = "L4–S1" },
+  { titel = "Verlauf", text = "durch das vordere Septum intermusculare cruris, dann vor der **Membrana interossea cruris** mit der A. tibialis anterior nach unten" },
+  { titel = "Verlauf", text = "Teilt sich am Sprunggelenk unter dem Retinaculum musculorum extensorum inferius in zwei Endäste" },
   { titel = "Haut", text = "Haut zwischen 1. und 2. Zehe" },
 ]
 
@@ -244,8 +259,9 @@ eltern = "n-tibialis-r"
 zanatomy = ["Sural nerve.r"]
 karte = [
   { titel = "Verlauf", text = "aus Hautästen von N. tibialis und N. fibularis communis" },
+  { titel = "Verlauf", text = "in der Rinne zwischen den Köpfen des Gastrocnemius nach unten, dann am lateralen Rand der Achillessehne" },
   { titel = "Verlauf", text = "Zieht mit der V. saphena parva hinter dem Malleolus lateralis" },
-  { titel = "Haut", text = "Haut am lateralen Fußrand" },
+  { titel = "Haut", text = "Ferse und lateraler Fußrand" },
 ]
 
 # ================================================================ Plexus brachialis und Schulternerven (Stufe 6d, Abschnitt 5b)

@@ -839,11 +839,12 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return fuss;
   }
 
-  /** Verlauf eines Nervs frei erzählen: Er leuchtet am Modell, auf Tipp kommen die Stationen von der Karte und das eigene Urteil. */
+  /** Verlauf eines Nervs oder Funktion eines Bands frei erzählen: Es leuchtet am Modell, auf Tipp kommen die Zeilen von der Karte und das eigene Urteil. */
   function verlaufTeile(a) {
     if (lauf.aufgedeckt === a) return [bau("p", "pruef-hinweis", "Das steht auf der Karte:"), ...urteilTeile(a)];
-    blatt.append(aufdeckFuss(a, "Verlauf zeigen", "pruefung-loesung"));
-    return [bau("p", "pruef-hinweis", "Erzähle laut oder im Kopf, Station für Station.")];
+    const weg = a.schritt.feld === "verlauf";
+    blatt.append(aufdeckFuss(a, weg ? "Verlauf zeigen" : "Funktion zeigen", "pruefung-loesung"));
+    return [bau("p", "pruef-hinweis", weg ? "Erzähle laut oder im Kopf, Station für Station." : "Antworte laut oder im Kopf.")];
   }
 
   /** Eigene Frage aus der Schule: laut antworten, dann die eigenen Stichworte und das eigene Urteil. Ohne Stichworte gleich das Urteil. */
