@@ -1,6 +1,6 @@
 # Übergabe: Lernatlas Bewegungsapparat (3D-Anatomie)
 
-Stand: 31.12.2026, 22:15 Uhr (live ist `5210b13`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
+Stand: 1.1.2027, 1:15 Uhr (live ist `5210b13`; was danach gebaut wird, braucht vor dem Live-Stellen ein neues Ja).
 
 ## Auftrag an den neuen Chat
 Du führst dieses Projekt weiter. **Lies die alten Chats nicht nach**, alles Nötige steht hier und im Repo. Lies zuerst nur `CLAUDE.md`. Weitere Dateien erst, wenn die Aufgabe sie braucht. Warte dann auf meine Aufgabe.
@@ -26,6 +26,17 @@ Web-App mit drehbarem 3D-Modell für die **mündliche Physio-Prüfung**, für iP
 **Achtung:** Der Standard-Branch des Repos ist auf dem Stand vom 11.12. und **veraltet**. Immer vom oben genannten Branch ausgehen.
 
 ## ▶️ In Arbeit (Pause am 24.12. beendet)
+### Fertig gebaut, wartet auf ein Ja: Nachtrunde vom 1.1.2027
+Gebaut in der Nacht zum 1.1., **nicht live**. Modelle und Tonaufnahmen sind unverändert (beim Live-Stellen trotzdem `index.html` und alle `stimme/*.mp3` senden, mode `replace`).
+- **Filter für Gelenke** (`4a23736`, Idee i2 aus dem Widget; Entwurf `2027-01-01-gelenkfilter-design.md`): „Durchsicht“ → Region → Bereich (Hüfte, Knie … Hals). `app/js/bereich.js`; der Filterwert heißt `bereich:<Thema>`.
+- **Mündliche Prüfung, Kennmuskeln** (`0072d97`): Ein weiterer Kennmuskel ist nicht mehr falsch, die Prüfung fragt nach dem wichtigsten.
+- **Quiz, Namen** (`abbeffa`): Teile, Krankheiten und Orte gelten nicht mehr als Name; neues Feld `teilnamen` (in `suchbegriffe.toml`: `teil = true`). Dazu deutsche Namen der Hirnnerven.
+- **Neuer Film „Wie ein Knochen heilt“** (`dbf7a37`; Entwurf `2027-01-01-film-knochenheilung-design.md`): acht Schritte nach DocCheck, Zeichnung in `physiologie-knochen.js`, neue Gruppe „Knochen“.
+- **Seite 30 KB leichter** (`987cbec`): Die häufigen Anfänge der Quellenadressen stehen nur als Kürzel in der Seite (`jsonFuerSeite`, `liesJson` in `eingebettet.js`).
+- **Hilfe „So geht’s“ kürzer** (`9bc6a99`): Quellen am Handy ohne Rollen, Maus-Hinweise nur mit Maus.
+- **Geprüft:** npm 979 und Python 639 grün. Voller Browserlauf läuft noch (Stand 1:15 Uhr: 35 von 68 Dateien grün; zwei rote Tests behoben in `459e7ba` und `9bc6a99`, diese Dateien laufen am Ende noch einmal).
+- Bewusst gelassen: „Mach es an dir“ (Idee 13, noch mehr Text in aufgeräumten Blättern) und „Wie sicher bist du?“ (Idee 10, Nutzen nicht belegt).
+
 ### Zuletzt live: Paket Silvester vom 31.12.2026 (`5210b13`, 22:12 Uhr)
 Ja vom 31.12. damit verbraucht, **jede weitere Änderung braucht ein neues Ja.** Auf der Webseite geprüft: alle 58 Dateien identisch; Lymphknoten, Bewegungslösung und Abbrechen einer Runde im Handy-Browser in Ordnung, keine Fehler. Artifact aktualisiert, danach nicht geöffnet.
 Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das sind die Lymphknoten und die drei abgebrochenen Prüfungen (Bedienung am Handy, Suche, Fachinhalte).
@@ -41,7 +52,7 @@ Auftrag vom 31.12.: „finishe die abgebrochenen tasks make no mistakes“. Das 
   - **Veraltete oder zu hastige Tests, angepasst:** `bb8da43` (Beantwortetes zählt jetzt auch beim Beenden), `002f6a3` (Quellenkürzel stehen nicht mehr auf der Karte), `5210b13` (Dock erst am Zielstand messen).
   - Alle sechs Dateien danach komplett wiederholt, dazu `quiz`, `quiz-mobil` und `teilfragen`. 17 Dateien liefen vor der letzten Stiländerung (`a14e1e3`, nur der Knopf in der Auflösung bis 700 px Höhe) und wurden dafür nicht wiederholt. Am echten iPhone nicht geprüft.
 - `index.html` hat 2.067.011 Bytes (Grenze 2.097.152), alle 13 Modelle per Prüfsumme bestätigt.
-- Bewusst offen: Anconeus bei Fallhand, Einstufung der Schulter-Retroversion, Hinweis zur Hüft-Innenrotation beim Iliopsoas; „Nennen Sie den Kennmuskel“ nimmt nur Hauptkennmuskeln an.
+- Bewusst offen: Anconeus bei Fallhand, Einstufung der Schulter-Retroversion, Hinweis zur Hüft-Innenrotation beim Iliopsoas.
 
 ### Live seit 28.12.2026, 20:35 Uhr (`d97feaa`)
 Geprüft vor dem Live-Stellen: npm 935, Python 621, Browser 889, alle grün. Danach auf der Webseite: alle 57 Dateien identisch, Tipp aufs Modell und eine echte Hör-Runde mit Stimme A im Handy-Browser in Ordnung. **Jede weitere Änderung braucht ein neues Ja.** Am echten iPhone nicht geprüft; im Artifact liest dort in Safari wahrscheinlich die Stimme des Geräts.
