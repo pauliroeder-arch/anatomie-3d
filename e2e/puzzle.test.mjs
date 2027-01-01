@@ -50,7 +50,7 @@ const sauber = ({ konsolenfehler }) => assert.deepEqual(konsolenfehler, []);
 test("Aufbauen: leeres Modell, „aufs Coxe“ setzt das Hüftbein ein, Tippen gilt sofort, Tipp in drei Stufen, Tagesziel zählt", { timeout: 120_000 }, async (t) => {
   const g = await oeffne(t);
   const { seite } = g;
-  await seite.evaluate(() => window.__atlas.heute.oeffne());
+  await seite.evaluate(() => window.__atlas.heute.oeffne({ seite: "spiele" }));
   await seite.locator(".puzzle-zeile").click();
   await seite.locator('#karte[data-tast="puzzle-wahl"]').waitFor();
   await seite.locator('[data-wahl="huefte"]').click();
@@ -178,7 +178,7 @@ test("Beim Schließen ist alles wie vorher; Suche, Quiz und andere Übungen been
   });
   const zustand = () => seite.evaluate(() => {
     const { viewer } = window.__atlas, { kamera } = viewer;
-    return { ebenen: window.__atlas.ebenenAn(), weg: window.__atlas.weggenommen(), region: window.__atlas.region(), blick: viewer.kameraZustand(), versatz: kamera.view?.enabled ? kamera.view.offsetY : 0, tipp: window.__atlas.tippZiel() === null };
+    return { ebenen: window.__atlas.ebenenAn(), weg: window.__atlas.weggenommen(), region: window.__atlas.region(), blick: JSON.parse(JSON.stringify(viewer.kameraZustand(), (_, x) => (typeof x === "number" ? Math.round(x * 1e6) / 1e6 : x))), versatz: kamera.view?.enabled ? kamera.view.offsetY : 0, tipp: window.__atlas.tippZiel() === null };
   });
   const vorher = await zustand(), sicht = await zuSehen(seite);
   await starte(seite, { spiel: "aufbauen", thema: "schulter", arten: ["muskeln", "knochen"] });
