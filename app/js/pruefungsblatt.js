@@ -18,7 +18,7 @@ import { wirbelGespraeche } from "./wirbelfragen.js";
 import { schluessel } from "./pruefen.js";
 import { eigeneGespraeche, fragenVon } from "./eigenefragen.js";
 import { erstelleFragenblatt } from "./fragenblatt.js";
-import { FELD_TITEL, DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
+import { DAUERN, GENERALPROBE, STANDARD_DAUER, baueSampleAnfrage, erstellePruefung, gruppenGespraech, hatKarte, loesung, planeGespraech } from "./pruefung.js";
 import { EBENE_DER_ART } from "./quiz.js";
 import { gruppeVon } from "./region.js";
 import { cmText } from "./tasten.js";
@@ -839,11 +839,11 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
     return fuss;
   }
 
-  /** Verlauf eines Nervs oder Funktion eines Bands frei erzählen: Es leuchtet am Modell, auf Tipp kommen die Zeilen von der Karte und das eigene Urteil. */
+  /** Verlauf eines Nervs, Funktion eines Bands oder Lage eines Knochenpunkts frei erzählen: Es leuchtet am Modell, auf Tipp kommen die Zeilen von der Karte und das eigene Urteil. */
   function verlaufTeile(a) {
     if (lauf.aufgedeckt === a) return [bau("p", "pruef-hinweis", "Das steht auf der Karte:"), ...urteilTeile(a)];
     const weg = a.schritt.feld === "verlauf";
-    blatt.append(aufdeckFuss(a, `${FELD_TITEL[a.schritt.feld]} zeigen`, "pruefung-loesung"));
+    blatt.append(aufdeckFuss(a, { verlauf: "Verlauf zeigen", funktion: "Funktion zeigen", beschreibung: "Beschreibung zeigen" }[a.schritt.feld], "pruefung-loesung"));
     return [bau("p", "pruef-hinweis", weg ? "Erzähle laut oder im Kopf, Station für Station." : "Antworte laut oder im Kopf.")];
   }
 

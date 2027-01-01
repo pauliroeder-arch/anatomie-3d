@@ -57,3 +57,31 @@ for (const [name, breite, hoehe] of [["iPhone", 390, 844], ["iPhone SE", 320, 56
     assert.deepEqual([konsolenfehler, fremde], [[], []]);
   });
 }
+
+test("Knochenpunkt ohne Muskeln: Lage und Form beschreiben, dann die Karte", { timeout: 120_000 }, async (t) => {
+  const { seite, kontext, konsolenfehler, fremde } = await oeffneApp(browser, server.url, {
+    breite: 390, hoehe: 844, kontext: { hasTouch: true, reducedMotion: "reduce" },
+    vorher: (s) => s.addInitScript(() => {
+      localStorage.setItem("atlas.willkommen.gesehen", "1");
+      window.__quizZufall = () => 0.99;
+    }),
+  });
+  t.after(() => kontext.close());
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  await seite.evaluate(() => window.__atlas.pruefung.oeffne());
+  await seite.locator("[data-thema=kapitel]").click();
+  const kapitel = await seite.locator("#pruefung-kapitel option").allInnerTexts();
+  await seite.locator("#pruefung-kapitel").selectOption({ label: kapitel.find((k) => /^Knochenpunkte: .*(Ober|Becken|Hüft|Bein)/.test(k)) });
+  await seite.locator('[data-dauer="15"]').click();
+  await seite.locator("#pruefung-start").click();
+  const frage = seite.locator("#pruefung-frage");
+  for (let i = 0; i < 40 && !/^Beschreiben Sie Lage und Form/.test(await frage.innerText()); i++) {
+    await seite.locator("#pruefung-weiss-nicht").click();
+    await seite.locator("#pruefung-weiter").click();
+  }
+  assert.equal(await seite.locator("#pruefung-aufdecken").innerText(), "Beschreibung zeigen");
+  await seite.locator("#pruefung-aufdecken").click();
+  assert.ok((await seite.locator("#pruefung-loesung").innerText()).length > 15);
+  await seite.locator("[data-urteil=sass]").click();
+  assert.deepEqual([konsolenfehler, fremde], [[], []]);
+});
