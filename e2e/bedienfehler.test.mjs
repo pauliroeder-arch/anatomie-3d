@@ -128,6 +128,7 @@ test("Film „Niere“ am weiblichen Körper: Die Harnblase ist da", ZEIT, async
     }));
   }));
   await seite.evaluate(() => window.__atlas.weiblich.setze(true));
+  await seite.waitForFunction(() => window.__atlas.physiologie); // lädt nach dem Modell
   await seite.evaluate(() => { window.__atlas.physiologie.oeffne("niere"); window.__atlas.physiologie.gehe(7); });
   await seite.waitForFunction(() => window.__atlas.ebenenAn().organe && window.__atlas.viewer.ebenen.has("organe"));
   assert.deepEqual(await frau(), ["weiblich-vesica-urinaria"]);
