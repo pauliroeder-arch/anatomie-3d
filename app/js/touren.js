@@ -132,6 +132,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
   function beende() {
     zaehler += 1; // laufende Schritte abbrechen
     clearTimeout(abschluss);
+    abschluss = null; // sonst hielte `weiter` die nächste Tour für schon fertig
     if (!lauf) return;
     lauf = null;
     abschalten();
@@ -141,6 +142,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     const tour = liste.find((eintrag) => eintrag.id === id);
     if (!tour || atlas.quiz?.an()) return false;
     clearTimeout(abschluss);
+    abschluss = null;
     // Beide stellen beim Ende ihre Ebenen zurück: vor dem ersten Schritt, nicht danach.
     atlas.ansaetze?.beende({ karteZeigen: false });
     atlas.ansatzuebung?.beende({ zurueck: false });
@@ -150,6 +152,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     atlas.wurzel?.beende({ zurueck: false });
     atlas.hoeren?.beende({ zurueck: false });
     atlas.viewer?.holeAlleZurueck?.(); // eine weggenommene Struktur wäre im Schritt unsichtbar
+    atlas.allesZeigen?.(); // ebenso alles außerhalb einer Isolierung
     lauf = { tour, i: 0 };
     // Der Fokus bliebe sonst im Suchfeld, und die Pfeiltasten gingen ins Feld.
     if (dokument.activeElement?.tagName === "INPUT") dokument.activeElement.blur();

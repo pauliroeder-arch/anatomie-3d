@@ -985,6 +985,7 @@ body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip { top: calc(var(-
 body:has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
 body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 128px); }
 body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
+@media (max-width: 359.98px) { .weg-chip { padding-left: 11px; } .weg-chip span { margin-right: 0; } .weg-chip button { padding: 0 .55rem; } }
 .zurueck:hover { background: var(--glas-flaeche); }
 .zurueck svg { width: 26px; height: 26px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
 

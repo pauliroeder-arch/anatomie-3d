@@ -353,6 +353,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     if (!v) return void (e.lade.textContent = "Das 3D-Modell ist nicht verfügbar.");
     const stelle = () => {
       v.isoliere(schritt.zeigen);
+      atlas.weiblich?.imFilm(schritt);
       v.zeigeMarkierung({ eis: schritt.hervor });
       stelleKamera();
       atlas.fokusRing(schritt.ring ? atlas.struktur(schritt.ring) : null);
@@ -518,11 +519,12 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
       schalter.dispatchEvent(new Event("change", { bubbles: true }));
     }
     vorher = {
-      ebenen: { ...atlas.ebenenAn() }, region: atlas.region(), auswahl: atlas.auswahl(), kamera: atlas.viewer.kameraZustand(),
+      ebenen: { ...atlas.ebenenAn() }, region: atlas.region(), auswahl: atlas.auswahl(), kamera: atlas.viewer.kameraZiel(),
       weg: [...atlas.weggenommen()], tippZiel: atlas.tippZiel(),
       ueberKarte: Boolean(atlas.viewer.kamera.view?.enabled && atlas.viewer.kamera.view.offsetY), // Bild war für die Karte nach oben gerückt
     };
     atlas.waehle(null);
+    atlas.tasten?.hautRuhen("physiologie", true); // sie verdeckte, was der Film zeigt
     atlas.viewer.holeAlleZurueck();
     if (vorher.region !== "alle") atlas.setzeRegion("alle");
     atlas.setzeTippZiel(() => {}); // Drehen und Zoomen bleiben frei, Tippen wählt nichts
@@ -613,6 +615,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     signal?.beende();
     koerper?.beende();
     signal = koerper = null;
+    atlas.weiblich?.imFilm();
     atlas.rueckweg?.loese("physiologie-film");
   }
 
@@ -627,6 +630,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     const alt = vorher;
     vorher = null;
     const v = atlas.viewer;
+    atlas.tasten?.hautRuhen("physiologie", false);
     v.zeigeMarkierung({});
     atlas.setzeTippZiel(alt.tippZiel);
     if (alt.region !== "alle") atlas.setzeRegion(alt.region);

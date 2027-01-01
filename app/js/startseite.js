@@ -69,7 +69,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     if (offen) return;
     oeffnen.raeume();
     beendeAlles?.();
-    const kamera = atlas.viewer?.kameraZustand();
+    const kamera = atlas.viewer?.kameraZiel();
     if (atlas.auswahl()) atlas.karteWeicht();
     alt = kamera ? { kamera, breite: fenster.innerWidth } : null;
     el("startseite-neu").hidden = true;

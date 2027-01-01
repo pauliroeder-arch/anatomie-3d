@@ -112,6 +112,7 @@ function bindeBlatt(blatt, schliessen) {
     setze(nach, m.D); // Endstand, falls die Animation vor dem Ende abgebrochen wird
     lauf.onfinish = fertig;
     lauf.oncancel = () => (lauf = null);
+    lauf.geht = ziel === "zu";
   };
 
   const beginne = (clientY) => {
@@ -211,6 +212,14 @@ function bindeBlatt(blatt, schliessen) {
   return {
     /** Griffknopf (neu) einsetzen; nach jedem Neuzeichnen der Karte aufrufen. */
     neuerGriff() {
+      // Die alte Karte gleitet gerade hinaus, da kommt schon die nächste: Sie bleibt, statt am Ende mit zu verschwinden.
+      if (lauf?.geht) {
+        lauf.onfinish = null;
+        lauf.cancel();
+        lauf = null;
+        blatt.classList.remove("voll");
+        aufraeumen();
+      }
       griff = dokument.createElement("button");
       griff.type = "button";
       griff.className = "griff";
@@ -283,6 +292,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
   let zurueck = () => {};
   let gescheitert = false;
   let schliesseKarte = () => {};
+  let kartenName = null; // welche Struktur die Karte gerade zeigt
   let allesZeigen = () => {};
   let rueckTimer = null;
   let rueckaktion = null;
@@ -376,6 +386,10 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
     zeigeKarte(modell, rueckrufe) {
       schliesseKarte = rueckrufe.beiSchliessen;
       delete karte.dataset.tast;
+      // Eine andere Struktur beginnt oben mit ihrem Namen; dieselbe, nur neu gezeichnet, bleibt an ihrer Stelle.
+      const name = modell ? `${modell.titel}|${modell.untertitel ?? ""}` : null;
+      const stelle = name && name === kartenName ? karte.scrollTop : 0;
+      kartenName = name;
       zeigeKarte(karte, modell, rueckrufe);
       if (modell) rueckweg?.halte("karte", () => schliesseKarte());
       else rueckweg?.loese("karte");
@@ -384,6 +398,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       karte.dataset.art = modell?.teil || modell?.artwort || (ART_DES_TYPS[modell?.typ] ?? "");
       if (!modell) karte.classList.remove("voll");
       else blatt.neuerGriff();
+      karte.scrollTop = stelle;
     },
     /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte() und beende() gehören
      *  den Knöpfen der Quiz-Leiste. */

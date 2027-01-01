@@ -247,10 +247,17 @@ function zielpunkt(struktur) {
 /** Struktur, auch aus einer Zusatzebene, zu einer ID. */
 const irgendeine = (id) => atlas.struktur(id) ?? ausZusatz(id);
 
+/** Eine isolierte Ebene bleibt beim Wählen stehen, außer das Ziel liegt nicht in ihr. */
+function loeseFremdeEbene(id) {
+  const ids = isolierung.ebene ? sichtbarVon(atlas.struktur(id)) : [];
+  if (ids.length && !ids.some((i) => isolierung.ids.includes(i))) atlas.allesZeigen();
+}
+
 /** Sprung aus einer Karte (Listeneintrag, Nerv-Link, Gebiet): die bisherige Auswahl kommt in den Verlauf. */
 function waehleAusKarte(id) {
   const bisher = atlas.auswahl();
   if (bisher && bisher !== id && irgendeine(id) && !atlas.quiz?.an()) verlauf.schiebe(bisher);
+  loeseFremdeEbene(id);
   ausKarte = true;
   try {
     return atlas.waehle(id);
@@ -341,6 +348,12 @@ atlas.zeigeEbene = async (name, an) => {
   return true;
 };
 
+/** Chip „Isoliert“ an oder aus; solange tritt die Haut samt Tast-Ringen zurück. */
+function zeigeIsoliert(an) {
+  ui.setzeIsoliert(an);
+  atlas.tasten?.hautRuhen("isoliert", an);
+}
+
 /** Nur die Auswahl zeigen (Knochen, Muskel, Band oder Knorpel selbst, bei Teil und Punkt ihre Knochen); die Kamera
  *  fliegt hin. Gibt ein Versprechen: false, wenn das nicht geht. */
 atlas.isoliere = async () => {
@@ -353,7 +366,7 @@ atlas.isoliere = async () => {
   // Erst isolieren, dann fliegen: Der Flug soll schon den kleineren Mindestabstand kennen.
   if (!atlas.viewer || !ids.length || !atlas.viewer.isoliere(ids)) return false;
   isolierung = { an: true, ids };
-  ui.setzeIsoliert(true);
+  zeigeIsoliert(true);
   const rahmen = atlas.viewer.rahmenVonObjekten(ids);
   if (rahmen) atlas.viewer.fliegeZu(rahmen);
   return true;
@@ -373,7 +386,7 @@ atlas.allesZeigen = () => {
   isolierung = AUS;
   beendeKnochenAnsicht();
   atlas.viewer?.isoliere(null);
-  ui.setzeIsoliert(false);
+  zeigeIsoliert(false);
   ui.aktualisiereEbenenBlatt();
   atlas.viewer?.zeigeMarker(marker(gewaehlt ? atlas.struktur(gewaehlt) : null));
 };
@@ -386,7 +399,7 @@ atlas.isoliereEbene = async (name) => {
   const ids = [...atlas.viewer.objekte].filter(([id, netz]) => netz.userData.ebene === name).map(([id]) => id);
   if (!ids.length || !atlas.viewer.isoliere(ids, { ganzeEbene: true })) return false;
   isolierung = { an: true, ids, ebene: name };
-  ui.setzeIsoliert(true);
+  zeigeIsoliert(true);
   const rahmen = atlas.viewer.rahmenVonObjekten(ids);
   if (rahmen) atlas.viewer.fliegeZu(rahmen);
   return true;
@@ -423,6 +436,8 @@ document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.z
 atlas.nurEbene = async (name) => {
   if (!atlas.viewer || !(name in anzeige)) return false;
   const ok = await atlas.zeigeEbene(name, true);
+  // Ist etwas anderes isoliert, bliebe sonst gar nichts übrig.
+  if (isolierung.an && !isolierung.ids.some((id) => atlas.viewer.objekte.get(id)?.userData.ebene === name)) atlas.allesZeigen();
   gefaesse.setze(false);
   faszien.setze(false);
   lymphknoten.setze(false);
@@ -463,6 +478,7 @@ atlas.regionAusser = (ids) => {
 atlas.setzeRegion = (gruppe) => {
   beendeKnochenAnsicht(); // zuerst: „Rechts oder links?“ stellt dabei die vorige Region wieder her
   region = ["obere", "untere", "rumpf", "kopf"].includes(gruppe) || (bereichVon(gruppe) && atlas.daten) ? gruppe : "alle";
+  if (isolierung.an && !isolierung.ids.some((id) => passt(atlas.struktur(id) ?? {}, region))) atlas.allesZeigen(); // sonst bliebe das Bild leer
   atlas.viewer?.setzeRegion(ausserhalb(region));
   if (gewaehlt && !passt(atlas.struktur(gewaehlt) ?? {}, region)) atlas.waehle(null);
   bereichKasten = null;
@@ -557,9 +573,10 @@ ui.verbindeSuche({
     return waehleUeberall(id);
   },
 });
-/** Wählen von außen (Suche, Direktlink, Tour): liegt die Struktur außerhalb der gewählten Region, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
+/** Wählen von außen (Suche, Direktlink, Tour): liegt die Struktur außerhalb der gewählten Region oder der isolierten Ebene, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
 function waehleUeberall(id, wahl) {
   if (!passtZurRegion(id)) atlas.setzeRegion("alle");
+  loeseFremdeEbene(id);
   return atlas.waehle(id, wahl);
 }
 /** Direktlink: nur IDs aus den Inhalten, alles andere still übergehen. Nicht im Quiz und in der Prüfung (es wäre womöglich die Lösung). */
@@ -770,7 +787,7 @@ function bewegungsKnoepfe(struktur) {
     treffer = bewegung.bewegungenDesMuskels(struktur.id);
     unter = struktur.latein;
   }
-  return treffer.length ? [{ art: "bewegung", text: "Bewegung", beiKlick: () => bewegung.zeigeListe(treffer, "Bewegungen", unter) }] : [];
+  return treffer.length ? [{ art: "bewegung", text: "Bewegung", beiKlick: () => (touren.beende(), bewegung.zeigeListe(treffer, "Bewegungen", unter)) }] : [];
 }
 
 /** Knöpfe „Abfragen“ (Lernmodus Fokus) und „Prüfung“: ein Knochen fragt über sich oder eines seiner Gelenke, ein Gelenkknorpel über sein Gelenk.
@@ -931,6 +948,12 @@ function stelleWiederHer(daten) {
 /** Nach dem Wechsel „Männlich | Weiblich“: Marker, Namensschild und Karte der Auswahl an der neuen Stelle, die Kamera bleibt. */
 function zeigeAuswahlNeu() {
   const struktur = gewaehlt ? atlas.struktur(gewaehlt) : null;
+  // Das gewählte Organ gibt es an diesem Körper nicht: Die Karte geht zu, die Harnblase wechselt zu ihrem Gegenstück.
+  const hier = struktur && !atlas.quiz?.an() ? weiblich.gegenstueck(struktur.id) : struktur?.id;
+  if (struktur && hier !== struktur.id) {
+    if (isolierung.an && isolierung.ids.includes(struktur.id)) atlas.allesZeigen();
+    return void atlas.waehle(hier, { fliegen: false });
+  }
   atlas.viewer.zeigeMarker(marker(struktur));
   if (!struktur || atlas.quiz?.an()) return;
   atlas.viewer.waehle(struktur, { fliegen: false });

@@ -75,6 +75,14 @@ body.tastatur .koerper-wahl, body:has(${WEICHT}) .koerper-wahl { display: none; 
 @media (max-width: 899.98px) and (orientation: portrait) { body:not(.tastatur):not(:has(${WEICHT})) .hinweis { left: 10px; right: 66px; width: auto; max-width: none; transform: none; } } /* neben dem Schalter, nicht darauf */
 @media (min-width: 900px) and (min-height: 501px) { .koerper-wahl { right: var(--rand); top: var(--rand); } }
 @media (orientation: portrait) and (max-height: 640px) { body:has(#karte:not([hidden])) .koerper-wahl { display: none; } } /* niedrig: dort liegt die Karte */
+@media (orientation: portrait) and (max-height: 700px) { body:has(#karte:not([hidden])):has(:is(#isoliert, #region-chip, #weg-chip):not([hidden])) .koerper-wahl { display: none; } } /* unter einem Chip reicht der Platz nicht mehr */
+@media (max-width: 899.98px) and (orientation: portrait) { body:has(.ansatz-leiste) .koerper-wahl { display: none; } } /* „Am Knochen“: dort liegt die Legende */
+@media (orientation: portrait) and (max-height: 640px) { body:has(#weg-chip:not([hidden])):has(:is(#isoliert, #region-chip, #zurueck-chip):not([hidden])) .koerper-wahl { display: none; } }
+@media (max-width: 429.98px) and (orientation: portrait) { /* schmal: unter „N ausgeblendet“, das hier die ganze Breite braucht */
+  body:has(#weg-chip:not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
+  body:has(#weg-chip:not([hidden])):has(:is(#isoliert, #region-chip, #zurueck-chip):not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 128px); }
+  body:has(#weg-chip:not([hidden])):has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 188px); }
+}
 @media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { left: calc(var(--kasten-l) + 10px); right: auto; top: auto; bottom: 10px; } body:has(#gesten:not([hidden])):not(:has(#karte:not([hidden]))) .koerper-wahl { visibility: hidden; } }`;
 
 const ZEICHEN = {
@@ -92,6 +100,7 @@ export function erstelleWeiblich({ ladeFeld, punkte, nachWechsel, speicher = koe
   let an = false;
   let feld = null;
   let ladung = null;
+  let filmBlase = false; // ein Film zeigt gerade die weibliche Harnblase
   let gezeigt = false; // der Hinweis, was dieser Körper ist: einmal je Sitzung
   const urform = new WeakMap(); // Eintrag → { anker, haut } wie geladen
 
@@ -196,9 +205,11 @@ export function erstelleWeiblich({ ladeFeld, punkte, nachWechsel, speicher = koe
     an = neu;
     verschiebePunkte();
     atlas.viewer.setzeForm(an ? feld : null, { ohne: an ? [...NUR_MANN, BLASE.mann] : [] });
+    const blase = !an && ebene.auswahl() === BLASE.frau; // ihre Karte wechselt mit, statt zuzugehen
     await ebene.setze(an);
     ebene.filtere();
     nachWechsel();
+    if (blase && !an && !atlas.auswahl()) atlas.waehle(BLASE.mann, { fliegen: false });
     if (an && gewaehlt && !gezeigt) {
       gezeigt = true;
       ui.zeigeHinweis(HINWEIS);
@@ -238,6 +249,16 @@ export function erstelleWeiblich({ ladeFeld, punkte, nachWechsel, speicher = koe
       if (!knochen && an) return zeigeTeil(teil, optionen);
       setze(true).then((da) => da && (knochen ? atlas.waehle(knochen, optionen) : zeigeTeil(teil, optionen)));
       return true;
+    },
+    /** Nach dem Wechsel: welche Struktur für `id` gilt. Die Harnblase hat ihr Gegenstück, null: Die gibt es hier nicht. */
+    gegenstueck: (id) => (!an ? id : id === BLASE.mann ? BLASE.frau : NUR_MANN.includes(id) ? null : id),
+    /** Film: Zeigt der Schritt die Harnblase, kommt am weiblichen Körper dessen eigene; ohne Schritt wieder wie vorher. */
+    imFilm(schritt = null) {
+      const blase = Boolean(an && schritt?.zeigen?.includes(BLASE.mann));
+      if (!blase && !filmBlase) return;
+      filmBlase = blase;
+      ebene.nurDiese(blase ? [BLASE.frau] : null);
+      ebene.netz()?.markiere(blase && schritt.hervor?.includes(BLASE.mann) ? BLASE.frau : null);
     },
     /** Vor jeder anderen Auswahl: Gibt es die Struktur nur beim Mann, wechselt der Körper. → ID, die stattdessen gilt. */
     fuerKoerper(id) {

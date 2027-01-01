@@ -1960,6 +1960,16 @@ class Viewer {
     return { position: this.kamera.position.toArray(), ziel: this.steuerung.target.toArray() };
   }
 
+  /** Wie kameraZustand, unterwegs aber schon das Ziel des Flugs: für alle, die den Blick merken und später wiederherstellen. */
+  kameraZiel() {
+    const f = this.#flug;
+    if (!f) return this.kameraZustand();
+    const [ziel, arm] = f.zoom
+      ? [f.zoom.nach.ziel, new THREE.Vector3().setFromSpherical(f.zoom.nach.kugel)]
+      : [f.ziel, f.richtung.clone().multiplyScalar(f.entfernung)];
+    return { position: ziel.clone().add(arm).toArray(), ziel: ziel.toArray() };
+  }
+
   /** Blick samt Bildausschnitt, von dem aus `zoomeAuf` losfliegt. */
   zoomStart() {
     const ausschnitt = this.kamera.view?.enabled ? this.kamera.view : null;
