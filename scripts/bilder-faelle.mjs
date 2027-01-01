@@ -15,7 +15,7 @@ for (const [name, breite, hoehe] of GERAETE) {
     vorher: (s) => s.addInitScript(() => localStorage.setItem("atlas.willkommen.gesehen", "1")),
   });
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-  await seite.locator("#quiz-an:not([disabled])").waitFor({ state: "attached" });
+  await seite.waitForFunction(() => window.__atlas.quizBereit());
   const bild = async (was) => {
     await seite.waitForTimeout(1200);
     await seite.screenshot({ path: fileURLToPath(new URL(`${name}-${was}.jpg`, ZIEL)), type: "jpeg", quality: 72 });

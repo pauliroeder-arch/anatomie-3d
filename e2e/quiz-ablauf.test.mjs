@@ -175,7 +175,7 @@ test("Ende vor dem Tagesziel: „Weiter üben (n)“ ist der gefüllte Knopf", {
     await knopf(seite, "Weiter").click();
   }
   await seite.locator('#karte[data-quiz="ende"]').waitFor();
-  assert.deepEqual(await karte(seite).locator(".quiz-fuss button").allInnerTexts(), ["Weiter üben (3)", "Beenden"]);
+  assert.deepEqual(await karte(seite).locator(".quiz-fuss button").allInnerTexts(), ["Weiter üben (3)", "Abfrage beenden"]);
   assert.deepEqual(await hell(karte(seite).locator("button")), ["Weiter üben (3)"]);
   assert.equal(await karte(seite).getByText("Das saß noch nicht:").count(), 0);
   sauber(g);
@@ -444,7 +444,7 @@ for (const [breite, hoehe] of GROESSEN) {
     }
     await seite.locator("#quiz-ende").click();
     await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("frei"));
-    await seite.evaluate(() => window.__atlas.quiz.starteRunde({ schluessel: ["muskel:M. gluteus medius"] }));
+    await runde(seite, ["muskel:M. gluteus medius"], ["muskeln"]);
     await seite.locator("#quiz-feld-name").waitFor();
     await knopf(seite, "Weiß ich nicht").click();
     await wertung(seite);

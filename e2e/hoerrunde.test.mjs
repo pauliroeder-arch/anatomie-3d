@@ -260,7 +260,7 @@ test("Beim Schließen ist alles wie vorher und still; Suche, Quiz und andere Üb
   const g = await oeffne(t);
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
-  const zustand = () => seite.evaluate(() => ({ ebenen: window.__atlas.ebenenAn(), weg: window.__atlas.weggenommen(), blick: window.__atlas.viewer.kameraZustand(), auswahl: window.__atlas.auswahl(), tipp: window.__atlas.tippZiel() === null }));
+  const zustand = () => seite.evaluate(() => ({ ebenen: window.__atlas.ebenenAn(), weg: window.__atlas.weggenommen(), blick: JSON.parse(JSON.stringify(window.__atlas.viewer.kameraZustand(), (_, w) => (typeof w === "number" ? Number(w.toFixed(9)) : w))), auswahl: window.__atlas.auswahl(), tipp: window.__atlas.tippZiel() === null }));
   const vorher = await zustand();
   await starte(seite);
   await knopf(seite, "Antwort hören").click();

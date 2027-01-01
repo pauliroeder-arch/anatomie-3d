@@ -60,6 +60,7 @@ test("Start aus der Knochenkarte: nur Pool, Leiste zeigt den Fokus, Beenden räu
   await seite.locator("#quiz-ende").waitFor({ state: "visible" });
   assert.equal(await seite.evaluate(() => window.__atlas.quiz.an()), true);
   assert.equal(await seite.locator("#quiz-ende").innerText(), "Beenden");
+  await frageId(seite); // die erste Frage steht
   assert.match(await stand(seite), /^Fokus: Femur · Frage 1 von 10 · \d+ von \d+ geschafft$/);
 
   // Zehn Fragen aus dem Pool: jede Struktur gehört zum Pool des Femur (oder ist eine Fokus-Frage)

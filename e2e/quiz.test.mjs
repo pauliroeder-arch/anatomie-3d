@@ -660,12 +660,14 @@ test("Zurücksetzen über die Einstellungen: erst Folge lesen, dann löschen", {
   const { seite } = geoeffnet;
   await quizAn(seite);
   await warteStand(seite, new RegExp(`3 von ${N} geschafft`));
+  await raten(seite, false); // beim Abfragen steht oben nur die Leiste
   await seite.locator("#quellen-knopf").click();
   await seite.locator("#einstellungen-knopf").click();
   await seite.locator("#zuruecksetzen-start").click();
   assert.match(await seite.locator("#zuruecksetzen-folge").innerText(), /^Alle \d+ Strukturen und Wiederholungen werden gelöscht\.$/);
-  assert.match(await stand(seite), new RegExp(`3 von ${N} geschafft`), "die Rückfrage löscht noch nichts");
+  assert.equal(await seite.evaluate(() => window.__schreibvorgaenge.some((s) => s.geschafft?.length === 0)), false, "die Rückfrage löscht noch nichts");
   await seite.locator("#zuruecksetzen-ja").click();
+  await raten(seite);
   await warteStand(seite, new RegExp(`0 von ${N} geschafft`));
   await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
   sauber(geoeffnet);
@@ -756,13 +758,12 @@ test("Ebene lässt sich nicht einschalten: Runde endet mit Hinweis", { timeout: 
     window.__atlas.zeigeEbene = async () => false; // Einschalten scheitert
   });
   await weiter(seite);
-  await seite.waitForFunction(() => !document.getElementById("quiz-hinweis").hidden);
+  await seite.waitForFunction(() => !document.getElementById("hinweis").hidden); // auf der Bühne: Die Leiste ist mit der Runde weg
   assert.equal(
-    await seite.locator("#quiz-hinweis").innerText(),
+    await seite.locator("#hinweis").innerText(),
     "Die Runde wurde beendet, weil eine Ebene nicht geladen werden konnte.",
   );
-  assert.equal(await seite.locator("#raten-ende").isVisible(), true);
-  assert.equal(await seite.locator("#quiz-ende").isHidden(), true);
+  assert.equal(await seite.locator("#quizleiste").isHidden(), true);
   assert.equal(await seite.locator("#karte").isHidden(), true);
   assert.equal(await aktuelleId(seite), null);
   sauber(geoeffnet);

@@ -233,5 +233,5 @@ test("Heute-Blatt: „Bewegungen üben“ startet eine Runde", { timeout: 120_00
   await oeffneUeben(seite, "modell");
   await seite.locator("#heute .bewegung-zeile").click();
   await karte(seite).waitFor();
-  assert.match(await karte(seite).innerText(), /Frage 1 von 5/);
+  assert.match(await karte(seite).innerText(), /Frage 1 von 10/);
 });

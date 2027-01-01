@@ -22,12 +22,12 @@ async function zustaende(seite, mobil, rufe) {
   await seite.evaluate(() => window.__atlas.waehle(null));
   await tap("#suche"); await seite.waitForTimeout(500); await rufe("leere-suche-touren");
   await seite.keyboard.press("Escape");
-  await tap("label.quiz-schalter"); await seite.waitForTimeout(400); await rufe("quiz-an");
-  await tap("#quiz-start"); await seite.waitForTimeout(800); await rufe("quiz-frage");
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true)); await seite.waitForTimeout(400); await rufe("raten");
+  await seite.evaluate(() => void window.__atlas.quiz.starteRunde()); await seite.waitForTimeout(800); await rufe("quiz-frage");
   const auf = seite.getByRole("button", { name: /Auflösen/i }).first();
   if (await auf.count()) { await (mobil ? auf.tap() : auf.click()); await seite.waitForTimeout(900); await rufe("quiz-aufgeloest"); }
   await tap("#quiz-ende").catch(() => {}); await seite.waitForTimeout(300);
-  await tap("label.quiz-schalter").catch(() => {});
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   await tap("#quellen-knopf"); await seite.waitForTimeout(500); await rufe("info-dialog");
   await tap("#einstellungen-knopf"); await seite.waitForTimeout(500); await rufe("einstellungen");
 }
@@ -61,7 +61,7 @@ await mitApp(async ({ browser, server }) => {
         const s = getComputedStyle(e); const r = e.getBoundingClientRect();
         // Fokusring sichtbar: eigener Outline/Schatten oder ein Vorfahre mit :has(:focus-visible)-Rahmen
         let ring = s.outlineStyle !== "none" && parseFloat(s.outlineWidth) > 0 ? `outline ${s.outlineWidth} ${s.outlineColor}` : s.boxShadow !== "none" ? "boxShadow" : null;
-        const lab = e.closest("label, .quiz-schalter"); if (!ring && lab) { const ls = getComputedStyle(lab); if (ls.outlineStyle !== "none" && parseFloat(ls.outlineWidth) > 0) ring = `label-outline ${ls.outlineWidth}`; else if (ls.boxShadow !== "none" || ls.borderColor) ring = "label-rahmen?"; }
+        const lab = e.closest("label"); if (!ring && lab) { const ls = getComputedStyle(lab); if (ls.outlineStyle !== "none" && parseFloat(ls.outlineWidth) > 0) ring = `label-outline ${ls.outlineWidth}`; else if (ls.boxShadow !== "none" || ls.borderColor) ring = "label-rahmen?"; }
         return { ziel: (e.id ? "#" + e.id : e.tagName.toLowerCase() + "." + (typeof e.className === "string" ? e.className.split(" ")[0] : "")), name: (e.getAttribute("aria-label") || e.textContent || e.placeholder || "").trim().slice(0, 28), ring, x: Math.round(r.x), y: Math.round(r.y), w: Math.round(r.width), h: Math.round(r.height), sichtbar: r.width > 0 && r.bottom > 0 && r.top < innerHeight };
       }));
       if (i === 3) await bild(seite, "desk-a11y-fokus-tab4");

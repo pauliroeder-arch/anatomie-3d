@@ -16,7 +16,7 @@ const mobil = { isMobile: true, hasTouch: true };
 const zustand = (seite) => seite.evaluate(() => ({
   fehlerSichtbar: !document.querySelector("#fehler").hidden, fehlerText: document.querySelector("#fehler-text").textContent, zusatz: document.querySelector("#fehler-zusatz").hidden ? "" : document.querySelector("#fehler-zusatz").textContent,
   posterDa: !!document.querySelector("#poster") && getComputedStyle(document.querySelector("#poster")).display !== "none" && !document.querySelector("#poster").hidden, lage: document.querySelector("#lage")?.textContent, suche: !document.querySelector("#suche").disabled,
-  quizAn: !document.querySelector("#quiz-an").disabled, ebenenSichtbar: !document.querySelector("#ebenen").hidden,
+  quizAn: Boolean(window.__atlas?.quizBereit?.()), ebenenSichtbar: !document.querySelector("#ebenen").hidden,
 }));
 
 // 1) kein WebGL
@@ -64,8 +64,7 @@ for (const [name, skript] of [
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true)).catch(() => {});
   await g.seite.waitForTimeout(800);
   const t0 = Date.now();
-  await g.seite.locator("label.quiz-schalter").tap().catch(() => {});
-  await g.seite.locator("#quiz-start").tap({ timeout: 3000 }).catch(() => {});
+  await g.seite.evaluate(() => void window.__atlas.heute.startRunde({})).catch(() => {});
   await g.seite.locator(".quiz-feld input, .quiz-frage").first().waitFor({ timeout: 15000 }).catch(() => {});
   const dauer = Date.now() - t0;
   await g.seite.locator("#heute-chip").tap({ timeout: 2000 }).catch(() => {}); await g.seite.waitForTimeout(500);
@@ -88,7 +87,7 @@ for (const [name, skript] of [
     if (i < 3) await bild(g.seite, `robust-05-320-karte-${id}`);
   }
   await g.seite.evaluate(() => window.__atlas.waehle(null));
-  for (const [n, sel] of [["quiz", "label.quiz-schalter"], ["heute", "#heute-chip"], ["info", "#quellen-knopf"]]) { await g.seite.locator(sel).tap({ timeout: 3000 }).catch(() => {}); await g.seite.waitForTimeout(700); const m = await messeLayout(g.seite); aus.schmal320[n] = { scrollX: m.scrollX, klein: m.klein, umbruch: m.umbruch, rand: m.ueberRand }; await bild(g.seite, "robust-05-320-" + n); await g.seite.keyboard.press("Escape"); await g.seite.waitForTimeout(300); if (n === "quiz") await g.seite.locator("label.quiz-schalter").tap().catch(() => {}); }
+  for (const [n, sel] of [["heute", "#heute-chip"], ["info", "#quellen-knopf"]]) { await g.seite.locator(sel).tap({ timeout: 3000 }).catch(() => {}); await g.seite.waitForTimeout(700); const m = await messeLayout(g.seite); aus.schmal320[n] = { scrollX: m.scrollX, klein: m.klein, umbruch: m.umbruch, rand: m.ueberRand }; await bild(g.seite, "robust-05-320-" + n); await g.seite.keyboard.press("Escape"); await g.seite.waitForTimeout(300); if (n === "quiz") await g.seite.locator("label.quiz-schalter").tap().catch(() => {}); }
   await g.kontext.close();
 }
 // 6) schnelles Mehrfach-Tippen
@@ -103,15 +102,15 @@ for (const [name, skript] of [
   await g.seite.waitForTimeout(500);
   const dialoge = await g.seite.evaluate(() => [...document.querySelectorAll("dialog")].filter((d) => d.open).map((d) => d.id));
   await g.seite.keyboard.press("Escape");
-  const q = g.seite.locator("label.quiz-schalter"); for (let i = 0; i < 9; i++) await q.tap({ timeout: 1500, force: true }).catch(() => {});
+  for (let i = 0; i < 9; i++) await g.seite.evaluate((an) => window.__atlas.setzeQuiz(an), i % 2 === 0);
   await g.seite.waitForTimeout(800);
-  aus.mehrfachQuizStand = await g.seite.evaluate(() => ({ an: document.querySelector("#quiz-an").checked, leiste: !document.querySelector("#quizleiste").hidden }));
-  await g.seite.evaluate(() => { const q = document.querySelector("#quiz-an"); if (q.checked) q.click(); }); await g.seite.waitForTimeout(600);
+  aus.mehrfachQuizStand = await g.seite.evaluate(() => ({ an: window.__atlas.quiz.an(), leiste: !document.querySelector("#quizleiste").hidden }));
+  await g.seite.evaluate(() => window.__atlas.setzeQuiz(false)); await g.seite.waitForTimeout(600);
   // Suchvorschlag mehrfach hintereinander
   await g.seite.locator("#suche").fill("");
   for (const w of ["psoas", "gluteus", "femur", "ischiadicus", "tibia"]) { await g.seite.locator("#suche").fill(w); await g.seite.keyboard.press("Enter"); await g.seite.waitForTimeout(60); }
   await g.seite.waitForTimeout(2000);
-  aus.mehrfachTippen = { ebene, offeneDialoge: dialoge, quizSchalter: await g.seite.evaluate(() => document.querySelector("#quiz-an").checked), quizLeiste: await g.seite.evaluate(() => !document.querySelector("#quizleiste").hidden), auswahlNachSuche: await g.seite.evaluate(() => window.__atlas.auswahl()), konsolenfehler: g.konsolenfehler.slice(0, 4) };
+  aus.mehrfachTippen = { ebene, offeneDialoge: dialoge, abfrage: await g.seite.evaluate(() => window.__atlas.quiz.an()), quizLeiste: await g.seite.evaluate(() => !document.querySelector("#quizleiste").hidden), auswahlNachSuche: await g.seite.evaluate(() => window.__atlas.auswahl()), konsolenfehler: g.konsolenfehler.slice(0, 4) };
   await g.kontext.close();
 }
 // 7) Gerät drehen mit offenen Blättern
@@ -119,7 +118,7 @@ for (const [name, skript] of [
   const g = await oeffneApp(b, server.url, { breite: 393, hoehe: 852, kontext: mobil });
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   aus.drehen = {};
-  const faelle = [["karte", async () => g.seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r"))], ["ebenenblatt", async () => g.seite.locator("#ebenen-knopf").tap()], ["heute", async () => g.seite.locator("#heute-chip").tap()], ["info", async () => g.seite.locator("#quellen-knopf").tap()], ["quiz-frage", async () => { await g.seite.locator("label.quiz-schalter").tap(); await g.seite.locator("#quiz-start").tap(); }], ["tour", async () => { await g.seite.locator("#suche").fill(""); await g.seite.locator("#suche").tap(); await g.seite.locator("#vorschlaege [role=option]").first().tap(); }]];
+  const faelle = [["karte", async () => g.seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r"))], ["ebenenblatt", async () => g.seite.locator("#ebenen-knopf").tap()], ["heute", async () => g.seite.locator("#heute-chip").tap()], ["info", async () => g.seite.locator("#quellen-knopf").tap()], ["quiz-frage", async () => { await g.seite.evaluate(() => void window.__atlas.heute.startRunde({})); }], ["tour", async () => { await g.seite.locator("#suche").fill(""); await g.seite.locator("#suche").tap(); await g.seite.locator("#vorschlaege [role=option]").first().tap(); }]];
   for (const [n, auf] of faelle) {
     await g.seite.setViewportSize({ width: 393, height: 852 }); await g.seite.waitForTimeout(500);
     await auf().catch((e) => (aus.drehen[n] = { fehler: e.message.split("\n")[0] })); await g.seite.waitForTimeout(1000);
@@ -133,7 +132,7 @@ for (const [name, skript] of [
     await bild(g.seite, "robust-06-hoch-nach-" + n);
     aus.drehen[n] = { ...(aus.drehen[n] ?? {}), hochScrollX: hoch.scrollX, querScrollX: quer.scrollX, querKlein: quer.klein.map((x) => x.el + " " + x.w + "x" + x.h), querRand: quer.ueberRand, sichtbar, zurueckScrollX: zurueck.scrollX };
     // aufräumen
-    await g.seite.keyboard.press("Escape"); await g.seite.evaluate(() => { window.__atlas.waehle(null); document.querySelectorAll("dialog[open]").forEach((d) => d.close()); }); if (n === "quiz-frage") { await g.seite.locator("#quiz-ende").tap().catch(() => {}); await g.seite.locator("label.quiz-schalter").tap().catch(() => {}); } if (n === "tour") await g.seite.locator("#tour-ende").tap().catch(() => {}); if (n === "ebenenblatt") await g.seite.locator("#ebenen-knopf").tap().catch(() => {});
+    await g.seite.keyboard.press("Escape"); await g.seite.evaluate(() => { window.__atlas.waehle(null); document.querySelectorAll("dialog[open]").forEach((d) => d.close()); }); if (n === "quiz-frage") { await g.seite.evaluate(() => window.__atlas.setzeQuiz(false)); } if (n === "tour") await g.seite.locator("#tour-ende").tap().catch(() => {}); if (n === "ebenenblatt") await g.seite.locator("#ebenen-knopf").tap().catch(() => {});
     await g.seite.waitForTimeout(500);
   }
   await g.kontext.close();
@@ -149,7 +148,7 @@ for (const [name, skript] of [
   web.metaThemeColor = await g.seite.evaluate(() => document.querySelector("meta[name=theme-color]")?.content ?? null);
   web.serviceWorker = await g.seite.evaluate(() => "serviceWorker" in navigator ? navigator.serviceWorker.getRegistrations().then((r) => r.length) : "nein");
   web.sw_im_code = await g.seite.evaluate(() => document.documentElement.innerHTML.includes("serviceWorker"));
-  web.willkommenText = await g.seite.evaluate(() => document.querySelector("#willkommen")?.innerText?.slice(0, 200));
+  web.startText = await g.seite.evaluate(() => document.querySelector("#startseite")?.innerText?.slice(0, 200));
   await g.seite.locator("#quellen-knopf").tap(); await g.seite.waitForTimeout(500);
   web.infoText = await g.seite.evaluate(() => ({ lernstand: [...document.querySelectorAll("#quellen li")].find((l) => /Lernstand/.test(l.textContent))?.textContent.slice(0, 160), version: document.querySelector("#version")?.textContent }));
   await bild(g.seite, "robust-07-web-info");

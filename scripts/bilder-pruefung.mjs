@@ -30,15 +30,15 @@ const oeffne = async () => {
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   await g.seite.evaluate(() => Promise.all(["muskeln", "nerven"].map((e) => window.__atlas.zeigeEbene(e, true))));
   await g.seite.waitForFunction(() => window.__atlas.viewer.objekte.has("n-femoralis-r"));
-  await g.seite.locator("#quiz-an").check();
+  await g.seite.evaluate(() => window.__atlas.setzeQuiz(true));
   return g.seite;
 };
 
-// 1. Quizleiste mit „Heute fällig“
+// 1. Leiste bei „Antippen und raten“
 let seite = await oeffne();
-await seite.locator("#quiz-faellig").waitFor({ state: "visible" });
+await seite.locator("#raten-ende").waitFor({ state: "visible" });
 await seite.waitForTimeout(1200);
-await seite.screenshot({ path: `${ziel}1-quizleiste-faellig.png` });
+await seite.screenshot({ path: `${ziel}1-antippen-und-raten.png` });
 
 // 2. Nervenfrage
 await seite.evaluate(() => window.__atlas.quiz.tipp("n-femoralis-r"));

@@ -532,7 +532,7 @@ test("iPad quer: „Heute“ sitzt im Seitenfeld, das Modell bleibt frei; Schlie
 
 test("Pille: neben der Zahl steht „fällig“, solange Platz ist", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, { breite: 393, hoehe: 852, dokument: { version: 1, geschafft: [], karten: karten(KNOCHEN.map((s) => [s, 2, HEUTE])) } });
-  assert.equal((await g.seite.locator("#heute-chip").innerText()).trim().replace(/\s+/g, " "), `${KEYS.length} fällig`);
+  assert.equal((await g.seite.locator("#heute-chip").innerText()).trim().replace(/\s+/g, " "), `Üben: ${KEYS.length} fällig`);
   sauber(g);
 });
 
@@ -553,7 +553,7 @@ test("Handy hoch und quer: Lernauswahl, Hauptknopf und „Für die Prüfung“ o
         oben: innerWidth > innerHeight ? 0 : document.getElementById("heute").getBoundingClientRect().top - document.getElementById("heute-chip").getBoundingClientRect().bottom,
       };
     });
-    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 8, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
+    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 9, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
     sauber(g);
   }
 });

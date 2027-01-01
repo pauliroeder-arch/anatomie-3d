@@ -18,10 +18,9 @@ const { kontext, seite } = await oeffneApp(browser, server.url, {
     }),
 });
 await seite.evaluate(() => window.__atlas.bereit.then(() => true));
-await seite.locator("#willkommen").waitFor({ state: "visible", timeout: 8000 });
 await seite.waitForTimeout(500);
-await seite.screenshot({ path: `${ziel}01-willkommen.png` });
-await seite.locator("#willkommen-zu").click();
+await seite.screenshot({ path: `${ziel}01-start.png` });
+await seite.locator("#startseite-modell").click();
 await seite.waitForTimeout(400);
 await seite.evaluate(() => window.__atlas.waehle("femur-r"));
 await seite.waitForTimeout(900);

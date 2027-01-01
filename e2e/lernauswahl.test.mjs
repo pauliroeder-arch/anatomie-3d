@@ -8,6 +8,7 @@ import { chromium, oeffneApp, quizBereit, raten } from "./hilfen.mjs";
 import { tagVon } from "../app/js/leitner.js";
 import { schluessel as KEY } from "../app/js/pruefen.js";
 import { themenVon } from "../app/js/lernauswahl.js";
+import { vorrat } from "../app/js/quiz.js";
 
 let browser;
 let server;
@@ -103,7 +104,7 @@ test("Lernauswahl: „Hüfte“ bleibt nach dem Neuladen gekennzeichnet; Kapitel
   }
   await seite.evaluate(() => window.__atlas.werbinich.beende());
 
-  await oeffneBlatt(seite);
+  await seite.locator("#heute.da").waitFor(); // die Übung kam aus dem Blatt und führt dorthin zurück
   await seite.locator("#heute-auswahl > summary").click();
   await seite.locator('[data-fokus="auswahl-alles"]').click();
   assert.equal(await auswahlZeile(seite), "alles");
@@ -134,8 +135,8 @@ test("Lernauswahl: Fälliges außerhalb ruht und wird genannt; „Was davon?“ 
   await seite.evaluate(() => window.__atlas.quiz.beende());
   await seite.evaluate(() => void window.__atlas.heute.startRunde({}));
   await warteFrage(seite);
-  const zahl = STRUKTUREN.filter((s) => THEMA(s.id).includes("huefte"));
-  assert.match(await stand(seite), new RegExp(`^Auswahl: Hüfte & Becken.* 0 von ${new Set(zahl.map((s) => KEY(s))).size} geschafft$`));
+  const zahl = vorrat(STRUKTUREN.filter((s) => THEMA(s.id).includes("huefte")), { knochen: true, baender: true, muskeln: true, nerven: true });
+  assert.match(await stand(seite), new RegExp(`^Auswahl: Hüfte & Becken.* 0 von ${zahl.length} geschafft$`));
   sauber(g);
 });
 

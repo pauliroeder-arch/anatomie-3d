@@ -171,12 +171,12 @@ test("Quiz mit offener Karte: sie weicht und verrät nichts; aus der Prüfung he
   const { seite } = await mitKarte(t, "femur-r", ...GROSS);
   await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.deepEqual([(await stand(seite)).auswahl, (await stand(seite)).karte], [null, null]);
-  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   await seite.evaluate(() => void window.__atlas.waehle("femur-r"));
   await seite.locator("#karte button", { hasText: "Prüfung" }).click();
   await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   assert.deepEqual([(await stand(seite)).auswahl, (await stand(seite)).karte], [null, null], "die Karte kommt nicht ins Quiz zurück");
-  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   assert.equal((await stand(seite)).karte, null);
 });
 

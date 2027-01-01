@@ -60,8 +60,8 @@ await mitApp(async ({ browser, server }) => {
     await seite.evaluate(() => window.__atlas.waehle("femur-r")).catch(() => {}); await seite.waitForTimeout(1000); await schritt("13-knochen-karte", "Knochen-Karte mit Darüber abfragen");
     await seite.evaluate(() => window.__atlas.waehle(null));
     // Quiz
-    await tap("label.quiz-schalter"); await schritt("14-quiz-an", "Quiz an");
-    await tap("#quiz-start"); await seite.waitForTimeout(800); await schritt("15-quiz-frage", "Quiz Frage");
+    await seite.evaluate(() => window.__atlas.setzeQuiz(true)); await schritt("14-raten", "Antippen und raten");
+    await seite.evaluate(() => void window.__atlas.quiz.starteRunde()); await seite.waitForTimeout(800); await schritt("15-quiz-frage", "Quiz Frage");
     const aufloes = seite.getByRole("button", { name: /Auflösen|Aufdecken|Prüfen/i }).first();
     if (await aufloes.count()) { await (g.mobil ? aufloes.tap({ timeout: 3000 }) : aufloes.click({ timeout: 3000 })).catch((e) => log.push("Auflösen: " + e.message.split("\n")[0])); await schritt("16-quiz-aufloesung", "Quiz aufgelöst"); }
     else log.push("kein Auflösen-Knopf gefunden");

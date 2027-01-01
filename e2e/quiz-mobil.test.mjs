@@ -245,8 +245,10 @@ const mitSpeicher = (start) => (seite) =>
     window.claude = { use: async (name) => (name === "db" ? db : name === "user" ? { id: async () => "u1" } : null) };
   }, start);
 const KNOCHEN = ["knochen:Os coxae", "knochen:Os sacrum", "knochen:Os coccygis"];
-const geschafftText = (seite) => seite.locator("#quiz-stand").textContent();
+const geloescht = (seite) => seite.evaluate(() => window.__schreibvorgaenge.some((s) => s.geschafft?.length === 0));
+/** Beim Abfragen steht oben nur die Leiste: erst beenden, dann in die Einstellungen. */
 const oeffneEinstellungen = async (seite) => {
+  await raten(seite, false);
   await seite.locator("#quellen-knopf").click();
   await seite.locator("#einstellungen-knopf").click();
   await seite.locator("#einstellungen").waitFor({ state: "visible" });
@@ -269,12 +271,12 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
     await seite.locator("#zuruecksetzen-start").click();
     assert.match(await seite.locator("#zuruecksetzen-folge").innerText(), /^Alle \d+ Strukturen und Wiederholungen werden gelöscht\.$/);
     await seite.waitForTimeout(300);
-    assert.match(await geschafftText(seite), /3 von \d+ geschafft/);
+    assert.equal(await geloescht(seite), false);
     // Abbrechen löscht nichts und nimmt die Rückfrage zurück
     await seite.locator("#zuruecksetzen-nein").click();
     assert.equal(await seite.locator("#zuruecksetzen-frage").isHidden(), true);
     assert.equal(await seite.locator("#zuruecksetzen-start").isVisible(), true);
-    assert.match(await geschafftText(seite), /3 von \d+ geschafft/);
+    assert.equal(await geloescht(seite), false);
     assert.equal(await seite.locator("#rueckgaengig").isHidden(), true);
     // Schließen und wieder öffnen: wieder erst die Frage
     await seite.keyboard.press("Escape");
@@ -283,7 +285,6 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
     // Ja: gelöscht, Blatt zu, 10 s Rückgängig
     await seite.locator("#zuruecksetzen-start").click();
     await seite.locator("#zuruecksetzen-ja").click();
-    await seite.waitForFunction(() => /Tippe im Modell etwas an\. · 0 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
     await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 0);
     assert.equal(await seite.locator("#einstellungen").isVisible(), false);
     const rueck = seite.locator("#rueckgaengig");
@@ -293,9 +294,10 @@ for (const geraet of ["iPhone 15 hoch", "iPhone 15 quer"]) {
     assert.ok(lage.unten <= GERAETE[geraet].hoehe && lage.oben >= 0 && lage.links >= 0 && lage.rechts <= GERAETE[geraet].breite, JSON.stringify(lage));
     // Rückgängig stellt alles wieder her, auch im Speicher
     await seite.getByRole("button", { name: "Rückgängig" }).click();
-    await seite.waitForFunction(() => /Tippe im Modell etwas an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
     await seite.waitForFunction(() => window.__schreibvorgaenge.at(-1)?.geschafft.length === 3);
     assert.equal(await rueck.isHidden(), true);
+    await raten(seite);
+    await seite.waitForFunction(() => /Tippe im Modell etwas an\. · 3 von \d+ geschafft$/.test(document.getElementById("quiz-stand").textContent));
     sauber(g);
   });
 }

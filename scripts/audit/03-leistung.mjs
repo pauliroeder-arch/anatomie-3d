@@ -36,7 +36,7 @@ if (wollen("laden")) {
     await seite.waitForSelector("#poster", { state: "attached", timeout: 120000 });
     const tPoster = Date.now() - t0;
     await seite.evaluate(() => window.__atlas?.bereit?.then(() => true)).catch(() => {});
-    const bereit = await seite.waitForFunction(() => window.__atlas?.viewer && document.querySelector("#suche") && !document.querySelector("#quiz-an")?.disabled !== undefined, null, { timeout: 180000 }).then(() => Date.now() - t0).catch(() => null);
+    const bereit = await seite.waitForFunction(() => window.__atlas?.viewer && document.querySelector("#suche") && window.__atlas.quizBereit(), null, { timeout: 180000 }).then(() => Date.now() - t0).catch(() => null);
     await seite.evaluate(() => window.__atlas.bereit.then(() => true));
     const tBereit = Date.now() - t0;
     const nav = await seite.evaluate(() => { const n = performance.getEntriesByType("navigation")[0]; const fcp = performance.getEntriesByName("first-contentful-paint")[0]; return { dom: Math.round(n.domContentLoadedEventEnd), fcp: fcp ? Math.round(fcp.startTime) : null }; });
@@ -93,7 +93,7 @@ if (wollen("tippen")) {
   await seite.waitForTimeout(2000);
   await antwort("Heute-Chip bis Blatt offen", () => seite.locator("#heute-chip").tap({ timeout: 3000 }).catch(() => {}), "!document.querySelector('#heute').hidden");
   await seite.keyboard.press("Escape"); await seite.waitForTimeout(800);
-  await antwort("Quiz-Schalter bis Leiste", () => seite.locator("label.quiz-schalter").tap(), "!document.querySelector('#quizleiste').hidden");
+  await antwort("Abfrage bis Leiste", () => seite.evaluate(() => void window.__atlas.heute.startRunde({})), "!document.querySelector('#quizleiste').hidden");
   await seite.waitForTimeout(2000);
   aus.tippen["lange Aufgaben (ms, >50) während aller Schritte, CPU×4"] = await seite.evaluate(() => window.__lang);
   // Tipp im Modell (Raycast)

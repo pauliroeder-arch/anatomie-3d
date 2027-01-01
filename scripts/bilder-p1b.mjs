@@ -63,8 +63,8 @@ for (const [name, breite, hoehe] of GERAETE) {
     await window.__atlas.zeigeEbene("muskeln", true);
     await window.__atlas.zeigeEbene("knochen", false);
   });
-  await seite.locator("#quiz-an").check();
-  await seite.locator("#quiz-start").click();
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => void window.__atlas.quiz.starteRunde());
   await seite.locator("#karte .antwort-frage").waitFor();
   await bild(1, "zeigen-aufgabe");
   const struktur = await seite.evaluate(() => window.__atlas.quiz.aktuelleId());
@@ -91,8 +91,8 @@ for (const [name, breite, hoehe] of GERAETE) {
 
   // Chips
   await seite.evaluate(() => window.__atlas.quiz.setzeAntwortart("chips"));
-  await seite.evaluate(() => window.__atlas.quiz.beendeRunde());
-  await seite.locator("#quiz-start").click();
+  await seite.evaluate(() => { window.__atlas.quiz.beende(); window.__atlas.setzeQuiz(true); });
+  await seite.evaluate(() => void window.__atlas.quiz.starteRunde());
   await seite.locator("#karte .antwort-chip").first().waitFor();
   await bild(5, "chips-name");
   await seite.locator("#karte .antwort-chip").first().click();
@@ -107,7 +107,7 @@ for (const [name, breite, hoehe] of GERAETE) {
   await bild(8, "chips-wertung");
 
   // Nerv → Muskeln (Mehrfachwahl)
-  await seite.evaluate(() => window.__atlas.quiz.beendeRunde());
+  await seite.evaluate(() => { window.__atlas.quiz.beende(); window.__atlas.setzeQuiz(true); });
   await seite.evaluate(() => window.__atlas.zeigeEbene("nerven", true));
   await seite.evaluate(() => window.__atlas.quiz.tipp("n-femoralis-r"));
   await seite.locator('#karte .quiz-schritt[data-feld="M"]').click();

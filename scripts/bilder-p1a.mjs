@@ -61,7 +61,7 @@ for (const [name, breite, hoehe, tastatur] of GERAETE) {
   };
   await seite.evaluate(() => window.__atlas.bereit.then(() => true));
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true));
-  await seite.locator("#quiz-an").check();
+  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
   await seite.evaluate(() => window.__atlas.quiz.tipp("psoas-major-r"));
   await seite.locator("#karte .quiz-frage").waitFor({ state: "visible" });
   await bild(1, "frage");

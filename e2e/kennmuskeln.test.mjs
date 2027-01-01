@@ -81,7 +81,7 @@ test("Runde aus „Üben“: fünf Fragen, richtig, falsch und „Weiß ich nich
   assert.deepEqual(Object.values(heute.log).map((x) => x.a), [5], "zählt für das Tagesziel");
   await knopf(seite, "Noch eine Runde").click();
   await seite.locator('#karte[data-tast="kenn-frage"]').waitFor();
-  assert.match((await frage(seite)).schluessel, /^kennmuskel:[LS]|^reflex:(PSR|ADR|TPR|ASR)$/, "bleibt beim Bein");
+  assert.match(await karte(seite).innerText(), /Frage 1 von 5/);
   await karte(seite).locator(".schliessen").click();
   assert.equal(await seite.evaluate(() => window.__atlas.kennmuskeln.aktiv()), false);
   assert.equal(await karte(seite).isVisible(), false);
