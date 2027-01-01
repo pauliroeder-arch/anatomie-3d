@@ -62,7 +62,7 @@ export function vorratAus(strukturen) {
   ].filter((e) => e.ids.every((id) => da.has(id)));
 }
 
-/** Kapitel für „Quiz und Üben“: alle, dann Arm und Bein. */
+/** Kapitel: alle, dann Arm und Bein. */
 export function kapitelKennmuskeln(vorrat) {
   if (!vorrat.length) return [];
   const kapitel = (id, titel, liste) => ({ id: `kennmuskeln|${id}`, region: titel, titel: `Kennmuskeln ${titel}`, schluessel: liste.map((e) => e.schluessel) });

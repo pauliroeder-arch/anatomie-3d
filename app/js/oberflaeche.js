@@ -312,22 +312,10 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
     else if (!isoliertLeiste.hidden) allesZeigen();
   });
   // Die Zurück-Geste schließt Dialoge und das Heute-Blatt (sie melden sich selbst beim Stapel, solange sie offen sind).
-  for (const name of ["quellen", "einstellungen", "willkommen", "fokus-dialog"]) rueckweg?.beobachteDialog(element(name));
+  for (const name of ["quellen", "einstellungen"]) rueckweg?.beobachteDialog(element(name));
   rueckweg?.beobachteAufklapper(element("heute-chip"), "heute", () => element("heute-zu").click());
   // Die Vorschlagsliste bedient man per Pfeiltasten im Suchfeld (Combobox), sie ist kein eigener Tab-Stopp.
   element("vorschlaege").tabIndex = -1;
-  // Willkommen per Escape geschlossen und der Fokus hat kein Ziel: er geht ins Suchfeld (nicht am Handy: dort käme die Tastatur).
-  {
-    const willkommen = element("willkommen");
-    let perEscape = false;
-    willkommen.addEventListener("keydown", (ereignis) => ereignis.key === "Escape" && (perEscape = true));
-    willkommen.addEventListener("close", () => {
-      const tastatur = perEscape;
-      perEscape = false;
-      const ohneZiel = !dokument.activeElement || dokument.activeElement === dokument.body;
-      if (tastatur && ohneZiel) element("suche").focus({ preventScroll: true });
-    });
-  }
   element("alles-zeigen").addEventListener("click", () => allesZeigen());
   zurueckChip.addEventListener("click", () => zurueck());
 
@@ -400,63 +388,9 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       else blatt.neuerGriff();
       karte.scrollTop = stelle;
     },
-    /** schalter(an) für den Schalter „Quiz“; er bleibt gesperrt bis `gibQuizFrei()`. starte() und beende() gehören
-     *  den Knöpfen der Quiz-Leiste. */
-    verbindeQuiz({ schalter, starte, beende }) {
-      const knopf = element("quiz-an");
-      knopf.addEventListener("change", () => schalter(knopf.checked));
-      element("quiz-start").addEventListener("click", () => starte?.());
-      element("quiz-ende").addEventListener("click", () => beende?.());
-    },
-    /** „Fokus wählen“ in der Quiz-Leiste: Dialog mit Suche über Knochen und Gelenke. treffer(text) → [{ id, art, latein,
-     *  deutsch, geschafft, gesamt }], waehle(id) startet den Fokus. Alles nur per textContent. */
-    verbindeFokus({ treffer, waehle }) {
-      const dialog = element("fokus-dialog");
-      const feld = element("fokus-suche");
-      const liste = element("fokus-liste");
-      const zeichne = () => {
-        liste.replaceChildren();
-        const gefunden = treffer?.(feld.value) ?? [];
-        if (!gefunden.length) {
-          const leer = dokument.createElement("li");
-          leer.className = "leise";
-          leer.textContent = "Nichts gefunden.";
-          liste.append(leer);
-          return;
-        }
-        for (const e of gefunden) {
-          const li = dokument.createElement("li");
-          const knopf = dokument.createElement("button");
-          knopf.type = "button";
-          knopf.className = "fokus-eintrag";
-          knopf.dataset.id = e.id;
-          knopf.dataset.art = e.art;
-          const name = dokument.createElement("strong");
-          name.lang = "la";
-          name.textContent = e.latein;
-          const art = dokument.createElement("span");
-          art.className = "art";
-          art.textContent = [e.art === "gelenk" ? "Gelenk" : "Knochen", e.deutsch].filter(Boolean).join(", ");
-          const stand = dokument.createElement("span");
-          stand.className = "stand";
-          stand.textContent = `${e.geschafft} von ${e.gesamt}`;
-          knopf.append(name, art, stand);
-          knopf.addEventListener("click", () => {
-            dialog.close();
-            waehle?.(e.id);
-          });
-          li.append(knopf);
-          liste.append(li);
-        }
-      };
-      element("quiz-fokus").addEventListener("click", () => {
-        feld.value = "";
-        zeichne();
-        dialog.showModal();
-      });
-      feld.addEventListener("input", zeichne);
-      element("fokus-zu").addEventListener("click", () => dialog.close());
-      dialog.addEventListener("click", (ereignis) => ereignis.target === dialog && dialog.close());
+    /** Die zwei „Beenden“ der Leiste: einer Runde und von „Antippen und raten“. */
+    verbindeQuiz({ beende }) {
+      for (const id of ["quiz-ende", "raten-ende"]) element(id).addEventListener("click", () => beende());
     },
     /** Einstellungen-Blatt (Zahnrad im Info-Dialog): „Fortschritt zurücksetzen“ in zwei Schritten (erst die Folge
      *  lesen, dann „Ja, alles löschen“), danach 10 s „Rückgängig“. anzahl() = Zahl der Strukturen im Vorrat,
@@ -518,28 +452,16 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
         rueckaktion = null;
       }, dauer);
     },
-    /** Schalter „Quiz“ bedienbar machen (Inhalte und 3D-Ansicht sind da). */
-    gibQuizFrei() {
-      element("quiz-an").disabled = false;
-    },
     /** Quiz an: Suche (geleert, ohne Vorschläge) weicht der Quiz-Leiste; aus: umgekehrt. */
     setzeQuiz(an) {
-      element("quiz-an").checked = an;
       element("suchform").hidden = an;
       element("suche-knopf").hidden = an;
       element("quizleiste").hidden = !an;
       suchfeld.leere();
     },
-    /** Quiz über den Schalter ausschalten: derselbe Weg wie von Hand. */
-    quizAus() {
-      const schalter = element("quiz-an");
-      if (!schalter.checked) return;
-      schalter.checked = false;
-      schalter.dispatchEvent(new dokument.defaultView.Event("change", { bubbles: true }));
-    },
-    /** Quiz-Leiste: Stand-Zeile, „Abfrage starten“ (nur ohne laufende Runde), „Abfrage beenden“ (nur in der Runde)
-     *  und der Hinweis (leer = verborgen); `faellig` > 0 zeigt die Pille „Heute fällig: N“; `laedt` zeigt am Startknopf den Ladering. Alles nur per textContent. */
-    zeigeQuizStand({ text, zahl = "", bereich = "", anteil, runde = false, hinweis = "", faellig = 0, laedt = false, fokus = false }) {
+    /** Leiste beim Abfragen: Stand-Zeile, in der Runde „Abfrage beenden“, bei „Antippen und raten“ „Beenden“; `hinweis` leer =
+     *  verborgen; `laedt`: Der Start wartet noch auf den Speicher. Alles nur per textContent. */
+    zeigeQuizStand({ text, zahl = "", bereich = "", anteil, runde = false, hinweis = "", laedt = false }) {
       // Eine Aussage je Zeile: Fokus (`bereich`), Anweisung oder Stand der Runde (`text`), darunter `zahl`; der Text bleibt
       // als Ganzes lesbar („Fokus: Femur · Frage 1 von 10 · 0 von 68 geschafft“).
       const stand = element("quiz-stand");
@@ -562,19 +484,9 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
       const balken = element("quiz-balken");
       balken.hidden = voll === null;
       if (voll !== null) balken.style.setProperty("--anteil", String(Math.min(1, voll)));
-      const pille = element("quiz-faellig");
-      pille.hidden = !(faellig > 0);
-      pille.textContent = `Heute fällig: ${faellig}`;
-      const startKnopf = element("quiz-start");
-      startKnopf.hidden = runde;
-      // Wartet der Start auf den Speicher: Knopf mit Ring statt Text, nicht doppelt auslösbar
-      startKnopf.disabled = laedt;
-      startKnopf.classList.toggle("laedt", laedt);
-      startKnopf.setAttribute("aria-busy", String(laedt));
-      startKnopf.textContent = laedt ? "Lädt …" : "Abfrage starten";
+      element("quizleiste").setAttribute("aria-busy", String(laedt));
       element("quiz-ende").hidden = !runde;
-      element("quiz-ende").textContent = fokus ? "Fokus beenden" : "Abfrage beenden";
-      element("quiz-fokus").hidden = runde;
+      element("raten-ende").hidden = runde;
       element("quiz-hinweis").textContent = hinweis;
       element("quiz-hinweis").hidden = !hinweis;
     },
@@ -714,7 +626,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
         schalter.addEventListener("change", () => ebene(name, schalter.checked));
       }
     },
-    /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), nurDiese(name), isoliere(name) → Promise,
+    /** Ebenen-Blatt (langer Druck auf eine Ebene): durchsicht(name, anteil), isoliere(name) → Promise,
      *  allesZeigen(), stand(name) → { prozent, isoliert }. */
     verbindeEbenenBlatt(an) {
       ebenenBlatt = erstelleEbenenBlatt(dokument, { namen: EBENEN_NAMEN, rueckweg, an: { ...an, karteZu: () => !karte.hidden && schliesseKarte() } });

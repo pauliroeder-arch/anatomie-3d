@@ -281,11 +281,7 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
   async function starte({ aus = null, ohneRegion = false } = {}) {
     if (!atlas.viewer || !vorrat().length) return false;
     beende(); // ein laufendes Spiel stellt erst Region und Karte wieder her, das neue merkt sie sich
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     atlas.tasten?.beende();
     atlas.ansatzuebung?.beende();
     atlas.seitenuebung?.beende();
@@ -352,14 +348,13 @@ export function erstelleWerBinIch({ atlas, ui, fortschritt, dokument = document,
     if (lauf && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+  atlas.beiQuiz((an) => an && beende({ zurueck: false }));
 
   const kapitel = () => kapitelWerBinIch(vorrat());
   return {
     vorrat,
     kapitel,
     starte,
-    uebeKapitel: (id) => starte(id === "werbinich|alle" ? {} : { aus: kapitel().find((k) => k.id === id)?.schluessel ?? [], ohneRegion: true }),
     beende,
     aktiv: () => lauf !== null,
     /** Der laufende Muskel mit seinen gezeigten Hinweisen (für Tests); null außerhalb. */

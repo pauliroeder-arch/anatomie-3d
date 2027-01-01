@@ -17,6 +17,7 @@ export function erstelleRueckwegStapel({ fenster = window } = {}) {
   let wartet = null; // Zeitgeber, solange ein eigenes `go` unterwegs ist
   let geplant = false;
   let aus = false;
+  const hoerer = [];
 
   const tiefeAus = (zustand) => (zustand && typeof zustand[MARKE] === "number" ? zustand[MARKE] : 0);
   try {
@@ -31,6 +32,7 @@ export function erstelleRueckwegStapel({ fenster = window } = {}) {
 
   function gleiche() {
     geplant = false;
+    hoerer.forEach((fn) => fn());
     if (aus || wartet) return;
     kuerze();
     const soll = eintraege.length;
@@ -133,6 +135,8 @@ export function erstelleRueckwegStapel({ fenster = window } = {}) {
     ruhig: () => !wartet && !geplant && (aus || ist === eintraege.length),
     /** Schlüssel der offenen Ebenen, unten → oben (für Tests). */
     offene: () => eintraege.filter((e) => !e.tot).map((e) => e.schluessel),
+    /** `fn()` läuft, sobald sich an den offenen Ebenen etwas geändert hat. */
+    beiAenderung: (fn) => hoerer.push(fn),
     /** Ein Dialog (`<dialog>`) zählt als Ebene, solange er offen ist. */
     beobachteDialog(dialog, schluessel = dialog.id) {
       const pruefe = () => (dialog.open ? this.halte(schluessel, () => dialog.close()) : this.loese(schluessel));

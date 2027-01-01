@@ -117,6 +117,7 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
       atlas.karteWeicht?.();
       ebenenVorher = { ebenen: { ...atlas.ebenenAn() }, huellen: atlas.huellenAn?.() };
       tippVorher = atlas.tippZiel?.() ?? null;
+      atlas.rueckweg?.halte("vergleich", () => schliesse());
       atlas.setzeTippZiel(() => {}); // ein Tipp ins Modell öffnet keine Karte über dem Vergleich
     }
     clearTimeout(schliessTimer);
@@ -141,6 +142,7 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
     for (const [ebene, an] of Object.entries(ebenenVorher.ebenen)) if (jetzt[ebene] !== an) atlas.zeigeEbene(ebene, an);
     if (ebenenVorher.huellen && !atlas.huellenAn()) atlas.zeigeHuellen(true);
     ebenenVorher = null;
+    atlas.rueckweg?.loese("vergleich");
     atlas.karteKehrtZurueck?.(zurueck);
     blatt.classList.remove("da");
     clearTimeout(schliessTimer);
@@ -154,9 +156,7 @@ export function erstelleVergleich({ atlas, strukturen, dokument = document, fens
     e.preventDefault();
     schliesse();
   });
-  el("quiz-an")?.addEventListener("change", () => {
-    if (el("quiz-an").checked) schliesse({ fokus: false, zurueck: false });
-  });
+  atlas.beiQuiz((an) => an && schliesse({ fokus: false, zurueck: false }));
   // Über die Suche gewählt: das Blatt weicht der Karte
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {

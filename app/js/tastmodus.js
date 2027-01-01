@@ -88,7 +88,6 @@ const STIL = `
 .tast-haupt:disabled { opacity: .45; background: var(--voll); cursor: default; }
 .tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
 .tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 15px/1.3 var(--ui); color: var(--an); }
-:is(.heute-zeile, .heute-gruppe):is([data-ebene="tasten"], [data-ebene="ansaetze"], [data-ebene="werbinich"]) { --ton: var(--an); }
 .blatt-huellen { margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 .blatt-haut { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
 :is(.blatt-haut, .blatt-huellen) label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
@@ -205,8 +204,8 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
   schalter?.addEventListener("change", () => setzeHaut(schalter.checked));
   regler?.addEventListener("input", () => setzeDeckkraft(Number(regler.value) / 100));
   spiegeleSchalter();
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => {
-    if (e.target.checked) beende({ zurueck: false });
+  atlas.beiQuiz((an) => {
+    if (an) beende({ zurueck: false });
     queueMicrotask(markerAktualisieren);
   });
 
@@ -439,11 +438,7 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
       ? liste.filter((t) => ids.includes(t.id))
       : waehleRunde(aus ?? liste, { karte: fortschritt.karte, hat: fortschritt.hat, tag: tagVon(fortschritt.jetzt()), zufall });
     if (!fragen.length) return false;
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     atlas.ansatzuebung?.beende();
     atlas.werbinich?.beende();
     atlas.puzzle?.beende();
@@ -499,10 +494,6 @@ export function erstelleTastModus({ atlas, ui, fortschritt, ladeModell, dokument
     setzeListe: (neue) => (liste = neue),
     liste: () => liste,
     kapitel: () => kapitelTasten(liste),
-    uebeKapitel: (kapitelId) => {
-      const region = kapitelTasten(liste).find((k) => k.id === kapitelId)?.region;
-      return region ? starte({ aus: liste.filter((t) => t.region === region) }) : false;
-    },
     starte,
     beende,
     aktiv: () => runde !== null,

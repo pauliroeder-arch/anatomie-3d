@@ -443,11 +443,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
   function oeffne() {
     if (!atlas.viewer || !atlas.daten) return false;
     beende();
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     for (const uebung of [atlas.tasten, atlas.ansatzuebung, atlas.seitenuebung, atlas.kennmuskeln, atlas.kette, atlas.wurzel, atlas.hoeren, atlas.werbinich, atlas.touren]) uebung?.beende();
     for (const blatt of [atlas.faelle, atlas.pruefung, atlas.vergleich]) blatt?.schliesse?.({ fokus: false });
     atlas.bewegung?.schliesse?.();
@@ -536,7 +532,7 @@ export function erstellePuzzleblatt({ atlas, ui, fortschritt, dokument = documen
     if (vorher && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+  atlas.beiQuiz((an) => an && beende({ zurueck: false }));
   // Bildschirmtastatur auf oder zu: Der freie Teil über der Karte ist ein anderer, das Modell passt sich ein.
   let warten = 0;
   fenster.visualViewport?.addEventListener("resize", () => {

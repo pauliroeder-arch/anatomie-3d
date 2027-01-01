@@ -1,9 +1,8 @@
-// Info-Dialog: Versionsstand, „Willkommen noch einmal“ und Rückmeldung zur App (👍/👎 + Satz, anonym).
-/** Alles nur über textContent. `meldungen`: { verfuegbar(), rueckmeldung() }; `willkommen`: { zeige() }. */
-export function verbindeInfo({ dokument = document, meldungen, willkommen, version }) {
+// Info-Dialog: Versionsstand und Rückmeldung zur App (👍/👎 + Satz, anonym).
+/** Alles nur über textContent. `meldungen`: { verfuegbar(), rueckmeldung() }. */
+export function verbindeInfo({ dokument = document, meldungen, version }) {
   const id = (name) => dokument.getElementById(name);
   id("version").textContent = version || "Entwicklungsstand";
-  id("willkommen-nochmal").addEventListener("click", () => willkommen.zeige());
 
   const bereich = id("rueckmeldung");
   const status = id("rueckmeldung-status");

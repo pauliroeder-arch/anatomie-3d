@@ -1,5 +1,5 @@
 // Startbildschirm: ein Blatt Papier, auf dem sich das Skelett aus einzelnen Knochen zusammensetzt (bauplan.js). Ein Tipp aufs Skelett macht
-// das Licht aus und im Modell wieder an; zwei Knöpfe führen zu „Quiz und Üben“ und „Erklärungen“. Das Blatt steht vom ersten Bild an da
+// das Licht aus und im Modell wieder an; zwei Knöpfe führen zu „Üben“ und „Erklärungen“. Das Blatt steht vom ersten Bild an da
 // (html[data-blatt]), außer ein Direktlink hat ein eigenes Ziel; der Haus-Knopf führt jederzeit zurück.
 // Was darunter liegt, bleibt, wie es war: Karte und Blick kehren mit dem Tipp aufs Skelett wieder. Texte nur per textContent.
 import { erstelleBauplan } from "./bauplan.js";

@@ -57,11 +57,7 @@ export function erstelleBuehne({ atlas, ui, name, vorsilbe, beende, dokument = d
   const ANDERE = ["tasten", "ansatzuebung", "seitenuebung", "werbinich", "kennmuskeln", "kette", "wurzel", "hoeren", "puzzle", "touren"].filter((n) => n !== name);
   /** Alles andere schließen und das ganze Modell zeigen. → was `stelleHer` wiederherstellt. */
   function raeumeFrei() {
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     for (const n of ANDERE) atlas[n]?.beende();
     for (const blatt of [atlas.faelle, atlas.pruefung, atlas.vergleich]) blatt?.schliesse?.({ fokus: false });
     atlas.bewegung?.schliesse?.();

@@ -12,7 +12,6 @@ const HEIM_MS = 900;
 const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 const UMKREIS = 0.2; // m: so viel Skelett ist nach der Auflösung mindestens um den Knochen zu sehen
 const STIL = `
-:is(.heute-zeile, .heute-gruppe)[data-ebene="seiten"] { --ton: var(--an); }
 .karte[data-tast^="seiten"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="seiten"] .tast-runde { grid-column: 1; margin: 2px 0 0; }
 .seiten-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
@@ -183,11 +182,7 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
   // ---------- Starten und Beenden ----------
   /** Alles andere schließen und das ganze Skelett bereitstellen. → was `beende` wiederherstellt. */
   function raeumeFrei() {
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     atlas.tasten?.beende();
     atlas.ansatzuebung?.beende();
     atlas.werbinich?.beende();
@@ -251,14 +246,13 @@ export function erstelleSeitenUebung({ atlas, ui, fortschritt, isoliereZurueck, 
     if (runde && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+  atlas.beiQuiz((an) => an && beende({ zurueck: false }));
 
   const kapitel = () => kapitelSeiten(vorrat());
   return {
     kapitel,
     vorrat,
     starte,
-    uebeKapitel: (id) => starte({ aus: kapitel().find((k) => k.id === id)?.schluessel ?? null }),
     beende,
     aktiv: () => runde !== null,
     /** Die laufende Frage { eintrag, seite, geloest } (für Tests); null außerhalb. */

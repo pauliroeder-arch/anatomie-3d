@@ -18,7 +18,6 @@ import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
 import { erstelleOrientierung } from "./orientierung.js";
-import { erstelleWillkommen } from "./willkommen.js";
 import { erstelleStartseite } from "./startseite.js";
 import { verbindeInfo } from "./info.js";
 import { erstelleStart } from "./start.js";
@@ -66,14 +65,15 @@ const meldungen = erstelleMeldungen({ claude: window.claude, version: VERSION })
 const atlas = { viewer: null, daten: null, rueckweg };
 const orientierung = erstelleOrientierung({ atlas });
 atlas.orientierung = orientierung;
-const willkommen = erstelleWillkommen({ atlas });
-atlas.willkommen = willkommen;
 const linkEingang = erstelleLinkEingang({ fenster: window }); // …/#s=femur-r
 atlas.kamPerLink = linkEingang.wartet(); // dann drängt sich beim ersten Besuch kein Willkommen vor die Karte
 const linkSeite = eigeneSeite(window, { einzeldatei: Object.keys(modellUrls(document) ?? {}).length > 0 });
 const aussprache = erstelleAussprache({ fenster: window });
-verbindeInfo({ meldungen, willkommen, version: VERSION });
+verbindeInfo({ meldungen, version: VERSION });
 erstelleSicherung({ fortschritt, claude: window.claude }); // Lernstand als Datei sichern und laden
+// Abfragen an oder aus (atlas.setzeQuiz): Übungen und Blätter melden sich hier an, darum steht das vor ihnen.
+const quizHoerer = [];
+atlas.beiQuiz = (fn) => quizHoerer.push(fn);
 erstelleTastatur({ atlas });
 let gewaehlt = null;
 let isolierung = AUS;
@@ -294,7 +294,7 @@ atlas.karteWeicht = () => {
 atlas.karteKehrtZurueck = (wieder = true) => {
   const alt = gewichen;
   gewichen = null;
-  if (!wieder || !alt || atlas.auswahl() || document.getElementById("quiz-an").checked) return false;
+  if (!wieder || !alt || atlas.auswahl() || atlas.quiz?.an()) return false;
   const gedreht = alt.breite !== innerWidth; // inzwischen passt der alte Blick nicht mehr: neu hinfliegen
   atlas.waehle(alt.id, { fliegen: gedreht || alt.ueberKarte }); // der Flug rückt das Bild über die Karte …
   if (!gedreht) atlas.viewer?.setzeKameraZustand(alt.kamera); // … und endet sofort am alten Platz
@@ -431,25 +431,6 @@ atlas.huellenRuhen = (grund, an) => {
 erstelleZubehoer(); // „Kapseln“, „Gefäße“, „Lymphknoten“, „Faszien“ und „Haut“ über ihrer Ebene im Dock
 zeigeLegende(document);
 document.getElementById("huellen-an")?.addEventListener("change", (e) => atlas.zeigeHuellen(e.target.checked));
-
-/** „Nur diese Ebene“: sie geht an, alle anderen aus. */
-atlas.nurEbene = async (name) => {
-  if (!atlas.viewer || !(name in anzeige)) return false;
-  const ok = await atlas.zeigeEbene(name, true);
-  // Ist etwas anderes isoliert, bliebe sonst gar nichts übrig.
-  if (isolierung.an && !isolierung.ids.some((id) => atlas.viewer.objekte.get(id)?.userData.ebene === name)) atlas.allesZeigen();
-  gefaesse.setze(false);
-  faszien.setze(false);
-  lymphknoten.setze(false);
-  for (const andere of Object.keys(anzeige)) if (andere !== name) await atlas.zeigeEbene(andere, false);
-  // Eine Auswahl auf einer jetzt ausgeblendeten Ebene wird aufgehoben (Marker und Namensschild verschwinden mit).
-  const auswahl = gewaehlt ? atlas.struktur(gewaehlt) : null;
-  if (auswahl) {
-    const ebene = atlas.viewer.objekte.get(auswahl.id)?.userData.ebene ?? auswahl.ebene ?? "knochen";
-    if (ebene !== name) atlas.waehle(null);
-  }
-  return ok;
-};
 
 // Regions-Filter: „alle“, „obere“, „untere“, „rumpf“, „kopf“ oder einer ihrer Bereiche („bereich:knie“, bereich.js). Strukturen anderer
 // Regionen sind nicht zu sehen, nicht antippbar, und fehlen in Suche und Quiz-Vorrat; unklare Strukturen (ohne Gruppe) bleiben immer.
@@ -649,7 +630,6 @@ ui.verbindeEbenen({
 
 ui.verbindeEbenenBlatt({
   durchsicht: (name, anteil) => atlas.setzeDurchsicht(name, anteil),
-  nurDiese: (name) => atlas.nurEbene(name),
   isoliere: async (name) => {
     await atlas.isoliereEbene(name);
     ui.aktualisiereEbenenBlatt();
@@ -791,7 +771,8 @@ function bewegungsKnoepfe(struktur) {
   return treffer.length ? [{ art: "bewegung", text: "Bewegung", beiKlick: () => (touren.beende(), bewegung.zeigeListe(treffer, "Bewegungen", unter)) }] : [];
 }
 
-/** Knöpfe „Abfragen“ (Lernmodus Fokus) und „Prüfung“: ein Knochen fragt über sich oder eines seiner Gelenke, ein Gelenkknorpel über sein Gelenk.
+/** Knöpfe „Abfragen“ und „Prüfung“: ein Knochen fragt über sich oder eines seiner Gelenke (Lernmodus Fokus), ein Gelenkknorpel über sein
+ *  Gelenk; alles andere (Muskel, Nerv, Band, Knochenpunkt) fragt nach sich selbst.
  *  Im Quiz gibt es keine Infokarte, also auch keine Knöpfe. */
 function fokusKnoepfe(struktur) {
   const fokus = atlas.quiz?.fokusDaten;
@@ -802,8 +783,12 @@ function fokusKnoepfe(struktur) {
     const wahl = [{ text: struktur.latein, beiKlick: () => atlas.starteFokus(struktur.id) }, ...ziele(fokus.gelenkeDes(struktur.id))];
     return [abfragen(wahl), { art: "pruefung", text: "Prüfung", beiKlick: () => atlas.pruefung?.oeffne({ fokus: struktur.id }) }];
   }
-  if (struktur.typ === "muskel" && atlas.viewer && ansaetze.hat(struktur.id) && !atlas.pruefung?.laeuft() && !atlas.physiologie?.offen())
-    return [{ art: "ansaetze", text: "Am Knochen", beiKlick: (tastatur) => ansaetze.starte(struktur, { tastatur }) }];
+  const nurDiese = atlas.quiz.schluesselVon(struktur);
+  if (nurDiese && atlas.viewer && !atlas.pruefung?.laeuft() && !atlas.physiologie?.offen()) {
+    const einzeln = () => atlas.heute.startRunde({ schluessel: [nurDiese], nur: [nurDiese] }, null, zurKarte(struktur.id));
+    const amKnochen = struktur.typ === "muskel" && ansaetze.hat(struktur.id);
+    return [abfragen([{ beiKlick: einzeln }]), ...(amKnochen ? [{ art: "ansaetze", text: "Am Knochen", beiKlick: (tastatur) => ansaetze.starte(struktur, { tastatur }) }] : [])];
+  }
   if (struktur.typ === "knorpel") {
     const wahl = ziele(fokus.gelenkeDesKnorpels(struktur));
     return wahl.length ? [abfragen(wahl)] : [];
@@ -811,17 +796,33 @@ function fokusKnoepfe(struktur) {
   return [];
 }
 
-/** Quiz anschalten (falls nötig) und eine Fokus-Runde zu einem Knochen oder Gelenk starten. */
-atlas.starteFokus = async (id) => {
-  if (!atlas.quiz) return false;
-  if (!atlas.quiz.an()) {
+// Abfragen an und aus: der eine Weg hinein und heraus. Wer dabei weichen muss (Übungen, Blätter), meldet sich mit `beiQuiz`.
+let quizFrei = false; // Inhalte und 3D-Ansicht sind da; vorher öffnete der fertige Viewer mitten in einer Frage die Karte mit dem Namen
+atlas.quizBereit = () => quizFrei;
+/** true, wenn es danach so steht. */
+atlas.setzeQuiz = (an) => {
+  if (!quizFrei) return !an;
+  if (atlas.quiz.an() === an) return true;
+  for (const fn of quizHoerer) fn(an);
+  if (an) {
     verlauf.leere();
-    touren.beende();
-    atlas.viewer?.holeAlleZurueck();
-    atlas.quiz.setzeAn(true);
-    zeigeZurueck();
+    ansaetze.beende({ karteZeigen: false });
+    engstellen.zeige(null); // keine Engstellen-Marker (sie verrieten den Nerv)
+    touren.beende(); // eine Tour nennt die Namen
+    atlas.viewer.holeAlleZurueck(); // beim Abfragen bleibt nichts weggenommen
   }
-  return atlas.quiz.starteFokus(id);
+  atlas.viewer.setzeMarkStil(an ? "eis" : "karmin"); // beim Abfragen keine rote Markierung
+  atlas.quiz.setzeAn(an);
+  zeigeZurueck();
+  return true;
+};
+
+/** Wohin eine Runde führt, die auf einer Karte begann. */
+const zurKarte = (id) => ({ text: "Zurück zur Karte", beiEnde: () => atlas.waehle(id) });
+/** Runde zu einem Knochen oder Gelenk (Lernmodus Fokus); `karte`: dorthin geht es danach zurück. */
+atlas.starteFokus = async (id, karte = atlas.auswahl()) => {
+  if (!atlas.quiz?.fokusDaten.pool(id)?.schluessel.length || !atlas.setzeQuiz(true)) return false;
+  return atlas.quiz.starteFokus(id, karte ? zurKarte(karte) : null);
 };
 
 // Fokus: Ebenen, die der Pool braucht, gehen an (und danach wieder auf den alten Stand); alles außer dem Pool wird blass.
@@ -1013,23 +1014,7 @@ async function ladeInhalte() {
         startseite.aktualisiere();
       });
     atlas.heute = erstelleHeute({ atlas, fortschritt, strukturen: atlas.daten.strukturen }); // Lernzentrale „Heute“ (P2)
-    ui.verbindeQuiz({
-      schalter: (an) => {
-        if (an) {
-          verlauf.leere();
-          ansaetze.beende({ karteZeigen: false });
-          engstellen.zeige(null); // im Quiz keine Engstellen-Marker (sie verrieten den Nerv)
-          touren.beende(); // das Quiz und eine Tour (sie nennt die Namen) schließen sich aus
-          atlas.viewer?.holeAlleZurueck(); // im Quiz bleibt nichts weggenommen
-        }
-        atlas.viewer?.setzeMarkStil(an ? "eis" : "karmin"); // im Quiz keine rote Markierung
-        atlas.quiz.setzeAn(an);
-        zeigeZurueck();
-      },
-      starte: () => atlas.quiz.starteRunde(),
-      beende: () => atlas.quiz.beendeRunde(),
-    });
-    ui.verbindeFokus({ treffer: (text) => atlas.quiz.fokusTreffer(text), waehle: (id) => atlas.starteFokus(id) });
+    ui.verbindeQuiz({ beende: () => atlas.quiz.beende() });
     ui.verbindeEinstellungen({
       anzahl: () => atlas.quiz.anzahl(),
       zuruecksetzen: () => atlas.quiz.setzeZurueck(),
@@ -1043,12 +1028,10 @@ async function ladeInhalte() {
   }
 }
 
-/** Der Schalter „Quiz“ wird erst frei, wenn Inhalte und 3D-Ansicht da sind: sonst öffnete der fertige Viewer
- *  mitten in einer Frage die Karte mit dem Namen. */
 function quizFreigeben() {
   if (!atlas.quiz || !atlas.viewer) return;
   atlas.viewer.setzeKapselband(verwachsene(atlas.daten.strukturen), KAPSELBAND);
-  ui.gibQuizFrei();
+  quizFrei = true;
 }
 
 function aeussereEbene() {

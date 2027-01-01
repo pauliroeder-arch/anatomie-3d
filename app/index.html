@@ -114,7 +114,7 @@ em { font-style: normal; font-weight: 600; } /* lateinische Namen: gerade, etwas
 /* Liquid Glass, eine Stelle für alle Flächen: wenig Unschärfe (Formen dahinter bleiben ahnbar), kräftige Farbe, contrast() und
    brightness() heben die dunkle Bühne an und dämpfen hellen Knochen – so ist das Glas hell und trotzdem bleibt Text vor Knochen lesbar (e2e/glas.test.mjs misst das).
    Die Werte stehen ausgeschrieben: Safari vor 18 nimmt in -webkit-backdrop-filter keine Variablen. */
-.glas, .schild, .suche input, .quiz-schalter, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen, .rueckgaengig {
+.glas, .schild, .suche input, .quizleiste, .dock-glas, .karte, .heute-chip, .heute, .vorschlaege, .hinweis, .quellen, .rueckgaengig {
   --leise: #e3e9f7;
   -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55);
 }
@@ -133,8 +133,8 @@ button {
 }
 button:hover { background: var(--glas-hell-2); }
 button:active { transform: scale(.95); transition: transform 100ms var(--aus), background-color var(--d-farbe) var(--aus), border-color var(--d-farbe) var(--aus); }
-.haupt-knopf, #quiz-start { color: var(--voll-text); background: var(--voll); border-color: transparent; }
-.haupt-knopf:hover, #quiz-start:hover { background: var(--voll-2); }
+.haupt-knopf { color: var(--voll-text); background: var(--voll); border-color: transparent; }
+.haupt-knopf:hover { background: var(--voll-2); }
 .leise-knopf { color: var(--an); background: transparent; border-color: transparent; padding: 0 .6rem; }
 .leise-knopf:hover { background: var(--an-grund); }
 .rund-knopf { width: 44px; padding: 0; display: grid; place-items: center; }
@@ -196,8 +196,8 @@ html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) :is(.
 html[data-start="ein"] .poster { opacity: 0; }
 html[data-start="ein"] .ansicht canvas { animation: licht 400ms var(--aus), ort-heranfahren 700ms var(--feder-ruhig); }
 @keyframes ort-heranfahren { from { transform: scale(1.06); } }
-/* Danach Quiz-Schalter, Info, Suchleiste und Dock gestaffelt (60 ms Abstand): nur Deckkraft und 8 px. */
-html[data-start="ein"] :is(.suche, .quiz-schalter, #quellen-knopf) { animation: stufe 360ms var(--aus) 420ms both; }
+/* Danach Info, Suchleiste und Dock gestaffelt (60 ms Abstand): nur Deckkraft und 8 px. */
+html[data-start="ein"] :is(.suche, #quellen-knopf) { animation: stufe 360ms var(--aus) 420ms both; }
 html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 @keyframes stufe { from { opacity: 0; transform: translateY(8px); } }
 /* Ebene wird geladen: feiner umlaufender Ring um das Symbol im Dock. */
@@ -233,11 +233,11 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .schild strong { display: block; font: 600 15px/1.25 var(--ui); }
 .schild span { display: block; color: var(--leise); font-size: 12px; }
 
-/* ---------- Kopf: Suche, Quiz, Quellen ---------- */
+/* ---------- Kopf: Suche, Hilfe ---------- */
 .spalte { display: contents; }
 .kopf {
   position: fixed; z-index: 10; top: var(--sicher-oben); left: 10px; right: 10px; display: grid; gap: 8px;
-  grid-template: "suche quiz info" var(--kopf-h) "leiste leiste leiste" auto / minmax(0, 1fr) auto auto; align-items: center;
+  grid-template: "suche info" var(--kopf-h) "leiste leiste" auto / minmax(0, 1fr) auto; align-items: center;
 }
 .titelzeile { display: contents; }
 .kopf h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -249,12 +249,6 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 }
 .suche input:focus { border-color: var(--haar-2); box-shadow: var(--schatten-glas), var(--fokus); }
 .suche input::-webkit-search-cancel-button { filter: invert(.75); }
-.quiz-schalter {
-  grid-area: quiz; display: flex; align-items: center; gap: 10px; height: 48px; padding: 0 12px 0 16px; border-radius: 999px;
-  font-weight: 600; cursor: pointer; white-space: nowrap; background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
-  transition: border-color var(--d-farbe) var(--aus), box-shadow var(--d-farbe) var(--aus);
-}
-.quiz-schalter:has(:focus-visible) { border-color: var(--haar-2); box-shadow: var(--schatten-glas), var(--fokus); }
 #quellen-knopf { grid-area: info; width: 48px; height: 48px; color: var(--text); }
 .vorschlaege {
   position: absolute; z-index: 12; left: 0; right: 0; top: calc(100% + 8px); margin: 0; padding: 6px; list-style: none;
@@ -292,32 +286,17 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 .vorschlaege strong { font: 600 16px/1.25 var(--ui); }
 .vorschlaege span { grid-column: 2; color: var(--leise); font-size: 13px; }
 
-/* Quiz-Leiste unter der Suche */
+/* Leiste beim Abfragen: steht allein in der obersten Zeile, das Modell braucht den Platz */
+body:has(#quizleiste:not([hidden])) .kopf { grid-template: "leiste" auto / minmax(0, 1fr); }
+body:has(#quizleiste:not([hidden])) #quellen-knopf { display: none; }
 .quizleiste {
   grid-area: leiste; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 6px 10px; padding: 8px 8px 10px 16px; border-radius: var(--rund);
   background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-aufklappen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
-/* Freies Üben: Stand (zwei Zeilen) und „Abfrage starten“ in einer Reihe, darunter Balken und Pille „Heute fällig“ */
+/* „Antippen und raten“: Name, Anweisung und Stand, rechts „Beenden“, darunter der Balken */
 .quiz-stand { grid-column: 1; grid-row: 1; margin: 0; min-width: 0; display: grid; gap: 1px; }
-#quiz-start, #quiz-ende { grid-column: 2; grid-row: 1; }
-/* Freies Üben: Stand über die ganze Breite (rechts daneben „Heute fällig“), darunter Balken, dann die Knöpfe in eigener Zeile – nie übereinander */
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-stand { grid-column: 1 / -1; grid-row: 1; }
-.quizleiste:has(#quiz-start:not([hidden])):has(.quiz-faellig:not([hidden])) .quiz-stand { grid-column: 1; }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-zahl { white-space: normal; }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-balken { grid-row: 2; }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-faellig { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; }
-.quizleiste:has(#quiz-start:not([hidden])) #quiz-start { grid-row: 3; }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-fokus { grid-column: 1; grid-row: 3; justify-self: end; }
-@media (max-width: 360px) { .quizleiste:has(#quiz-start:not([hidden])) :is(#quiz-start, .quiz-fokus) { padding: 0 9px; } }
-.quizleiste:has(#quiz-start:not([hidden])) .quiz-hinweis { grid-row: 4; }
-/* Ladezustand von „Abfrage starten“: Ring vor dem Text */
-#quiz-start.laedt { display: inline-flex; align-items: center; gap: 8px; opacity: .85; cursor: progress; }
-#quiz-start.laedt::before {
-  content: ""; width: 16px; height: 16px; border-radius: 50%; flex: none; border: 2px solid rgb(10 16 38 / .25); border-top-color: var(--voll-text);
-  animation: quiz-ring 800ms linear infinite;
-}
-@keyframes quiz-ring { to { transform: rotate(360deg); } }
+#quiz-ende, #raten-ende { grid-column: 2; grid-row: 1; }
 .quiz-anweisung { font-weight: 600; font-size: 16px; line-height: 1.25; }
 .quiz-zahl { color: var(--leise); font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .quiz-balken { grid-column: 1 / -1; grid-row: 2; height: 6px; border-radius: 99px; background: rgb(224 232 253 / .12); overflow: hidden; }
@@ -325,12 +304,11 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
   display: block; height: 100%; width: calc(var(--anteil, 0) * 100%); min-width: 6px; border-radius: inherit;
   background: var(--voll); transition: width 520ms var(--feder-ruhig);
 }
-.quiz-fokus { grid-column: 2; grid-row: 1; padding: 0 12px; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: 12.5px; line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: 14px; padding: 0 16px; }
 /* Während einer Runde oder offenen Frage: eine Zeile aus Stand, Balken und (in der Runde) „beenden“ – das Modell braucht den Platz */
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { display: flex; flex-wrap: nowrap; gap: 10px; padding: 6px 6px 6px 14px; }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste :is(.quiz-hinweis, .quiz-fokus, .quiz-faellig, #quiz-start) { display: none; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-hinweis { display: none; }
 .quiz-bereich { min-width: 0; font-size: 12.5px; font-weight: 600; line-height: 1.2; color: var(--leise); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(#quizleiste #quiz-ende:not([hidden])) .quizleiste .quiz-stand:has(.quiz-bereich) { flex-direction: column; gap: 1px; }
 body:has(#quizleiste #quiz-ende:not([hidden])) .quizleiste .quiz-stand:has(.quiz-bereich) .quiz-anweisung { align-self: start; }
@@ -341,7 +319,7 @@ body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"]
   position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap;
 }
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { flex: 0 0 clamp(36px, 14vw, 72px); }
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste #quiz-ende { flex: none; padding: 0 12px; }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste :is(#quiz-ende, #raten-ende) { flex: none; padding: 0 14px; }
 @media (orientation: landscape) and (max-height: 500px) { body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { flex-basis: 28px; } }
 /* Handy im Fokus (zwei Textzeilen) und schmale Geräte (iPhone SE quer, 320 px): der Balken wandert unter den Text, damit „Wiederholung · noch 3“ Platz hat */
 @media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
@@ -363,7 +341,7 @@ body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"]
   background: var(--glas-flaeche); border: 1px solid var(--haar); box-shadow: var(--schatten-glas);
   animation: ort-hinweis var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
-body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])) .chips { top: calc(var(--sicher-oben) + var(--kopf-h) + 84px); }
+body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])) .chips { top: calc(var(--sicher-oben) + 92px); }
 
 /* ---------- Dock: Ebenen ---------- */
 .ebenen {
@@ -561,12 +539,6 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .auswahl-knopf { min-height: 44px; margin: 0; padding: 0 12px; border-radius: 99px; color: var(--an); }
 .aktion-knopf { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin: 0; }
 .aktion-knopf svg { flex: none; }
-#fokus-suche { display: block; box-sizing: border-box; width: 100%; height: 48px; margin: 10px 0 0; padding: 0 16px; border-radius: 999px; -webkit-appearance: none; appearance: none; }
-.fokus-liste { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; max-height: min(50svh, 26rem); overflow-y: auto; }
-.fokus-eintrag { width: 100%; min-height: 48px; display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 10px; text-align: left; align-items: center; padding: 8px 14px; }
-.fokus-eintrag strong { font: 600 15px/1.2 var(--ui); color: var(--an); }
-.fokus-eintrag .art { color: var(--leise); font: 400 12px/1.2 var(--ui); }
-.fokus-eintrag .stand { grid-column: 2; grid-row: 1 / span 2; color: var(--leise); font: 600 13px/1 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .isolieren-knopf, .ausblenden-knopf, .fokus-knopf { min-height: 44px; color: var(--an); }
 .kern { margin: 16px 0 0; padding: 0; list-style: none; display: grid; gap: 9px; font: 400 16px/1.45 var(--ui); }
 .kern li > strong:first-child { margin-right: .3em; }
@@ -659,7 +631,7 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 }
 /* Ebenen-Leiste: am Handy hoch während Runde oder offener Frage aus, das Blatt rückt an den unteren Rand */
 @media (orientation: portrait) and (max-width: 899px) {
-  body:has(#quizleiste:not([hidden])) .buehne { --frei-oben: 116px; } /* Kopf und einzeilige Quiz-Leiste: die Kamera rahmt darunter */
+  body:has(#quizleiste:not([hidden])) .buehne { --frei-oben: 72px; } /* einzeilige Leiste: die Kamera rahmt darunter */
   body:has(:is(#quizleiste:not([hidden]) #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) { --dock-h: 0px; }
   body:has(:is(#quizleiste:not([hidden]) #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .ebenen { visibility: hidden; }
   /* Nach der Antwort darf das Blatt höher werden: Rückmeldung und „Weiter“ stehen ganz darin (der Platz des Docks ist frei) */
@@ -782,10 +754,7 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 @media (orientation: landscape) and (max-height: 500px) {
   .antwort-chip { min-height: 44px; padding: 5px 9px; line-height: 1.2; }
   .antwort-chips, .antwort-koerper { gap: 5px; }
-  /* Vier ganze Antworten brauchen die Höhe der oberen Zeile (Quiz-Schalter, Info); die Leiste mit „Abfrage beenden“ bleibt */
-  body:has(#quizleiste #quiz-ende:not([hidden])):has(#karte[data-quiz="frage"]:not([hidden]) .antwort-chips) .kopf { grid-template: "leiste" auto / minmax(0, 1fr); }
-  body:has(#quizleiste #quiz-ende:not([hidden])):has(#karte[data-quiz="frage"]:not([hidden]) .antwort-chips) .kopf > :not(.quizleiste) { display: none; }
-  /* Angetippt statt in der Runde: Da bleibt der Schalter, und „Tippe eine Struktur an“ ist schon getan */
+  /* Angetippt statt in der Runde: „Tippe im Modell etwas an“ ist schon getan, vier ganze Antworten brauchen den Platz */
   body:has(#quizleiste #quiz-ende[hidden]):has(#karte[data-quiz="frage"]:not([hidden]) .antwort-chips) .kopf > .quizleiste { display: none; }
   .karte[data-quiz="frage"] .quiz-frage.antwort-frage { margin-top: 4px; gap: 5px; } /* zwei Reihen langer Namen passen ohne Rollen (e2e/antwortarten.test.mjs) */
   .antwort-meldung { font-size: 13px; line-height: 1.25; }
@@ -934,16 +903,6 @@ kbd {
 #rueckmeldung-text { min-height: 44px; padding: 0 12px; border-radius: 12px; font: 400 16px/1.3 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }
 #rueckmeldung-senden { min-height: 44px; justify-self: start; }
 .quellen .leise { color: var(--leise); font-size: 14px; }
-.willkommen .leise { color: var(--leise); font-size: 14px; }
-.start-punkte { margin: 4px 0 0; padding: 0; list-style: none; display: grid; gap: 8px; }
-.start-zeile {
-  display: grid; grid-template-columns: 40px minmax(0, 1fr); column-gap: 14px; align-items: center; width: 100%; min-height: 64px; padding: 10px 14px;
-  height: auto; white-space: normal; text-align: left; border-radius: 18px; color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar);
-}
-.start-zeile svg { width: 36px; height: 36px; justify-self: center; fill: none; stroke: var(--an); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
-.start-text { display: grid; gap: 2px; min-width: 0; }
-.start-text strong { font: 600 16px/1.25 var(--ui); }
-.start-text span { color: var(--leise); font: 400 14px/1.35 var(--ui); }
 .quellen-liste { margin: 4px 0 0; padding-left: 1.1rem; display: grid; gap: 6px; font-size: 15px; }
 
 /* Orientierung: Gesten-Hilfe und Knopf „Ansicht zurücksetzen“ (Federn beim Ein-, Ausblenden; Deckkraft mit --aus, nie linear) */
@@ -1019,9 +978,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     position: fixed; top: 22px; left: 26px; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0;
     font: 600 22px/1.1 var(--ui); color: var(--text); white-space: nowrap; pointer-events: none;
   }
-  .suche input, .quiz-schalter, .quizleiste { box-shadow: none; }
+  .suche input, .quizleiste { box-shadow: none; }
   .suche input { background-color: var(--glas-hell); -webkit-backdrop-filter: none; backdrop-filter: none; }
-  .quiz-schalter { background: var(--glas-hell); -webkit-backdrop-filter: none; backdrop-filter: none; }
   #quellen-knopf { background: var(--glas-hell); }
   .quizleiste { background: var(--glas-hell); -webkit-backdrop-filter: none; backdrop-filter: none; }
   .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 12px 14px 0; box-shadow: none; background: var(--glas-hell); }
@@ -1060,7 +1018,6 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   }
   .spalte > * { pointer-events: auto; }
   .kopf { position: relative; top: auto; left: auto; right: auto; flex: none; gap: 6px; }
-  .quiz-schalter { padding: 0 8px 0 12px; gap: 6px; }
   #quellen-knopf { width: 44px; height: 44px; }
   .hinweis { position: static; transform: none; width: auto; max-width: none; margin: 0; flex: none; animation-name: ort-einblenden, licht; }
   .karte {
@@ -1227,13 +1184,17 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .heute-serie svg { flex: none; width: 18px; height: 18px; fill: none; stroke: var(--nerv); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 /* Übungen: eine Fläche mit Haarlinien, je Zeile zwei; eine Zahl (fällig, neu) steht rechts */
 .heute-artenblock { display: grid; gap: 1px; border-radius: 20px; overflow: hidden; }
-.heute-arten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1px; }
-.heute-zeile.heute-art { grid-template-columns: minmax(0, 1fr); min-height: 50px; padding: 6px 12px; border-radius: 0; }
-.heute-zeile.heute-art:last-child:nth-child(odd) { grid-column: 1 / -1; } /* ungerade Zahl: kein leeres Feld */
+.heute-zeile.heute-art { grid-template-columns: minmax(0, 1fr) auto; min-height: 56px; padding: 8px 16px; border-radius: 0; }
+.heute-zeile.heute-art:has(.ring) { grid-template-columns: auto minmax(0, 1fr) auto; }
+.heute-zeile.heute-art .ring { --ring: 28px; }
+.heute-zeile.zur-seite::after { content: ""; width: 8px; height: 8px; border-right: 1.75px solid var(--leise); border-top: 1.75px solid var(--leise); transform: rotate(45deg); margin-right: 3px; }
+.heute-stand { color: var(--leise); font: 500 13px/1.3 var(--ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.heute-zurueck { margin-right: 4px !important; }
+.heute-kopf h2 { flex: 1 1 auto; } .heute-kopf h2:focus { outline: none; }
 .heute-zeile.heute-art:active { transform: none; background: var(--an-grund); }
 .heute-zeile.heute-art:focus-visible { outline-offset: -3px; }
-.heute-art > span { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 8px; }
-.heute-zeile.heute-art strong { font-size: 15px; letter-spacing: -.01em; }
+.heute-zeile.heute-art strong { font-size: 16px; }
+.heute-zeile.heute-art .heute-sub { font-size: 13px; }
 /* Prüfungstermin: eine Zeile unter dem Tagesziel, aufgeklappt Datum, Stoff und Schalter */
 .heute-termin > summary, .heute-auswahl > summary { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 44px; cursor: pointer; list-style: none; color: var(--an); font-size: 14px; }
 .heute-termin > summary::-webkit-details-marker, .heute-auswahl > summary::-webkit-details-marker { display: none; }
@@ -1406,7 +1367,6 @@ body.tastatur .koerperwahl { display: none; }
 @keyframes richtig { from { transform: scale(.96); } }
 @keyframes falsch { 0%, 100% { transform: translateX(0); } 20% { transform: translateX(-7px); } 45% { transform: translateX(6px); } 70% { transform: translateX(-3px); } }
 /* ---------- Stufe 8b G: Prüfungsmodus (Selbstbewertung, Wiederholungsplan) ---------- */
-.quiz-faellig { grid-column: 2; grid-row: 2; justify-self: end; margin: 0; padding: 4px 12px; border-radius: 999px; font: 600 13px/1.3 var(--ui); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--an); background: var(--an-grund); border: 0; }
 .quiz-bewertung { min-width: 0; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--haar); display: grid; gap: 8px; }
 .quiz-bewertung-frage { margin: 0; font: 600 13px/1.2 var(--ui); color: var(--leise); }
 /* Glas-Pillen-Reihe: eine Schiene, darin vier Pillen; die gewählte hat einen Rahmen (gefüllt ist nur „Weiter“). Farbe nur als Punkt zum Wort. */
@@ -1455,12 +1415,10 @@ body.tastatur .koerperwahl { display: none; }
   .heute-chip .heute-chip-kurz { display: inline; font-variant-numeric: tabular-nums; }
   .heute-chip { padding-right: 12px; gap: 8px; }
 }
-/* Querformat und kleine Höhe bei schmaler Breite (Desktop-Zoom 400 %, 360×225): Dock bleibt Symbolleiste, Quiz-Schalter nur der Schalter */
+/* Querformat und kleine Höhe bei schmaler Breite (Desktop-Zoom 400 %, 360×225): Dock bleibt Symbolleiste */
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 480px) {
   :root { --sq-spalte: 54%; }
   .dock-item span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
-  .quiz-schalter { padding: 0 10px; }
-  .quiz-schalter > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .karte h2 { font-size: 20px; }
 }
 /* Handy mit offener Karte: der Chip schrumpft auf seinen Knopf, damit er nicht auf dem isolierten Knochen liegt */
@@ -1475,13 +1433,7 @@ body.tastatur .koerperwahl { display: none; }
   :root:has(#quizleiste:not([hidden])) { --sq-spalte: 47%; } /* etwas breiter: Bewertung und „Weiter“ passen in eine Reihe, der Platz gehört der Lösung */
 }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 619.98px) { .quiz-fuss { display: grid; gap: 4px; } }
-/* Kurze Bildschirme (iPhone SE): Willkommen-Startpunkte kompakter, damit alle drei ohne Scrollen sichtbar sind */
 @media (max-height: 700px) and (max-width: 899.98px) {
-  .willkommen h3 { margin-top: 14px; }
-  .willkommen p { margin-bottom: 8px; }
-  .start-zeile { min-height: 56px; padding: 6px 12px; }
-  .start-punkte { gap: 6px; }
-  .start-text span { font-size: 13px; line-height: 1.3; }
 }
 /* Engstellen-Zeile (B9): „Lähmungsbild zeigen“ steht unter dem Namen (auch in der schmalen Querformat-Spalte), damit der Name nicht in drei Zeilen bricht */
 .karte .engstellen-liste li { grid-template-columns: minmax(0, 1fr); gap: 4px; }
@@ -1607,7 +1559,7 @@ body.tastatur .koerperwahl { display: none; }
 }
 @media (max-width: 499.98px) and (max-height: 720px) { .pruefung[data-phase="wahl"] h3 { display: none; } }
 @media (min-width: 700px) and (max-width: 899.98px) { .pruefung { width: min(600px, calc(100% - 16px)); } }
-/* iPad quer und Desktop: Prüfung und Vergleich sitzen wie „Quiz und Üben“ im rechten Seitenfeld, Dock und Modell bleiben frei */
+/* iPad quer und Desktop: Prüfung und Vergleich sitzen wie „Üben“ im rechten Seitenfeld, Dock und Modell bleiben frei */
 @media (min-width: 900px) and (min-height: 501px) {
   .pruefung, .pruefung:is([data-phase], [data-tastatur="auf"], .vergleich, :has(.vergleich-zeile)) {
     position: fixed; z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: calc(var(--rand) + var(--pruef-tastatur, 0px)); width: var(--panel); max-height: none; padding-top: 10px; border-radius: 28px;
@@ -1715,7 +1667,6 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle[data-phase="ergebnis"] > .faelle-inhalt > .faelle-meta ~ * { color: var(--leise); }
 .faelle[data-phase="ergebnis"] .faelle-text { font-size: 15px; }
 .heute-zeile:is([data-ebene="faelle"], [data-ebene="werbinich"], [data-ebene="puzzle"], [data-ebene="seiten"]) { --ton: var(--an); }
-.heute-gruppe[data-ebene="faelle"] { --ton: var(--an); }
 @media (min-width: 900px) and (min-height: 501px) {
   .faelle { z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: var(--rand); width: var(--panel); max-height: none; padding-top: 8px; border-radius: 28px; } /* über der Spalte: Dock und Modell bleiben frei */
   body:has(#faelle:not([hidden]):not(.weg)) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
@@ -1746,11 +1697,11 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 @keyframes suche-auf { from { opacity: 0; transform: scaleX(.18); } }
 @media (max-width: 699.98px) and (min-height: 501px) {
   .buehne { --frei-oben: 64px; }
-  .kopf { grid-template: "lupe heute quiz info" var(--kopf-h) "leiste leiste leiste leiste" auto / 48px minmax(0, 1fr) auto auto; column-gap: 6px; row-gap: 8px; }
+  .kopf { grid-template: "lupe heute info" var(--kopf-h) "leiste leiste leiste" auto / 48px minmax(0, 1fr) auto; column-gap: 6px; row-gap: 8px; }
   .suche-knopf { display: grid; grid-area: lupe; width: 48px; height: 48px; border-radius: 50%; color: var(--text); }
   .suche { display: none; }
   body.suche-offen .suche { display: block; grid-area: 1 / 1 / 2 / -1; z-index: 2; transform-origin: left center; animation: suche-auf 240ms var(--aus); }
-  body.suche-offen :is(.suche-knopf, .quiz-schalter, #quellen-knopf, .heute-chip) { visibility: hidden; }
+  body.suche-offen :is(.suche-knopf, #quellen-knopf, .heute-chip) { visibility: hidden; }
   body.suche-offen .suche input { padding-right: 52px; }
   .suche input::-webkit-search-cancel-button { display: none; }
   .suche-zu { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--leise); }
@@ -1763,22 +1714,17 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 /* Mitten in Quiz, Prüfung oder Tour führt der eigene Knopf hinaus; mit offener Tastatur zählt der Platz */
 body:has(:is(#quizleiste, #pruefung, #tour):not([hidden])) .haus-knopf, body.tastatur .haus-knopf { display: none; }
 @media (max-width: 899.98px), (max-height: 500px) {
-  .kopf { grid-template-columns: auto minmax(0, 1fr) auto auto; grid-template-areas: "haus suche quiz info" "leiste leiste leiste leiste"; }
+  .kopf { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "haus suche info" "leiste leiste leiste"; }
   body.suche-offen .haus-knopf { visibility: hidden; }
 }
 @media (orientation: landscape) and (max-height: 500px) { .haus-knopf { width: 44px; height: 44px; } }
 @media (orientation: landscape) and (max-height: 500px) and (max-width: 640px) {
-  .quiz-schalter { padding: 0 10px; }
   .suche input { padding: 0 6px 0 40px; }
-  body:not(:has(#quizleiste:not([hidden]))) .quiz-schalter > span:first-child { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (max-width: 699.98px) and (min-height: 501px) {
-  .kopf { grid-template-columns: auto auto minmax(0, 1fr) auto auto; grid-template-areas: "haus lupe heute quiz info" "leiste leiste leiste leiste leiste"; column-gap: 5px; }
-  .quiz-schalter { padding: 0 9px 0 13px; gap: 8px; }
+  .kopf { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "haus lupe heute info" "leiste leiste leiste leiste"; column-gap: 5px; }
 }
 @media (max-width: 359.98px) and (min-height: 501px) {
-  .quiz-schalter { padding: 0 9px; }
-  body:not(:has(#quizleiste:not([hidden]))) .quiz-schalter span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 }
 @media (min-width: 900px) and (min-height: 501px) {
   .haus-knopf { position: fixed; top: 18px; left: 22px; }
@@ -1897,7 +1843,6 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
       <button type="button" id="haus-knopf" class="haus-knopf rund-knopf glas" aria-label="Zum Startbildschirm" title="Start"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5M6.5 10v9h11v-9"/></svg></button>
       <h1>Lernatlas</h1>
       <button type="button" id="suche-knopf" class="suche-knopf rund-knopf glas" aria-label="Suche" aria-expanded="false" aria-controls="suchform"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg></button>
-      <label class="quiz-schalter"><span>Quiz</span><input type="checkbox" role="switch" id="quiz-an" disabled></label>
       <button type="button" id="quellen-knopf" class="rund-knopf glas" title="Hilfe, Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg><span class="nur-vorlesen">Info</span></button>
     </div>
     <form id="suchform" class="suche" role="search">
@@ -1910,11 +1855,9 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
     <div id="quizleiste" class="quizleiste" hidden>
       <p id="quiz-stand" class="quiz-stand" role="status"></p>
       <div id="quiz-balken" class="quiz-balken" aria-hidden="true" hidden><i></i></div>
-      <p id="quiz-faellig" class="quiz-faellig" hidden></p>
-      <button type="button" id="quiz-start" hidden>Abfrage starten</button>
-      <button type="button" id="quiz-ende" hidden>Abfrage beenden</button>
+      <button type="button" id="quiz-ende" hidden>Beenden</button>
+      <button type="button" id="raten-ende" hidden>Beenden</button>
       <p id="quiz-hinweis" class="quiz-hinweis" hidden></p>
-      <button type="button" id="quiz-fokus" class="quiz-fokus" hidden>Fokus wählen</button>
     </div>
     <!-- P2 Heute: Chip (eingeklapptes Blatt) unter der Suche -->
     <button type="button" id="heute-chip" class="heute-chip" aria-expanded="false" aria-controls="heute" hidden></button>
@@ -1944,9 +1887,10 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
   <button type="button" id="ansicht-zurueck" class="zurueck glas einblend" aria-label="Ansicht zurücksetzen" hidden><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="7.5"/><path d="M16 3.500v6M16 22.500v6M3.5 16h6M22.5 16h6"/><circle cx="16" cy="16" r="1.2"/></svg></button>
   <!-- P2 Heute: Lernzentrale als Glasblatt -->
   <section id="heute" class="heute glas" role="region" aria-labelledby="heute-titel" tabindex="-1" hidden>
-    <button type="button" id="heute-griff" class="heute-griff" aria-label="Quiz und Üben schließen"></button>
+    <button type="button" id="heute-griff" class="heute-griff" aria-label="Üben schließen"></button>
     <div class="heute-kopf">
-      <h2 id="heute-titel">Quiz und Üben</h2>
+      <button type="button" id="heute-zurueck" class="schliessen heute-zurueck" aria-label="Zurück zu Üben" hidden><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M10 3 5 8l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <h2 id="heute-titel" tabindex="-1">Üben</h2>
       <button type="button" id="heute-zu" class="schliessen" aria-label="Schließen"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></button>
     </div>
     <div id="heute-inhalt" class="heute-inhalt"></div>
@@ -1984,7 +1928,6 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
       <div class="regler-titel"><span id="blatt-titel">Ebene</span><output id="blatt-wert" for="blatt-durchsicht">0 %</output></div>
       <input type="range" id="blatt-durchsicht" min="0" max="80" step="5" value="0" aria-label="Durchsichtigkeit dieser Ebene">
       <div class="blatt-knoepfe">
-        <button type="button" id="blatt-nur">Nur diese Ebene</button>
         <button type="button" id="blatt-isolieren">Isolieren</button>
       </div>
       <div class="blatt-haut">
@@ -2041,22 +1984,6 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
     <p id="startseite-neu" class="startseite-neu" hidden>Inhalte mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
   </div>
 </section>
-<dialog id="willkommen" class="quellen willkommen" aria-labelledby="willkommen-titel">
-  <div class="quellen-kopf">
-    <h2 id="willkommen-titel">Willkommen</h2>
-    <button type="button" id="willkommen-zu" class="schliessen" aria-label="Schließen">
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <p><strong>Lernatlas für die Physiotherapie-Ausbildung:</strong> Der Bewegungsapparat in 3D, mit Karten zu Ursprung, Ansatz, Innervation und Funktion.</p>
-  <p class="leise">Die Inhalte stammen aus einer Zusammenfassung mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
-  <h3>Drei Startpunkte</h3>
-  <ul class="start-punkte">
-    <li><button type="button" id="willkommen-los" class="start-zeile"><svg viewBox="0 0 36 36" aria-hidden="true"><path d="M14 17V8.5a2.2 2.2 0 0 1 4.4 0V17l5.2.9c1.6.3 2.6 1.6 2.4 3.2L25 28c-.2 1.3-1.3 2.2-2.6 2.2h-6.5c-.9 0-1.7-.4-2.200-1.100L9 23.600c-.7-1 0-2.400 1.200-2.500 1-.1 1.800.3 2.400 1.100L14 24"/></svg><span class="start-text"><strong>Tippe etwas an</strong><span>Knochen, Muskel oder Punkt: Die Karte zeigt, was du wissen musst.</span></span></button></li>
-    <li><button type="button" id="willkommen-suche" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="14" cy="14" r="8"/><path d="M20 20l7 7"/></svg><span class="start-text"><strong>Touren in der Suche</strong><span>Geführte Wege, z. B. durch ein Gelenk.</span></span></button></li>
-    <li><button type="button" id="willkommen-quiz" class="start-zeile"><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="11.500"/><path d="M12.300 12.600c.4-2.100 2-3.300 3.800-3.300 2.200 0 3.700 1.400 3.700 3.200 0 2.700-3.500 2.800-3.500 5.600"/><circle cx="16.300" cy="22.200" r=".5"/></svg><span class="start-text"><strong>Quiz</strong><span>Strukturen am Modell wiederfinden.</span></span></button></li>
-  </ul>
-</dialog>
 <dialog id="quellen" class="quellen" aria-labelledby="quellen-titel">
   <div class="quellen-kopf">
     <h2 id="quellen-titel">So geht’s</h2>
@@ -2107,7 +2034,7 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
   <h3>Was gespeichert wird</h3>
   <ul class="gespeichert">
     <li><strong>Lernstand</strong> (was du geschafft hast, Wiederholungsplan): pro Person in der Datenbank des Artifacts, nur für dich lesbar; zusätzlich in diesem Browser auf diesem Gerät, ohne Datenbank nur dort.</li>
-    <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Willkommen gesehen“): nur lokal in deinem Browser.</li>
+    <li><strong>Gemerkt</strong> und <strong>Hinweise</strong> (z. B. „Hilfe gesehen“): nur lokal in deinem Browser.</li>
     <li><strong>Meldungen</strong> und Rückmeldungen: anonym (Struktur, Text, Zeit, Version), ohne Name und Konto; für andere Nutzer der App lesbar, ohne Namen.</li>
   </ul>
   <button type="button" id="sicherung-oeffnen" class="leise-knopf">Lernstand sichern oder laden</button>
@@ -2121,13 +2048,12 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
     <button type="button" id="rueckmeldung-senden" class="haupt-knopf">Senden</button>
     <p id="rueckmeldung-status" class="leise" role="status"></p>
   </div>
-  <h3>Version und Willkommen</h3>
+  <h3>Version</h3>
   <details id="anzeige-pruefen"><summary>Anzeige prüfen</summary>
     <p class="leise">Für Fehlersuche: Bildschirmfoto davon schicken.</p>
     <dl id="anzeige-werte" class="anzeige-werte"></dl>
   </details>
   <p>Version: <code id="version"></code></p>
-  <button type="button" id="willkommen-nochmal" class="leise-knopf">Willkommen noch einmal ansehen</button>
 </dialog>
 <dialog id="einstellungen" class="quellen einstellungen" aria-labelledby="einstellungen-titel">
   <div class="quellen-kopf">
@@ -2149,17 +2075,6 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
       <button type="button" id="zuruecksetzen-ja" class="gefahr">Ja, alles löschen</button>
     </div>
   </div>
-</dialog>
-<dialog id="fokus-dialog" class="quellen einstellungen" aria-labelledby="fokus-titel">
-  <div class="quellen-kopf">
-    <h2 id="fokus-titel">Fokus wählen</h2>
-    <button type="button" id="fokus-zu" class="schliessen" aria-label="Schließen">
-      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3.5 3.5 12.5 12.5M12.5 3.5 3.5 12.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-  <p class="leise">Ein Knochen oder Gelenk, rundum abgefragt.</p>
-  <input type="search" id="fokus-suche" placeholder="Knochen oder Gelenk suchen" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-label="Knochen oder Gelenk suchen">
-  <ul id="fokus-liste" class="fokus-liste" aria-label="Treffer"></ul>
 </dialog>
 <div id="rueckgaengig" class="rueckgaengig" role="status" hidden>
   <p id="rueckgaengig-text"></p>

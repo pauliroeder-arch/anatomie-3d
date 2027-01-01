@@ -34,7 +34,6 @@ const STIL = `
 .karte[data-bewegung] h2:focus-visible { outline: none; }
 .karte[data-bewegung] .karte-kopf { grid-template-columns: minmax(0, 1fr) auto; }
 .karte[data-bewegung] h2 { font-size: 21px; line-height: 1.2; }
-.heute-zeile[data-ebene="bewegung"], .heute-gruppe[data-ebene="bewegung"] { --ton: var(--an); }
 .bw-zahl { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; margin: 10px 0 2px; }
 .bw-gross { font: 700 40px/1 var(--ui); letter-spacing: -.02em; color: var(--an); font-variant-numeric: tabular-nums; }
 .bw-spanne { color: var(--text); font-size: 15px; font-weight: 600; }
@@ -746,7 +745,7 @@ export function erstelleBewegung({ atlas, ui, fortschritt, dokument = document, 
     return waehleAlt(id, optionen);
   };
   // Quiz an: das Blatt weicht
-  dokument.getElementById("quiz-an")?.addEventListener("change", () => beende());
+  atlas.beiQuiz(() => beende());
 
   return {
     setzeListe(neueListe) {

@@ -1175,13 +1175,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
   }
   fenster.addEventListener?.("pagehide", () => lauf && blatt.dataset.phase !== "ende" && buche()); // Neuladen oder App zu
   function oeffne(optionen = {}) {
-    if (atlas.quiz?.an?.()) {
-      const an = el("quiz-an");
-      if (an?.checked) {
-        an.checked = false;
-        an.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    }
+    atlas.setzeQuiz?.(false);
     atlas.touren?.beende?.();
     atlas.tasten?.beende();
     atlas.ansatzuebung?.beende();
@@ -1264,9 +1258,7 @@ export function erstellePruefungsblatt({ atlas, fortschritt, strukturen, gelenke
       if (!atlas.rueckweg?.schliesseOberste()) zurueckSchritt();
     }
   });
-  el("quiz-an")?.addEventListener("change", () => {
-    if (el("quiz-an").checked) schliesse({ fokus: false });
-  });
+  atlas.beiQuiz((an) => an && schliesse({ fokus: false }));
 
   // Wird anderswo eine Struktur gewählt (Suche), weicht das Blatt: Ihre Karte läge sonst über der Frage.
   const waehleAlt = atlas.waehle;

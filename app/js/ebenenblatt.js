@@ -5,7 +5,7 @@ export const LANG_MS = 450; // so lange gedrückt gilt als „lang“
 const WEG_PX = 10; // so weit darf der Finger wandern
 const NACHKLICK_MS = 700; // so lange nach dem langen Druck wird der Klick beim Loslassen geschluckt
 
-/** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), nurDiese(name), isoliere(name), allesZeigen(),
+/** Der Rückruf-Satz `an`: durchsicht(name, anteil 0–0,8), isoliere(name), allesZeigen(),
  *  oberste() → Name der obersten eingeschalteten Ebene, stand(name) → { prozent, isoliert } (isoliert: genau diese Ebene ist isoliert),
  *  regionen() → Set der Gruppen mit Strukturen (leere Gruppen fehlen im Schalter),
  *  region(wert) beim Wählen im Regions-Schalter, regionStand() → { gruppe, bereich (ID oder null) }, bereiche(gruppe) → [{ id, titel }].
@@ -16,7 +16,6 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
   const titel = dokument.getElementById("blatt-titel");
   const wert = dokument.getElementById("blatt-wert");
   const regler = dokument.getElementById("blatt-durchsicht");
-  const nur = dokument.getElementById("blatt-nur");
   const isolieren = dokument.getElementById("blatt-isolieren");
   const bereichReihe = dokument.getElementById("blatt-bereiche");
   const leiste = dokument.getElementById("ebenen-feld");
@@ -167,7 +166,6 @@ export function erstelleEbenenBlatt(dokument, { namen, an, rueckweg }) {
     wert.textContent = `${regler.value} %`;
     an.durchsicht(offen, Number(regler.value) / 100);
   });
-  nur.addEventListener("click", () => offen && an.nurDiese(offen));
   isolieren.addEventListener("click", async () => {
     if (!offen) return;
     if (an.stand(offen).isoliert) an.allesZeigen();

@@ -310,7 +310,7 @@ export function erstelleHoerRunde({ atlas, ui, fortschritt, dokument = document,
     if (lauf && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+  atlas.beiQuiz((an) => an && beende({ zurueck: false }));
 
   return {
     starte,

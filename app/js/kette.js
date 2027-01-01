@@ -50,7 +50,7 @@ export const ansatzVon = (struktur) => ([...(ANSATZFRAGEN[ohneSeite(struktur.id)
 export const rechts = (id, nachId) => nachId.get(id.replace(/-l$/, "-r")) ?? nachId.get(id);
 
 /** Bewegungen mit mindestens einem Hauptmuskel, der eine volle Kette hat: [{ b, voll: [Struktur] }] in Datenreihenfolge. Läuft beim
- *  Öffnen von „Quiz und Üben“, darum ohne die Nervenfrage selbst: Dass es zu jedem Nerv vier Antworten gibt, sichert der Test. */
+ *  Öffnen von „Üben“, darum ohne die Nervenfrage selbst: Dass es zu jedem Nerv vier Antworten gibt, sichert der Test. */
 export function vorratAus(bewegungen, strukturen) {
   const nachId = new Map(strukturen.map((s) => [s.id, s]));
   return bewegungen

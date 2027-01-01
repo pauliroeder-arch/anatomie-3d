@@ -513,11 +513,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     atlas.wurzel?.beende();
     atlas.hoeren?.beende();
     atlas.engstellen?.beende?.();
-    const schalter = dokument.getElementById("quiz-an");
-    if (schalter?.checked) {
-      schalter.checked = false;
-      schalter.dispatchEvent(new Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     vorher = {
       ebenen: { ...atlas.ebenenAn() }, region: atlas.region(), auswahl: atlas.auswahl(), kamera: atlas.viewer.kameraZiel(),
       weg: [...atlas.weggenommen()], tippZiel: atlas.tippZiel(),
@@ -673,7 +669,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
   // Selbstlauf nicht im Hintergrund
   dokument.addEventListener("visibilitychange", () => dokument.hidden && lektion && selbst && setzeSelbst(false));
   // Wählt etwas anderes eine Struktur (Direktlink) oder startet das Quiz, weicht die Lektion.
-  dokument.getElementById("quiz-an")?.addEventListener("change", (q) => q.target.checked && schliesse({ fokus: false }));
+  atlas.beiQuiz((an) => an && schliesse({ fokus: false }));
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {
     if (id && drin) schliesse({ fokus: false });

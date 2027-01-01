@@ -273,11 +273,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
 
   /** Alles andere schließen und das ganze Skelett bereitstellen. → was `beende` wiederherstellt. */
   function raeumeFrei() {
-    if (atlas.quiz?.an()) {
-      const q = dokument.getElementById("quiz-an");
-      q.checked = false;
-      q.dispatchEvent(new fenster.Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     atlas.tasten?.beende();
     atlas.werbinich?.beende();
     atlas.puzzle?.beende();
@@ -342,7 +338,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     if (id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+  atlas.beiQuiz((an) => an && beende({ zurueck: false }));
 
   return {
     liste,
@@ -352,7 +348,6 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
     kapitel: () => kapitelAnsaetze(liste()),
     hat: (id) => Boolean(ANSATZFRAGEN[id.replace(/-[rl]$/, "")]),
     starte,
-    uebeKapitel: (id) => starte({ aus: liste().filter((f) => `ansaetze|${f.struktur.region}` === id) }),
     beende,
     aktiv: () => runde !== null,
     frage: () => frage?.eintrag ?? null,

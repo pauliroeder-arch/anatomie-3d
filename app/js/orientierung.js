@@ -59,7 +59,7 @@ export function erstelleOrientierung({ atlas, dokument = document, fenster = win
 
   function zeige() {
     if (imQuiz() || gedreht || !atlas.viewer || atlas.engstellen?.offen() || atlas.faelle?.offen()) return;
-    if (atlas.willkommen?.offen() || atlas.startseite?.offen()) return; // eins nach dem anderen: danach kommt die Hilfe an die Reihe
+    if (atlas.startseite?.offen()) return; // eins nach dem anderen: danach kommt die Hilfe an die Reihe
     beschriftung();
     blende(hilfe, true);
     if (fenster.getComputedStyle(hilfe).visibility !== "hidden") { // hinter einem Film oder Blatt hat sie niemand gesehen

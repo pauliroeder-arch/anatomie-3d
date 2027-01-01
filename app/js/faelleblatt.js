@@ -443,9 +443,9 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     const reihe = bau("div", "faelle-reihe");
     reihe.append(
       knopf("Neue Auswahl", "faelle-haupt", zeichneWahl, { id: "faelle-neu" }),
-      knopf("Zurück zu Quiz und Üben", "faelle-leise-knopf", () => {
+      knopf("Zurück zu „Üben“", "faelle-leise-knopf", () => {
         schliesse({ fokus: false });
-        atlas.heute?.oeffne();
+        atlas.heute?.oeffne(); // auch nach einem Start über die Karte
       }),
     );
     fuss.replaceChildren(reihe);
@@ -470,11 +470,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
     atlas.kette?.beende();
     atlas.wurzel?.beende();
     atlas.hoeren?.beende();
-    const schalter = dokument.getElementById("quiz-an");
-    if (schalter?.checked) {
-      schalter.checked = false;
-      schalter.dispatchEvent(new Event("change", { bubbles: true }));
-    }
+    atlas.setzeQuiz?.(false);
     if (region !== undefined) wahl = { region, schwierigkeit: null };
     else if (!offen && meine().length) wahl = { ...wahl, region: MEINE };
     else if (wahl.region === MEINE && !meine().length) wahl = { ...wahl, region: null };
@@ -529,7 +525,7 @@ export function erstelleFaelleblatt({ atlas, fortschritt, strukturen, dokument =
       schliesse();
     }
   });
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && schliesse({ fokus: false }));
+  atlas.beiQuiz((an) => an && schliesse({ fokus: false }));
   // Wird anderswo eine Struktur gewählt (Suche, Liste), weicht das Blatt. Die Karte kommt, während es offen ist, nicht.
   const waehleAlt = atlas.waehle;
   atlas.waehle = (id, optionen) => {

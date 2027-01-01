@@ -1,5 +1,5 @@
 // Öffnen vom Startbildschirm, jeder Weg mit eigener Bewegung: Beim Anatomiemodell geht das Licht aus und wieder an (bauplan.js),
-// hier kommt nur die Bedienung dazu. „Quiz und Üben“ teilt seine Übungen wie Karteikarten aus. Bei „Erklärungen“ läuft eine
+// hier kommt nur die Bedienung dazu. „Üben“ teilt seine Übungen wie Karteikarten aus. Bei „Erklärungen“ läuft eine
 // Herzschlag-Linie über den Bildschirm, aus der die Liste aufgeht. Alles ist nur Schmuck: Was darunter liegt, ist sofort da und
 // bedienbar, jede Berührung beendet den Rest; bei „Bewegung reduzieren“ entfällt alles.
 import { LICHT } from "./einflug.js";

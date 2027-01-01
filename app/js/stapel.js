@@ -16,9 +16,24 @@ export function neuerStapel(offen, zufall, groesse = 10) {
   return { reihe, pos: 0, falsch: [], durchgang: 1, anzahl: reihe.length, ersterVersuchRichtig: 0 };
 }
 
-/** Stapel aus den ersten `groesse`: zuerst die Fälligen, dann die Neuen, jede Gruppe für sich gemischt. */
-export function neuerStapelGeordnet(faellig, neue, zufall, groesse = 10) {
-  const reihe = [...mische(faellig, zufall), ...mische(neue, zufall)].slice(0, groesse);
+/** Gemischt, aber reihum aus den Arten (Schlüssel „muskel:…“) in der Folge `arten`: So kommen nicht erst alle Knochen und dann
+ *  der erste Muskel. In jeder Art steht vorn, was `zuerst(schluessel)` bejaht. */
+export function reihum(liste, zufall, { arten = [], zuerst = () => true } = {}) {
+  const nachArt = new Map(arten.map((art) => [art, []]));
+  for (const key of mische(liste, zufall)) {
+    const art = key.slice(0, key.indexOf(":"));
+    if (!nachArt.has(art)) nachArt.set(art, []);
+    nachArt.get(art).push(key);
+  }
+  const reihen = [...nachArt.values()].map((keys) => [...keys.filter(zuerst), ...keys.filter((k) => !zuerst(k))]);
+  const neu = [];
+  for (let i = 0; neu.length < liste.length; i += 1) for (const keys of reihen) if (i < keys.length) neu.push(keys[i]);
+  return neu;
+}
+
+/** Stapel aus den ersten `groesse`: zuerst die Fälligen (gemischt), dann die Neuen in der Folge, die `ordne` ihnen gibt. */
+export function neuerStapelGeordnet(faellig, neue, zufall, groesse = 10, ordne = mische) {
+  const reihe = [...mische(faellig, zufall), ...ordne(neue, zufall)].slice(0, groesse);
   return { reihe, pos: 0, falsch: [], durchgang: 1, anzahl: reihe.length, ersterVersuchRichtig: 0 };
 }
 

@@ -1,4 +1,4 @@
-// „Ich lerne: Hüfte & Becken“ in „Quiz und Üben“: einklappbare Zeile mit Themen und „Was davon?“. Gerechnet wird in lernauswahl.js.
+// „Ich lerne: Hüfte & Becken“ in „Üben“: einklappbare Zeile mit Themen und „Was davon?“. Gerechnet wird in lernauswahl.js.
 // Gespeichert wird erst mit dem Knopf. Der Knoten bleibt beim Neuzeichnen derselbe: Halbe Eingaben gehen nicht verloren.
 import { ARTEN, THEMEN, auswahlText, istAuswahl, normalisiereAuswahl } from "./lernauswahl.js";
 

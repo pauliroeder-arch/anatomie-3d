@@ -9,7 +9,6 @@ import { erstelleBuehne } from "./uebungsbuehne.js";
 
 const EBENEN = { knochen: true, muskeln: true, baender: false, nerven: false, organe: false }; // nur, was zur Frage gehört
 const STIL = `
-:is(.heute-zeile, .heute-gruppe)[data-ebene="kennmuskeln"] { --ton: var(--an); }
 .karte[data-tast^="kenn"] { display: flex; flex-direction: column; overflow: hidden; max-height: min(50svh, 27rem); }
 .karte[data-tast^="kenn"] > * { flex: none; }
 .karte[data-tast^="kenn"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
@@ -199,14 +198,13 @@ export function erstelleKennmuskelUebung({ atlas, ui, fortschritt, dokument = do
     if (lauf && id && optionen.karte !== false) beende({ zurueck: false });
     return waehleRoh(id, optionen);
   };
-  dokument.getElementById("quiz-an")?.addEventListener("change", (e) => e.target.checked && beende({ zurueck: false }));
+  atlas.beiQuiz((an) => an && beende({ zurueck: false }));
 
   const kapitel = () => kapitelKennmuskeln(vorrat());
   return {
     vorrat,
     kapitel,
     starte,
-    uebeKapitel: (id) => starte({ aus: kapitel().find((k) => k.id === id)?.schluessel ?? null }),
     beende,
     aktiv: () => lauf !== null,
     /** Die laufende Frage (für Tests); null außerhalb. */
