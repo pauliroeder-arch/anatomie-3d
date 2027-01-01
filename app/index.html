@@ -22,7 +22,7 @@ if (!location.hash && !window.__startHaken?.ohneWillkommen) document.documentEle
    SCHRIFT  Nur die Systemschrift (SF), aufrecht. Der Name einer Struktur trägt die Farbe seines Gewebes.
    TEXT     Nur, was man nicht schon sieht. Überschriften, die bloß eine Gruppe benennen, sind .nur-vorlesen.
    AUFBAU   Handy: Bühne bildschirmfüllend, oben Suche, unten Dock, Karte als Blatt über dem Dock.
-            Ab 900 px: Bühne links, rechts ein schwebendes Glaspanel; Dock unten mittig in der Bühne.
+            Ab 900 px: Das 3D-Bild füllt das Fenster, rechts darüber ein Glaspanel, so hoch wie sein Inhalt; Dock unten mittig im freien Teil.
    BEWEGUNG Nur als Antwort: kurz eindrücken (Antizipation), Feder mit Nachschwingen, nie linear. */
 :root {
   color-scheme: dark;
@@ -164,7 +164,7 @@ input[type="range"] { accent-color: var(--an); }
 /* --frei-links/--frei-rechts: Teile der Bühne, die Dock bzw. Kartenspalte (Handy quer) verdecken; als Innenabstand, damit js/viewer.js sie als px ausliest. */
 .buehne::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
-  background: radial-gradient(120% 90% at 50% 38%, rgb(6 10 24 / 0) 42%, rgb(6 10 24 / .55) 78%, rgb(4 7 18 / .85) 100%);
+  background: radial-gradient(120% 90% at calc(50% - var(--neben, 0px) / 2) 38%, rgb(6 10 24 / 0) 42%, rgb(6 10 24 / .55) 78%, rgb(4 7 18 / .85) 100%);
   transition: opacity 200ms var(--aus);
 }
 .ansicht { position: absolute; inset: 0; }
@@ -177,7 +177,7 @@ input[type="range"] { accent-color: var(--an); }
 .poster[hidden] { display: none; }
 html[data-blatt] .poster { z-index: 30; color: var(--tinte); }
 html[data-blatt] .lage { color: var(--tinte); text-shadow: none; animation: licht 300ms 4s both; } /* erst, wenn es lange dauert */
-html[data-blatt] .buehne { background: var(--papier); }
+html[data-blatt] .ansicht { background: var(--papier); }
 html[data-blatt] .buehne::after { opacity: 0; }
 .blattrahmen { --p: 1; position: absolute; inset: calc(var(--sicher-oben) + 2px) max(14px, env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom), 8px) + 6px) max(14px, env(safe-area-inset-left)); pointer-events: none; color: var(--tinte); }
 .blattrahmen i, .feldlinie { position: absolute; background: currentColor; }
@@ -643,10 +643,6 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
   .karte[data-quiz="ende"] { max-height: min(66svh, 34rem); }
   body.tastatur .karte[data-quiz="frage"][data-liste] { max-height: calc(var(--vv-h, 100svh) - var(--sicher-oben) - 74px); }
 }
-/* Im Panel (ab 900 px) ist Platz: Rückmeldung und offene Auswahl stehen ganz da */
-@media (min-width: 900px) and (min-height: 501px) {
-  .karte[data-quiz="frage"]:has(.antwort-weiter, .art-wahl:not([hidden]), .karteikarte, .antwort-urteil, .antwort-liste:not([hidden])) { max-height: none; }
-}
 .karte[data-quiz="frage"] .karte-kopf { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 10px; }
 .karte[data-quiz="frage"] h2 { font-size: 22px; }
 .karte[data-quiz="frage"] .untertitel { margin: 0; font-size: 14px; }
@@ -958,13 +954,18 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   .karte { left: 50%; right: auto; width: min(600px, calc(100% - 16px)); translate: -50% 0; }
 }
 
-/* ---------- Ab 900 px: Bühne links, Glaspanel rechts ---------- */
+/* ---------- Ab 900 px: Glaspanel rechts, Bedienung und Modell links daneben ---------- */
+/* .buehne ist der freie Teil links (dort sitzen Dock, Chips und Knöpfe); das 3D-Bild läuft unter dem Panel bis zum Rand weiter, --frei-rechts
+   sagt der Kamera, was davon verdeckt ist. Jede Platte ist so hoch wie ihr Inhalt, höchstens --platte; darüber rollt der Inhalt.
+   --ruhe: Mindesthöhe, solange eine Frage auf die andere folgt; die meisten Karten passen hinein, der untere Rand steht still. */
 @media (min-width: 900px) and (min-height: 501px) {
-  :root { --panel: 404px; --rand: 16px; }
-  .buehne { right: calc(var(--panel) + var(--rand)); --frei-oben: 60px; --frei-unten: 90px; }
+  :root { --panel: 404px; --rand: 16px; --neben: calc(var(--panel) + var(--rand)); --platte: calc(100dvh - 2 * var(--rand)); }
+  .buehne { right: var(--neben); --frei-oben: 60px; --frei-unten: 90px; --frei-rechts: var(--neben); }
+  .ansicht, .poster, .buehne::after { right: calc(-1 * var(--neben)); }
   .spalte {
-    position: fixed; z-index: 10; top: var(--rand); right: var(--rand); bottom: var(--rand); width: var(--panel);
-    display: flex; flex-direction: column; min-height: 0; isolation: isolate; border-radius: 28px;
+    position: fixed; z-index: 10; top: var(--rand); right: var(--rand); width: var(--panel);
+    --hoch: var(--platte); max-height: var(--hoch); min-height: min(var(--ruhe, 0px), var(--hoch));
+    display: flex; flex-direction: column; isolation: isolate; border-radius: 28px;
   }
   .spalte::before {
     content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--glas-flaeche);
@@ -972,8 +973,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     -webkit-backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55); backdrop-filter: blur(4px) saturate(1.8) contrast(.53) brightness(.55);
   }
   body.tastatur .kopf { translate: none; }
-  body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); bottom: calc(var(--rand) + var(--kb, 0px)); }
-  body.tastatur .karte[data-quiz="frage"] { max-height: none; }
+  body.tastatur .spalte { translate: 0 var(--vv-oben, 0px); --hoch: calc(var(--platte) - var(--kb, 0px)); }
+  .karte[data-quiz="frage"], .karte[data-quiz="frage"]:has(.antwort-chips) { max-height: none; } /* hier ist Platz: Frage und Rückmeldung stehen ganz da */
   .kopf { position: static; padding: 14px 14px 0; grid-template: "suche quiz info" 48px "leiste leiste leiste" auto / minmax(0, 1fr) auto auto; }
   .kopf h1 {
     position: fixed; top: 22px; left: 26px; width: auto; height: auto; overflow: visible; clip-path: none; margin: 0;
@@ -989,6 +990,9 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     background: transparent; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none;
     animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   }
+  .spalte:not(:has(> .karte:not([hidden]))) { padding-bottom: 14px; } /* ohne Auswahl steht nur der Kopf da */
+  .spalte:has(> .karte:is([data-quiz], [data-tast]):not([hidden])) { --ruhe: 28rem; }
+  .spalte:has(> .karte:is([data-art="schritte"], [data-tast^="seiten"], [data-tast^="wurzel"]):not([hidden])) { --ruhe: 24rem; } /* hier wird keine Karte höher */
   .griff { display: none; }
   .karte h2 { font-size: 32px; }
   .ebenen { left: var(--rand); right: calc(var(--panel) + var(--rand) * 2); bottom: var(--rand); }
@@ -1120,7 +1124,13 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 }
 /* Vorschlagsliste so breit wie Handy-Bildschirm bzw. Panel: lange Tour-Titel brechen nicht in drei Zeilen */
 @media (max-width: 899.98px), (orientation: landscape) and (max-height: 500px) { .vorschlaege { right: auto; width: calc(100vw - 20px); } }
-@media (min-width: 900px) and (min-height: 501px) { .vorschlaege { right: auto; width: calc(var(--panel) - 28px); } }
+@media (min-width: 900px) and (min-height: 501px) {
+  .vorschlaege { right: auto; width: calc(var(--panel) - 28px); }
+  /* Ohne Karte steht die Liste in der Platte und lässt sie wachsen; über einer Karte schwebt sie */
+  body:not(:has(#karte:not([hidden]))) .kopf:has(#vorschlaege:not([hidden])) { grid-template-rows: auto; align-items: start; }
+  body:not(:has(#karte:not([hidden]))) .vorschlaege { position: static; margin-top: 8px; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
+  body:not(:has(#karte:not([hidden]))) .kopf:has(#vorschlaege:not([hidden])) .heute-chip { display: none; }
+}
 /* Handy quer: Tour-Leiste unten in der Bühne, Vorschlagsliste so breit wie die Spalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .tour { bottom: var(--sq-rand); width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
@@ -1319,7 +1329,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 }
 /* iPad quer und Desktop: „Heute“ sitzt wie „Fälle“ im rechten Seitenfeld, Dock und Modell bleiben frei */
 @media (min-width: 900px) and (min-height: 501px) {
-  .heute { position: fixed; z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: var(--rand); width: var(--panel); max-height: none; border-radius: 28px; }
+  .heute { position: fixed; z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: auto; width: var(--panel); max-height: var(--platte); border-radius: 28px; }
   .heute-griff { visibility: hidden; height: 26px; min-height: 26px; }
   body:has(#heute.da) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
   body:has(#heute.da) .kopf h1 { visibility: visible; }
@@ -1352,7 +1362,7 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 }
 /* ===== Ende P2 Heute ===== */
 /* Quiz „Tippe auf …“: Knöpfe zum Heranfahren am rechten Rand des freien Teils (app/js/ueberblick.js setzt die Höhe) */
-.koerperwahl { position: absolute; z-index: 4; right: calc(var(--frei-rechts, 0px) + 10px); display: grid; gap: 2px; padding: 3px; border-radius: 18px; }
+.koerperwahl { position: absolute; z-index: 4; right: calc(var(--frei-rechts, 0px) - var(--neben, 0px) + 10px); display: grid; gap: 2px; padding: 3px; border-radius: 18px; }
 .koerperwahl button { min-width: 58px; min-height: 44px; padding: 0 8px; font-size: 14px; color: var(--text); background: transparent; border-color: transparent; border-radius: 15px; }
 .koerperwahl button[aria-pressed="true"] { color: var(--an); background: var(--an-grund); }
 body.tastatur .koerperwahl { display: none; }
@@ -1563,8 +1573,9 @@ body.tastatur .koerperwahl { display: none; }
 /* iPad quer und Desktop: Prüfung und Vergleich sitzen wie „Üben“ im rechten Seitenfeld, Dock und Modell bleiben frei */
 @media (min-width: 900px) and (min-height: 501px) {
   .pruefung, .pruefung:is([data-phase], [data-tastatur="auf"], .vergleich, :has(.vergleich-zeile)) {
-    position: fixed; z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: calc(var(--rand) + var(--pruef-tastatur, 0px)); width: var(--panel); max-height: none; padding-top: 10px; border-radius: 28px;
+    position: fixed; z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: auto; width: var(--panel); --hoch: calc(var(--platte) - var(--pruef-tastatur, 0px)); max-height: var(--hoch); padding-top: 10px; border-radius: 28px;
   }
+  .pruefung[data-phase="gespraech"] { min-height: min(24rem, var(--hoch)); }
   body:has(:is(#pruefung, #vergleich):not([hidden])) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
   body:has(:is(#pruefung, #vergleich):not([hidden])) .kopf h1 { visibility: visible; }
 }
@@ -1669,10 +1680,11 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 .faelle[data-phase="ergebnis"] .faelle-text { font-size: 15px; }
 .heute-zeile:is([data-ebene="faelle"], [data-ebene="werbinich"], [data-ebene="puzzle"], [data-ebene="seiten"]) { --ton: var(--an); }
 @media (min-width: 900px) and (min-height: 501px) {
-  .faelle { z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: var(--rand); width: var(--panel); max-height: none; padding-top: 8px; border-radius: 28px; } /* über der Spalte: Dock und Modell bleiben frei */
+  .faelle { z-index: 11; left: auto; right: var(--rand); translate: none; top: var(--rand); bottom: auto; width: var(--panel); max-height: var(--platte); padding-top: 8px; border-radius: 28px; } /* über der Spalte: Dock und Modell bleiben frei */
   body:has(#faelle:not([hidden]):not(.weg)) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
   body:has(#faelle:not([hidden]):not(.weg)) .kopf h1 { visibility: visible; }
-  .faelle[data-phase], .faelle[data-phase="frage"].sucht { max-height: none; }
+  .faelle[data-phase], .faelle[data-phase="frage"].sucht { max-height: var(--platte); }
+  .faelle:is([data-phase="frage"], [data-phase="ergebnis"]) { min-height: min(28rem, var(--platte)); }
   .faelle-klein { display: none; }
 }
 @media (orientation: landscape) and (max-height: 500px) {
@@ -1801,8 +1813,6 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
 }
 @media (orientation: landscape) and (max-height: 360px) { .startseite-wahl { align-content: end; } .startseite-knopf { min-height: 52px; } } /* Platz für das „i“ darüber */
 @media (min-width: 900px) and (min-height: 501px) and (orientation: landscape) { .startseite-kopf { left: 24px; right: 24px; } }
-/* iPad und Desktop: Bis das Licht an ist, reicht die Ansicht über die ganze Breite; dann rückt sie neben die Spalte */
-@media (min-width: 900px) and (min-height: 501px) { body.blatt-weit .buehne { right: 0; --frei-rechts: calc(var(--panel) + var(--rand)); padding-right: var(--frei-rechts); } }
 /* Öffnen (oeffnen.js): ausgeteilte Karten und Herzschlag-Linie, nur für die Dauer der Bewegung da */
 .oeffnen-karte { position: fixed; border-radius: 16px; background: linear-gradient(160deg, rgb(99 103 114 / .97), rgb(66 70 81 / .97)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .16), 0 12px 26px rgb(5 9 20 / .5); overflow: hidden; }
 .oeffnen-karte span { position: absolute; inset: 0; display: grid; place-items: center start; padding: 0 12px; font: 600 15px/1.2 var(--ui); letter-spacing: -.01em; color: var(--text); }

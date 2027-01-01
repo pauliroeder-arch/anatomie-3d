@@ -491,11 +491,16 @@ class Viewer {
     return { links, rechts };
   }
 
+  /** Rahmen der Bühne ohne das Panel: Ab 900 px läuft das Bild (`container`) darunter weiter, sonst ist beides gleich. */
+  #buehne() {
+    return (this.container.closest(".buehne") ?? this.container).getBoundingClientRect();
+  }
+
   /** Legende „Am Knochen“ über der Bühne; am quer gehaltenen Handy steht sie rechts daneben. */
   #legende() {
     const rahmen = document.querySelector(".ansatz-leiste")?.getBoundingClientRect();
     if (!rahmen) return null;
-    const flaeche = this.container.getBoundingClientRect();
+    const flaeche = this.#buehne();
     return { rahmen, daneben: rahmen.left > flaeche.left + flaeche.width / 2, unten: rahmen.bottom - flaeche.top + 8 };
   }
 
@@ -510,7 +515,7 @@ class Viewer {
       const blatt = document.getElementById(id);
       if (!blatt || blatt.hidden || !blatt.offsetHeight || blatt.inert) continue; // inert: gleitet gerade hinaus oder weicht dem Modell
       // iPad quer: Das Fall-Blatt liegt in der Spalte neben der Bühne und deckt nichts ab.
-      if (blatt.getBoundingClientRect().left < this.container.getBoundingClientRect().right - 1) return blatt;
+      if (blatt.getBoundingClientRect().left < this.#buehne().right - 1) return blatt;
     }
     return null;
   }
@@ -2555,10 +2560,10 @@ class Viewer {
   #setzeSchild() {
     if (!this.#schildAnker) return;
     const p = this.bildschirmPosition(this.#schildAnker);
-    p.sichtbar &&= this.modell.visible;
+    const rahmen = this.#buehne();
+    p.sichtbar &&= this.modell.visible && p.x <= rahmen.right; // unter dem Panel zeigt das Schild nichts
     this.schildEbene.style.visibility = p.sichtbar ? "" : "hidden";
     if (!p.sichtbar) return;
-    const rahmen = this.container.getBoundingClientRect();
     const ax = p.x - rahmen.left;
     const ay = p.y - rahmen.top;
     const breite = this.schild.offsetWidth;

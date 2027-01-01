@@ -153,7 +153,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 }
 /* iPad quer: Spalte rechts wie die Infokarte, Reflexbogen senkrecht mit der Struktur daneben */
 @media (min-width: 900px) and (min-height: 501px) {
-  .physio { left: auto; right: var(--rand); top: var(--rand); bottom: var(--rand); width: var(--panel); padding: 8px 20px 18px; border-radius: 28px; }
+  .physio { left: auto; right: var(--rand); top: var(--rand); bottom: auto; max-height: var(--platte); width: var(--panel); padding: 8px 20px 18px; border-radius: 28px; }
   .physio-kopf { min-height: 52px; } .physio-kopf h2 { font-size: 22px; } .physio-zahl { font-size: 14px; }
   .physio-rumpf { margin-top: 6px; }
   .physio-bild, .physio[data-gross] .physio-bild { height: clamp(170px, 30svh, 270px); }

@@ -189,11 +189,13 @@ test("Aufteilung: Laptop Glaspanel rechts neben der Bühne, Handy Suche oben üb
   await bereit(laptop);
   const spalte = await laptop.locator("#spalte").boundingBox();
   const modell = await laptop.locator("#ansicht").boundingBox();
+  const frei = await laptop.locator("#buehne").boundingBox();
   assert.equal(Math.round(spalte.width), 404);
   assert.equal(Math.round(spalte.x + spalte.width), 1280 - 16, "Panel schwebt mit 16 px Rand rechts");
   assert.equal(Math.round(modell.x), 0);
-  assert.ok(modell.x + modell.width <= spalte.x, "Bühne reicht nicht unter das Panel");
-  assert.ok(modell.width >= 1280 - 404 - 16 * 2, `Bühne nur ${modell.width} px breit`);
+  assert.equal(Math.round(modell.width), 1280, "das Bild läuft unter dem Panel weiter, ohne Naht");
+  assert.ok(frei.x + frei.width <= spalte.x, "Dock und Knöpfe liegen nicht unter dem Panel");
+  assert.ok(frei.width >= 1280 - 404 - 16 * 2, `freier Teil nur ${frei.width} px breit`);
   assert.equal(Math.round(modell.height), 800, "Bühne füllt die Höhe");
 
   const handy = (await oeffne(t, { breite: 360, hoehe: 740 })).seite;

@@ -517,7 +517,7 @@ test("iPad quer: „Heute“ sitzt im Seitenfeld, das Modell bleibt frei; Schlie
     return { l: k("heute").left, r: k("heute").right, t: k("heute").top, b: k("heute").bottom, buehne: k("buehne").right };
   });
   assert.ok(mass.l >= mass.buehne - 1, `neben dem Modell: ${JSON.stringify(mass)}`);
-  assert.ok(mass.r <= 1180 - 15 && mass.t <= 17 && mass.b >= 820 - 17, JSON.stringify(mass));
+  assert.ok(mass.r <= 1180 - 15 && mass.t <= 17 && mass.b <= 820 - 15, JSON.stringify(mass));
   assert.equal(await spalte(), "hidden");
   await seite.locator("#heute-zu").click();
   await seite.locator("#heute").waitFor({ state: "hidden" });

@@ -133,7 +133,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     if (ansicht) ansicht.inert = false;
     const viewer = atlas.viewer;
     const von = licht && !oeffnen.ruhig() ? viewer?.zoomStart() : null;
-    // Bis das Blatt weg ist, füllt die Ansicht das ganze Fenster; danach rückt sie neben die Spalte, ohne dass sich das Bild bewegt.
+    // `blatt-weit`: Das Blatt ist noch zu sehen (ausblendend oder im Lichtwechsel); die Ansicht füllt das Fenster immer.
     const danach = () => {
       if (offen) return;
       dokument.body.classList.remove("blatt-weit");
