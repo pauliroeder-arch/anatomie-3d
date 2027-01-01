@@ -82,7 +82,7 @@ test("Ebene isoliert: Gesuchtes, Sprünge aus der Karte und Touren sind zu sehen
   assert.equal(await sichtbar(seite, "os-coxae-r"), true, "die Tour zeigt ihren ersten Schritt");
 });
 
-test("Isoliert: „Nur diese Ebene“ und eine andere Region lassen nie ein leeres Bild", ZEIT, async (t) => {
+test("Isoliert: die Ebene ausschalten oder eine andere Region wählen lässt nie ein leeres Bild", ZEIT, async (t) => {
   const { seite } = await oeffne(t);
   const isoliereFemur = () => seite.evaluate(async () => { window.__atlas.waehle("femur-r"); await window.__atlas.isoliere(); window.__atlas.waehle(null); });
   await isoliereFemur();
@@ -95,6 +95,7 @@ test("Isoliert: „Nur diese Ebene“ und eine andere Region lassen nie ein leer
   await isoliereFemur();
   await seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true).then(() => window.__atlas.zeigeEbene("knochen", false)));
   assert.ok((await sichtbar(seite)) > 50, "die Muskeln sind da");
+  assert.equal(await kasten(seite, "#isoliert"), null, "und der Chip ist weg");
 });
 
 test("♀ bei offener Karte eines männlichen Organs: Die Karte geht zu, die Harnblase wechselt mit", ZEIT, async (t) => {
