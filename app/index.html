@@ -10,6 +10,7 @@
 <link rel="icon" href="data:,">
 <script>
 if (navigator.standalone === true || matchMedia("(display-mode: standalone)").matches || matchMedia("(display-mode: fullscreen)").matches) document.documentElement.setAttribute("data-app", "");
+if (!location.hash && !window.__startHaken?.ohneWillkommen) document.documentElement.setAttribute("data-blatt", ""); // Papier vom ersten Bild an; mit Direktlink bleibt es dunkel
 </script>
 <style>
 /* VITRINE  Das Präparat steht in einer beleuchteten Vitrine; alles Bedienbare schwebt als mattes Glas darüber.
@@ -25,6 +26,9 @@ if (navigator.standalone === true || matchMedia("(display-mode: standalone)").ma
    BEWEGUNG Nur als Antwort: kurz eindrücken (Antizipation), Feder mit Nachschwingen, nie linear. */
 :root {
   color-scheme: dark;
+  --papier: #fbfaf6; /* Startblatt: oklch(.985 .006 95) */
+  --tinte: #213791; /* oklch(.37 .147 267) */
+  --strich: 1.25px;
   --vitrine: #11182d; /* oklch(.215 .042 268) */
   --vitrine-tief: #060a18; /* oklch(.15 .03 268) */
   --glas: linear-gradient(180deg, rgb(40 78 215 / .19), rgb(20 48 160 / .2)); /* Liquid Glass in Nachtblau: getönt, aber durchsichtig; Lesbarkeit sichert der Filter, siehe „Glas“ */
@@ -161,32 +165,32 @@ input[type="range"] { accent-color: var(--an); }
 .buehne::after {
   content: ""; position: absolute; inset: 0; z-index: 1; pointer-events: none;
   background: radial-gradient(120% 90% at 50% 38%, rgb(6 10 24 / 0) 42%, rgb(6 10 24 / .55) 78%, rgb(4 7 18 / .85) 100%);
+  transition: opacity 200ms var(--aus);
 }
 .ansicht { position: absolute; inset: 0; }
 .ansicht canvas { display: block; width: 100%; height: 100%; touch-action: none; }
 .lage { margin: 0; padding: 0 1rem; text-align: center; color: var(--leise); font-size: 13px; text-shadow: 0 1px 8px rgb(5 9 20 / .8); }
-/* Erster Eindruck (js/start.js, html[data-start]): Poster-Silhouette mit Ladelinie, dann eine Bewegung: Poster aus, Modell fährt heran. */
+/* Erster Eindruck (js/start.js, html[data-start]): Ein Rahmen zeichnet sich so weit, wie geladen ist (--p, 0–1). Auf dem Startblatt
+   (html[data-blatt]) ist es der Rahmen des Papiers, bei einem Direktlink ein heller Rahmen auf Nacht. */
 .ansicht { overflow: hidden; }
-.poster {
-  position: absolute; z-index: 2; left: var(--frei-links, 0px); right: var(--frei-rechts, 0px); top: var(--frei-oben); bottom: var(--frei-unten); display: flex; flex-direction: column;
-  align-items: center; justify-content: center; gap: 14px; pointer-events: none; transition: opacity 400ms var(--aus);
-}
+.poster { position: absolute; z-index: 2; inset: 0; display: grid; place-items: center; pointer-events: none; transition: opacity 400ms var(--aus); }
 .poster[hidden] { display: none; }
-.poster-bild * { vector-effect: non-scaling-stroke; }
-.poster-bild {
-  height: calc(100% - 52px); max-width: 100%; width: auto; min-height: 120px; fill: none; stroke: var(--knochen); stroke-opacity: .35;
-  stroke-width: 1.4; stroke-linecap: round; stroke-linejoin: round;
-}
-html:not([data-start]) .poster-bild { opacity: 0; }
-html[data-start="laedt"] .poster-bild { animation: atmen 2.4s var(--aus) infinite alternate; }
-.poster-punkt { fill: var(--knochen); stroke: none; opacity: 0; filter: drop-shadow(0 0 2px var(--knochen)) drop-shadow(0 0 6px rgb(241 232 210 / .7)); transition: opacity 200ms var(--aus); }
-.poster-punkt.an { opacity: 1; }
-.striche.glimmt { animation: glimmen 300ms var(--aus); }
-@keyframes glimmen { 50% { stroke-opacity: .85; } }
-@keyframes atmen { from { opacity: .55; } to { opacity: 1; } }
-/* Solange geladen wird ("zeichnet"/"laedt", auch vor dem Start-Skript), sieht man nur die Zeichnung (= Ladeanzeige) und den Ladetext:
-   weder Modell noch Bedienelemente (start.js setzt dazu auch `inert`). Das Modell bleibt unsichtbar, bis es dran ist; dann
-   Deckkraft (400 ms) und Heranfahren (700 ms, Feder ruhig) zusammen. */
+html[data-blatt] .poster { z-index: 30; color: var(--tinte); }
+html[data-blatt] .lage { color: var(--tinte); text-shadow: none; animation: licht 300ms 4s both; } /* erst, wenn es lange dauert */
+html[data-blatt] .buehne { background: var(--papier); }
+html[data-blatt] .buehne::after { opacity: 0; }
+.blattrahmen { --p: 1; position: absolute; inset: calc(var(--sicher-oben) + 2px) max(14px, env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom), 8px) + 6px) max(14px, env(safe-area-inset-left)); pointer-events: none; color: var(--tinte); }
+.blattrahmen i, .feldlinie { position: absolute; background: currentColor; }
+.blattrahmen i:nth-child(1) { inset: 0 0 auto; height: var(--strich); scale: clamp(0, calc(var(--p) / .2), 1) 1; }
+.blattrahmen i:nth-child(2), .blattrahmen i:nth-child(3) { inset: 0 auto 0 0; width: var(--strich); transform-origin: 0 0; scale: 1 clamp(0, calc((var(--p) - .2) / .6), 1); }
+.blattrahmen i:nth-child(3) { inset: 0 0 0 auto; }
+.blattrahmen i:nth-child(4), .blattrahmen i:nth-child(5) { inset: auto 50% 0 0; height: var(--strich); transform-origin: 0 0; scale: clamp(0, calc((var(--p) - .8) / .2), 1) 1; }
+.blattrahmen i:nth-child(5) { inset: auto 0 0 50%; transform-origin: 100% 0; }
+html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .blattrahmen { --p: var(--zeichnung, 0); }
+.poster .blattrahmen { color: var(--knochen); opacity: .5; }
+html[data-blatt] .poster .blattrahmen { display: none; }
+/* Solange geladen wird, sieht man nur den Rahmen und den Ladetext, auf dem Startblatt auch Titel und Knöpfe: weder Modell noch
+   Bedienelemente (start.js setzt dazu auch `inert`). Danach Deckkraft (400 ms) und Heranfahren (700 ms, Feder ruhig) zusammen. */
 html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .ansicht canvas { opacity: 0; }
 html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) :is(.spalte, .buehne > :not(.ansicht):not(.poster):not(.fehler)) { visibility: hidden; }
 html[data-start="ein"] .poster { opacity: 0; }
@@ -1784,52 +1788,68 @@ body:has(:is(#quizleiste, #pruefung, #tour):not([hidden])) .haus-knopf, body.tas
 }
 /* Alles vom Modell weicht (auch für Tastatur und Vorlesehilfe); das 3D-Bild bleibt und scheint durch das Glas */
 body.startseite-offen .spalte, body.startseite-offen .spalte *, body.startseite-offen .buehne > :not(.ansicht):not(.poster):not(.fehler), body.startseite-offen .buehne > :not(.ansicht):not(.poster):not(.fehler) * { visibility: hidden !important; }
+/* Blatt Papier: Titel, Skelett, Feld mit zwei Knöpfen, darum ein Rahmen. Das Skelett zeichnet bauplan.js auf die 3D-Fläche dahinter. */
 .startseite {
-  position: fixed; inset: 0; z-index: 25; display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
-  padding: calc(var(--sicher-oben) + 2px) max(16px, env(safe-area-inset-right)) calc(var(--sicher-unten) + 6px) max(16px, env(safe-area-inset-left));
+  --feld: 14px;
+  position: fixed; inset: 0; z-index: 25; display: flex; flex-direction: column; color: var(--tinte);
+  padding: calc(var(--sicher-oben) + 2px) max(14px, env(safe-area-inset-right)) calc(max(env(safe-area-inset-bottom), 8px) + 6px) max(14px, env(safe-area-inset-left));
 }
-.startseite-kopf { display: flex; align-items: center; justify-content: space-between; gap: 12px; pointer-events: none; }
-.startseite-kopf h2 { margin: 0 0 0 6px; font: 700 28px/1.1 var(--ui); letter-spacing: -.02em; }
-.startseite-kopf button { width: 48px; height: 48px; border-radius: 50%; color: var(--text); pointer-events: auto; }
-.startseite-wahl { display: grid; gap: 10px; width: 100%; max-width: 30rem; margin: 0 auto; }
+html[data-blatt]:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .startseite[hidden] { display: flex; } /* vom ersten Bild an, noch vor dem Skript */
+.startseite-kopf { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 10px 0 var(--feld); pointer-events: none; }
+.startseite-kopf h2 { margin: 2px 0 0; font: 700 25px/1.15 var(--ui); letter-spacing: -.02em; color: inherit; }
+.startseite-kopf h2 small { display: block; margin-top: 3px; font: 500 13px/1.3 var(--ui); letter-spacing: 0; }
+.startseite-kopf button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid rgb(33 55 145 / .55); border-radius: 50%; color: inherit; background: none; box-shadow: none; pointer-events: auto; position: relative; }
+.startseite-kopf button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* größeres Ziel für den Finger */
+.startseite-kopf button svg { width: 20px; height: 20px; }
+/* Das Skelett ist selbst der Knopf: Die ganze freie Fläche nimmt den Tipp an */
+.startseite-modell, .startseite-modell:is(:hover, :active) { flex: 1 1 auto; min-height: 0; margin: 0; padding: 0; border: 0; border-radius: 12px; background: none; box-shadow: none; transform: none; cursor: pointer; }
+.startseite-wahl { position: relative; display: grid; gap: 8px; width: 100%; padding: var(--feld); }
 .startseite-wahl .nur-vorlesen { top: -1px; margin: 0; }
-.startseite-knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.feldlinie { inset: 0 0 auto; height: var(--strich); background: linear-gradient(currentColor, currentColor) 0 0 / calc(50% * var(--feldlinie, 1) + .5px) 100% no-repeat, linear-gradient(currentColor, currentColor) 100% 0 / calc(50% * var(--feldlinie, 1) + .5px) 100% no-repeat; }
+html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .feldlinie { --feldlinie: clamp(0, calc((var(--zeichnung, 0) - .7) / .2), 1); }
+.startseite-knoepfe { display: grid; grid-template-columns: 1.45fr 1fr; gap: 10px; width: 100%; max-width: 30rem; margin: 0 auto; }
 .startseite-knopf {
-  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 64px; padding: 6px 12px; border-radius: 999px;
-  font: 600 18px/1.2 var(--ui); letter-spacing: -.01em; text-align: center; white-space: nowrap;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 60px; padding: 6px 10px; border: 1.5px solid var(--tinte); border-radius: 999px;
+  font: 600 17px/1.2 var(--ui); letter-spacing: -.01em; text-align: center; white-space: nowrap; color: var(--tinte); background: var(--papier); box-shadow: none;
 }
-.startseite-knopf small { font: 500 14px/1.2 var(--ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
-/* Das Skelett ist selbst der Knopf: Die ganze freie Fläche nimmt den Tipp an, der Hinweis steht zu seinen Füßen */
-.startseite-modell { flex: 1 1 auto; min-height: 0; display: flex; align-items: flex-end; justify-content: center; margin: 0; padding: 0; border: 0; border-radius: 24px; background: none; box-shadow: none; cursor: pointer; }
-.startseite-modell:is(:hover, :active) { background: none; transform: none; }
-.startseite-tipp { display: inline-flex; align-items: center; gap: 7px; min-height: 36px; padding: 0 14px 0 11px; border-radius: 999px; font: 500 15px/1 var(--ui); color: var(--text); transition: scale var(--d-feder) var(--feder); }
-.startseite-modell:active .startseite-tipp { scale: .95; }
+.startseite-knopf.voll { color: var(--papier); background: var(--tinte); }
+.startseite-knopf:is(:hover, :active) { background: #eceefa; }
+.startseite-knopf.voll:is(:hover, :active) { background: #1a2c78; }
+.startseite-knopf:active { transform: scale(.97); }
+.startseite :focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: none; }
+.startseite-modell:focus-visible { outline-width: 2px; outline-offset: -8px; }
+.startseite-knopf small { font: 500 13px/1.2 var(--ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
 .startseite-knopf small:empty { display: none; }
-.startseite-knopf[aria-busy="true"] { opacity: .7; }
-.startseite-neu { text-wrap: balance; margin: 0 6px; padding: 2px 0; font-size: 13px; line-height: 1.35; color: var(--leise); text-align: center; background: linear-gradient(90deg, transparent, rgb(18 23 34 / .78) 14% 86%, transparent); } /* Schleier: lesbar auch vor hellem Knochen */
-html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility: hidden; }
-@keyframes startseite-ein { from { opacity: 0; translate: 0 22px; } }
-@media (prefers-reduced-motion: no-preference) {
-  html:not([data-start="zeichnet"]):not([data-start="laedt"]) :is(.startseite-kopf, .startseite-tipp, .startseite-wahl > *) { animation: startseite-ein var(--d-feder) var(--feder-ruhig) backwards; }
+.startseite-knopf[aria-busy="true"] { animation: wartet 900ms var(--aus) infinite alternate; }
+@keyframes wartet { to { opacity: .55; } }
+.startseite-neu { margin: 0 auto; font-size: 13px; line-height: 1.35; color: #4a5785; text-align: center; text-wrap: balance; }
+@keyframes blatt-ein { from { opacity: 0; } }
+html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms var(--aus); } /* über den Haus-Knopf: Das Blatt kommt aus dem Dunkel */
+.startseite.steht { animation: none !important; } /* stand schon beim Laden da */
+@media (prefers-reduced-motion: reduce) { .startseite-knopf[aria-busy="true"] { animation: none; opacity: .7; } }
+@media (max-width: 359.98px) { .startseite-knoepfe { grid-template-columns: 1.2fr 1fr; gap: 8px; } .startseite-knopf { padding-inline: 6px; font-size: 15px; } .startseite { --feld: 10px; } }
+@media (min-width: 700px) and (min-height: 700px) {
+  .startseite, .blattrahmen { --strich: 1.5px; }
+  .startseite { --feld: 24px; padding: calc(var(--sicher-oben) + 14px) 24px calc(max(env(safe-area-inset-bottom), 8px) + 16px); }
+  .blattrahmen { inset: calc(var(--sicher-oben) + 14px) 24px calc(max(env(safe-area-inset-bottom), 8px) + 16px); }
+  .startseite-kopf { padding: 18px 18px 0 var(--feld); }
+  .startseite-kopf h2 { font-size: 34px; }
+  .startseite-kopf h2 small { font-size: 16px; }
+  .startseite-knopf { min-height: 64px; font-size: 19px; }
+  .startseite-knopf small { font-size: 14px; }
 }
-/* Handy quer: Knöpfe rechts, Modell links */
-@media (orientation: landscape) and (max-height: 500px) {
-  body.startseite-offen .buehne { --frei-links: 10px; --frei-rechts: 52%; }
-  .startseite { flex-direction: row; align-items: stretch; }
-  .startseite-kopf { flex-direction: column; align-items: flex-start; }
-  .startseite-wahl { width: 34%; max-width: none; margin: 0; align-content: center; gap: 10px; }
-  .startseite-knoepfe { grid-template-columns: minmax(0, 1fr); }
-}
-@media (max-width: 359.98px), (max-height: 340px) { .startseite-knoepfe { gap: 10px; } .startseite-knopf { padding-inline: 8px; font-size: 17px; } }
-@media (max-height: 340px) { .startseite-wahl { gap: 6px; } .startseite-neu { font-size: 12px; padding: 0; } }
-/* iPad quer und Desktop: Knöpfe rechts, wo sonst die Spalte steht; das Bild reicht bis an den Rand */
-@media (min-width: 900px) and (min-height: 501px) {
-  body.startseite-offen .buehne { right: 0; --frei-rechts: calc(var(--panel) + var(--rand)); padding-right: var(--frei-rechts); }
-  .startseite-kopf { position: absolute; top: 18px; left: 22px; right: var(--rand); }
+/* Quer: Skelett links, Knöpfe in einer Spalte rechts, der Titel oben links im Blatt */
+@media (orientation: landscape) and (max-height: 500px), (min-width: 900px) and (min-height: 501px) and (orientation: landscape) {
   .startseite { flex-direction: row; }
-  .startseite-wahl { flex: none; width: calc(var(--panel) - 8px); margin: auto 8px auto 0; gap: 14px; }
-  .startseite-knopf { min-height: 72px; font-size: 19px; }
+  .startseite-kopf { position: absolute; left: max(14px, env(safe-area-inset-left)); right: max(14px, env(safe-area-inset-right)); }
+  .startseite-wahl { flex: none; width: 36%; max-width: 380px; align-content: center; }
+  .startseite-knoepfe { grid-template-columns: minmax(0, 1fr); gap: 12px; }
+  .feldlinie { inset: 0 auto 0 0; width: var(--strich); height: auto; background: currentColor; transform-origin: 0 0; scale: 1 var(--feldlinie, 1); }
 }
+@media (orientation: landscape) and (max-height: 360px) { .startseite-wahl { align-content: end; } .startseite-knopf { min-height: 52px; } } /* Platz für das „i“ darüber */
+@media (min-width: 900px) and (min-height: 501px) and (orientation: landscape) { .startseite-kopf { left: 24px; right: 24px; } }
+/* iPad und Desktop: Bis das Licht an ist, reicht die Ansicht über die ganze Breite; dann rückt sie neben die Spalte */
+@media (min-width: 900px) and (min-height: 501px) { body.blatt-weit .buehne { right: 0; --frei-rechts: calc(var(--panel) + var(--rand)); padding-right: var(--frei-rechts); } }
 /* Öffnen (oeffnen.js): ausgeteilte Karten und Herzschlag-Linie, nur für die Dauer der Bewegung da */
 .oeffnen-karte { position: fixed; border-radius: 16px; background: linear-gradient(160deg, rgb(99 103 114 / .97), rgb(66 70 81 / .97)); box-shadow: inset 0 1px 0 rgb(255 255 255 / .38), inset 0 0 0 1px rgb(255 255 255 / .16), 0 12px 26px rgb(5 9 20 / .5); overflow: hidden; }
 .oeffnen-karte span { position: absolute; inset: 0; display: grid; place-items: center start; padding: 0 12px; font: 600 15px/1.2 var(--ui); letter-spacing: -.01em; color: var(--text); }
@@ -1911,60 +1931,8 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
   </div>
   <div id="weg-chip" class="weg-chip glas einblend" role="group" aria-label="Ausgeblendete Strukturen" hidden><span id="weg-zahl" role="status"></span><button type="button" id="weg-zurueck">Zurück</button><button type="button" id="weg-alle">Alle zeigen</button></div>
   <button type="button" id="zurueck-chip" class="zurueck-chip glas einblend" hidden aria-label="Zurück zur vorigen Struktur"><span aria-hidden="true">‹</span><i id="zurueck-name" lang="la"></i></button>
-  <div id="poster" class="poster" aria-hidden="false">
-    <svg class="poster-bild" viewBox="0 0 120 300" aria-hidden="true" focusable="false">
-      <g class="striche">
-        <rect x="55" y="0.2" width="10" height="3.200" rx="1.200" data-z="1" data-i="0"/>
-        <rect x="55" y="4.3" width="10" height="3.200" rx="1.200" data-z="1" data-i="1"/>
-        <rect x="55" y="8.4" width="10" height="3.200" rx="1.200" data-z="1" data-i="2"/>
-        <rect x="55" y="12.5" width="10" height="3.200" rx="1.200" data-z="1" data-i="3"/>
-        <rect x="55" y="16.6" width="10" height="3.200" rx="1.200" data-z="1" data-i="4"/>
-        <path d="M54 22V106" data-z="1" data-i="5"/>
-        <path d="M66 22V106" data-z="1" data-i="6"/>
-        <path d="M54 27h12M54 32h12M54 37h12M54 42h12M54 47h12M54 52h12M54 57h12M54 62h12M54 67h12M54 72h12M54 77h12M54 82h12M54 87h12M54 92h12M54 97h12M54 102h12" data-z="1" data-i="7"/>
-        <path d="M54 104h12l-3 20q-3 4-6 0z" data-z="1" data-i="8"/>
-        <rect x="57" y="30" width="6" height="34" rx="3" data-z="2" data-i="9"/>
-        <path d="M57 27C48 24 38 24 27 29" data-z="2" data-i="10"/>
-        <circle cx="26" cy="31" r="3" data-z="2" data-i="11"/>
-        <path d="M54 30C40 28 31 35 33 44C35 52 47 52 57 46" data-z="2" data-i="12"/>
-        <path d="M54 38C40 36 31 43 33 52C35 60 47 60 57 54" data-z="2" data-i="13"/>
-        <path d="M54 46C40 44 31 51 33 60C35 68 47 68 57 62" data-z="2" data-i="14"/>
-        <path d="M54 54C40 52 31 59 33 68C35 76 47 76 57 70" data-z="2" data-i="15"/>
-        <path d="M54 62C40 60 31 67 33 76C35 84 47 84 57 78" data-z="2" data-i="16"/>
-        <path d="M54 100C44 96 32 98 29 108C28 118 36 128 44 134" data-z="2" data-i="17"/>
-        <circle cx="45" cy="137" r="5" data-z="2" data-i="18"/>
-        <path d="M45 142C47 146 54 144 58 139" data-z="2" data-i="19"/>
-        <path d="M24 34C22 55 21 72 21 86M29 34C27 55 25 72 25 86" data-z="3" data-i="20"/>
-        <ellipse cx="23" cy="89" rx="4" ry="3" data-z="3" data-i="21"/>
-        <path d="M20 92C18 108 15 122 13 134M26 92C24 108 20 122 17 134" data-z="3" data-i="22"/>
-        <path d="M12 136C8 150 9 162 12 168C15 172 18 168 18 160C18 152 18 144 17 136z" data-z="3" data-i="23"/>
-        <path d="M40 142C39 165 39 190 40 206M48 143C47 168 45 190 45 206" data-z="4" data-i="24"/>
-        <ellipse cx="43" cy="210" rx="7" ry="4.500" data-z="4" data-i="25"/>
-        <path d="M38 215C38 238 39 258 40 274M48 215C47 238 45 258 44 274M34 219C33 240 36 260 38 276" data-z="4" data-i="26"/>
-        <path d="M38 278C36 288 36 297 44 299H56C58 294 53 286 46 280z" data-z="4" data-i="27"/>
-        <g transform="translate(120 0) scale(-1 1)">
-          <path d="M57 27C48 24 38 24 27 29" data-z="2" data-i="10"/>
-          <circle cx="26" cy="31" r="3" data-z="2" data-i="11"/>
-          <path d="M54 30C40 28 31 35 33 44C35 52 47 52 57 46" data-z="2" data-i="12"/>
-          <path d="M54 38C40 36 31 43 33 52C35 60 47 60 57 54" data-z="2" data-i="13"/>
-          <path d="M54 46C40 44 31 51 33 60C35 68 47 68 57 62" data-z="2" data-i="14"/>
-          <path d="M54 54C40 52 31 59 33 68C35 76 47 76 57 70" data-z="2" data-i="15"/>
-          <path d="M54 62C40 60 31 67 33 76C35 84 47 84 57 78" data-z="2" data-i="16"/>
-          <path d="M54 100C44 96 32 98 29 108C28 118 36 128 44 134" data-z="2" data-i="17"/>
-          <circle cx="45" cy="137" r="5" data-z="2" data-i="18"/>
-          <path d="M45 142C47 146 54 144 58 139" data-z="2" data-i="19"/>
-          <path d="M24 34C22 55 21 72 21 86M29 34C27 55 25 72 25 86" data-z="3" data-i="20"/>
-          <ellipse cx="23" cy="89" rx="4" ry="3" data-z="3" data-i="21"/>
-          <path d="M20 92C18 108 15 122 13 134M26 92C24 108 20 122 17 134" data-z="3" data-i="22"/>
-          <path d="M12 136C8 150 9 162 12 168C15 172 18 168 18 160C18 152 18 144 17 136z" data-z="3" data-i="23"/>
-          <path d="M40 142C39 165 39 190 40 206M48 143C47 168 45 190 45 206" data-z="4" data-i="24"/>
-          <ellipse cx="43" cy="210" rx="7" ry="4.500" data-z="4" data-i="25"/>
-          <path d="M38 215C38 238 39 258 40 274M48 215C47 238 45 258 44 274M34 219C33 240 36 260 38 276" data-z="4" data-i="26"/>
-          <path d="M38 278C36 288 36 297 44 299H56C58 294 53 286 46 280z" data-z="4" data-i="27"/>
-        </g>
-      </g>
-      <circle id="poster-punkt" class="poster-punkt" r="2.300" cx="60" cy="0"/>
-    </svg>
+  <div id="poster" class="poster">
+    <div class="blattrahmen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
     <p id="lage" class="lage" role="status" aria-live="polite">Modell wird geladen …</p>
   </div>
   <div id="gesten" class="gesten glas einblend" role="note" aria-label="So bedienst du die 3D-Ansicht" hidden>
@@ -2057,16 +2025,18 @@ html:is([data-start="zeichnet"], [data-start="laedt"]) .startseite { visibility:
 </main>
 <!-- Startbildschirm: das Skelett selbst und zwei Knöpfe (js/startseite.js) -->
 <section id="startseite" class="startseite" aria-labelledby="startseite-titel" hidden>
+  <div class="blattrahmen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="startseite-kopf">
-    <h2 id="startseite-titel">Lernatlas</h2>
-    <button type="button" id="startseite-info" class="rund-knopf glas" aria-label="Hilfe, Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg></button>
+    <h2 id="startseite-titel">Lernatlas <small>Bewegungsapparat</small></h2>
+    <button type="button" id="startseite-info" aria-label="Hilfe, Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg></button>
   </div>
-  <button type="button" id="startseite-modell" class="startseite-modell" aria-label="Modell antippen: Anatomiemodell öffnen"><span class="startseite-tipp glas"><svg viewBox="0 0 20 20" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 11.500V5.300a1.300 1.300 0 0 1 2.600 0v4.500l3.300.6c1 .2 1.700 1.100 1.500 2.100l-.6 3.300c-.2 1-1 1.700-2 1.700H9.700c-.6 0-1.100-.3-1.500-.7l-3-3.700c-.4-.6 0-1.500.8-1.500.4 0 .7.100 1 .4z"/><path d="M5.900 6.600a3.500 3.500 0 1 1 6.800 0"/></svg>Modell antippen</span></button>
+  <button type="button" id="startseite-modell" class="startseite-modell" aria-label="Skelett: Anatomiemodell öffnen"></button>
   <div id="startseite-wahl" class="startseite-wahl">
+    <i class="feldlinie" aria-hidden="true"></i>
     <h3 class="nur-vorlesen">Was möchtest du machen?</h3>
     <div class="startseite-knoepfe">
-      <button type="button" id="startseite-ueben" class="startseite-knopf haupt-knopf">Quiz und Üben <small id="startseite-ueben-zeile"></small></button>
-      <button type="button" id="startseite-erklaerungen" class="startseite-knopf glas">Erklärungen</button>
+      <button type="button" id="startseite-ueben" class="startseite-knopf voll">Weiterlernen <small id="startseite-ueben-zeile"></small></button>
+      <button type="button" id="startseite-erklaerungen" class="startseite-knopf">Erklärungen</button>
     </div>
     <p id="startseite-neu" class="startseite-neu" hidden>Inhalte mit Quellen (DocCheck, Wikipedia), ohne Gewähr.</p>
   </div>

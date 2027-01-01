@@ -17,9 +17,9 @@
 6. Genau ein Flackern (lichtempfindliche Menschen), nie mehr als 3 Helligkeitswechsel je Sekunde.
 
 ## Schritte
-- [ ] **1. Licht und Startansicht** wie im Film; alle Ebenen vorher/nachher ansehen.
-- [ ] **2. Einflug-Plan** (`einflug.js`) mit Tests.
-- [ ] **3. Zeichnung** (`bauplan.js`, `setzeVorhang`, `rahmeBlatt`), Bildvergleich mit dem Film.
-- [ ] **4. Startblatt** in HTML und CSS, Rahmen als Ladeanzeige, alle Bildschirmgrößen.
-- [ ] **5. Ablauf:** Einflug, Überspringen, Licht aus und an, Blenden, Haus, Bewegung reduzieren, Direktlink.
+- [x] **1. Licht und Startansicht** (milder als im Film); alle Ebenen vorher/nachher ansehen.
+- [x] **2. Einflug-Plan** (`einflug.js`) mit Tests.
+- [x] **3. Zeichnung** (`bauplan.js`, `setzeVorhang`, `rahmeBlatt`), Bildvergleich mit dem Film.
+- [x] **4. Startblatt** in HTML und CSS, Rahmen als Ladeanzeige, alle Bildschirmgrößen.
+- [x] **5. Ablauf:** Einflug, Überspringen, Licht aus und an, Blenden, Haus, Bewegung reduzieren, Direktlink.
 - [ ] **6. Jedes zweite Bild ansehen und benoten** (unter 8 wird neu gemacht), Designregeln, voller Testlauf.

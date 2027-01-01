@@ -1,9 +1,10 @@
-// Öffnen vom Startbildschirm, jeder Weg mit eigener Bewegung: Beim Anatomiemodell blendet das Glas aus, während die Kamera
-// ruhig herauszoomt (viewer.zoomeAuf). „Quiz und Üben“ teilt seine Übungen wie Karteikarten aus. Bei „Erklärungen“ läuft eine
+// Öffnen vom Startbildschirm, jeder Weg mit eigener Bewegung: Beim Anatomiemodell geht das Licht aus und wieder an (bauplan.js),
+// hier kommt nur die Bedienung dazu. „Quiz und Üben“ teilt seine Übungen wie Karteikarten aus. Bei „Erklärungen“ läuft eine
 // Herzschlag-Linie über den Bildschirm, aus der die Liste aufgeht. Alles ist nur Schmuck: Was darunter liegt, ist sofort da und
 // bedienbar, jede Berührung beendet den Rest; bei „Bewegung reduzieren“ entfällt alles.
+import { LICHT } from "./einflug.js";
+
 const AUS = "cubic-bezier(.2, .8, .2, 1)"; // schnell los, weich an
-const ZOOM = 1200; // ms: so lange zoomt auch die Kamera
 const KARTE = 520, ABSTAND = 38; // ms je Karte und von Karte zu Karte
 const LINIE = 460; // ms, bis der Herzschlag einmal quer durch ist
 
@@ -52,11 +53,11 @@ export function erstelleOeffnen({ dokument = document, fenster = window } = {}) 
     const bild = seite.cloneNode(true);
     bild.hidden = false;
     for (const e of [bild, ...bild.querySelectorAll("[id]")]) e.removeAttribute("id");
-    for (const e of bild.querySelectorAll(".startseite-kopf, .startseite-tipp, .startseite-wahl > *")) e.style.animation = "none";
+    for (const e of bild.querySelectorAll(".startseite-kopf, .startseite-wahl > *")) e.style.animation = "none";
     dazu(bild);
-    const [kopf, tipp, flaeche, hinweis] = [".startseite-kopf", ".startseite-tipp", ".startseite-knoepfe", ".startseite-neu"].map((s) => bild.querySelector(s));
+    const [kopf, rahmen, flaeche, hinweis] = [".startseite-kopf", ".blattrahmen", ".startseite-knoepfe", ".startseite-neu"].map((s) => bild.querySelector(s));
     bewege(kopf, [{}, { opacity: 0, transform: "translateY(-14px)" }], { duration: 220, fill: "both" });
-    bewege(tipp, [{}, { opacity: 0 }], { duration: 160, fill: "both" });
+    bewege(rahmen, [{}, { opacity: 0 }], { duration: 160, fill: "both" });
     if (!hinweis.hidden) bewege(hinweis, [{}, { opacity: 0 }], { duration: 140, fill: "both" });
     return { bild, flaeche };
   }
@@ -64,17 +65,21 @@ export function erstelleOeffnen({ dokument = document, fenster = window } = {}) 
 
   /** Bedienteile der App kommen erst, wenn der Startbildschirm weg ist. Kopf und Spalte blenden nur ein: Verschoben würden sie
    *  zum Bezug ihrer festen Knöpfe (Haus, Titel), und die sprängen. */
+  /** Glas sieht durch einen halb durchsichtigen Elternteil nicht hindurch und spränge am Ende im Ton: jedes Glas blendet selbst ein. */
+  const istGlas = (e) => !["", "none", undefined].includes(getComputedStyle(e).backdropFilter);
+  const glasweise = (e) => (istGlas(e) || ![...e.querySelectorAll("*")].some(istGlas) ? [e] : [...e.children].flatMap(glasweise));
   function auftritt(teile, delay, duration) {
     for (const [wer, von] of [[".spalte"], [".kopf"], ...teile]) {
       const e = dokument.querySelector(wer);
-      if (e?.offsetWidth) bewege(e, von ? [{ opacity: 0, translate: von }, { opacity: 1, translate: "0 0" }] : [{ opacity: 0 }, { opacity: 1 }], { delay, duration, easing: AUS });
+      if (!e?.offsetWidth) continue;
+      if (von) bewege(e, [{ translate: von }, { translate: "0 0" }], { delay, duration, easing: AUS });
+      for (const teil of glasweise(e)) bewege(teil, [{ opacity: 0 }, { opacity: 1 }], { delay, duration, easing: AUS });
     }
   }
 
   const wege = {
-    modell(seite) {
-      tritt(abbild(seite), [{}, { transform: "scale(.96)", opacity: 0 }], { duration: 300, easing: "ease-in-out" });
-      auftritt([["#ebenen", "0 16px"], [".chips"], [".koerper-wahl"]], ZOOM * 0.45, 480); // wenn das Modell fast steht
+    modell() {
+      auftritt([["#ebenen", "0 16px"], [".chips"], [".koerper-wahl"]], LICHT.bedienung * 1000, 260); // wenn das Licht an ist
     },
 
     ueben(seite, knopf) {

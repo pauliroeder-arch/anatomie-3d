@@ -15,7 +15,7 @@
 | Bewegung reduzieren | Kein Einflug, kein Flackern, keine Fahrt: nur ein sanftes Überblenden |
 | Direktlink | Kein weißes Blatt: Der Rahmen zeichnet sich hell auf Nacht, dann kommt das Modell |
 
-**Licht im Modell:** wie im Film (warm von rechts oben, kühle Kante, dunklere Schattenseite), für alle Ebenen. Die Startansicht steht 12° weiter von vorn und lässt etwas mehr Rand.
+**Licht im Modell:** warm von rechts oben, kühle Kante, dunklere Schattenseite, für alle Ebenen. Etwas milder als im Film: Mit dem Filmlicht wurden gewählte Muskeln im Schatten violett. Die Startansicht steht 12° weiter von vorn und lässt etwas mehr Rand.
 
 **Ansätze**
 - *Film als Video einbetten:* mehrere MB, unscharf, passt nicht auf iPad und Querformat.

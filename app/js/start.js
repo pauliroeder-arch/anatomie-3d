@@ -1,16 +1,15 @@
-// Erster Eindruck beim Öffnen: Ein Lichtpunkt zeichnet die Skelett-Silhouette; die Zeichnung IST die Ladeanzeige
-// (gezeichnete Länge = Ladestand, geglättet, mindestens 1,2 s). Danach Aufglimmen, dann EINE Bewegung (Poster aus,
-// Modell fährt heran), dann Suche und Dock gestaffelt. Das Sichtbare steht in index.html; hier der Ablauf über
-// `html[data-start]`: "zeichnet" → "laedt" (nur wenn das Laden länger dauert) → "ein" → "fertig".
-// Ohne Bewegung (prefers-reduced-motion) keine Zeichnung: statische Silhouette, dann direkt "fertig".
-// Solange "zeichnet" oder "laedt" gilt, sind alle Bedienelemente unsichtbar UND `inert` (Tastatur, Screenreader).
+// Erster Eindruck beim Öffnen: Ein Rahmen zeichnet sich so weit, wie das Modell geladen ist (geglättet, mindestens 0,5 s). Auf dem
+// Startblatt (html[data-blatt]) gehört er zum Papier, und danach übernimmt startseite.js. Ohne Blatt (Direktlink) folgt EINE Bewegung
+// (Rahmen aus, Modell fährt heran), dann Suche und Dock gestaffelt. Das Sichtbare steht in index.html; hier der Ablauf über
+// `html[data-start]`: "zeichnet" → "laedt" (nur wenn das Laden länger dauert) → "ein" (nur ohne Blatt) → "fertig".
+// Ohne Bewegung (prefers-reduced-motion) steht der Rahmen gleich da, dann direkt "fertig".
+// Solange "zeichnet" oder "laedt" gilt, sind alle Bedienelemente des Modells unsichtbar UND `inert` (Tastatur, Screenreader).
 
 export const EINFAHRT_MS = 700; // Heranfahren des Modells (Feder ruhig)
-export const AUSBLENDEN_MS = 400; // Poster: nur Deckkraft
-const MIN_MS = 1200; // so lange dauert die Zeichnung mindestens (auch bei sofort geladenem Modell)
+export const AUSBLENDEN_MS = 400; // Rahmen: nur Deckkraft
+const MIN_MS = 500; // so lange dauert die Zeichnung mindestens (auch bei sofort geladenem Modell)
 const REST_MS = 300; // ist alles geladen, ist der Rest in höchstens so langer Zeit gezeichnet
-const GLIMMEN_MS = 300;
-const TAU_MS = 160; // Glättung des Lichtpunkts auf den Ladestand zu
+const TAU_MS = 160; // Glättung auf den Ladestand zu
 
 /** Anteil 0…1 aus Bytes; null, wenn die Gesamtgröße unbekannt ist. */
 export function ladeAnteil(geladen, gesamt) {
@@ -28,17 +27,6 @@ export function naechsterStand({ p, ziel, dt, abgelaufen, fertigSeit = null, pFe
   }
   const weich = p + (ziel - p) * (1 - Math.exp(-dt / TAU_MS));
   return Math.max(p, Math.min(weich, grenze, ziel));
-}
-
-/** Zeitplan der Striche: nacheinander, je nach Länge; [{von, bis}] im Bereich 0…1. */
-export function zeitplan(laengen) {
-  const summe = laengen.reduce((a, b) => a + b, 0) || 1;
-  let stand = 0;
-  return laengen.map((laenge) => {
-    const von = stand;
-    stand += laenge / summe;
-    return { von, bis: stand };
-  });
 }
 
 export function erstelleStart(dokument, { ohneBewegung } = {}) {
@@ -60,19 +48,8 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
   let p = 0;
   let beginn = 0;
   let letzte = 0;
-  let glimmen = false;
-
-  const striche = poster ? [...poster.querySelectorAll("[data-z]")] : [];
-  const gruppen = new Map();
-  for (const el of striche) {
-    const schluessel = `${el.dataset.z}-${el.dataset.i}`;
-    if (!gruppen.has(schluessel)) gruppen.set(schluessel, []);
-    gruppen.get(schluessel).push(el);
-  }
-  const zeichnung = [...gruppen.values()].map((els) => ({ els, laenge: els[0].getTotalLength?.() ?? 0 }));
-  const plan = zeitplan(zeichnung.map((s) => s.laenge));
-  const punkt = dokument.getElementById("poster-punkt");
-  const strichGruppe = poster?.querySelector(".striche");
+  let vorbei = false;
+  const aufBlatt = () => wurzel.hasAttribute("data-blatt");
 
   // Alles Bedienbare: die Spalte (Suche, Quiz, Info, Karte) und in der Bühne alles außer Ansicht, Zeichnung und Fehlertext.
   const bedienung = [...dokument.querySelectorAll(".spalte, .buehne > :not(.ansicht):not(.poster):not(.fehler)")];
@@ -89,16 +66,11 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
     setze("fertig");
     aufgeloest();
   };
-  const raeumeStriche = () => {
-    for (const { els } of zeichnung)
-      for (const el of els) {
-        el.style.strokeDasharray = "";
-        el.style.strokeDashoffset = "";
-        el.style.visibility = "";
-      }
-    punkt?.classList.remove("an");
-  };
   const einfahren = () => {
+    if (aufBlatt() || still()) {
+      verberge();
+      return beende();
+    }
     setze("ein");
     fenster.requestAnimationFrame(() => {
       fenster.setTimeout(verberge, AUSBLENDEN_MS);
@@ -111,45 +83,24 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
     else setze("laedt");
   };
 
-  /** Striche und Lichtpunkt für den gezeichneten Anteil `anteil` setzen. */
+  /** Rahmen bis zum Anteil `anteil` zeichnen (CSS: .blattrahmen). */
   const male = (anteil) => {
-    let spitze = null;
-    zeichnung.forEach((strich, i) => {
-      const { von, bis } = plan[i];
-      const lokal = Math.min(1, Math.max(0, (anteil - von) / (bis - von || 1)));
-      for (const el of strich.els) {
-        el.style.strokeDasharray = `${strich.laenge} ${strich.laenge}`;
-        el.style.strokeDashoffset = String(strich.laenge * (1 - lokal));
-        el.style.visibility = lokal > 0 ? "visible" : "hidden";
-      }
-      if (lokal > 0 && (spitze === null || lokal < 1 || i > spitze.i)) spitze = { i, strich, lokal };
-    });
+    wurzel.style.setProperty("--zeichnung", anteil.toFixed(3));
     wurzel.dataset.zeichnung = anteil.toFixed(3);
-    if (punkt && spitze) {
-      const pt = spitze.strich.els[0].getPointAtLength(spitze.strich.laenge * spitze.lokal);
-      punkt.setAttribute("cx", pt.x.toFixed(2));
-      punkt.setAttribute("cy", pt.y.toFixed(2));
-    }
   };
 
-  const abschluss = (mitGlimmen) => {
+  const abschluss = () => {
+    vorbei = true;
+    p = 1;
+    male(1);
     fenster.removeEventListener("pointerdown", ueberspringe, true);
     fenster.removeEventListener("keydown", ueberspringe, true);
-    raeumeStriche();
-    wurzel.dataset.zeichnung = "1.000";
-    const fertig = () => {
-      strichGruppe?.classList.remove("glimmt");
-      gezeichnet = true;
-      weiter();
-    };
-    if (mitGlimmen) {
-      strichGruppe?.classList.add("glimmt");
-      fenster.setTimeout(fertig, GLIMMEN_MS);
-    } else fertig();
+    gezeichnet = true;
+    weiter();
   };
 
   const schritt = (jetzt) => {
-    if (glimmen) return;
+    if (vorbei) return;
     if (!beginn) beginn = letzte = jetzt;
     const bekannt = ziel;
     const geschaetzt = bekannt ?? 0.85 * (1 - Math.exp(-(jetzt - beginn) / 1500));
@@ -164,29 +115,23 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
     });
     letzte = jetzt;
     male(p);
-    if (p >= 1) {
-      glimmen = true;
-      abschluss(true);
-    } else fenster.requestAnimationFrame(schritt);
+    if (p >= 1) abschluss();
+    else fenster.requestAnimationFrame(schritt);
   };
 
   // Ein Tipp oder eine Taste überspringt die Zeichnung sofort.
   function ueberspringe() {
-    if (glimmen || zustand !== "zeichnet") return;
-    glimmen = true;
-    p = 1;
-    male(1);
-    abschluss(false);
+    if (!vorbei && zustand === "zeichnet") abschluss();
   }
 
   setze("zeichnet");
 
-  if (still() || !zeichnung.length) {
+  if (still()) {
+    male(1);
     gezeichnet = true;
     setze("laedt");
   } else {
     male(0);
-    punkt?.classList.add("an");
     fenster.addEventListener("pointerdown", ueberspringe, true);
     fenster.addEventListener("keydown", ueberspringe, true);
     fenster.requestAnimationFrame(schritt);
@@ -201,20 +146,17 @@ export function erstelleStart(dokument, { ohneBewegung } = {}) {
       const anteil = ladeAnteil(geladen, gesamt);
       if (anteil !== null) ziel = Math.max(ziel ?? 0, anteil);
     },
-    /** Das Modell ist da: Rest der Zeichnung in höchstens 300 ms, dann überblenden. */
+    /** Das Modell ist da: Rest der Zeichnung in höchstens 300 ms, dann geht es los (auf dem Blatt: `beendet` abwarten). */
     fertig() {
       if (modellDa) return;
       modellDa = true;
       fertigAb = fenster.performance.now();
       pFertig = p;
-      if (still()) {
-        verberge();
-        beende();
-      } else weiter();
+      weiter();
     },
     /** Kein WebGL oder Laden gescheitert: Poster weg, der bestehende Fehlerzustand übernimmt. */
     fehler() {
-      glimmen = true;
+      vorbei = true;
       fenster.removeEventListener("pointerdown", ueberspringe, true);
       fenster.removeEventListener("keydown", ueberspringe, true);
       verberge();

@@ -1,11 +1,16 @@
-// Startbildschirm: Ein Tipp aufs Skelett führt ins Modell, zwei Knöpfe zu „Quiz und Üben“ und „Erklärungen“. Er kommt nach dem Laden, außer ein
-// Direktlink oder ein wiederhergestellter Stand hat ein eigenes Ziel; der Haus-Knopf führt jederzeit zurück.
+// Startbildschirm: ein Blatt Papier, auf dem sich das Skelett aus einzelnen Knochen zusammensetzt (bauplan.js). Ein Tipp aufs Skelett macht
+// das Licht aus und im Modell wieder an; zwei Knöpfe führen zu „Quiz und Üben“ und „Erklärungen“. Das Blatt steht vom ersten Bild an da
+// (html[data-blatt]), außer ein Direktlink hat ein eigenes Ziel; der Haus-Knopf führt jederzeit zurück.
 // Was darunter liegt, bleibt, wie es war: Karte und Blick kehren mit dem Tipp aufs Skelett wieder. Texte nur per textContent.
+import { erstelleBauplan } from "./bauplan.js";
+import { LICHT } from "./einflug.js";
 import { erstelleOeffnen } from "./oeffnen.js";
+
+const PAPIER = "#fbfaf6", NACHT = "#11182d"; // Farbe der Browserleiste
 
 const GESEHEN = "atlas.willkommen.gesehen"; // derselbe Merker wie früher beim Willkommen: Neue lesen einmal, woher die Inhalte sind
 
-/** Zahl neben „Quiz und Üben“, nur wenn etwas fällig ist. `stand`: { faellig } oder null, solange die Inhalte laden. */
+/** Zahl unter „Weiterlernen“, nur wenn etwas fällig ist. `stand`: { faellig } oder null, solange die Inhalte laden. */
 export function uebenZeile(stand) {
   return stand?.faellig ? `${stand.faellig} fällig` : "";
 }
@@ -17,7 +22,10 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   const ansicht = dokument.querySelector(".ansicht");
   const oeffnen = erstelleOeffnen({ dokument, fenster });
   let offen = false;
+  let plan = null; // die Zeichnung (bauplan.js), sobald es die 3D-Ansicht gibt
   let alt = null; // Blick vor dem Öffnen: { kamera, breite }; null beim ersten Mal (dann gilt die Startansicht)
+
+  let breite = fenster.innerWidth;
 
   const neu = () => {
     try {
@@ -34,19 +42,23 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     }
   };
 
-  /** Kopf und Rumpf in den Teil, den die Knöpfe frei lassen; die Beine laufen dahinter weiter. */
+  /** Skelett ins Feld zwischen Titel und Knöpfen; unten läuft es aus dem Blatt. Hoch: bis zu den Schienbeinen, quer: bis zu den
+   *  Oberschenkeln, auf dem quer gehaltenen Handy bis zum Becken. */
   function rahme() {
     const viewer = atlas.viewer;
-    if (!viewer) return;
-    const { min, max } = viewer.box;
-    const hoehe = max.y - min.y;
-    // Handy hoch ist die freie Fläche höher als breit: Dann rückt der Kopf nach oben, statt dass dort Leere steht.
-    const wahl = el("startseite-wahl").getBoundingClientRect();
-    const daneben = wahl.left > fenster.innerWidth / 2;
-    const frei = daneben ? fenster.innerHeight : wahl.top - seite.querySelector(".startseite-kopf").getBoundingClientRect().bottom;
-    const masstab = 2.2 * Math.min(daneben ? wahl.left : fenster.innerWidth, frei); // px, die das ganze Modell hoch wäre
-    const tiefer = Math.max(0, (frei / 2 - 28) / masstab - 0.235);
-    viewer.fliegeZu({ mitte: [(min.x + max.x) / 2, max.y - hoehe * (0.235 + tiefer), (min.z + max.z) / 2], radius: hoehe * 0.25 }, { rand: 1 });
+    if (!viewer || !plan) return;
+    const feld = el("startseite-modell").getBoundingClientRect();
+    const quer = el("startseite-wahl").getBoundingClientRect().left > feld.left + feld.width / 2;
+    const oben = feld.top + (quer ? 14 : Math.min(16, feld.height * 0.03));
+    const ausschnitt = !quer ? 1.18 : fenster.innerHeight <= 500 ? 1.9 : 1.42;
+    const hoch = Math.min((feld.bottom - oben) * ausschnitt, (feld.width - 16) / 0.4); // mit den Händen passt es in die Breite
+    plan.masse({ unten: fenster.innerHeight - feld.bottom, rand: quer ? feld.right : undefined, hoch, dick: Math.min(1.3, Math.max(0.8, hoch / 690)), seite: feld.width / 2 });
+    viewer.rahmeBlatt({ mitte: feld.left + feld.width / 2, scheitel: oben, hoehe: hoch });
+  }
+  /** Papier oder Nacht: Hintergrund, Vignette und die Leiste des Browsers. */
+  function blatt(an) {
+    dokument.documentElement.toggleAttribute("data-blatt", an);
+    dokument.querySelector('meta[name="theme-color"]')?.setAttribute("content", an ? PAPIER : NACHT);
   }
 
   function aktualisiere() {
@@ -57,11 +69,11 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
 
   function zeige() {
     offen = true;
-    dokument.body.classList.add("startseite-offen");
+    dokument.body.classList.add("startseite-offen", "blatt-weit");
     seite.hidden = false;
+    blatt(true);
     if (ansicht) ansicht.inert = true;
     aktualisiere();
-    rahme();
   }
 
   /** Über den Haus-Knopf: Übungen und Blätter enden, die Karte weicht und kommt mit dem Tipp aufs Skelett wieder. */
@@ -74,33 +86,49 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     alt = kamera ? { kamera, breite: fenster.innerWidth } : null;
     el("startseite-neu").hidden = true;
     zeige();
+    plan?.zeige({ ausDunkel: true });
+    rahme();
     el("startseite-modell").focus({ preventScroll: true });
   }
 
-  /** `karte` false: Es kommt etwas anderes, Karte und Blick von vorher gehören dann ihm. `zoom`: Die Kamera fährt sanft hin, statt zu springen. */
-  function schliesse({ karte = true, fokus = karte, blick = true, zoom = false } = {}) {
+  /** `karte` false: Es kommt etwas anderes, Karte und Blick von vorher gehören dann ihm. `licht`: Das Licht geht aus und im Modell wieder an,
+   *  die Kamera fährt dabei hin; sonst blendet das Blatt nur aus. */
+  function schliesse({ karte = true, fokus = karte, blick = true, licht = false } = {}) {
     if (!offen) return;
     offen = false;
     dokument.body.classList.remove("startseite-offen");
     seite.hidden = true;
+    seite.classList.remove("steht");
+    blatt(false);
     if (ansicht) ansicht.inert = false;
     const viewer = atlas.viewer;
-    const von = zoom ? viewer?.zoomStart() : null;
+    const von = licht && !oeffnen.ruhig() ? viewer?.zoomStart() : null;
+    // Bis das Blatt weg ist, füllt die Ansicht das ganze Fenster; danach rückt sie neben die Spalte, ohne dass sich das Bild bewegt.
+    const danach = () => {
+      if (offen) return;
+      dokument.body.classList.remove("blatt-weit");
+      if (viewer?.groesse() !== undefined) viewer.zeichne(); // im selben Bild, sonst blitzt es
+    };
+    if (!plan) danach();
+    else if (von) plan.lichtwechsel(danach);
+    else plan.blendeAus(licht ? 0.25 : 0.2, danach);
+    viewer?.verlasseBlatt();
     if (blick && viewer) {
       if (alt && alt.breite === fenster.innerWidth) viewer.setzeKameraZustand(alt.kamera), viewer.aktualisiereFrei();
       else viewer.setzeAnsichtZurueck();
     }
     atlas.karteKehrtZurueck?.(karte);
-    if (von) viewer.zoomeAuf(von); // erst jetzt steht fest, wo der Blick ankommt
+    if (von) viewer.zoomeAuf(von, { ab: LICHT.fahrtAb * 1000, zeit: LICHT.fahrt * 1000 }); // erst jetzt steht fest, wo der Blick ankommt
     alt = null;
     if (fokus && haus.offsetParent !== null) haus.focus({ preventScroll: true });
     atlas.orientierung?.plane();
   }
 
-  /** Ins Modell: Tipp aufs Skelett oder Escape. */
+  /** Ins Modell: Tipp aufs Skelett oder Escape. Solange die Knochen noch fliegen, steht das Skelett mit dem ersten Tipp erst einmal fertig da. */
   function insModell() {
-    if (!offen) return;
-    schliesse({ zoom: true });
+    if (!offen || !plan) return; // vorher ist das Blatt noch leer
+    if (plan.baut()) return plan.fertigstellen();
+    schliesse({ licht: true });
     oeffnen.spiele("modell", seite);
   }
 
@@ -131,20 +159,38 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     e.preventDefault();
     insModell();
   }, true);
-  fenster.addEventListener("resize", () => offen && fenster.requestAnimationFrame(() => offen && rahme()));
+  fenster.addEventListener("resize", () => offen && fenster.requestAnimationFrame(() => {
+    if (!offen) return;
+    if (fenster.innerWidth !== breite) plan?.fertigstellen(); // Gerät gedreht: gleich das fertige Bild
+    breite = fenster.innerWidth;
+    rahme();
+  }));
+  // Jede Berührung beendet die Blende oder den Lichtwechsel; das Blatt selbst bleibt.
+  for (const was of ["pointerdown", "keydown"]) dokument.addEventListener(was, (e) => !offen && !e.defaultPrevented && plan?.beende(), true);
 
   return {
     offen: () => offen,
     oeffne,
     schliesse,
     aktualisiere,
-    /** Nach dem Laden der 3D-Ansicht. In den Tests nur mit `willkommen`, wie früher das Willkommen. */
+    /** Gleich beim Laden, noch ohne Modell: das leere Blatt. In den Tests nur mit `willkommen`, wie früher das Willkommen. */
     zeigeErste() {
-      if (offen || fenster.__startHaken?.ohneWillkommen || atlas.kamPerLink || atlas.auswahl() || atlas.quiz?.an()) return;
+      if (offen || fenster.__startHaken?.ohneWillkommen || atlas.kamPerLink || atlas.auswahl?.() || atlas.quiz?.an()) return blatt(offen);
       alt = null;
       el("startseite-neu").hidden = !neu();
       zeige();
+      seite.classList.add("steht");
       merke();
     },
+    /** Die 3D-Ansicht ist da: Die Knochen fliegen ein (bei reduzierter Bewegung steht das Skelett gleich da). */
+    modellDa() {
+      plan = atlas.bauplan = erstelleBauplan(atlas.viewer, { fenster });
+      if (!offen) return;
+      plan.zeige({ flug: !oeffnen.ruhig() && !fenster.__startHaken?.ohneBewegung });
+      rahme();
+      atlas.viewer.zeichne(); // im selben Bild: Sonst stünde kurz das Modell da
+    },
+    /** Es gibt kein Modell: Der Fehlertext steht auf der Bühne, kein Blatt davor. */
+    modellFehlt: () => schliesse({ fokus: false }),
   };
 }

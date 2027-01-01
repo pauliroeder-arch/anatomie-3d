@@ -725,6 +725,7 @@ function beendeAlles() {
 }
 const startseite = erstelleStartseite({ atlas, beendeAlles });
 atlas.startseite = startseite;
+startseite.zeigeErste(); // das leere Blatt steht schon da, das Skelett kommt mit dem Modell
 fortschritt.beiAenderung(() => startseite.aktualisiere());
 
 atlas.bereit = Promise.all([ladeInhalte(), ladeAnsicht(), zustand, start.beendet, tourenGeladen, engstellenGeladen, bewegungenGeladen, tastenGeladen, gefaesseGeladen, faszienGeladen, lymphknotenGeladen, weiblichGeladen]).then(([, , daten]) => {
@@ -1130,9 +1131,9 @@ async function ladeAnsicht() {
       else ui.zeigeFehler(new Error("WebGL-Kontext verloren"));
     });
     ui.modellFertig();
-    atlas.startseite.zeigeErste(); // vor dem Ende der Zeichnung: Suche und Dock blitzen nicht erst auf
     engstellen.aktualisiere(); // ein vor der Ansicht gewählter Nerv bekommt jetzt seine Marker
     start.fertig();
+    start.beendet.then(() => startseite.modellDa());
     orientierung.starte();
     // Jetzt mit dem Knopf „Isolieren“; im Quiz öffnet sich keine Karte (sie würde den Namen verraten).
     if (gewaehlt && !atlas.quiz?.an()) zeigeKarte(atlas.struktur(gewaehlt));
@@ -1140,5 +1141,6 @@ async function ladeAnsicht() {
   } catch (fehler) {
     ui.zeigeFehler(fehler);
     start.fehler();
+    startseite.modellFehlt();
   }
 }

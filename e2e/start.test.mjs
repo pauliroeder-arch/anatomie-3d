@@ -1,5 +1,5 @@
-// Erster Eindruck (Stufe 8b F): Lichtpunkt zeichnet die Silhouette, die Zeichnung ist die Ladeanzeige, dann Überblendung
-// ins Modell; Ladering am Dock-Chip bei später geladenen Ebenen.
+// Erster Eindruck ohne Startblatt (Direktlink): Ein Rahmen auf Nacht ist die Ladeanzeige, dann Überblendung ins Modell;
+// Ladering am Dock-Chip bei später geladenen Ebenen. Das Startblatt selbst: startseite.test.mjs.
 import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
@@ -44,17 +44,17 @@ const beobachteZeichnung = (s) =>
     new MutationObserver(lies).observe(document, { attributes: true, subtree: true, attributeFilter: ["data-zeichnung"] });
   });
 
-test("Lichtpunkt zeichnet, die Zeichnung wächst mit dem Ladestand und bleibt monoton", { timeout: 90_000 }, async (t) => {
+test("Der Rahmen wächst mit dem Ladestand und bleibt monoton", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t, {
     vorher: async (s) => {
       await beobachteZeichnung(s);
       await verzoegere(`**/${MODELLE.knochen}`, 2500)(s);
     },
   });
-  await seite.locator("#poster .poster-bild").waitFor({ state: "visible", timeout: 900 });
+  await seite.locator("#poster .blattrahmen").waitFor({ state: "visible", timeout: 900 });
   assert.equal(await zustand(seite), "zeichnet");
-  assert.equal(await seite.locator("#poster-punkt").evaluate((e) => e.classList.contains("an")), true);
-  // nach 1,2 s Mindestdauer wartet die Zeichnung auf das Laden: weit unter 100 %
+  assert.equal(await seite.evaluate(() => document.documentElement.hasAttribute("data-blatt")), false, "ohne Startblatt bleibt es dunkel");
+  // nach 0,5 s Mindestdauer wartet die Zeichnung auf das Laden: weit unter 100 %
   await seite.waitForTimeout(1600);
   const mitten = Number(await seite.evaluate(() => document.documentElement.dataset.zeichnung));
   assert.ok(mitten > 0.05 && mitten < 0.99, `Zeichnung bei ${mitten} statt zwischen Anfang und Ende, solange das Modell lädt`);
@@ -69,7 +69,7 @@ test("Lichtpunkt zeichnet, die Zeichnung wächst mit dem Ladestand und bleibt mo
   assert.deepEqual(konsolenfehler, []);
 });
 
-test("Zeichnung dauert mindestens 1,2 s und höchstens 1,8 s plus Rest nach dem Laden", { timeout: 90_000 }, async (t) => {
+test("Zeichnung dauert mindestens 0,5 s", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
     vorher: (s) =>
       s.addInitScript(() => {
@@ -84,7 +84,7 @@ test("Zeichnung dauert mindestens 1,2 s und höchstens 1,8 s plus Rest nach dem 
   await bereit(seite);
   const { anfang, ein } = await seite.evaluate(() => window.__zeiten);
   const dauer = ein - anfang;
-  assert.ok(dauer >= 1200, `Zeichnung nach ${dauer} ms schon fertig`);
+  assert.ok(dauer >= 480, `Zeichnung nach ${dauer} ms schon fertig`);
   assert.ok(dauer < 3500, `Zeichnung dauert ${dauer} ms`);
 });
 
@@ -148,13 +148,12 @@ test("Ebene wird geladen: Dock-Chip zeigt den Ladering, danach nicht mehr", { ti
   assert.equal(await stil(seite, chip, "animationName", "::before"), "none");
 });
 
-test("prefers-reduced-motion: statische Silhouette ohne Zeichnung und Animation", { timeout: 90_000 }, async (t) => {
+test("prefers-reduced-motion: der Rahmen steht gleich da, nichts bewegt sich", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, { kontext: { reducedMotion: "reduce" }, vorher: verzoegere(`**/${MODELLE.knochen}`, 1200) });
-  await seite.locator("#poster .poster-bild").waitFor({ state: "visible", timeout: 900 });
+  await seite.locator("#poster .blattrahmen").waitFor({ state: "visible", timeout: 900 });
   assert.equal(await zustand(seite), "laedt");
-  assert.equal(await stil(seite, ".poster-bild", "animationName"), "none");
-  assert.equal(await seite.locator("#poster-punkt").evaluate((e) => e.classList.contains("an")), false);
-  assert.equal(await seite.evaluate(() => document.documentElement.dataset.zeichnung ?? null), null);
+  assert.equal(await stil(seite, ".blattrahmen i", "animationName"), "none");
+  assert.equal(await seite.evaluate(() => document.documentElement.dataset.zeichnung), "1.000");
   await bereit(seite);
   assert.equal(await zustand(seite), "fertig");
   assert.equal(await seite.locator("#poster").isVisible(), false);
@@ -162,7 +161,7 @@ test("prefers-reduced-motion: statische Silhouette ohne Zeichnung und Animation"
   assert.equal(await stil(seite, ".ansicht canvas", "opacity"), "1");
 });
 
-test("Modell fehlt: Silhouette verschwindet, Fehlerzustand bleibt", { timeout: 90_000 }, async (t) => {
+test("Modell fehlt: Rahmen verschwindet, Fehlerzustand bleibt", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, {
     vorher: (s) => s.route(`**/${MODELLE.knochen}`, (route) => route.fulfill({ status: 404, body: "fehlt" })),
   });
@@ -174,7 +173,7 @@ test("Modell fehlt: Silhouette verschwindet, Fehlerzustand bleibt", { timeout: 9
 
 test("Beim Laden nur Zeichnung und Ladetext: keine Bedienelemente, kein Modell; danach beides da", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, { vorher: verzoegere(`**/${MODELLE.knochen}`, 2500) });
-  await seite.locator("#poster .poster-bild").waitFor({ state: "visible", timeout: 900 });
+  await seite.locator("#poster .blattrahmen").waitFor({ state: "visible", timeout: 900 });
   await seite.waitForTimeout(1500); // Zeichnung läuft, das Modell fehlt noch
   const sichtbar = ["#suche", "#quiz-an", "#quellen-knopf", "#ebenen", "#ebene-knochen", "#ebenen-knopf"];
   for (const wahl of sichtbar) {
@@ -182,7 +181,7 @@ test("Beim Laden nur Zeichnung und Ladetext: keine Bedienelemente, kein Modell; 
     assert.equal(await seite.locator(wahl).evaluate((e) => e.closest("[inert]") !== null), true, `${wahl} ist beim Laden nicht inert`);
   }
   assert.equal(await seite.locator(".ansicht canvas").evaluateAll((l) => l.every((c) => getComputedStyle(c).opacity === "0")), true);
-  assert.equal(await seite.locator("#poster .poster-bild").isVisible(), true);
+  assert.equal(await seite.locator("#poster .blattrahmen").isVisible(), true);
   assert.equal(await seite.locator("#lage").isVisible(), true);
   // Tastatur kommt nicht an die Bedienung: Tab landet auf nichts Sichtbarem
   await seite.keyboard.press("Tab");

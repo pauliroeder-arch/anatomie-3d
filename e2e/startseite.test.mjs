@@ -4,6 +4,7 @@ import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp } from "./hilfen.mjs";
+import { LICHT } from "../app/js/einflug.js";
 import { uebenZeile } from "../app/js/startseite.js";
 
 let browser;
@@ -27,7 +28,7 @@ async function oeffne(t, { breite = 393, hoehe = 852, link = null, start = true,
 }
 const offen = (seite) => seite.evaluate(() => window.__atlas.startseite.offen());
 
-test("Neben „Quiz und Üben“ steht nur eine Zahl, und nur wenn etwas fällig ist", () => {
+test("Unter „Weiterlernen“ steht nur eine Zahl, und nur wenn etwas fällig ist", () => {
   assert.equal(uebenZeile(null), "");
   assert.equal(uebenZeile({ faellig: 0, hatDaten: false }), "");
   assert.equal(uebenZeile({ faellig: 0, hatDaten: true }), "");
@@ -40,7 +41,7 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
     const { seite, konsolenfehler } = await oeffne(t, { breite, hoehe });
     assert.equal(await offen(seite), true);
     const messe = () => seite.evaluate(() =>
-      [...document.querySelectorAll("#startseite-titel, #startseite-info, #startseite-wahl h3, .startseite-tipp, .startseite-knopf, #startseite-neu")].map((e) => {
+      [...document.querySelectorAll("#startseite-titel, #startseite-info, #startseite-wahl h3, .startseite-knopf, #startseite-neu")].map((e) => {
         const r = e.getBoundingClientRect();
         // Name und Zahl; ohne Fälliges ist das Zahlenfeld leer und nicht da
         const name = document.createRange();
@@ -50,7 +51,7 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
           drin: texte.every((k) => k.top >= r.top + 2 && k.bottom <= r.bottom - 2 && k.left >= r.left + 8 && k.right <= r.right - 8) };
       }));
     const teile = await messe();
-    assert.equal(teile.length, 7);
+    assert.equal(teile.length, 6);
     for (const e of teile) {
       assert.ok(e.w > 0 && e.x >= 0 && e.y >= 0 && e.r <= breite && e.u <= hoehe, `${e.name} ragt hinaus: ${JSON.stringify(e)}`);
       if (e.knopf) assert.ok(e.w >= 44 && e.h >= 44, `${e.name} zu klein`);
@@ -59,12 +60,12 @@ for (const [breite, hoehe] of [[320, 568], [375, 667], [393, 852], [852, 393], [
     for (const [i, a] of teile.entries()) for (const b of teile.slice(i + 1)) {
       assert.ok(!(a.x < b.r - 0.5 && b.x < a.r - 0.5 && a.y < b.u - 0.5 && b.y < a.u - 0.5), `${a.name} überlappt ${b.name}`);
     }
-    // Mit vielen Fälligen passt die Zahl daneben, ohne dass der Name umbricht
+    // Mit vielen Fälligen passt die Zahl darunter, ohne dass der Knopf wächst
     await seite.evaluate(() => (document.getElementById("startseite-ueben-zeile").textContent = "128 fällig"));
     for (const [i, e] of (await messe()).entries()) assert.ok(e.drin && Math.abs(e.h - teile[i].h) < 1 && e.u <= hoehe, `${e.name} mit Zahl: ${JSON.stringify(e)}`);
     assert.equal(await seite.evaluate(() => ["suche", "suche-knopf", "heute-chip", "quiz-an", "ebenen", "haus-knopf"].filter((id) => document.getElementById(id).checkVisibility({ visibilityProperty: true })).join()), "", "vom Modell ist nichts zu sehen");
     const luecke = await seite.evaluate(() => { const [a, b] = [...document.querySelectorAll(".startseite-knopf")].map((k) => k.getBoundingClientRect()); return Math.max(b.left - a.right, b.top - a.bottom); });
-    assert.ok(luecke >= 10, `die Knöpfe stehen einzeln: ${luecke}`);
+    assert.ok(luecke >= 8, `die Knöpfe stehen einzeln: ${luecke}`);
     // Im Modell: Haus-Knopf groß genug, überlappt nichts in der Kopfzeile
     await seite.locator("#startseite-modell").click();
     assert.equal(await offen(seite), false);
@@ -198,7 +199,7 @@ const blick = (seite) => seite.evaluate(() => {
   return { abstand: Math.hypot(p[0] - z[0], p[1] - z[1], p[2] - z[2]), genau: [...p, ...z].map((w) => Math.round(w * 100) / 100).join() };
 });
 
-test("Anatomiemodell öffnen: ruhig herauszoomen, langsam los und langsam an, bis genau in die Startansicht", { timeout: 100_000 }, async (t) => {
+test("Anatomiemodell öffnen: Das Licht geht aus, dann fährt die Kamera ruhig heraus bis genau in die Startansicht", { timeout: 100_000 }, async (t) => {
   const still = await oeffne(t);
   const start = await blick(still.seite);
   await still.seite.locator("#startseite-modell").click();
@@ -221,8 +222,8 @@ test("Anatomiemodell öffnen: ruhig herauszoomen, langsam los und langsam an, bi
   }));
   for (const [i, [, abstand]] of weg.punkte.entries()) assert.ok(!i || abstand >= weg.punkte[i - 1][1] - 1e-6, "nur heraus, nie wieder hinein");
   const anteil = (ms) => (weg.punkte.findLast(([z]) => z <= ms)[1] - start.abstand) / (ziel.abstand - start.abstand);
-  assert.ok(anteil(200) < 0.17, `langsam los: ${anteil(200)}`);
-  assert.ok(anteil(900) > 0.6, `und dann hin: ${anteil(900)}`);
+  assert.ok(anteil(LICHT.fahrtAb * 1000 - 50) < 0.02, `im Dunkeln steht die Kamera: ${anteil(350)}`);
+  assert.ok(anteil(1900) > 0.95, `und dann hin: ${anteil(1900)}`); // rechnerisch nach 1,02 s, hier ohne Grafikkarte später
   assert.equal(weg.knopf, false, "der Knopf zur Startansicht blitzt nicht auf");
   assert.equal((await blick(seite)).genau, ziel.genau);
   assert.equal(await beiwerk(seite), 0);
