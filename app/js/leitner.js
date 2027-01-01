@@ -23,8 +23,8 @@ export const TAGESWECHSEL_STUNDE = 4;
 
 /** Laufende Nummer des Lerntags (Ortszeit, Wechsel um 04:00) zu einem Zeitpunkt in ms. Gleiche Nummer = gleicher Tag. */
 export function tagVon(ms) {
-  const d = new Date(ms - TAGESWECHSEL_STUNDE * 3_600_000);
-  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / TAG_MS);
+  const d = new Date(ms); // nach der Uhr an der Wand, nicht „vier Stunden abziehen“: Sonst verschiebt die Zeitumstellung den Wechsel
+  return Math.round(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / TAG_MS) - (d.getHours() < TAGESWECHSEL_STUNDE ? 1 : 0);
 }
 
 /** Neues Fach nach einer Bewertung: Nochmal → 1, Schwer → gleich, Gut → +1, Leicht → +2 (höchstens 5).

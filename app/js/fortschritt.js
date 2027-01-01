@@ -1,6 +1,6 @@
 // Merkt, welche Strukturen geschafft sind und in welchem Fach des Wiederholungsplans sie liegen: im privaten
 // Datenbereich der Person (claude.use("db")), sonst nur im Speicher. Gespeicherte Daten sind nie Markup.
-import { MAX_FACH, bewerteKarte, istFaellig, neuesFach, tagVon } from "./leitner.js";
+import { MAX_FACH, bewerteKarte, istFaellig, neuesFach, tagVon, zaehltFuerPlan } from "./leitner.js";
 import { heuteKanon, heuteLeer, merkeZuletzt, meldeAntwort, normalisiereHeute, setzePruefung, setzeZiel, terminVon, vereinigeHeute, zaehleNeues } from "./heute.js";
 import { setzeAuswahl } from "./lernauswahl.js";
 import { loescheFrage, setzeFrage } from "./eigenefragen.js";
@@ -19,6 +19,8 @@ export const LOKAL_SCHLUESSEL = "atlas.lernstand.v1"; // Version im Schlüssel: 
 export const LOKAL_MAX = 400_000; // Zeichen: größer wird nicht lokal gespeichert (Browser-Speicher ist knapp)
 const MAX_EINTRAEGE = 5000;
 const MAX_ID = 200;
+/** Diese Methoden ändern den Stand: Sie nehmen erst auf, was ein zweites Fenster inzwischen gespeichert hat. */
+const AENDERND = ["merke", "vergiss", "stelleWiederHer", "setzeStand", "bewerte", "merkeTeile", "meldeAntwort", "setzePruefung", "setzeAuswahl", "setzeFrage", "loescheFrage", "setzeTagesziel", "merkeZuletzt"];
 
 /** Aus gespeicherten Daten (Datenbank oder lokal): Strings bis 300 Zeichen und Karten { fach, faellig, z } mit gültigen Zahlen,
  *  dazu die offenen Teilfragen (teile.js). */
@@ -39,18 +41,19 @@ function gelesen(dok) {
   return bereinige(dok?.exists ? dok.data() : null);
 }
 
-/** Lokal gespeicherter Stand: kaputtes JSON, fremde Form oder andere Version ergeben einen leeren Stand. */
+const KAPUTT = () => ({ geschafft: [], karten: {}, heute: normalisiereHeute(null), grab: [], von: null, kaputt: true });
+/** Lokal gespeicherter Stand: kaputtes JSON, fremde Form oder andere Version ergeben einen leeren Stand (`kaputt`). */
 function lokalGelesen(roh) {
   try {
     const daten = JSON.parse(roh);
-    if (daten?.version !== 1) return { geschafft: [], karten: {}, heute: normalisiereHeute(null), grab: [], von: null };
+    if (daten?.version !== 1) return KAPUTT();
     return {
       ...bereinige(daten),
       grab: Array.isArray(daten.grab) ? daten.grab.filter(gueltig).slice(0, MAX_EINTRAEGE) : [],
       von: typeof daten.von === "string" && daten.von.length <= MAX_ID ? daten.von : null, // Person, von der der Stand stammt
     };
   } catch {
-    return { geschafft: [], karten: {}, heute: normalisiereHeute(null), grab: [], von: null };
+    return KAPUTT();
   }
 }
 
@@ -94,12 +97,15 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
   // Schlüssel: ohne bekannte Person der allgemeine; sobald die Nutzer-ID da ist, `<allgemein>.<id>` (geteilte Geräte).
   // Der allgemeine Stand geht nie automatisch in ein Konto über – nur, wenn er von genau dieser ID stammt (`von`).
   let lokalGeht = false;
+  let gesehen = null; // der Speicher, wie dieses Fenster ihn zuletzt las oder schrieb: Steht etwas anderes da, war ein zweites Fenster dran
+  let ungesichert = false; // das letzte Schreiben scheiterte (Speicher voll): Der Stand hier ist weiter als der gespeicherte
   let lokalId = null;
   let allgemeinVon = null;
   const ausAllgemein = { geschafft: new Set(), karten: new Map(), grab: new Set(), heute: false };
   const lokalSchluessel = () => (lokalId ? `${LOKAL_SCHLUESSEL}.${lokalId}` : LOKAL_SCHLUESSEL);
   const holeLokal = (schluessel) => {
     const roh = holeSpeicher()?.getItem(schluessel);
+    gesehen = roh ?? null;
     return roh ? lokalGelesen(roh) : null;
   };
   try {
@@ -120,11 +126,16 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
   const heuteFeld = () => (heuteKanon(heuteDaten) === heuteKanon(heuteLeer()) ? {} : { heute: heuteDaten });
   /** true, wenn der Stand jetzt im Browser-Speicher steht. */
   function sichereLokal() {
+    ungesichert = !schreibeLokal();
+    return !ungesichert;
+  }
+  function schreibeLokal() {
     try {
       const roh = JSON.stringify({ version: 1, ...(lokalId ? { von: lokalId } : {}), geschafft: [...geschafft].sort(), ...(karten.size ? { karten: Object.fromEntries(karten) } : {}), ...(grab.size ? { grab: [...grab] } : {}), ...heuteFeld() });
       const ziel = holeSpeicher();
       if (!ziel || roh.length > LOKAL_MAX) return false;
       ziel.setItem(lokalSchluessel(), roh);
+      gesehen = roh;
       return true;
     } catch {
       return false; // gesperrt oder voll: der Stand gilt dann nur für diese Sitzung
@@ -152,6 +163,36 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       /* gesperrt: der Stand bleibt, wie er ist */
     }
     sichereLokal();
+  }
+
+  /** Was ein zweites Fenster inzwischen gespeichert hat, übernehmen: vor jeder Änderung, sonst überschriebe sie es. Der eigene
+   *  Stand ist dann schon gespeichert (jede Änderung schreibt sofort), also gilt der fremde ganz, auch was dort gelöscht wurde.
+   *  Nur wenn das eigene Schreiben zuletzt scheiterte, wird vereinigt. true, wenn sich etwas änderte. */
+  function hole() {
+    if (!lokalGeht || (typeof claude?.use === "function" && !lokalId)) return false; // ohne bekannte Person nichts Fremdes annehmen
+    const vorher = stand();
+    try {
+      const roh = holeSpeicher()?.getItem(lokalSchluessel());
+      if (!roh || roh === gesehen) return false;
+      gesehen = roh;
+      const fremd = lokalGelesen(roh);
+      if (fremd.kaputt) return false;
+      if (ungesichert) vereinige(fremd);
+      else {
+        geschafft.clear();
+        fremd.geschafft.forEach((s) => geschafft.add(s));
+        karten.clear();
+        for (const [s, k] of Object.entries(fremd.karten)) karten.set(s, k);
+        grab.clear();
+        fremd.grab.forEach((s) => grab.add(s));
+        heuteDaten = fremd.heute;
+      }
+    } catch {
+      return false; // gesperrt: der eigene Stand gilt
+    }
+    if (stand() === vorher) return false;
+    hoerer.forEach((f) => f());
+    return true;
   }
 
   const stand = () => standVon(geschafft, Object.fromEntries(karten), heuteDaten);
@@ -218,6 +259,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
         if (stand() === bekannt && !grab.size && !ersatz) continue;
         // Vor jedem set neu lesen: Was ein anderes Gerät merkte, geht nicht verloren.
         const frisch = await lies();
+        hole();
         const mitgenommen = new Set(grab);
         const ueberschreiben = ersatz;
         ersatz = false;
@@ -242,14 +284,18 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     const vorher = ersetzungen;
     const frisch = await lies();
     if (!frisch || schreibt || vorher !== ersetzungen) return;
+    hole();
     if (vereinige(frisch)) {
       bekannt = standVon(frisch.geschafft, frisch.karten, frisch.heute);
       melden();
     }
   }
   seite?.addEventListener?.("visibilitychange", () => {
-    if (seite.visibilityState === "visible") aktualisiere();
+    if (seite.visibilityState !== "visible") return;
+    hole();
+    aktualisiere();
   });
+  seite?.defaultView?.addEventListener?.("storage", (e) => e.key === lokalSchluessel() && hole()); // ein zweites Fenster hat geschrieben
 
   async function lade() {
     const db = await claude?.use?.("db");
@@ -282,6 +328,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
         meldeLangsam(false);
         if (ergebnis) {
           dokument = ergebnis.doc;
+          hole();
           vereinige(ergebnis.gelesen); // Lokales und Gespeichertes: die jüngere Bewertung gewinnt, Vergessenes bleibt weg
           bekannt = standVon(ergebnis.gelesen.geschafft, ergebnis.gelesen.karten, ergebnis.gelesen.heute);
           status = "gespeichert";
@@ -329,7 +376,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
     if (schreiben) schreibe();
   }
 
-  return {
+  const speicherstand = {
     hat: (schluessel) => geschafft.has(schluessel),
     anzahlVon: (schluessel) => schluessel.filter((s) => geschafft.has(s)).length,
     merke(schluessel) {
@@ -406,6 +453,7 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
         geschrieben,
         gilt,
         zurueck() {
+          hole(); // im zweiten Fenster weitergelernt? Dann gilt es nicht mehr
           if (!gilt()) return false;
           verbraucht = true;
           uebernimm(vorher, true);
@@ -428,7 +476,8 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       if (!gueltig(schluessel)) return;
       const zeit = uhr();
       const von = ausgang === undefined ? karten.get(schluessel) : ausgang;
-      const neu = bewerteKarte(von, note, tagVon(zeit));
+      // Richtiges vor der Fälligkeit rückt nicht weiter, egal in welcher Übung: Sonst hieße es nach vier Runden am selben Tag „in 16 Tagen“.
+      const neu = zaehltFuerPlan(von, note !== "nochmal", tagVon(zeit)) ? bewerteKarte(von, note, tagVon(zeit)) : { fach: von.fach, faellig: von.faellig };
       zaehleWennNeu(schluessel);
       karten.set(schluessel, karteRein({ ...neu, z: zeit, offen }));
       grab.delete(schluessel);
@@ -482,12 +531,17 @@ export function erstelleFortschritt({ claude, zeitlimit = ZEITLIMIT, langsamNach
       aendereHeute(merkeZuletzt(heuteDaten, { art, id }, uhr()), { schreiben: false });
     },
     status: () => status,
-    /** Bleibt der Stand ohne Datenbank in diesem Browser (lokaler Speicher da)? */
-    lokal: () => lokalGeht,
+    /** Bleibt der Stand ohne Datenbank in diesem Browser (lokaler Speicher da und nicht voll)? */
+    lokal: () => lokalGeht && !ungesichert,
     beiAenderung: (rueckruf) => hoerer.push(rueckruf),
     /** `rueckruf(true)`, wenn das Laden des gespeicherten Standes länger als ~2 s dauert; `rueckruf(false)`, sobald es vorbei ist. */
     beiLangsamerLadung: (rueckruf) => langsamHoerer.push(rueckruf),
     aktualisiere,
     bereit,
   };
+  for (const name of AENDERND) {
+    const aendere = speicherstand[name];
+    speicherstand[name] = (...angaben) => (hole(), aendere(...angaben));
+  }
+  return speicherstand;
 }

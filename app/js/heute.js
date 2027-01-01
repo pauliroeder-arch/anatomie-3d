@@ -121,8 +121,8 @@ export function meldeAntwort(heute, { ms, kapitel, richtig }) {
   const neu = structuredClone(heute);
   const tag = tagVon(ms);
   const e = (neu.log[tag] ??= { a: 0, z: neu.ziel });
+  if (e.a < e.z) e.z = neu.ziel; // ein schon geschaffter Tag bleibt geschafft, auch wenn das Ziel danach steigt
   e.a += 1;
-  e.z = neu.ziel;
   if (richtig === false && gueltigeId(kapitel)) {
     e.f ??= {};
     e.f[kapitel] = (e.f[kapitel] ?? 0) + 1;
@@ -130,10 +130,13 @@ export function meldeAntwort(heute, { ms, kapitel, richtig }) {
   return raeume(neu, tag);
 }
 
-/** Neues Tagesziel (5, 10 oder 20); andere Werte ändern nichts. */
+/** Neues Tagesziel (5, 10 oder 20); andere Werte ändern nichts. Es gilt auch für heute, nimmt einen geschafften Tag aber nicht zurück. */
 export function setzeZiel(heute, ziel, ms) {
   if (!ZIELE.includes(ziel) || ziel === heute.ziel) return heute;
-  return { ...structuredClone(heute), ziel, zielZ: ms };
+  const neu = { ...structuredClone(heute), ziel, zielZ: ms };
+  const e = neu.log[tagVon(ms)];
+  if (e && e.a < e.z) e.z = ziel;
+  return neu;
 }
 
 /** Woran die Person zuletzt war: Art `tour`, `quiz` oder `struktur` mit ID. Ungültiges ändert nichts. */
