@@ -4,7 +4,7 @@ import { mkdtemp, readFile } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { starteServer, chromium, oeffneApp, APP, bild, speichere, messeLayout } from "./lib.mjs";
+import { starteServer, chromium, oeffneApp, APP, bild, speichere, messeLayout, tippeSuche } from "./lib.mjs";
 import { baueWeb } from "../web.mjs";
 
 const aus = {};
@@ -26,7 +26,7 @@ const zustand = (seite) => seite.evaluate(() => ({
   await seite.waitForTimeout(4000);
   const r = { zustand: await zustand(seite), konsolenfehler };
   await bild(seite, "robust-01-kein-webgl");
-  await seite.locator("#suche").tap(); await seite.keyboard.type("psoas", { delay: 10 }); await seite.locator("#vorschlaege [role=option]").first().tap().catch(() => {});
+  await tippeSuche(seite); await seite.keyboard.type("psoas", { delay: 10 }); await seite.locator("#vorschlaege [role=option]").first().tap().catch(() => {});
   await seite.waitForTimeout(800);
   r.karteNachSuche = await seite.evaluate(() => ({ karteSichtbar: !document.querySelector("#karte").hidden, text: document.querySelector("#karte").innerText.slice(0, 80) }));
   await bild(seite, "robust-02-kein-webgl-karte");
@@ -41,7 +41,7 @@ for (const [name, handler] of [["knochen-abgebrochen", (route) => route.abort("f
   const r = { zustand: await zustand(g.seite), konsolenfehler: g.konsolenfehler.slice(0, 3) };
   if (name.startsWith("muskeln")) { await g.seite.evaluate(() => window.__atlas.zeigeEbene("muskeln", true)).catch(() => {}); await g.seite.waitForTimeout(3000); r.nachMuskelnAn = await g.seite.evaluate(() => ({ hinweis: document.querySelector("#hinweis").textContent, hinweisSichtbar: !document.querySelector("#hinweis").hidden, schalter: document.querySelector("#ebene-muskeln").checked })); }
   await bild(g.seite, "robust-03-modell-" + name);
-  if (!name.startsWith("muskeln")) { await g.seite.locator("#suche").tap().catch(() => {}); await g.seite.keyboard.type("psoas", { delay: 10 }); await g.seite.locator("#vorschlaege [role=option]").first().tap().catch(() => {}); await g.seite.waitForTimeout(800); r.karteNachSuche = await g.seite.evaluate(() => !document.querySelector("#karte").hidden); }
+  if (!name.startsWith("muskeln")) { await tippeSuche(g.seite).catch(() => {}); await g.seite.keyboard.type("psoas", { delay: 10 }); await g.seite.locator("#vorschlaege [role=option]").first().tap().catch(() => {}); await g.seite.waitForTimeout(800); r.karteNachSuche = await g.seite.evaluate(() => !document.querySelector("#karte").hidden); }
   aus["modell-" + name] = r; await g.kontext.close();
 }
 // 3) Neu laden nach Fehler: Knopf
@@ -118,7 +118,7 @@ for (const [name, skript] of [
   const g = await oeffneApp(b, server.url, { breite: 393, hoehe: 852, kontext: mobil });
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   aus.drehen = {};
-  const faelle = [["karte", async () => g.seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r"))], ["ebenenblatt", async () => g.seite.locator("#ebenen-knopf").tap()], ["heute", async () => g.seite.locator("#heute-chip").tap()], ["info", async () => g.seite.locator("#quellen-knopf").tap()], ["quiz-frage", async () => { await g.seite.evaluate(() => void window.__atlas.heute.startRunde({})); }], ["tour", async () => { await g.seite.locator("#suche").fill(""); await g.seite.locator("#suche").tap(); await g.seite.locator("#vorschlaege [role=option]").first().tap(); }]];
+  const faelle = [["karte", async () => g.seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r"))], ["ebenenblatt", async () => g.seite.locator("#ebenen-knopf").tap()], ["heute", async () => g.seite.locator("#heute-chip").tap()], ["info", async () => g.seite.locator("#quellen-knopf").tap()], ["quiz-frage", async () => { await g.seite.evaluate(() => void window.__atlas.heute.startRunde({})); }], ["tour", async () => { await g.seite.locator("#suche").fill(""); await tippeSuche(g.seite); await g.seite.locator("#vorschlaege [role=option]").first().tap(); }]];
   for (const [n, auf] of faelle) {
     await g.seite.setViewportSize({ width: 393, height: 852 }); await g.seite.waitForTimeout(500);
     await auf().catch((e) => (aus.drehen[n] = { fehler: e.message.split("\n")[0] })); await g.seite.waitForTimeout(1000);

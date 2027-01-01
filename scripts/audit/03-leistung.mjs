@@ -6,7 +6,7 @@ import { mkdtemp } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { pathToFileURL } from "node:url";
-import { starteServer, chromium, oeffneApp, GERAETE, speichere, bild } from "./lib.mjs";
+import { starteServer, chromium, oeffneApp, GERAETE, speichere, bild, tippeSuche } from "./lib.mjs";
 import { baueWeb } from "../web.mjs";
 
 const teil = process.argv[2];
@@ -41,7 +41,7 @@ if (wollen("laden")) {
     const tBereit = Date.now() - t0;
     const nav = await seite.evaluate(() => { const n = performance.getEntriesByType("navigation")[0]; const fcp = performance.getEntriesByName("first-contentful-paint")[0]; return { dom: Math.round(n.domContentLoadedEventEnd), fcp: fcp ? Math.round(fcp.startTime) : null }; });
     // Suche bedienbar (Eingabe + Karte)
-    const t1 = Date.now(); await seite.locator("#suche").tap(); await seite.keyboard.type("psoas", { delay: 10 }); await seite.locator("#vorschlaege [role=option]").first().waitFor(); const tSuche = Date.now() - t1;
+    const t1 = Date.now(); await tippeSuche(seite); await seite.keyboard.type("psoas", { delay: 10 }); await seite.locator("#vorschlaege [role=option]").first().waitFor(); const tSuche = Date.now() - t1;
     const gesamt = antworten.reduce((a, x) => a + x.bytes, 0);
     aus.laden[profil] = { ersteSeite_ms: nav.fcp, posterDa_ms: tPoster, bereitBisBedienbar_ms: tBereit, suchantwort_ms: tSuche, uebertragen_KB: Math.round(gesamt / 1024), dateien: antworten.filter((x) => x.bytes > 100000).map((x) => `${x.url} ${Math.round(x.bytes / 1024)}KB @${x.zeit}ms`) };
     await bild(seite, `laden-${profil.replace(" ", "")}`);
@@ -88,7 +88,7 @@ if (wollen("tippen")) {
   };
   await antwort("Ebene Muskeln einschalten (Dock) bis Schalter an", () => seite.locator("label.dock-item[data-ebene=muskeln]").tap(), "document.querySelector('#ebene-muskeln').checked");
   await seite.waitForTimeout(4000);
-  await antwort("Suchfeld tippen bis Vorschlag", async () => { await seite.locator("#suche").tap(); await seite.keyboard.type("gluteus", { delay: 0 }); }, "document.querySelector('#vorschlaege [role=option]')");
+  await antwort("Suchfeld tippen bis Vorschlag", async () => { await tippeSuche(seite); await seite.keyboard.type("gluteus", { delay: 0 }); }, "document.querySelector('#vorschlaege [role=option]')");
   await antwort("Vorschlag antippen bis Karte sichtbar", () => seite.locator("#vorschlaege [role=option]").first().tap(), "!document.querySelector('#karte').hidden");
   await seite.waitForTimeout(2000);
   await antwort("Heute-Chip bis Blatt offen", () => seite.locator("#heute-chip").tap({ timeout: 3000 }).catch(() => {}), "!document.querySelector('#heute').hidden");

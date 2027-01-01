@@ -1,6 +1,6 @@
 // Hauptwege je Gerät: Laden, Suche, Karte, Ebenen, Durchsicht, Tour, Quiz, Info-Dialog, Esc. Bilder + Layout-Messung.
 // Aufruf: node scripts/audit/01-geraete.mjs [geraet ...]
-import { mitApp, oeffneGeraet, GERAETE, bild, speichere, messeLayout } from "./lib.mjs";
+import { mitApp, oeffneGeraet, GERAETE, bild, speichere, messeLayout, tippeSuche } from "./lib.mjs";
 const wahl = process.argv.slice(2);
 const keys = wahl.length ? wahl : ["se", "i15h", "i15q", "i15pq", "ipadh", "ipadq", "desk"];
 const alle = {};
@@ -14,7 +14,7 @@ await mitApp(async ({ browser, server }) => {
     await seite.evaluate(() => window.__atlas.bereit.then(() => true));
     await schritt("02-start", "bereit");
     // Suche
-    await tap("#suche"); await seite.keyboard.type("gluteus med", { delay: 20 }); await schritt("03-suche", "Suche Vorschläge");
+    await tippeSuche(seite); await seite.keyboard.type("gluteus med", { delay: 20 }); await schritt("03-suche", "Suche Vorschläge");
     await tap("#vorschlaege [role=option] >> nth=0"); await seite.waitForTimeout(900); await schritt("04-karte", "Karte Muskel");
     const griff = await seite.evaluate(() => { const k = document.querySelector("#karte"); const r = k.getBoundingClientRect(); return { y: Math.round(r.y), h: Math.round(r.height), vh: innerHeight }; });
     befunde["04-karte"].karteInfo = griff;
@@ -51,7 +51,7 @@ await mitApp(async ({ browser, server }) => {
     await seite.keyboard.press("Escape"); await seite.waitForTimeout(500);
     if (await seite.locator("#heute").isVisible()) await tap("#heute-zu");
     // Tour: leere Suche
-    await seite.locator("#suche").fill(""); await tap("#suche"); await seite.waitForTimeout(500); await schritt("09-leere-suche", "leere Suche, Touren");
+    await seite.locator("#suche").fill(""); await tippeSuche(seite); await seite.waitForTimeout(500); await schritt("09-leere-suche", "leere Suche, Touren");
     await tap("#vorschlaege [role=option] >> nth=0"); await seite.waitForTimeout(1200); await schritt("10-tour", "Tour Schritt 1");
     await tap("#tour-weiter"); await schritt("11-tour-2", "Tour Schritt 2");
     await tap("#tour-ende"); await seite.waitForTimeout(500);

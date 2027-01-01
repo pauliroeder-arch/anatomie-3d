@@ -80,3 +80,10 @@ export function messeLayout(seite) {
     return { vw, vh, scrollX: document.documentElement.scrollWidth > vw + 1 || document.body.scrollWidth > vw + 1, klein, umbruch, ueberRand: ueberRand.slice(0, 12) };
   });
 }
+
+/** Suchfeld antippen; auf dem Handy steckt es hinter der Lupe. */
+export async function tippeSuche(seite, zeit = {}) {
+  const tipp = (sel) => seite.locator(sel).tap(zeit).catch(() => seite.locator(sel).click(zeit));
+  if (!(await seite.locator("#suche").isVisible())) await tipp("#suche-knopf");
+  await tipp("#suche");
+}

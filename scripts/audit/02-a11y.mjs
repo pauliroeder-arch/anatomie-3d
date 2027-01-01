@@ -2,25 +2,29 @@
 // Aufruf: node scripts/audit/02-a11y.mjs
 import { execSync } from "node:child_process";
 import { existsSync, readFileSync } from "node:fs";
+import { tmpdir } from "node:os";
+import { join } from "node:path";
 import { mitApp, oeffneGeraet, GERAETE, bild, speichere, messeLayout } from "./lib.mjs";
 import { messeKontrast } from "./kontrast.mjs";
 
-const AXE = process.env.AUDIT_AXE ?? "/tmp/claude-0/s/879485652847/scratchpad/axe.min.js";
+const AXE = process.env.AUDIT_AXE ?? join(tmpdir(), "axe.min.js"); // sonst aus dem npm-Paket axe-core
 if (!existsSync(AXE)) execSync(`curl -sSL https://cdn.jsdelivr.net/npm/axe-core@4.10.2/axe.min.js -o ${AXE}`);
 const axeQuelle = readFileSync(AXE, "utf8");
 const aus = { kontrast: {}, axe: {}, tab: {}, dialoge: {}, bewegung: {}, zoom: {} };
 
 async function zustaende(seite, mobil, rufe) {
   const tap = (sel) => (mobil ? seite.locator(sel).first().tap({ timeout: 4000 }) : seite.locator(sel).first().click({ timeout: 4000 }));
+  // Auf dem Handy steckt das Suchfeld hinter der Lupe
+  const suche = async () => { if (!(await seite.locator("#suche").isVisible())) await tap("#suche-knopf"); await tap("#suche"); };
   await rufe("start");
-  await tap("#suche"); await seite.keyboard.type("gluteus med", { delay: 15 }); await tap("#vorschlaege [role=option] >> nth=0"); await seite.waitForTimeout(1200);
+  await suche(); await seite.keyboard.type("gluteus med", { delay: 15 }); await tap("#vorschlaege [role=option] >> nth=0"); await seite.waitForTimeout(1200);
   for (const e of ["baender", "nerven", "muskeln", "organe"]) await seite.evaluate((n) => window.__atlas.zeigeEbene(n, true), e);
   await seite.waitForTimeout(500);
   await rufe("karte-alle-ebenen");
   await tap("#ebenen-knopf"); await seite.waitForTimeout(500); await rufe("durchsicht");
   await tap("#ebenen-knopf");
   await seite.evaluate(() => window.__atlas.waehle(null));
-  await tap("#suche"); await seite.waitForTimeout(500); await rufe("leere-suche-touren");
+  await suche(); await seite.waitForTimeout(500); await rufe("leere-suche-touren");
   await seite.keyboard.press("Escape");
   await seite.evaluate(() => window.__atlas.setzeQuiz(true)); await seite.waitForTimeout(400); await rufe("raten");
   await seite.evaluate(() => void window.__atlas.quiz.starteRunde()); await seite.waitForTimeout(800); await rufe("quiz-frage");
@@ -28,6 +32,8 @@ async function zustaende(seite, mobil, rufe) {
   if (await auf.count()) { await (mobil ? auf.tap() : auf.click()); await seite.waitForTimeout(900); await rufe("quiz-aufgeloest"); }
   await tap("#quiz-ende").catch(() => {}); await seite.waitForTimeout(300);
   await seite.evaluate(() => window.__atlas.setzeQuiz(false));
+  for (const s of ["start", "modell", "spiele", "stand"]) { await seite.evaluate((s) => window.__atlas.heute.oeffne({ seite: s }), s); await seite.waitForTimeout(500); await rufe(`ueben-${s}`); }
+  await seite.evaluate(() => window.__atlas.heute.schliesse()); await seite.waitForTimeout(500);
   await tap("#quellen-knopf"); await seite.waitForTimeout(500); await rufe("info-dialog");
   await tap("#einstellungen-knopf"); await seite.waitForTimeout(500); await rufe("einstellungen");
 }
