@@ -191,7 +191,9 @@ const chip = async (seite, muster, richtig = true) => {
   const chips = karte(seite).locator(".antwort-chip");
   await chips.first().waitFor();
   const texte = await chips.allTextContents();
-  await chips.nth(texte.findIndex((x) => muster.test(x) === richtig)).click();
+  const stelle = texte.findIndex((x) => muster.test(x) === richtig);
+  assert.ok(stelle >= 0, `kein passender Chip: ${texte.join(" | ")}`); // nth(-1) träfe sonst still den letzten
+  await chips.nth(stelle).click();
 };
 const balken = (seite) => seite.locator("#quiz-balken").evaluate((b) => Number(b.style.getPropertyValue("--anteil")));
 const beende = (seite) => seite.locator("#quiz-ende").click();
@@ -276,7 +278,7 @@ for (const [breite, hoehe] of [[375, 667], [852, 393]]) {
         return k.length ? "chips" : "selbst";
       });
       if (falsch === "selbst") await knopf(seite, "Weiß ich nicht").or(knopf(seite, "Nicht gewusst")).first().click();
-      else await chip(seite, [/SIAI/, /patellae/, /femoralis/, /Flexion|Beugung|Extension|Streckung/][i], false);
+      else await chip(seite, [/SIAI/, /patellae/, /femoralis/, /^Knie: Extension$/][i], false);
     }
     await karte(seite).locator(".antwort-weiter").click();
     await seite.locator('#karte[data-quiz="wertung"]').waitFor();
