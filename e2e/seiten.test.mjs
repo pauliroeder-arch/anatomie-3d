@@ -3,7 +3,7 @@ import { test, before, after } from "node:test";
 import assert from "node:assert/strict";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
 
 let browser;
 let server;
@@ -241,6 +241,7 @@ for (const [geraet, breite, hoehe] of [["iPhone SE", 320, 568], ["iPhone", 390, 
       await seite.evaluate((w) => { window.__wurf = w; }, wurf);
       await starte(seite, { aus: [`seite:${latein}`] });
       await seite.locator('#karte[data-tast="seiten-frage"]').waitFor();
+      await entsperrt(seite);
       for (const name of ["Links", "Rechts", "Weiß ich nicht"]) {
         const k = await knopf(seite, name).boundingBox();
         assert.ok(k.height >= 44 && k.y >= 0 && k.y + k.height <= hoehe && k.x >= 0 && k.x + k.width <= breite, `${latein}, ${name}: ${JSON.stringify(k)}`);

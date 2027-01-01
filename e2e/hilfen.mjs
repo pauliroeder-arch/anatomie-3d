@@ -111,6 +111,9 @@ export function pixelBei(seite, x, y) {
 }
 
 /** Handy hoch: die Suche steht als Lupe da; ein Tipp klappt das Feld auf. Sonst (Desktop, iPad, quer) bleibt alles, wie es ist. */
+/** Neue Knöpfe nehmen kurz nichts an (Doppeltipp, `sperreKurz`); so lange findet `elementFromPoint` sie nicht. */
+export const entsperrt = (seite, wo = "#karte") => seite.waitForFunction((sel) => !document.querySelector(`${sel} [inert]`), wo);
+
 export async function oeffneSuche(seite) {
   const lupe = seite.locator("#suche-knopf");
   if (await lupe.isVisible()) await lupe.click();

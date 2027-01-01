@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
-import { chromium, oeffneApp } from "./hilfen.mjs";
+import { chromium, oeffneApp, entsperrt } from "./hilfen.mjs";
 import { rollenAus, vorratAus } from "../app/js/werbinich.js";
 
 const daten = (name) => JSON.parse(readFileSync(new URL(`../app/data/${name}.json`, import.meta.url), "utf8"));
@@ -230,6 +230,7 @@ for (const [breite, hoehe] of [[320, 568], [390, 844], [844, 390], [667, 375], [
   test(`Maße ${breite} × ${hoehe}: Karte, Knöpfe und Modell passen`, { timeout: 110_000 }, async (t) => {
     const { seite } = await oeffne(t, { breite, hoehe });
     const pruefe = async (was) => {
+      await entsperrt(seite);
       const m = await seite.evaluate(() => {
         const k = document.getElementById("karte");
         const r = k.getBoundingClientRect();
