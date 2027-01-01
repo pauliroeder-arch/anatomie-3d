@@ -12,6 +12,7 @@ const PROBEN = 3600; // Punkte auf der Oberfläche, an denen Faserrichtung und L
 const PUNKTE = 22; // je Faser
 const ECKEN = 5; // Querschnitt einer Faser
 const VERZUG = 0.22; // so weit liegt die letzte Faser hinter der ersten (Anteil des Wegs)
+const KEHRE = 0.35; // weiter dreht sich eine Faser von ihrer Mitte aus nicht (Kosinus), sonst kreist sie um den Muskel
 const SPITZE = 0.1; // so weit vor dem Ende wird eine wachsende Faser dünn (Anteil des Wegs)
 
 const klemme = (w, von = 0, bis = 1) => Math.min(bis, Math.max(von, w));
@@ -154,7 +155,8 @@ export function faserBahnen(netz, { hoechstens = FASERN, zufall = Math.random, p
   function halbeBahn(von, vorzeichen) {
     const bahn = [];
     let { ort, normale } = von;
-    let richtung = von.richtung.map((w) => w * vorzeichen);
+    const anfang = von.richtung.map((w) => w * vorzeichen);
+    let richtung = anfang;
     for (let i = 0; i < 260; i += 1) {
       const weiter = ort.map((w, a) => w + richtung[a] * schritt);
       const l = o.lies(...weiter, normale, richtung);
@@ -163,6 +165,9 @@ export function faserBahnen(netz, { hoechstens = FASERN, zufall = Math.random, p
       ort = weiter.map((w, a) => w - l.normale[a] * hoch);
       if (Math.hypot(...ort.map((w, a) => w - l.ort[a])) > o.weite * 0.38) break; // über den Rand hinaus
       if (l.richtung.reduce((s, w, a) => s + w * richtung[a], 0) < 0.8) break; // hier knickt der Verlauf
+      if (l.richtung.reduce((s, w, a) => s + w * anfang[a], 0) < KEHRE) break; // über die Kante und auf der Rückseite zurück: kein Muskelverlauf
+      const zuvor = bahn[bahn.length - 3]?.ort;
+      if (zuvor && Math.hypot(...ort.map((w, a) => w - zuvor[a])) < schritt * 1.6) break; // tritt auf der Stelle (Muskelspitze)
       ({ normale, richtung } = l);
       bahn.push({ ort, normale, sehne: l.sehne });
     }

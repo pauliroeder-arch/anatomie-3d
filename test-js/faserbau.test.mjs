@@ -49,6 +49,25 @@ for (const kipp of [false, true]) {
   });
 }
 
+test("spitze Enden: Keine Faser tritt auf der Stelle oder kreist um den Muskel", () => {
+  const g = new THREE.SphereGeometry(1, 16, 24).scale(0.03, 0.1, 0.012), p = g.getAttribute("position");
+  const farbe = new Float32Array(p.count * 4);
+  for (let i = 0; i < p.count; i += 1) {
+    const d = new THREE.Vector3(-p.getX(i), 0.12 - p.getY(i), -p.getZ(i)).normalize(); // alles läuft auf die Spitze zu
+    farbe.set([0, d.x / 2 + 0.5, d.y / 2 + 0.5, d.z / 2 + 0.5], i * 4);
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(farbe, 4));
+  const netz = { ecken: p.array, normalen: g.getAttribute("normal").array, richtungen: Float32Array.from({ length: p.count * 3 }, (_, i) => farbe[Math.floor(i / 3) * 4 + 1 + (i % 3)] * 2 - 1), sehne: new Float32Array(p.count), index: g.index.array };
+  const { bahnen } = faserBahnen(netz, { zufall: folge("spitz") });
+  assert.ok(bahnen.length > 30, String(bahnen.length));
+  for (const { orte } of bahnen) {
+    let weg = 0;
+    for (let i = 3; i < orte.length; i += 3) weg += Math.hypot(orte[i] - orte[i - 3], orte[i + 1] - orte[i - 2], orte[i + 2] - orte[i - 1]);
+    const gerade = Math.hypot(orte[0] - orte.at(-3), orte[1] - orte.at(-2), orte[2] - orte.at(-1));
+    assert.ok(weg < gerade * 1.5, `Umweg ${weg / gerade}`);
+  }
+});
+
 test("derselbe Muskel baut sich immer gleich auf", () => {
   const a = faserBahnen(daten(walze()), { zufall: folge("x") }), b = faserBahnen(daten(walze()), { zufall: folge("x") });
   assert.deepEqual(a, b);
