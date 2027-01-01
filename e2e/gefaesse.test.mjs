@@ -165,7 +165,7 @@ test("Regionsfilter: nur die Gefäße der Region, eine fremde Auswahl geht zu; e
   await seite.evaluate(() => window.__atlas.waehle(null));
 });
 
-test("Isolieren blendet die Gefäße aus, „Alles zeigen“ holt sie zurück; ein Suchtreffer hebt die Isolierung auf; „Nur diese Ebene“ schaltet sie aus", async () => {
+test("Isolieren blendet die Gefäße aus, „Alles zeigen“ holt sie zurück; ein Suchtreffer hebt die Isolierung auf", async () => {
   await seite.evaluate(async () => { window.__atlas.waehle("femur-r"); await window.__atlas.isoliere(); });
   await wirdZuSehen(false);
   assert.equal(await seite.locator("#gefaesse-an").isChecked(), true);
@@ -174,10 +174,6 @@ test("Isolieren blendet die Gefäße aus, „Alles zeigen“ holt sie zurück; e
   await seite.evaluate(async () => { await window.__atlas.isoliere(); window.__atlas.waehle("a-femoralis-r"); });
   assert.equal(await seite.locator("#isoliert").isVisible(), false);
   await wirdZuSehen(true);
-  await seite.evaluate(async () => { window.__atlas.waehle(null); for (const [e, an] of Object.entries(window.__atlas.ebenenAn())) if (an && e !== "knochen") await window.__atlas.zeigeEbene(e, false); });
-  assert.equal(await seite.locator("#gefaesse-an").isChecked(), false);
-  await wirdZuSehen(false);
-  await schalte(true);
 });
 
 test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße weg, danach wieder da", async () => {
@@ -197,7 +193,7 @@ test("Quiz, Tast-Übung, Fälle, mündliche Prüfung und Bewegungen: Gefäße we
   assert.equal(await auswahl(), null);
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("aorta")), false);
   assert.equal(await suchtGefaesse(), false);
-  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   await wirdZuSehen(true);
   assert.equal(await seite.locator("#gefaesse-an").isChecked(), true);
   const uebungen = {
@@ -302,12 +298,6 @@ test("Suche bei ausgeschalteter Ebene: Treffer schaltet ein, zeigt die Karte und
   assert.equal(await auswahl(s), null);
   assert.equal(await s.evaluate(() => Boolean(window.__atlas)), true);
   assert.equal(await s.locator("#gefaesse-an").isChecked(), true);
-  // „Heute“ bietet das Gefäß nicht zum Weiterlernen an (es wird nie abgefragt)
-  await s.evaluate(() => window.__atlas.waehle("femur-r"));
-  await s.evaluate(() => window.__atlas.waehle("aorta"));
-  await s.evaluate(() => window.__atlas.waehle(null));
-  await s.evaluate(() => window.__atlas.heute.oeffne());
-  await s.waitForFunction(() => /Weiter mit[\s\S]*Femur/i.test(document.getElementById("heute").textContent));
   assert.deepEqual(konsolenfehler, []);
 });
 

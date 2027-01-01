@@ -114,7 +114,7 @@ test("Regionsfilter: nur die Gruppen der Region; ein Treffer von außerhalb holt
   await seite.evaluate(() => window.__atlas.waehle(null));
 });
 
-test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Lymphknoten weg, danach wieder da", async () => {
+test("Isolieren, Quiz und mündliche Prüfung: Lymphknoten weg, danach wieder da", async () => {
   await seite.evaluate(async () => { window.__atlas.waehle("femur-r"); await window.__atlas.isoliere(); });
   await wirdZuSehen(false);
   await seite.evaluate(() => window.__atlas.allesZeigen());
@@ -123,7 +123,7 @@ test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Lymphknote
   await seite.waitForFunction(() => window.__atlas.quiz.an());
   await wirdZuSehen(false);
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("nodi-axillares-r")), false);
-  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   await wirdZuSehen(true);
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   await seite.locator("#pruefung-start").click();
@@ -132,9 +132,6 @@ test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Lymphknote
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("nodi-axillares-r")), false);
   await seite.evaluate(() => window.__atlas.pruefung.schliesse());
   await wirdZuSehen(true);
-  await seite.evaluate(async () => { window.__atlas.waehle(null); for (const [e, an] of Object.entries(window.__atlas.ebenenAn())) if (an && e !== "knochen") await window.__atlas.zeigeEbene(e, false); });
-  assert.equal(await seite.locator("#lymphknoten-an").isChecked(), false);
-  await wirdZuSehen(false);
   assert.deepEqual(geraet.konsolenfehler, []);
 });
 

@@ -52,7 +52,7 @@ const sauber = ({ konsolenfehler, fremde }) => {
   assert.deepEqual(fremde, []);
 };
 async function startePruefung(seite, { dauer = 5 } = {}) {
-  await seite.locator("#heute-chip").click();
+  if (!(await seite.evaluate(() => window.__atlas.heute.offen()))) await seite.locator("#heute-chip").click(); // nach einer Prüfung ist „Üben“ von selbst wieder da
   await seite.locator("#heute.da").waitFor();
   await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
   await seite.locator("#pruefung.da").waitFor();

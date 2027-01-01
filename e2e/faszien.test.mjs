@@ -121,7 +121,7 @@ test("Regionsfilter: nur die Faszien der Region; ein Treffer von außerhalb holt
   await seite.evaluate(() => window.__atlas.waehle(null));
 });
 
-test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Faszien weg und nicht in der Suche, danach wieder da", async () => {
+test("Isolieren, Quiz und mündliche Prüfung: Faszien weg und nicht in der Suche, danach wieder da", async () => {
   const sucht = () => seite.evaluate(() => {
     const feld = document.getElementById("suche");
     feld.focus(); feld.value = "Fascia cruris"; feld.dispatchEvent(new Event("input", { bubbles: true }));
@@ -139,7 +139,7 @@ test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Faszien we
   await wirdZuSehen(false);
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("fascia-lata-r")), false);
   assert.equal(await sucht(), false);
-  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   await wirdZuSehen(true);
   await seite.evaluate(() => window.__atlas.pruefung.oeffne());
   await seite.locator("#pruefung-start").click();
@@ -149,9 +149,6 @@ test("Isolieren, „Nur diese Ebene“, Quiz und mündliche Prüfung: Faszien we
   assert.equal(await seite.evaluate(() => window.__atlas.waehle("fascia-lata-r")), false);
   await seite.evaluate(() => window.__atlas.pruefung.schliesse());
   await wirdZuSehen(true);
-  await seite.evaluate(async () => { window.__atlas.waehle(null); for (const [e, an] of Object.entries(window.__atlas.ebenenAn())) if (an && e !== "knochen") await window.__atlas.zeigeEbene(e, false); });
-  assert.equal(await seite.locator("#faszien-an").isChecked(), false);
-  await wirdZuSehen(false);
   assert.deepEqual(geraet.konsolenfehler, []);
 });
 

@@ -233,7 +233,7 @@ test("Quiz läuft am weiblichen Körper; der Schalter ruht so lange und die Eins
   await seite.waitForFunction(() => window.__atlas.quiz.an());
   assert.equal(await seite.locator(".koerper-wahl").isVisible(), false);
   assert.equal(await seite.evaluate(() => window.__atlas.weiblich.an()), true);
-  await seite.evaluate(() => window.__atlas.setzeQuiz(true));
+  await seite.evaluate(() => window.__atlas.setzeQuiz(false));
   await seite.waitForFunction(() => !window.__atlas.quiz.an());
   assert.equal(await seite.locator(".koerper-wahl").isVisible(), true);
   assert.deepEqual(geraet.konsolenfehler, []);

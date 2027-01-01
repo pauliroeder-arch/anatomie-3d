@@ -79,7 +79,7 @@ const VOLL = { baut: false, voll: true, huellen: 0 };
 /** Der Flug von vorn: Der erste kann vorbei sein, bis der Test hinsieht. */
 const neuerFlug = async (seite) => {
   await seite.evaluate(() => window.__atlas.bauplan.fertigstellen());
-  await seite.waitForFunction(() => !document.getElementById("startseite").classList.contains("baut") && !document.querySelector(".startseite-leer"));
+  await seite.waitForFunction(() => !document.getElementById("startseite").classList.contains("baut") && !document.getElementById("startseite").getAnimations({ subtree: true }).length);
   await seite.evaluate(() => { document.getElementById("startseite").classList.add("baut"); window.__atlas.startseite.modellDa(); });
 };
 
