@@ -107,8 +107,7 @@ for (const [name, skript] of [
   aus.mehrfachQuizStand = await g.seite.evaluate(() => ({ an: window.__atlas.quiz.an(), leiste: !document.querySelector("#quizleiste").hidden }));
   await g.seite.evaluate(() => window.__atlas.setzeQuiz(false)); await g.seite.waitForTimeout(600);
   // Suchvorschlag mehrfach hintereinander
-  await g.seite.locator("#suche").fill("");
-  for (const w of ["psoas", "gluteus", "femur", "ischiadicus", "tibia"]) { await g.seite.locator("#suche").fill(w); await g.seite.keyboard.press("Enter"); await g.seite.waitForTimeout(60); }
+  for (const w of ["psoas", "gluteus", "femur", "ischiadicus", "tibia"]) { await tippeSuche(g.seite, { timeout: 4000 }); await g.seite.locator("#suche").fill(w); await g.seite.keyboard.press("Enter"); await g.seite.waitForTimeout(60); }
   await g.seite.waitForTimeout(2000);
   aus.mehrfachTippen = { ebene, offeneDialoge: dialoge, abfrage: await g.seite.evaluate(() => window.__atlas.quiz.an()), quizLeiste: await g.seite.evaluate(() => !document.querySelector("#quizleiste").hidden), auswahlNachSuche: await g.seite.evaluate(() => window.__atlas.auswahl()), konsolenfehler: g.konsolenfehler.slice(0, 4) };
   await g.kontext.close();
@@ -118,7 +117,7 @@ for (const [name, skript] of [
   const g = await oeffneApp(b, server.url, { breite: 393, hoehe: 852, kontext: mobil });
   await g.seite.evaluate(() => window.__atlas.bereit.then(() => true));
   aus.drehen = {};
-  const faelle = [["karte", async () => g.seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r"))], ["ebenenblatt", async () => g.seite.locator("#ebenen-knopf").tap()], ["heute", async () => g.seite.locator("#heute-chip").tap()], ["info", async () => g.seite.locator("#quellen-knopf").tap()], ["quiz-frage", async () => { await g.seite.evaluate(() => void window.__atlas.heute.startRunde({})); }], ["tour", async () => { await g.seite.locator("#suche").fill(""); await tippeSuche(g.seite); await g.seite.locator("#vorschlaege [role=option]").first().tap(); }]];
+  const faelle = [["karte", async () => g.seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r"))], ["ebenenblatt", async () => g.seite.locator("#ebenen-knopf").tap()], ["heute", async () => g.seite.locator("#heute-chip").tap()], ["info", async () => g.seite.locator("#quellen-knopf").tap()], ["quiz-frage", async () => { await g.seite.evaluate(() => void window.__atlas.heute.startRunde({})); }], ["tour", async () => { await tippeSuche(g.seite); await g.seite.locator("#suche").fill(""); await g.seite.locator("#vorschlaege [role=option]").first().tap(); }]];
   for (const [n, auf] of faelle) {
     await g.seite.setViewportSize({ width: 393, height: 852 }); await g.seite.waitForTimeout(500);
     await auf().catch((e) => (aus.drehen[n] = { fehler: e.message.split("\n")[0] })); await g.seite.waitForTimeout(1000);

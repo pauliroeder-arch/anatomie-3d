@@ -121,7 +121,7 @@ await mitApp(async ({ browser, server }) => {
     await seite.evaluate(() => window.__atlas.waehle("gluteus-medius-r")); await seite.waitForTimeout(80);
     const laufend = await seite.evaluate(() => document.getAnimations().map((a) => ({ ziel: a.effect?.target?.id || a.effect?.target?.className?.toString().slice(0, 30), art: a.constructor.name, name: a.animationName || a.transitionProperty })));
     const t0 = await seite.evaluate(() => performance.now());
-    const flug = await seite.evaluate(async () => { const v = window.__atlas.viewer; const p0 = v.camera.position.clone(); window.__atlas.waehle("psoas-major-l"); await new Promise((r) => setTimeout(r, 120)); const p1 = v.camera.position.clone(); await new Promise((r) => setTimeout(r, 1500)); const p2 = v.camera.position.clone(); return { schrittNach120ms: p1.distanceTo(p0), gesamt: p2.distanceTo(p0), restNach1600ms: p2.distanceTo(p1) }; }).catch((e) => String(e));
+    const flug = await seite.evaluate(async () => { const v = window.__atlas.viewer; const p0 = v.kamera.position.clone(); window.__atlas.waehle("psoas-major-l"); await new Promise((r) => setTimeout(r, 120)); const p1 = v.kamera.position.clone(); await new Promise((r) => setTimeout(r, 1500)); const p2 = v.kamera.position.clone(); return { schrittNach120ms: p1.distanceTo(p0), gesamt: p2.distanceTo(p0), restNach1600ms: p2.distanceTo(p1) }; }).catch((e) => String(e));
     aus.bewegung = { laufendeAnimationenBeiReduce: laufend, kameraflug: flug };
     await kontext.close();
   }
