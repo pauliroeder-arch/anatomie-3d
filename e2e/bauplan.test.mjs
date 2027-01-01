@@ -70,6 +70,48 @@ test("Einflug: Der erste Tipp stellt das Skelett fertig, der zweite macht das Li
   assert.deepEqual(konsolenfehler, []);
 });
 
+/** Der Knopf „Weiterlernen“: gefüllt oder nur Umriss, samt dem, was die Bewegung dazulegt. */
+const knopfStand = (seite) => seite.evaluate(() => {
+  const k = document.getElementById("startseite-ueben"), farbe = (e) => getComputedStyle(e).backgroundColor;
+  return { baut: document.getElementById("startseite").classList.contains("baut"), voll: farbe(k) !== farbe(document.getElementById("startseite-erklaerungen")), huellen: document.querySelectorAll(".startseite-leer").length };
+});
+const VOLL = { baut: false, voll: true, huellen: 0 };
+/** Der Flug von vorn: Der erste kann vorbei sein, bis der Test hinsieht. */
+const neuerFlug = async (seite) => {
+  await seite.evaluate(() => window.__atlas.bauplan.fertigstellen());
+  await seite.waitForFunction(() => !document.getElementById("startseite").classList.contains("baut") && !document.querySelector(".startseite-leer"));
+  await seite.evaluate(() => { document.getElementById("startseite").classList.add("baut"); window.__atlas.startseite.modellDa(); });
+};
+
+test("Knöpfe: „Weiterlernen“ ist gezeichnet, solange die Knochen fliegen, und füllt sich mit dem letzten; es bewegt sich nichts weiter", { timeout: 60_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.waitForFunction(() => window.__atlas.bauplan?.zustand() === "blatt");
+  await neuerFlug(seite);
+  assert.deepEqual(await knopfStand(seite), { baut: true, voll: false, huellen: 0 });
+  const platz = () => seite.evaluate(() => ["startseite-ueben", "startseite-erklaerungen"].map((id) => { const r = document.getElementById(id).getBoundingClientRect(); return [r.x, r.y, r.width, r.height]; }));
+  const vorher = await platz();
+  // Ein Tipp aufs Skelett stellt es fertig: Auch der Knopf füllt sich dann, die Hülle ist fürs Vorlesen nicht da
+  const gleich = await seite.evaluate(() => { document.getElementById("startseite-modell").click(); const h = document.querySelector(".startseite-leer"); return [h?.getAttribute("aria-hidden"), h?.querySelectorAll("[id]").length]; });
+  assert.deepEqual(gleich, ["true", 0]);
+  assert.equal(await seite.getByRole("button", { name: /^Weiterlernen/ }).count(), 1);
+  await seite.waitForFunction(() => !document.querySelector(".startseite-leer") && !document.getElementById("startseite").getAnimations({ subtree: true }).length);
+  assert.deepEqual(await knopfStand(seite), VOLL);
+  assert.deepEqual(await platz(), vorher);
+  assert.deepEqual(konsolenfehler, []);
+});
+
+test("Knöpfe: Ein Tipp mitten in der Bewegung geht sofort; danach und bei „Bewegung reduzieren“ sind sie gleich fertig", { timeout: 90_000 }, async (t) => {
+  const { seite } = await oeffne(t);
+  await seite.waitForFunction(() => window.__atlas.bauplan?.zustand() === "blatt");
+  await neuerFlug(seite);
+  await seite.evaluate(() => { document.getElementById("startseite-modell").click(); document.getElementById("startseite-ueben").click(); });
+  await seite.locator("#heute").waitFor({ state: "visible" });
+  assert.deepEqual(await knopfStand(seite), VOLL);
+  const ruhig = await oeffne(t, { bewegung: "reduce" });
+  await ruhig.seite.waitForFunction(() => window.__atlas.bauplan?.zustand() === "blatt");
+  assert.deepEqual(await knopfStand(ruhig.seite), VOLL);
+});
+
 test("Ruhiges Blatt zeichnet nicht weiter, und nach dem Lichtwechsel ist der Grafikspeicher wieder frei", { timeout: 60_000 }, async (t) => {
   const { seite } = await oeffne(t);
   await seite.waitForFunction(() => window.__atlas.bauplan?.zustand() === "blatt");

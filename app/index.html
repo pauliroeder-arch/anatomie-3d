@@ -1758,10 +1758,16 @@ html:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .feld
   --knopfrand: 1.5px; position: relative; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; min-width: 0; min-height: 60px; padding: 6px 10px; border: var(--knopfrand) solid var(--tinte); border-radius: 999px;
   font: 600 17px/1.2 var(--ui); letter-spacing: -.01em; text-align: center; white-space: nowrap; color: var(--tinte); background: var(--papier); box-shadow: none;
 }
-.startseite-knopf.voll { color: var(--papier); background: var(--tinte); }
+.startseite-knopf.voll { color: var(--papier); background: var(--tinte); transition: transform 120ms var(--aus); }
 .startseite-knopf:is(:hover, :active) { background: #eceefa; }
 .startseite-knopf.voll:is(:hover, :active) { background: #1a2c78; }
 .startseite-knopf:active { transform: scale(.97); }
+/* Solange die Knochen noch fliegen, ist auch „Weiterlernen“ nur gezeichnet; mit dem letzten läuft Tinte hinein (startseite.js) */
+.startseite-leer { position: absolute; inset: calc(-1 * var(--knopfrand)); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 1px; padding: 6px 10px; border: var(--knopfrand) solid var(--tinte); border-radius: inherit; color: var(--tinte); background: var(--papier); pointer-events: none; }
+@media (prefers-reduced-motion: no-preference) {
+  .startseite.baut .startseite-knopf.voll { color: var(--tinte); background: var(--papier); }
+  .startseite.baut .startseite-knopf.voll:is(:hover, :active) { background: #eceefa; }
+}
 .startseite :focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; box-shadow: none; }
 .startseite-modell:focus-visible { outline-width: 2px; outline-offset: -8px; }
 .startseite-knopf small { font: 500 13px/1.2 var(--ui); letter-spacing: 0; font-variant-numeric: tabular-nums; }
@@ -1967,7 +1973,7 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
   </div>
 </main>
 <!-- Startbildschirm: das Skelett selbst und zwei Knöpfe (js/startseite.js) -->
-<section id="startseite" class="startseite" aria-labelledby="startseite-titel" hidden>
+<section id="startseite" class="startseite baut" aria-labelledby="startseite-titel" hidden>
   <div class="blattrahmen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="startseite-kopf">
     <h2 id="startseite-titel">Lernatlas <small>Bewegungsapparat</small></h2>

@@ -6,6 +6,7 @@ import { erstelleBauplan } from "./bauplan.js";
 import { LICHT } from "./einflug.js";
 import { erstelleOeffnen } from "./oeffnen.js";
 
+const FUELLEN = 290; // ms, bis „Weiterlernen“ voll ist
 const PAPIER = "#fbfaf6", NACHT = "#11182d"; // Farbe der Browserleiste
 
 const GESEHEN = "atlas.willkommen.gesehen"; // derselbe Merker wie früher beim Willkommen: Neue lesen einmal, woher die Inhalte sind
@@ -26,6 +27,34 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   let alt = null; // Blick vor dem Öffnen: { kamera, breite }; null beim ersten Mal (dann gilt die Startansicht)
 
   let breite = fenster.innerWidth;
+  let tinte = []; // was sich an den Knöpfen gerade bewegt, samt der leeren Hülle
+  const bewegt = () => !oeffnen.ruhig() && !fenster.__startHaken?.ohneBewegung;
+
+  /** „Weiterlernen“ ist gefüllt, ohne Bewegung. */
+  function fertigeKnoepfe() {
+    seite.classList.remove("baut");
+    for (const t of tinte) t.cancel?.(), t.remove?.();
+    tinte = [];
+  }
+  /** Der letzte Knochen sitzt: Tinte läuft in „Weiterlernen“, bis dahin nur ein Umriss, und stößt am Ende „Erklärungen“ sanft an. */
+  function fuelleKnoepfe() {
+    if (!offen || !seite.classList.contains("baut")) return;
+    fertigeKnoepfe();
+    const knopf = el("startseite-ueben"), daneben = el("startseite-erklaerungen");
+    const leer = dokument.createElement("span"); // der Umriss liegt noch darüber und weicht nach rechts
+    leer.className = "startseite-leer";
+    leer.setAttribute("aria-hidden", "true");
+    leer.append(...[...knopf.childNodes].map((k) => k.cloneNode(true)));
+    for (const k of leer.querySelectorAll("[id]")) k.removeAttribute("id");
+    knopf.append(leer);
+    const rand = (x) => ({ clipPath: `polygon(calc(${x}% + 9px) -5%, 110% -5%, 110% 105%, calc(${x}% - 9px) 105%)` }); // schräg wie das Licht
+    const lauf = leer.animate([rand(-8), rand(108)], { duration: FUELLEN, easing: "cubic-bezier(.4, .1, .5, .95)", fill: "both" });
+    lauf.finished.then(() => leer.remove(), () => {});
+    tinte = [lauf, leer];
+    if (!daneben.offsetWidth) return;
+    const nebeneinander = daneben.getBoundingClientRect().left > knopf.getBoundingClientRect().left + 10;
+    tinte.push(daneben.animate([{ translate: "0 0" }, { translate: nebeneinander ? "4px 0" : "0 4px", easing: "ease-in-out", offset: 0.35 }, { translate: "0 0" }], { delay: FUELLEN * 0.78, duration: 260, easing: "ease-out" }));
+  }
 
   const neu = () => {
     try {
@@ -96,6 +125,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   function schliesse({ karte = true, fokus = karte, blick = true, licht = false } = {}) {
     if (!offen) return;
     offen = false;
+    fertigeKnoepfe();
     dokument.body.classList.remove("startseite-offen");
     seite.hidden = true;
     seite.classList.remove("steht");
@@ -175,9 +205,10 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     aktualisiere,
     /** Gleich beim Laden, noch ohne Modell: das leere Blatt. In den Tests nur mit `willkommen`, wie früher das Willkommen. */
     zeigeErste() {
-      if (offen || fenster.__startHaken?.ohneWillkommen || atlas.kamPerLink || atlas.auswahl?.() || atlas.quiz?.an()) return blatt(offen);
+      if (offen || fenster.__startHaken?.ohneWillkommen || atlas.kamPerLink || atlas.auswahl?.() || atlas.quiz?.an()) return offen || fertigeKnoepfe(), blatt(offen);
       alt = null;
       el("startseite-neu").hidden = !neu();
+      if (!bewegt()) fertigeKnoepfe();
       zeige();
       seite.classList.add("steht");
       merke();
@@ -186,7 +217,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
     modellDa() {
       plan = atlas.bauplan = erstelleBauplan(atlas.viewer, { fenster });
       if (!offen) return;
-      plan.zeige({ flug: !oeffnen.ruhig() && !fenster.__startHaken?.ohneBewegung });
+      plan.zeige({ flug: bewegt(), beiStand: fuelleKnoepfe });
       rahme();
       atlas.viewer.zeichne(); // im selben Bild: Sonst stünde kurz das Modell da
     },

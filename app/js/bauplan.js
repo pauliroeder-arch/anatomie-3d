@@ -82,6 +82,7 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
   let vonNacht = false; // Haus-Knopf: Das Blatt kommt aus dem Dunkel
   let zeit = 0.2; // s: Dauer der Blende
   let fertigRuf = null;
+  let standRuf = null; // sobald der letzte Knochen sitzt
   let merk = "";
   let warm = false; // das Modell wurde einmal gezeichnet: Beim Licht ruckelt dann nichts mehr
   let grob = false, bilder = [], letztes = 0;
@@ -190,9 +191,11 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
     renderer.render(auftrag.blatt, flach);
     renderer.autoClear = loescht;
   }
+  const melde = () => { const ruf = standRuf; standRuf = null; ruf?.(); };
   const wechsle = (neu) => ((zustand = neu), (beginn = null), (bilder = []), (letztes = 0));
   function ende() {
     wechsle("aus");
+    standRuf = null;
     raeume();
     viewer.setzeVorhang(null);
     const ruf = fertigRuf;
@@ -215,6 +218,7 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
     kamera.updateMatrixWorld(true);
     if (!warm) modell(), (warm = true);
     if (zustand === "blatt") {
+      if (fliegt && t >= EINFLUG) melde();
       if (fliegt && t >= RUHE) fliegt = false;
       const nach = t - EINFLUG, dreht = (nach - WENDE.ab) / WENDE.dauer;
       figur.rotation.y = fliegt && dreht > 0 && dreht < 1 ? -THREE.MathUtils.degToRad(WENDE.grad * Math.sin(Math.PI * dreht) ** 2) : 0;
@@ -260,14 +264,15 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
     zustand: () => zustand,
     /** Der Aufbau läuft noch (ein Tipp stellt ihn erst fertig). */
     baut: () => zustand === "blatt" && fliegt && (beginn === null || fenster.performance.now() - beginn < EINFLUG * 1000),
-    /** Blatt zeigen. `flug`: Die Knochen fliegen ein; `ausDunkel`: Es blendet aus der Nacht ein. */
-    zeige({ flug = false, ausDunkel = false } = {}) {
+    /** Blatt zeigen. `flug`: Die Knochen fliegen ein; `beiStand`: Rückruf, sobald dabei der letzte Knochen sitzt; `ausDunkel`: Es blendet aus der Nacht ein. */
+    zeige({ flug = false, ausDunkel = false, beiStand = null } = {}) {
       const ruf = fertigRuf;
       fertigRuf = null;
       ruf?.();
       sammle();
       merk = "";
       fliegt = flug;
+      standRuf = flug ? beiStand : null;
       vonNacht = ausDunkel;
       wechsle("blatt");
       viewer.setzeVorhang({ male, neu: () => (sammle(), (merk = "")) });
@@ -283,6 +288,7 @@ export function erstelleBauplan(viewer, { fenster = window } = {}) {
     fertigstellen() {
       if (!fliegt) return;
       fliegt = false;
+      melde();
       vonNacht = false;
       viewer.zeichneBald();
     },
