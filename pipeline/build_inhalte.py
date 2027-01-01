@@ -2,7 +2,9 @@
 content/knorpel.toml, content/nerven.toml und content/organe.toml und prüft alles gegen die Zusammenfassung.
 Die Begriffe aus content/suchbegriffe.toml kommen nur für die Suche dazu, sie stehen auf keiner Karte.
 
-    .venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json [--alle]
+    .venv/bin/python -I pipeline/build_inhalte.py [--anker build/anker.json] [--aus app/data/strukturen.json] [--alle]
+
+Ohne --anker gelten die Punkte aus content/anker.json, dann braucht es keinen Modellbau. Nach einem Knochenbau build/anker.json dorthin kopieren.
 
 Bricht bei jedem Verstoß ab und schreibt dann nichts. Jeder Lauf schreibt zum Gegenlesen
 `bezuege.txt` (Muskelbezüge je Knochenpunkt) und `namen.txt` (Namen und ihre Belege) in den
@@ -128,7 +130,7 @@ def ergaenze_punkte(strukturen: list[dict], muskeln: list, abfrage: dict[str, di
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Baut strukturen.json und prüft die Inhalte.")
-    parser.add_argument("--anker", required=True, help="build/anker.json aus build_knochen.py")
+    parser.add_argument("--anker", default=str(WURZEL / "content" / "anker.json"), help="anker.json aus build_knochen.py")
     parser.add_argument("--aus", default=str(WURZEL / "app" / "data" / "strukturen.json"))
     parser.add_argument("--alle", action="store_true", help="auch ungeprüfte Punkte (nur für Prüfbilder)")
     parser.add_argument("--bericht", default=str(WURZEL / "build"), help="Ordner für bezuege.txt und namen.txt")

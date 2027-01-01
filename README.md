@@ -72,7 +72,8 @@ npm run modell-baender
 npm run modell-knorpel
 scripts/weiblich_holen.sh && .venv/bin/python -I pipeline/build_weiblich.py   # weibliches Becken (Human Reference Atlas, CC BY 4.0)
 npm run modell-weiblich
-.venv/bin/python -I pipeline/build_inhalte.py --anker build/anker.json --aus app/data/strukturen.json
+cp build/anker.json content/anker.json   # Punkte am Knochen; damit lassen sich Karten auch ohne Modellbau neu bauen
+.venv/bin/python -I pipeline/build_inhalte.py --aus app/data/strukturen.json
 ```
 
 1. `build_knochen.py` wählt die Knochen aus, glättet sie und setzt die Anker der Punkte. Ergebnis: `build/knochen.glb` und `build/anker.json`.

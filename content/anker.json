@@ -1,0 +1,4371 @@
+{
+ "os-ilium": {
+  "anker": [
+   [
+    -0.094,
+    0.95537,
+    -0.01802
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "os-ilium-l": {
+  "anker": [
+   [
+    0.094,
+    0.95537,
+    -0.01802
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "os-ischii": {
+  "anker": [
+   [
+    -0.055,
+    0.80404,
+    -0.04735
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.11
+  ]
+ },
+ "os-ischii-l": {
+  "anker": [
+   [
+    0.055,
+    0.80404,
+    -0.04735
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "os-pubis": {
+  "anker": [
+   [
+    -0.00502,
+    0.84078,
+    0.04032
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.09
+  ]
+ },
+ "os-pubis-l": {
+  "anker": [
+   [
+    0.00503,
+    0.84078,
+    0.04032
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "seitenflaechen-wirbelkoerper-th12-l4": {
+  "anker": [
+   [
+    -0.02175,
+    1.14878,
+    -0.03094
+   ],
+   [
+    -0.022,
+    1.10431,
+    -0.00647
+   ],
+   [
+    -0.02303,
+    1.06931,
+    -0.00656
+   ],
+   [
+    -0.02224,
+    1.03707,
+    -0.00838
+   ],
+   [
+    -0.02522,
+    1.015,
+    -0.0189
+   ]
+  ],
+  "herkunft": [
+   "regel",
+   "regel",
+   "regel",
+   "regel",
+   "regel"
+  ],
+  "roh_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "seitenflaechen-wirbelkoerper-th12-l4-l": {
+  "anker": [
+   [
+    0.02175,
+    1.14878,
+    -0.03094
+   ],
+   [
+    0.022,
+    1.10431,
+    -0.00647
+   ],
+   [
+    0.02303,
+    1.06931,
+    -0.00656
+   ],
+   [
+    0.02226,
+    1.03707,
+    -0.00838
+   ],
+   [
+    0.02522,
+    1.015,
+    -0.0189
+   ]
+  ],
+  "herkunft": [
+   "spiegel",
+   "spiegel",
+   "spiegel",
+   "spiegel",
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.02,
+   0.0
+  ]
+ },
+ "procc-costales-l1-l5": {
+  "anker": [
+   [
+    -0.03721,
+    1.11246,
+    -0.04221
+   ],
+   [
+    -0.04179,
+    1.08305,
+    -0.04046
+   ],
+   [
+    -0.04172,
+    1.05027,
+    -0.03192
+   ],
+   [
+    -0.04437,
+    1.02228,
+    -0.0332
+   ],
+   [
+    -0.05292,
+    0.99668,
+    -0.03217
+   ]
+  ],
+  "herkunft": [
+   "regel",
+   "regel",
+   "regel",
+   "regel",
+   "regel"
+  ],
+  "roh_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "procc-costales-l1-l5-l": {
+  "anker": [
+   [
+    0.03721,
+    1.11246,
+    -0.04221
+   ],
+   [
+    0.04179,
+    1.08305,
+    -0.04046
+   ],
+   [
+    0.04173,
+    1.05027,
+    -0.03192
+   ],
+   [
+    0.04437,
+    1.02228,
+    -0.0332
+   ],
+   [
+    0.05292,
+    0.99668,
+    -0.03217
+   ]
+  ],
+  "herkunft": [
+   "spiegel",
+   "spiegel",
+   "spiegel",
+   "spiegel",
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0,
+   0.0,
+   0.02,
+   0.0,
+   0.0
+  ]
+ },
+ "crista-iliaca": {
+  "anker": [
+   [
+    -0.12474,
+    0.99862,
+    0.00619
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.06
+  ]
+ },
+ "crista-iliaca-l": {
+  "anker": [
+   [
+    0.12474,
+    0.99862,
+    0.00619
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-iliaca-anterior-superior": {
+  "anker": [
+   [
+    -0.12061,
+    0.94506,
+    0.05573
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.18
+  ]
+ },
+ "spina-iliaca-anterior-superior-l": {
+  "anker": [
+   [
+    0.12061,
+    0.94506,
+    0.05573
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-iliaca-anterior-inferior": {
+  "anker": [
+   [
+    -0.09379,
+    0.88869,
+    0.0236
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.15
+  ]
+ },
+ "spina-iliaca-anterior-inferior-l": {
+  "anker": [
+   [
+    0.09379,
+    0.88869,
+    0.0236
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-iliaca-posterior-superior": {
+  "anker": [
+   [
+    -0.03834,
+    0.94915,
+    -0.08178
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.1
+  ]
+ },
+ "spina-iliaca-posterior-superior-l": {
+  "anker": [
+   [
+    0.03834,
+    0.94915,
+    -0.08178
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-iliaca-posterior-inferior": {
+  "anker": [
+   [
+    -0.04729,
+    0.91607,
+    -0.05791
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.1
+  ]
+ },
+ "spina-iliaca-posterior-inferior-l": {
+  "anker": [
+   [
+    0.04729,
+    0.91607,
+    -0.05791
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-glutea-anterior": {
+  "anker": [
+   [
+    -0.10412,
+    0.96877,
+    -0.01314
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "linea-glutea-anterior-l": {
+  "anker": [
+   [
+    0.10412,
+    0.96877,
+    -0.01314
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-glutea-posterior": {
+  "anker": [
+   [
+    -0.06513,
+    0.95392,
+    -0.07027
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "linea-glutea-posterior-l": {
+  "anker": [
+   [
+    0.06513,
+    0.95392,
+    -0.07027
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-glutea-inferior": {
+  "anker": [
+   [
+    -0.10187,
+    0.90446,
+    0.00458
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "linea-glutea-inferior-l": {
+  "anker": [
+   [
+    0.10187,
+    0.90446,
+    0.00458
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-iliaca": {
+  "anker": [
+   [
+    -0.08791,
+    0.93806,
+    -0.00738
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.44
+  ]
+ },
+ "fossa-iliaca-l": {
+  "anker": [
+   [
+    0.08791,
+    0.93806,
+    -0.00738
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "facies-auricularis": {
+  "anker": [
+   [
+    -0.0516,
+    0.92983,
+    -0.03492
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "facies-auricularis-l": {
+  "anker": [
+   [
+    0.0516,
+    0.92983,
+    -0.03492
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-iliaca": {
+  "anker": [
+   [
+    -0.05615,
+    0.98637,
+    -0.0654
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "tuberositas-iliaca-l": {
+  "anker": [
+   [
+    0.05615,
+    0.98637,
+    -0.0654
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-arcuata": {
+  "anker": [
+   [
+    -0.05551,
+    0.88715,
+    0.00408
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.23
+  ]
+ },
+ "linea-arcuata-l": {
+  "anker": [
+   [
+    0.05551,
+    0.88715,
+    0.00408
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "tuber-ischiadicum": {
+  "anker": [
+   [
+    -0.0678,
+    0.81515,
+    -0.04743
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "tuber-ischiadicum-l": {
+  "anker": [
+   [
+    0.0678,
+    0.81515,
+    -0.04743
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-ischiadica": {
+  "anker": [
+   [
+    -0.04277,
+    0.86707,
+    -0.05199
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-ischiadica-l": {
+  "anker": [
+   [
+    0.04277,
+    0.86707,
+    -0.05199
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "incisura-ischiadica-major": {
+  "anker": [
+   [
+    -0.06227,
+    0.90917,
+    -0.03123
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "incisura-ischiadica-major-l": {
+  "anker": [
+   [
+    0.06227,
+    0.90917,
+    -0.03123
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "incisura-ischiadica-minor": {
+  "anker": [
+   [
+    -0.05403,
+    0.85345,
+    -0.04831
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.11
+  ]
+ },
+ "incisura-ischiadica-minor-l": {
+  "anker": [
+   [
+    0.05403,
+    0.85345,
+    -0.04831
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-ischii": {
+  "anker": [
+   [
+    -0.06506,
+    0.83365,
+    -0.028
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.26
+  ]
+ },
+ "corpus-ossis-ischii-l": {
+  "anker": [
+   [
+    0.06506,
+    0.83365,
+    -0.028
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "ramus-ossis-ischii": {
+  "anker": [
+   [
+    -0.04388,
+    0.81021,
+    -0.02248
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "ramus-ossis-ischii-l": {
+  "anker": [
+   [
+    0.04388,
+    0.81021,
+    -0.02248
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberculum-pubicum": {
+  "anker": [
+   [
+    -0.03218,
+    0.84722,
+    0.04369
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.06
+  ]
+ },
+ "tuberculum-pubicum-l": {
+  "anker": [
+   [
+    0.03218,
+    0.84722,
+    0.04369
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "pecten-ossis-pubis": {
+  "anker": [
+   [
+    -0.04879,
+    0.87084,
+    0.0262
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.07
+  ]
+ },
+ "pecten-ossis-pubis-l": {
+  "anker": [
+   [
+    0.04879,
+    0.87084,
+    0.0262
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "ramus-superior-ossis-pubis": {
+  "anker": [
+   [
+    -0.03936,
+    0.86185,
+    0.03331
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "ramus-superior-ossis-pubis-l": {
+  "anker": [
+   [
+    0.03936,
+    0.86185,
+    0.03331
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "ramus-inferior-ossis-pubis": {
+  "anker": [
+   [
+    -0.01896,
+    0.82421,
+    0.02219
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.03
+  ]
+ },
+ "ramus-inferior-ossis-pubis-l": {
+  "anker": [
+   [
+    0.01896,
+    0.82421,
+    0.02219
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-symphysialis": {
+  "anker": [
+   [
+    -0.00617,
+    0.84758,
+    0.04758
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.2
+  ]
+ },
+ "facies-symphysialis-l": {
+  "anker": [
+   [
+    0.00617,
+    0.84758,
+    0.04758
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "acetabulum": {
+  "anker": [
+   [
+    -0.05752,
+    0.87089,
+    -0.01487
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.17
+  ]
+ },
+ "acetabulum-l": {
+  "anker": [
+   [
+    0.05752,
+    0.87089,
+    -0.01487
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-lunata": {
+  "anker": [
+   [
+    -0.07071,
+    0.87983,
+    -0.01177
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.42
+  ]
+ },
+ "facies-lunata-l": {
+  "anker": [
+   [
+    0.07071,
+    0.87983,
+    -0.01177
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-acetabuli": {
+  "anker": [
+   [
+    -0.06193,
+    0.8662,
+    -0.01994
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.06
+  ]
+ },
+ "fossa-acetabuli-l": {
+  "anker": [
+   [
+    0.06193,
+    0.8662,
+    -0.01994
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "incisura-acetabuli": {
+  "anker": [
+   [
+    -0.05501,
+    0.86069,
+    -0.0071
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "incisura-acetabuli-l": {
+  "anker": [
+   [
+    0.05501,
+    0.86069,
+    -0.0071
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "limbus-acetabuli": {
+  "anker": [
+   [
+    -0.09161,
+    0.87562,
+    -0.0271
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.08
+  ]
+ },
+ "limbus-acetabuli-l": {
+  "anker": [
+   [
+    0.09161,
+    0.87562,
+    -0.0271
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "foramen-obturatum": {
+  "anker": [
+   [
+    -0.04979,
+    0.85803,
+    -0.00479
+   ],
+   [
+    -0.03314,
+    0.81158,
+    -0.00422
+   ],
+   [
+    -0.0271,
+    0.83692,
+    0.01983
+   ],
+   [
+    -0.04614,
+    0.83113,
+    -0.02515
+   ]
+  ],
+  "herkunft": [
+   "regel",
+   "regel",
+   "regel",
+   "regel"
+  ],
+  "roh_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "foramen-obturatum-l": {
+  "anker": [
+   [
+    0.04979,
+    0.85803,
+    -0.00479
+   ],
+   [
+    0.03314,
+    0.81158,
+    -0.00422
+   ],
+   [
+    0.0271,
+    0.83692,
+    0.01983
+   ],
+   [
+    0.04614,
+    0.83113,
+    -0.02515
+   ]
+  ],
+  "herkunft": [
+   "spiegel",
+   "spiegel",
+   "spiegel",
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "caput-femoris": {
+  "anker": [
+   [
+    -0.07486,
+    0.88175,
+    8e-05
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.19
+  ]
+ },
+ "caput-femoris-l": {
+  "anker": [
+   [
+    0.07486,
+    0.88175,
+    8e-05
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fovea-capitis": {
+  "anker": [
+   [
+    -0.06416,
+    0.8636,
+    -0.00969
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.58
+  ]
+ },
+ "fovea-capitis-l": {
+  "anker": [
+   [
+    0.06416,
+    0.8636,
+    -0.00969
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "collum-femoris": {
+  "anker": [
+   [
+    -0.0829,
+    0.83374,
+    -0.0024
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.17
+  ]
+ },
+ "collum-femoris-l": {
+  "anker": [
+   [
+    0.0829,
+    0.83374,
+    -0.0024
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochanter-major": {
+  "anker": [
+   [
+    -0.14545,
+    0.84319,
+    -0.01447
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.09
+  ]
+ },
+ "trochanter-major-l": {
+  "anker": [
+   [
+    0.14545,
+    0.84319,
+    -0.01447
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochanter-major-spitze": {
+  "anker": [
+   [
+    -0.12908,
+    0.8592,
+    -0.02193
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochanter-major-spitze-l": {
+  "anker": [
+   [
+    0.12908,
+    0.85919,
+    -0.02193
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "trochanter-major-laterale-flaeche": {
+  "anker": [
+   [
+    -0.14816,
+    0.83203,
+    -0.01249
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochanter-major-laterale-flaeche-l": {
+  "anker": [
+   [
+    0.14816,
+    0.83203,
+    -0.01249
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-trochanterica": {
+  "anker": [
+   [
+    -0.12442,
+    0.84885,
+    -0.01398
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "fossa-trochanterica-l": {
+  "anker": [
+   [
+    0.12442,
+    0.84885,
+    -0.01398
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochanter-minor": {
+  "anker": [
+   [
+    -0.08992,
+    0.78734,
+    -0.02564
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.14
+  ]
+ },
+ "trochanter-minor-l": {
+  "anker": [
+   [
+    0.08992,
+    0.78734,
+    -0.02564
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-intertrochanterica": {
+  "anker": [
+   [
+    -0.10383,
+    0.82624,
+    0.00214
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.03
+  ]
+ },
+ "linea-intertrochanterica-l": {
+  "anker": [
+   [
+    0.10383,
+    0.82624,
+    0.00214
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "crista-intertrochanterica": {
+  "anker": [
+   [
+    -0.11666,
+    0.81036,
+    -0.0358
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "crista-intertrochanterica-l": {
+  "anker": [
+   [
+    0.11666,
+    0.81036,
+    -0.0358
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-pectinea": {
+  "anker": [
+   [
+    -0.10254,
+    0.76655,
+    -0.02105
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "linea-pectinea-l": {
+  "anker": [
+   [
+    0.10254,
+    0.76655,
+    -0.02105
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-glutea": {
+  "anker": [
+   [
+    -0.11523,
+    0.77499,
+    -0.02576
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "tuberositas-glutea-l": {
+  "anker": [
+   [
+    0.11523,
+    0.77499,
+    -0.02576
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-aspera": {
+  "anker": [
+   [
+    -0.09685,
+    0.65801,
+    -0.01753
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "linea-aspera-l": {
+  "anker": [
+   [
+    0.09685,
+    0.65801,
+    -0.01753
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-aspera-labium-mediale": {
+  "anker": [
+   [
+    -0.07855,
+    0.5574,
+    -0.01736
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.19
+  ]
+ },
+ "linea-aspera-labium-mediale-l": {
+  "anker": [
+   [
+    0.07855,
+    0.5574,
+    -0.01736
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-aspera-labium-laterale": {
+  "anker": [
+   [
+    -0.09311,
+    0.56537,
+    -0.02201
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "linea-aspera-labium-laterale-l": {
+  "anker": [
+   [
+    0.09311,
+    0.56537,
+    -0.02201
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "vorderseite-femurschaft": {
+  "anker": [
+   [
+    -0.09645,
+    0.6576,
+    0.0115
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "vorderseite-femurschaft-l": {
+  "anker": [
+   [
+    0.09645,
+    0.6576,
+    0.0115
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "condylus-medialis-femoris": {
+  "anker": [
+   [
+    -0.05146,
+    0.43474,
+    -0.04716
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "condylus-medialis-femoris-l": {
+  "anker": [
+   [
+    0.05146,
+    0.43474,
+    -0.04716
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "condylus-lateralis-femoris": {
+  "anker": [
+   [
+    -0.10022,
+    0.43938,
+    -0.04724
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "condylus-lateralis-femoris-l": {
+  "anker": [
+   [
+    0.10022,
+    0.43938,
+    -0.04724
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "epicondylus-medialis": {
+  "anker": [
+   [
+    -0.03377,
+    0.45183,
+    -0.03486
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.09
+  ]
+ },
+ "epicondylus-medialis-l": {
+  "anker": [
+   [
+    0.03377,
+    0.45183,
+    -0.03486
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "epicondylus-lateralis": {
+  "anker": [
+   [
+    -0.11544,
+    0.45926,
+    -0.0295
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.19
+  ]
+ },
+ "epicondylus-lateralis-l": {
+  "anker": [
+   [
+    0.11544,
+    0.45926,
+    -0.0295
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-patellaris": {
+  "anker": [
+   [
+    -0.08098,
+    0.44972,
+    -0.00395
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.22
+  ]
+ },
+ "facies-patellaris-l": {
+  "anker": [
+   [
+    0.08098,
+    0.44972,
+    -0.00395
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-intercondylaris": {
+  "anker": [
+   [
+    -0.07526,
+    0.45642,
+    -0.03598
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.08
+  ]
+ },
+ "fossa-intercondylaris-l": {
+  "anker": [
+   [
+    0.07526,
+    0.45642,
+    -0.03598
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-articularis-patellae": {
+  "anker": [
+   [
+    -0.07835,
+    0.43809,
+    -0.00314
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-articularis-patellae-l": {
+  "anker": [
+   [
+    0.07835,
+    0.43809,
+    -0.00314
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "condylus-medialis-tibiae": {
+  "anker": [
+   [
+    -0.04025,
+    0.41034,
+    -0.04285
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.11
+  ]
+ },
+ "condylus-medialis-tibiae-l": {
+  "anker": [
+   [
+    0.04025,
+    0.41034,
+    -0.04285
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "condylus-lateralis-tibiae": {
+  "anker": [
+   [
+    -0.11321,
+    0.42191,
+    -0.02867
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.06
+  ]
+ },
+ "condylus-lateralis-tibiae-l": {
+  "anker": [
+   [
+    0.11321,
+    0.42191,
+    -0.02867
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "area-intercondylaris-anterior": {
+  "anker": [
+   [
+    -0.0666,
+    0.43006,
+    -0.02047
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.03
+  ]
+ },
+ "area-intercondylaris-anterior-l": {
+  "anker": [
+   [
+    0.0666,
+    0.43006,
+    -0.02047
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "area-intercondylaris-posterior": {
+  "anker": [
+   [
+    -0.07161,
+    0.42374,
+    -0.04808
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.07
+  ]
+ },
+ "area-intercondylaris-posterior-l": {
+  "anker": [
+   [
+    0.07161,
+    0.42374,
+    -0.04808
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "eminentia-intercondylaris": {
+  "anker": [
+   [
+    -0.07033,
+    0.43007,
+    -0.03816
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "eminentia-intercondylaris-l": {
+  "anker": [
+   [
+    0.07033,
+    0.43007,
+    -0.03816
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-tibiae": {
+  "anker": [
+   [
+    -0.08815,
+    0.39794,
+    0.00418
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.22
+  ]
+ },
+ "tuberositas-tibiae-l": {
+  "anker": [
+   [
+    0.08815,
+    0.39794,
+    0.00418
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-medialis-tibiae": {
+  "anker": [
+   [
+    -0.07307,
+    0.34424,
+    -0.00776
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.04
+  ]
+ },
+ "facies-medialis-tibiae-l": {
+  "anker": [
+   [
+    0.07307,
+    0.34424,
+    -0.00776
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "margo-anterior-tibiae": {
+  "anker": [
+   [
+    -0.08546,
+    0.31756,
+    -0.00137
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.23
+  ]
+ },
+ "margo-anterior-tibiae-l": {
+  "anker": [
+   [
+    0.08546,
+    0.31756,
+    -0.00137
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "malleolus-medialis": {
+  "anker": [
+   [
+    -0.04619,
+    0.08956,
+    -0.03725
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.16
+  ]
+ },
+ "malleolus-medialis-l": {
+  "anker": [
+   [
+    0.04619,
+    0.08956,
+    -0.03725
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "facies-articularis-inferior": {
+  "anker": [
+   [
+    -0.07209,
+    0.08672,
+    -0.0421
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.22
+  ]
+ },
+ "facies-articularis-inferior-l": {
+  "anker": [
+   [
+    0.07209,
+    0.08672,
+    -0.0421
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-fibulae": {
+  "anker": [
+   [
+    -0.12457,
+    0.39885,
+    -0.04021
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "caput-fibulae-l": {
+  "anker": [
+   [
+    0.12457,
+    0.39885,
+    -0.04021
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "collum-fibulae": {
+  "anker": [
+   [
+    -0.11548,
+    0.38056,
+    -0.04072
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.03
+  ]
+ },
+ "collum-fibulae-l": {
+  "anker": [
+   [
+    0.11548,
+    0.38056,
+    -0.04072
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-fibulae": {
+  "anker": [
+   [
+    -0.11248,
+    0.28963,
+    -0.04371
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.22
+  ]
+ },
+ "corpus-fibulae-l": {
+  "anker": [
+   [
+    0.11248,
+    0.28963,
+    -0.04371
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "malleolus-lateralis": {
+  "anker": [
+   [
+    -0.10823,
+    0.069,
+    -0.0496
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "malleolus-lateralis-l": {
+  "anker": [
+   [
+    0.10823,
+    0.069,
+    -0.0496
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochlea-tali": {
+  "anker": [
+   [
+    -0.07399,
+    0.08322,
+    -0.04307
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "trochlea-tali-l": {
+  "anker": [
+   [
+    0.07399,
+    0.08322,
+    -0.04307
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuber-calcanei": {
+  "anker": [
+   [
+    -0.06813,
+    0.02447,
+    -0.08697
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.04
+  ]
+ },
+ "tuber-calcanei-l": {
+  "anker": [
+   [
+    0.06813,
+    0.02447,
+    -0.08697
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "sustentaculum-tali": {
+  "anker": [
+   [
+    -0.0593,
+    0.05157,
+    -0.03341
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.18
+  ]
+ },
+ "sustentaculum-tali-l": {
+  "anker": [
+   [
+    0.0593,
+    0.05157,
+    -0.03341
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-ossis-navicularis": {
+  "anker": [
+   [
+    -0.05907,
+    0.04991,
+    -0.00582
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-ossis-navicularis-l": {
+  "anker": [
+   [
+    0.05907,
+    0.04991,
+    -0.00582
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-1": {
+  "anker": [
+   [
+    -0.07607,
+    0.05946,
+    0.03267
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-1-l": {
+  "anker": [
+   [
+    0.07607,
+    0.05946,
+    0.03267
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "corpus-ossis-metatarsi-1": {
+  "anker": [
+   [
+    -0.07419,
+    0.04575,
+    0.05297
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-1-l": {
+  "anker": [
+   [
+    0.07419,
+    0.04575,
+    0.05297
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-1": {
+  "anker": [
+   [
+    -0.07017,
+    0.03225,
+    0.07829
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-1-l": {
+  "anker": [
+   [
+    0.07017,
+    0.03225,
+    0.07829
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-2": {
+  "anker": [
+   [
+    -0.08604,
+    0.0633,
+    0.02274
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-2-l": {
+  "anker": [
+   [
+    0.08604,
+    0.0633,
+    0.02274
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-2": {
+  "anker": [
+   [
+    -0.09096,
+    0.04638,
+    0.05054
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-2-l": {
+  "anker": [
+   [
+    0.09096,
+    0.04638,
+    0.05054
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-2": {
+  "anker": [
+   [
+    -0.0907,
+    0.02991,
+    0.07818
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-2-l": {
+  "anker": [
+   [
+    0.0907,
+    0.02991,
+    0.07818
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-3": {
+  "anker": [
+   [
+    -0.09696,
+    0.05774,
+    0.022
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-3-l": {
+  "anker": [
+   [
+    0.09696,
+    0.05774,
+    0.022
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-3": {
+  "anker": [
+   [
+    -0.1016,
+    0.04222,
+    0.04802
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-3-l": {
+  "anker": [
+   [
+    0.1016,
+    0.04222,
+    0.04802
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-3": {
+  "anker": [
+   [
+    -0.1051,
+    0.02925,
+    0.07497
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-3-l": {
+  "anker": [
+   [
+    0.1051,
+    0.02925,
+    0.07497
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-4": {
+  "anker": [
+   [
+    -0.10671,
+    0.04938,
+    0.01345
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-4-l": {
+  "anker": [
+   [
+    0.10671,
+    0.04938,
+    0.01345
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-4": {
+  "anker": [
+   [
+    -0.1086,
+    0.03322,
+    0.04081
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-4-l": {
+  "anker": [
+   [
+    0.1086,
+    0.03322,
+    0.04081
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-4": {
+  "anker": [
+   [
+    -0.11573,
+    0.02601,
+    0.06655
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-4-l": {
+  "anker": [
+   [
+    0.11573,
+    0.02601,
+    0.06655
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-5": {
+  "anker": [
+   [
+    -0.11197,
+    0.03884,
+    0.00051
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "basis-ossis-metatarsi-5-l": {
+  "anker": [
+   [
+    0.11197,
+    0.03884,
+    0.00051
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-5": {
+  "anker": [
+   [
+    -0.11783,
+    0.03186,
+    0.02339
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-metatarsi-5-l": {
+  "anker": [
+   [
+    0.11783,
+    0.03186,
+    0.02339
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-5": {
+  "anker": [
+   [
+    -0.13322,
+    0.02432,
+    0.05236
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ossis-metatarsi-5-l": {
+  "anker": [
+   [
+    0.13322,
+    0.02432,
+    0.05236
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-ossis-metatarsi-5": {
+  "anker": [
+   [
+    -0.12009,
+    0.02705,
+    -0.00157
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-ossis-metatarsi-5-l": {
+  "anker": [
+   [
+    0.12009,
+    0.02705,
+    -0.00157
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "extremitas-sternalis": {
+  "anker": [
+   [
+    -0.02916,
+    1.41482,
+    0.04156
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.07
+  ]
+ },
+ "extremitas-sternalis-l": {
+  "anker": [
+   [
+    0.02916,
+    1.41482,
+    0.04156
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "extremitas-acromialis": {
+  "anker": [
+   [
+    -0.14287,
+    1.42268,
+    -0.0421
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.27
+  ]
+ },
+ "extremitas-acromialis-l": {
+  "anker": [
+   [
+    0.14287,
+    1.42268,
+    -0.0421
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "acromion": {
+  "anker": [
+   [
+    -0.1617,
+    1.41496,
+    -0.04733
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "acromion-l": {
+  "anker": [
+   [
+    0.1617,
+    1.41496,
+    -0.04733
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-scapulae": {
+  "anker": [
+   [
+    -0.11312,
+    1.38773,
+    -0.09203
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "spina-scapulae-l": {
+  "anker": [
+   [
+    0.11312,
+    1.38773,
+    -0.09203
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-coracoideus": {
+  "anker": [
+   [
+    -0.13847,
+    1.39068,
+    0.00042
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "processus-coracoideus-l": {
+  "anker": [
+   [
+    0.13847,
+    1.39068,
+    0.00042
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "cavitas-glenoidalis": {
+  "anker": [
+   [
+    -0.14545,
+    1.37463,
+    -0.03662
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "cavitas-glenoidalis-l": {
+  "anker": [
+   [
+    0.14545,
+    1.37463,
+    -0.03662
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberculum-supraglenoidale": {
+  "anker": [
+   [
+    -0.14359,
+    1.39525,
+    -0.03059
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "tuberculum-supraglenoidale-l": {
+  "anker": [
+   [
+    0.14359,
+    1.39525,
+    -0.03059
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberculum-infraglenoidale": {
+  "anker": [
+   [
+    -0.15535,
+    1.36346,
+    -0.04362
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "tuberculum-infraglenoidale-l": {
+  "anker": [
+   [
+    0.15535,
+    1.36346,
+    -0.04362
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "margo-medialis-scapulae": {
+  "anker": [
+   [
+    -0.06256,
+    1.32864,
+    -0.10665
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "margo-medialis-scapulae-l": {
+  "anker": [
+   [
+    0.06256,
+    1.32864,
+    -0.10665
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "margo-lateralis-scapulae": {
+  "anker": [
+   [
+    -0.1304,
+    1.32677,
+    -0.06434
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "margo-lateralis-scapulae-l": {
+  "anker": [
+   [
+    0.1304,
+    1.32677,
+    -0.06434
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "angulus-superior-scapulae": {
+  "anker": [
+   [
+    -0.08253,
+    1.4097,
+    -0.0765
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "angulus-superior-scapulae-l": {
+  "anker": [
+   [
+    0.08253,
+    1.4097,
+    -0.0765
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "angulus-inferior-scapulae": {
+  "anker": [
+   [
+    -0.09392,
+    1.25429,
+    -0.10095
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "angulus-inferior-scapulae-l": {
+  "anker": [
+   [
+    0.09392,
+    1.25429,
+    -0.10095
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-supraspinata": {
+  "anker": [
+   [
+    -0.10459,
+    1.38081,
+    -0.07183
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-supraspinata-l": {
+  "anker": [
+   [
+    0.10459,
+    1.38081,
+    -0.07183
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-infraspinata": {
+  "anker": [
+   [
+    -0.09662,
+    1.33021,
+    -0.09206
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-infraspinata-l": {
+  "anker": [
+   [
+    0.09662,
+    1.33021,
+    -0.09206
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-subscapularis": {
+  "anker": [
+   [
+    -0.09524,
+    1.33708,
+    -0.08766
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "fossa-subscapularis-l": {
+  "anker": [
+   [
+    0.09524,
+    1.33708,
+    -0.08766
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-humeri": {
+  "anker": [
+   [
+    -0.17098,
+    1.40105,
+    -0.01567
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.05
+  ]
+ },
+ "caput-humeri-l": {
+  "anker": [
+   [
+    0.17098,
+    1.40105,
+    -0.01567
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "collum-anatomicum": {
+  "anker": [
+   [
+    -0.15134,
+    1.37025,
+    -0.02059
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.27
+  ]
+ },
+ "collum-anatomicum-l": {
+  "anker": [
+   [
+    0.15134,
+    1.37024,
+    -0.02059
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "collum-chirurgicum": {
+  "anker": [
+   [
+    -0.16725,
+    1.35339,
+    -0.02156
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.17
+  ]
+ },
+ "collum-chirurgicum-l": {
+  "anker": [
+   [
+    0.16725,
+    1.35339,
+    -0.02156
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberculum-majus": {
+  "anker": [
+   [
+    -0.1924,
+    1.39781,
+    -0.02496
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.11
+  ]
+ },
+ "tuberculum-majus-l": {
+  "anker": [
+   [
+    0.1924,
+    1.39781,
+    -0.02496
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberculum-minus": {
+  "anker": [
+   [
+    -0.16708,
+    1.3846,
+    -0.00352
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.06
+  ]
+ },
+ "tuberculum-minus-l": {
+  "anker": [
+   [
+    0.16708,
+    1.3846,
+    -0.00352
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "sulcus-intertubercularis": {
+  "anker": [
+   [
+    -0.18195,
+    1.38318,
+    -0.01174
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.21
+  ]
+ },
+ "sulcus-intertubercularis-l": {
+  "anker": [
+   [
+    0.18195,
+    1.38318,
+    -0.01174
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "crista-tuberculi-majoris": {
+  "anker": [
+   [
+    -0.18678,
+    1.3713,
+    -0.01358
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.12
+  ]
+ },
+ "crista-tuberculi-majoris-l": {
+  "anker": [
+   [
+    0.18678,
+    1.3713,
+    -0.01358
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "crista-tuberculi-minoris": {
+  "anker": [
+   [
+    -0.17732,
+    1.36417,
+    -0.0114
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.14
+  ]
+ },
+ "crista-tuberculi-minoris-l": {
+  "anker": [
+   [
+    0.17732,
+    1.36417,
+    -0.0114
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-deltoidea": {
+  "anker": [
+   [
+    -0.20794,
+    1.28653,
+    -0.034
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.13
+  ]
+ },
+ "tuberositas-deltoidea-l": {
+  "anker": [
+   [
+    0.20794,
+    1.28653,
+    -0.034
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "epicondylus-medialis-humeri": {
+  "anker": [
+   [
+    -0.18406,
+    1.10976,
+    -0.03612
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.02
+  ]
+ },
+ "epicondylus-medialis-humeri-l": {
+  "anker": [
+   [
+    0.18406,
+    1.10976,
+    -0.03612
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "epicondylus-lateralis-humeri": {
+  "anker": [
+   [
+    -0.2486,
+    1.11291,
+    -0.04384
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.1
+  ]
+ },
+ "epicondylus-lateralis-humeri-l": {
+  "anker": [
+   [
+    0.2486,
+    1.11291,
+    -0.04384
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "sulcus-nervi-ulnaris": {
+  "anker": [
+   [
+    -0.20242,
+    1.09598,
+    -0.03775
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.09
+  ]
+ },
+ "sulcus-nervi-ulnaris-l": {
+  "anker": [
+   [
+    0.20242,
+    1.09598,
+    -0.03775
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "capitulum-humeri": {
+  "anker": [
+   [
+    -0.24011,
+    1.10439,
+    -0.02699
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.15
+  ]
+ },
+ "capitulum-humeri-l": {
+  "anker": [
+   [
+    0.24011,
+    1.10439,
+    -0.02699
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "trochlea-humeri": {
+  "anker": [
+   [
+    -0.21688,
+    1.09869,
+    -0.02679
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.28
+  ]
+ },
+ "trochlea-humeri-l": {
+  "anker": [
+   [
+    0.21688,
+    1.09869,
+    -0.02679
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-olecrani": {
+  "anker": [
+   [
+    -0.21698,
+    1.11179,
+    -0.03963
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.22
+  ]
+ },
+ "fossa-olecrani-l": {
+  "anker": [
+   [
+    0.21698,
+    1.11179,
+    -0.03962
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "caput-radii": {
+  "anker": [
+   [
+    -0.2291,
+    1.08262,
+    -0.0315
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.2
+  ]
+ },
+ "caput-radii-l": {
+  "anker": [
+   [
+    0.2291,
+    1.08262,
+    -0.0315
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-radii": {
+  "anker": [
+   [
+    -0.24319,
+    1.06171,
+    -0.0123
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.07
+  ]
+ },
+ "tuberositas-radii-l": {
+  "anker": [
+   [
+    0.24319,
+    1.06171,
+    -0.0123
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-styloideus-radii": {
+  "anker": [
+   [
+    -0.28571,
+    0.85646,
+    0.0171
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.21
+  ]
+ },
+ "processus-styloideus-radii-l": {
+  "anker": [
+   [
+    0.28571,
+    0.85646,
+    0.0171
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "olecranon": {
+  "anker": [
+   [
+    -0.21471,
+    1.10507,
+    -0.05518
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.2
+  ]
+ },
+ "olecranon-l": {
+  "anker": [
+   [
+    0.21471,
+    1.10507,
+    -0.05518
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-coronoideus": {
+  "anker": [
+   [
+    -0.21927,
+    1.09201,
+    -0.02297
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.03
+  ]
+ },
+ "processus-coronoideus-l": {
+  "anker": [
+   [
+    0.21927,
+    1.09201,
+    -0.02297
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberositas-ulnae": {
+  "anker": [
+   [
+    -0.22326,
+    1.06435,
+    -0.02992
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "tuberositas-ulnae-l": {
+  "anker": [
+   [
+    0.22326,
+    1.06435,
+    -0.02992
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "caput-ulnae": {
+  "anker": [
+   [
+    -0.23916,
+    0.87057,
+    0.01304
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.06
+  ]
+ },
+ "caput-ulnae-l": {
+  "anker": [
+   [
+    0.23916,
+    0.87057,
+    0.01304
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-styloideus-ulnae": {
+  "anker": [
+   [
+    -0.24356,
+    0.85598,
+    0.01167
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.07
+  ]
+ },
+ "processus-styloideus-ulnae-l": {
+  "anker": [
+   [
+    0.24356,
+    0.85599,
+    0.01167
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "tuberculum-ossis-scaphoidei": {
+  "anker": [
+   [
+    -0.27443,
+    0.85238,
+    0.02461
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "tuberculum-ossis-scaphoidei-l": {
+  "anker": [
+   [
+    0.27443,
+    0.85238,
+    0.02461
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "hamulus-ossis-hamati": {
+  "anker": [
+   [
+    -0.25298,
+    0.84024,
+    0.03304
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "hamulus-ossis-hamati-l": {
+  "anker": [
+   [
+    0.25298,
+    0.84024,
+    0.03304
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "dens-axis": {
+  "anker": [
+   [
+    -0.00027,
+    1.54822,
+    -0.00417
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.01
+  ]
+ },
+ "vertebra-prominens": {
+  "anker": [
+   [
+    -0.0,
+    1.44336,
+    -0.07723
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "incisura-jugularis": {
+  "anker": [
+   [
+    0.00015,
+    1.39946,
+    0.04392
+   ]
+  ],
+  "herkunft": [
+   "regel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "angulus-sterni": {
+  "anker": [
+   [
+    0.0,
+    1.35784,
+    0.08404
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-mastoideus": {
+  "anker": [
+   [
+    -0.05538,
+    1.56171,
+    -0.01612
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-mastoideus-l": {
+  "anker": [
+   [
+    0.05538,
+    1.56171,
+    -0.01612
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "protuberantia-occipitalis-externa": {
+  "anker": [
+   [
+    -0.0,
+    1.57296,
+    -0.08396
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-nuchae-superior": {
+  "anker": [
+   [
+    -0.0207,
+    1.57266,
+    -0.07796
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-nuchae-superior-l": {
+  "anker": [
+   [
+    0.0207,
+    1.57266,
+    -0.07796
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-styloideus": {
+  "anker": [
+   [
+    -0.03903,
+    1.54873,
+    0.00108
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "processus-styloideus-l": {
+  "anker": [
+   [
+    0.03903,
+    1.54873,
+    0.00108
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-mylohyoidea": {
+  "anker": [
+   [
+    -0.03056,
+    1.52799,
+    0.03231
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "linea-mylohyoidea-l": {
+  "anker": [
+   [
+    0.03056,
+    1.52799,
+    0.03231
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-digastrica": {
+  "anker": [
+   [
+    -0.00632,
+    1.50038,
+    0.06879
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "fossa-digastrica-l": {
+  "anker": [
+   [
+    0.00632,
+    1.50038,
+    0.06879
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "spina-mentalis-inferior": {
+  "anker": [
+   [
+    0.00162,
+    1.50298,
+    0.06951
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "corpus-ossis-hyoidei": {
+  "anker": [
+   [
+    -0.00627,
+    1.49196,
+    0.0344
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "cornu-majus-ossis-hyoidei": {
+  "anker": [
+   [
+    -0.02045,
+    1.50421,
+    0.01374
+   ]
+  ],
+  "herkunft": [
+   "zanatomy"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ },
+ "cornu-majus-ossis-hyoidei-l": {
+  "anker": [
+   [
+    0.02045,
+    1.50421,
+    0.01374
+   ]
+  ],
+  "herkunft": [
+   "spiegel"
+  ],
+  "roh_mm": [
+   0.0
+  ]
+ }
+}
