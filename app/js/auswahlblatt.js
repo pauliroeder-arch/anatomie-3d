@@ -47,7 +47,7 @@ export function erstelleAuswahlblatt({ dokument, fortschritt, umfang, ruht }) {
       tasten.push([feldName, id, b]);
       r.append(b);
     }
-    g.append(bau("h4", "", titel), r);
+    g.append(bau("h3", "", titel), r);
     feld.append(g);
   }
   for (const gruppe of new Set(THEMEN.map((t) => t.gruppe))) reihe(gruppe, `Themen: ${gruppe}`, "themen", THEMEN.filter((t) => t.gruppe === gruppe).map((t) => [t.id, t.titel]));

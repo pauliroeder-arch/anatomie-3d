@@ -150,18 +150,23 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const kapitelZeilen = () => kapitelSortiert(meineKapitel(), (k) => kapitelStand(k, kontext)).map((k) => ({ k, ...kapitelStand(k, kontext) }));
 
   // ---------- Chip ----------
+  /** Der Name beginnt mit dem, was zu sehen ist (Sprachsteuerung): ausgeschrieben, kompakt. */
+  let chipNamen = null;
+  const benenneChip = () => chipNamen && chip.setAttribute("aria-label", chipNamen[Number(chip.classList.contains("kompakt"))]);
   function zeichneChip(d) {
     const text = d.faellig.length ? `Üben: ${d.faellig.length} fällig` : d.hatDaten ? "Üben: nichts fällig" : "Üben";
-    const teile = [text, `Tagesziel ${d.stand.antworten} von ${d.stand.ziel}`];
-    if (d.serie.tage > 0) teile.push(serienText(d.serie));
-    chip.setAttribute("aria-label", teile.join(", "));
-    const r = ring({ anteil: d.stand.anteil, klasse: "klein", beschriftung: teile[1], erreicht: d.stand.erreicht, sichtbar: false });
+    const ziel = `Tagesziel ${d.stand.antworten} von ${d.stand.ziel}`;
+    const serie = d.serie.tage > 0 && serienText(d.serie);
+    const name = (...teile) => [...teile, ziel].filter(Boolean).join(", ");
+    chipNamen = [name(text, serie), d.faellig.length || !serie ? name(text, serie) : name("Üben", serie, "nichts fällig")];
+    benenneChip();
+    const r = ring({ anteil: d.stand.anteil, klasse: "klein", beschriftung: ziel, erreicht: d.stand.erreicht, sichtbar: false });
     r.removeAttribute("role");
     r.setAttribute("aria-hidden", "true");
     r.removeAttribute("aria-label");
     const kurz = bau("span", "heute-chip-kurz", d.faellig.length ? String(d.faellig.length) : "Üben");
     if (d.faellig.length) kurz.append(bau("span", "heute-chip-wort", " fällig")); // fällt weg, wenn es eng wird
-    const kinder = [r, bau("span", "heute-chip-text", text), kurz];
+    const kinder = [r, bau("span", "heute-chip-text", text), kurz, " "];
     if (d.serie.tage > 0) {
       const sp = bau("span", "heute-chip-serie");
       sp.append(flamme(), dokument.createTextNode(d.serie.tage === 1 ? "1 Tag" : `${d.serie.tage} Tage`));
@@ -180,9 +185,9 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     if (ebene) b.dataset.ebene = ebene;
     b.dataset.fokus = name;
     const t = bau("span");
-    t.append(titel, ...(sub ? [sub.nodeType ? sub : bau("span", "heute-sub", sub)] : []));
+    t.append(titel, ...(sub ? [" ", sub.nodeType ? sub : bau("span", "heute-sub", sub)] : [])); // Leerzeichen: sonst kleben die Wörter für Prüfwerkzeuge zusammen
     if (r) r.setAttribute("aria-hidden", "true"), r.removeAttribute("role"), r.removeAttribute("aria-label");
-    b.append(...(r ? [r] : []), t, ...(stand ? [bau("span", "heute-stand", stand)] : []));
+    b.append(...(r ? [r] : []), t, ...(stand ? [" ", bau("span", "heute-stand", stand)] : []));
     b.classList.toggle("zur-seite", weiter);
     b.addEventListener("click", aktion);
     return b;
@@ -267,7 +272,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   function uebungsZeile({ name, titel, satz, klasse, stand = standDer(name), aktion = () => uebe(name) }) {
     const sub = passendeZahl(name) === 0 ? "Nicht in deiner Auswahl, fragt alles" : satz;
     const k = zeile({ titel: bau("strong", "", titel), sub, stand, klasse: `heute-art ${klasse}`, name, aktion });
-    k.setAttribute("aria-label", [`${titel} üben`, sub, stand].filter(Boolean).join(", "));
+    k.setAttribute("aria-label", [titel, sub, stand].filter(Boolean).join(", ")); // wie sichtbar, damit die Sprachsteuerung die Zeile findet
     return k;
   }
   const liste = (name, titel, zeilen) => {
@@ -443,7 +448,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         const { k, sicher, gesamt, anteil } = z;
         const r = ring({ anteil, beschriftung: `${sicher} von ${gesamt} sicher gewusst` });
         const b = zeile({ ring: r, titel: bau("strong", "", k.region), ebene: k.ebene, sub: sicherZahl(sicher, gesamt), name: `kapitel-${k.id}`, aktion: () => startKapitel(k) });
-        b.setAttribute("aria-label", `${k.titel}: ${sicher} von ${gesamt} sicher gewusst. Abfragen`);
+        b.setAttribute("aria-label", `${k.region}, ${sicher} von ${gesamt} sicher gewusst, ${EBENEN_TEXT[k.ebene]} abfragen`); // Sichtbares zuerst
         b.dataset.kapitel = k.id;
         reihe.append(b);
       }
@@ -721,6 +726,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
         if (umbricht()) (zeilen = 2), chip.classList.remove("ohne-wort"); // in der eigenen Zeile ist wieder Platz
       }
     }
+    benenneChip();
     const versatz = imChips && sichtbar(chip) && (zeilen === 2 || !andere) ? 52 : 0;
     dokument.body.style.setProperty("--chips-versatz", `${versatz}px`);
     dokument.body.style.setProperty("--chips-zeile2", zeilen === 2 ? "52px" : "0px");

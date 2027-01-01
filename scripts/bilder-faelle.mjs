@@ -24,7 +24,7 @@ for (const [name, breite, hoehe] of GERAETE) {
   await seite.locator("#heute-chip").click();
   await seite.locator("#heute.da").waitFor();
   await bild("0-heute");
-  await seite.getByRole("button", { name: /Fälle üben/ }).click();
+  await seite.getByRole("button", { name: /^Fälle, / }).click();
   await bild("1-wahl");
   await seite.locator('[data-region="obere Extremität"]').click();
   await seite.locator("#faelle-start").click();

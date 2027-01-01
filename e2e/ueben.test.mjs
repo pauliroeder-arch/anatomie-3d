@@ -5,6 +5,7 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { starteServer } from "./server.mjs";
 import { chromium, oeffneApp, oeffneUeben, quizBereit } from "./hilfen.mjs";
+import { tagVon } from "../app/js/leitner.js";
 
 const { strukturen } = JSON.parse(readFileSync(new URL("../app/data/strukturen.json", import.meta.url), "utf8"));
 const NACH_ID = new Map(strukturen.map((s) => [s.id, s]));
@@ -153,3 +154,24 @@ for (const [name, breite, hoehe] of [["iPhone SE 1", 320, 568], ["iPhone 15", 39
     assert.deepEqual(m, { frei: true, gross: true, andere: [], drin: true });
   });
 }
+
+test("Sprachsteuerung: Der Name jeder Zeile beginnt mit dem, was zu sehen ist", { timeout: 90_000 }, async (t) => {
+  // Ein wenig Lernstand: Dann steht rechts in der Zeile auch eine Zahl und auf dem Chip die Serie
+  const karten = Object.fromEntries(["werbinich:M. sartorius", "muskel:M. sartorius"].map((k) => [k, { fach: 5, faellig: 99_999, z: Date.now() }]));
+  const { seite } = await oeffne(t, { vorher: (s) => s.addInitScript((k) => localStorage.setItem("atlas.lernstand.v1", JSON.stringify(k)), { version: 1, geschafft: [], karten, heute: { ziel: 10, log: { [tagVon(Date.now()) - 1]: { a: 10, r: 10 } } } }) });
+  const glatt = (x) => x.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
+  const chip = await seite.locator("#heute-chip").evaluate((b) => [b.innerText, b.getAttribute("aria-label")]);
+  assert.match(chip[0], /Üben\s+1 Tag/);
+  assert.ok(glatt(chip[1]).startsWith(glatt(chip[0])), `Chip: ${JSON.stringify(chip)}`);
+  for (const ort of ["start", "modell", "spiele", "stand"]) {
+    await oeffneUeben(seite, ort);
+    const zeilen = await seite.evaluate(() => {
+      document.querySelectorAll("#heute details").forEach((d) => (d.open = true));
+      return [...document.querySelectorAll("#heute-inhalt :is(button, summary)[aria-label]")].filter((b) => b.innerText.trim()).map((b) => [b.innerText, b.getAttribute("aria-label")]);
+    });
+    assert.ok(ort === "start" ? zeilen.length >= 3 : zeilen.length, `${ort}: ${zeilen.length} Zeilen`);
+    for (const [zu, name] of zeilen) assert.ok(glatt(name).startsWith(glatt(zu)), `${ort}: „${glatt(zu)}“ steht nicht vorn in „${name}“`);
+    await seite.locator("#heute-zu").click();
+    await seite.locator("#heute").waitFor({ state: "hidden" });
+  }
+});

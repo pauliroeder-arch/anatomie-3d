@@ -54,7 +54,7 @@ const sauber = ({ konsolenfehler, fremde }) => {
 async function startePruefung(seite, { dauer = 5 } = {}) {
   if (!(await seite.evaluate(() => window.__atlas.heute.offen()))) await seite.locator("#heute-chip").click(); // nach einer Prüfung ist „Üben“ von selbst wieder da
   await seite.locator("#heute.da").waitFor();
-  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.getByRole("button", { name: /^Mündliche Prüfung/ }).click();
   await seite.locator("#pruefung.da").waitFor();
   await seite.locator("[data-thema=kapitel]").click();
   await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
@@ -132,7 +132,7 @@ test("Mit nachgebildetem tts und sample: Prüfer spricht, ausführliche Rückmel
   const { seite } = g;
   await seite.evaluate(() => window.__atlas.pruefung.pruefeFaehigkeiten());
   await seite.locator("#heute-chip").click();
-  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.getByRole("button", { name: /^Mündliche Prüfung/ }).click();
   await seite.locator("#pruefung-spricht").check();
   await seite.locator("[data-thema=kapitel]").click();
   await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
@@ -155,7 +155,7 @@ test("Mitnehmen: U, A, I auf „Was ist das?“ genannt – keine Verwechslung, 
   const g = await oeffne(t);
   const { seite } = g;
   await seite.locator("#heute-chip").click();
-  await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+  await seite.getByRole("button", { name: /^Mündliche Prüfung/ }).click();
   await seite.locator("[data-thema=kapitel]").click();
   await seite.locator("#pruefung-kapitel").selectOption({ label: "Muskeln: Hüft- und Gesäßmuskeln" });
   await seite.locator("#pruefung-start").click();
@@ -195,7 +195,7 @@ for (const [geraet, breite, hoehe] of [["iPhone 15", 393, 852], ["iPhone SE", 37
   test(`Der gefragte Knochen bleibt ganz über dem Blatt, auch bei der Rückmeldung (${geraet})`, { timeout: 90_000 }, async (t) => {
     const { seite } = await oeffne(t, { breite, hoehe });
     await seite.locator("#heute-chip").click();
-    await seite.getByRole("button", { name: /Mündliche Prüfung üben/ }).click();
+    await seite.getByRole("button", { name: /^Mündliche Prüfung/ }).click();
     await seite.locator("[data-thema=kapitel]").click();
     await seite.locator("#pruefung-kapitel").selectOption({ label: "Knochen: Becken" });
     await seite.locator("#pruefung-start").click();

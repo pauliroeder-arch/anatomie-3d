@@ -163,7 +163,7 @@ test("Kapitel-Tipp startet das Kapitel-Quiz; „Nächste 10“ bleibt im Kapitel
   await zurSeite(seite, "stand");
   await seite.locator('#heute [data-fokus="gruppe-knochen"]').click(); // Kapitel sind nach Ebene gegliedert und zunächst zu
   const zeile = seite.locator(`#heute [data-kapitel="${kapitelId}"]`);
-  assert.match(await zeile.getAttribute("aria-label"), new RegExp(`^Knochen: ${KNOCHEN[0].region}: 0 von ${imKapitel.size} sicher gewusst`));
+  assert.match(await zeile.getAttribute("aria-label"), new RegExp(`^${KNOCHEN[0].region}, 0 von ${imKapitel.size} sicher gewusst, Knochen abfragen$`));
   await zeile.click();
   await seite.locator("#heute").waitFor({ state: "hidden" });
   await warteFrage(seite);

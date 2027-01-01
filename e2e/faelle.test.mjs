@@ -62,7 +62,7 @@ test("Einstieg über „Heute“, Fall richtig lösen: Erklärung, Quellen, Lös
   const vorher = await ebenen(seite);
   await seite.locator("#heute-chip").click();
   await seite.locator("#heute.da").waitFor();
-  await seite.getByRole("button", { name: /Fälle üben/ }).click();
+  await seite.getByRole("button", { name: /^Fälle, / }).click();
   await seite.locator("#faelle.da").waitFor();
   assert.match(await seite.locator("#faelle-inhalt").innerText(), /34 Fälle/);
   await seite.locator('[data-region="obere Extremität"]').click();
