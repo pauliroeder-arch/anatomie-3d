@@ -58,9 +58,9 @@ const STIL = `
 .eintrag[data-typ="weiblich"]::before { background: #f0a3ad; }
 .vorschlaege .ebene[data-ebene="weiblich"] { color: #f0a3ad; }
 .bei-der-frau { margin: 14px 0 4px; padding: 10px 14px 12px; border: 1px solid color-mix(in srgb, var(--ton) 45%, transparent); border-radius: 16px; }
-.bei-der-frau h3 { margin: 0 0 4px; color: color-mix(in srgb, var(--ton) 60%, #fff); font: 600 14px/1.3 var(--ui); }
+.bei-der-frau h3 { margin: 0 0 4px; color: color-mix(in srgb, var(--ton) 60%, #fff); font: 600 var(--s-text)/1.3 var(--ui); }
 .bei-der-frau ul { margin-bottom: 6px; }
-.bei-der-frau p { margin: 0; font-size: 13px; color: var(--leise); }
+.bei-der-frau p { margin: 0; font-size: var(--s-klein); color: var(--leise); }
 .bei-der-frau a { color: var(--an); }
 .koerper-wahl[hidden] { display: none; }
 .koerper-wahl {

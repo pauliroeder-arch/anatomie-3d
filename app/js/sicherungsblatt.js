@@ -11,18 +11,18 @@ const STIL = `
 .sicherung p { margin: 0; }
 .sicherung-knoepfe { display: flex; flex-wrap: wrap; gap: 8px; }
 .sicherung-knoepfe button { flex: 1 1 auto; min-height: 44px; }
-.sicherung-status { padding: 8px 12px; border-radius: 14px; background: var(--glas-hell); font: 400 15px/1.45 var(--ui); overflow-wrap: anywhere; }
+.sicherung-status { padding: 8px 12px; border-radius: 14px; background: var(--glas-hell); font: 400 var(--s-text)/1.45 var(--ui); overflow-wrap: anywhere; }
 .sicherung-status[data-art="fehler"] { color: var(--falsch); }
-.sicherung-kasten { display: grid; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--glas-hell); border: 1px solid var(--haar); font: 400 15px/1.45 var(--ui); scroll-margin: 16px; }
+.sicherung-kasten { display: grid; gap: 10px; padding: 12px 14px; border-radius: 16px; background: var(--glas-hell); border: 1px solid var(--haar); font: 400 var(--s-text)/1.45 var(--ui); scroll-margin: 16px; }
 .sicherung-kasten:has(.gefahr-frage) { padding: 0; border: 0; background: none; }
 .sicherung-kasten table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
 .sicherung-kasten :is(th, td) { padding: 6px 0 6px 10px; text-align: right; font-weight: 400; border-top: 1px solid var(--haar); }
 .sicherung-kasten thead :is(th, td) { border-top: 0; padding-top: 0; color: var(--leise); font-weight: 600; }
 .sicherung-kasten :is(th, td):first-child { padding-left: 0; text-align: left; }
 .sicherung-kasten td { font-weight: 600; }
-.sicherung-text summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--an); font: 600 15px/1.3 var(--ui); }
+.sicherung-text summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; color: var(--an); font: 600 var(--s-text)/1.3 var(--ui); }
 .sicherung-text > div { display: grid; gap: 8px; }
-.sicherung-text textarea { width: 100%; min-height: 88px; padding: 10px 12px; resize: vertical; border-radius: 12px; font: 400 16px/1.35 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }`;
+.sicherung-text textarea { width: 100%; min-height: 88px; padding: 10px 12px; resize: vertical; border-radius: 12px; font: 400 var(--s-gross)/1.35 var(--ui); color: var(--text); background: var(--glas-hell); border: 1px solid var(--haar); }`;
 
 const zahl = (n, eins, viele) => `${n} ${n === 1 ? eins : viele}`;
 const karten = (n) => zahl(n, "Karte", "Karten");

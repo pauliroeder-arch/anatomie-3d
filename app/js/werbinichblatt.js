@@ -13,42 +13,42 @@ const STIL = `
 .karte[data-tast^="wbi"] > * { flex: none; }
 .karte[data-tast^="wbi"] > .wbi-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 8px 0 0; }
 .karte[data-tast^="wbi"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
-.wbi-stand { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 0; color: var(--leise); font-size: 13px; font-variant-numeric: tabular-nums; }
+.wbi-stand { grid-column: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; margin: 2px 0 0; color: var(--leise); font-size: var(--s-klein); font-variant-numeric: tabular-nums; }
 .wbi-punkte { display: inline-flex; gap: 5px; }
 .wbi-punkte i { width: 8px; height: 8px; border-radius: 50%; background: var(--voll); transition: background 200ms var(--aus); }
 .wbi-punkte i.aus { background: var(--haar-2); }
-.wbi-rolle dt { margin: 0 0 1px; font: 600 14px/1.25 var(--ui); color: var(--leise); }
-.wbi-rolle dd { white-space: pre-line; margin: 0 0 9px; font-size: 15.5px; line-height: 1.35; overflow-wrap: break-word; }
+.wbi-rolle dt { margin: 0 0 1px; font: 600 var(--s-text)/1.25 var(--ui); color: var(--leise); }
+.wbi-rolle dd { white-space: pre-line; margin: 0 0 9px; font-size: var(--s-text); line-height: 1.35; overflow-wrap: break-word; }
 .wbi-rolle dd:last-child { margin-bottom: 0; }
 .wbi-hinweis { margin: 0 0 5px; color: var(--leise); }
-.wbi-hinweis dt { display: inline; font: 600 13px/1.35 var(--ui); letter-spacing: 0; text-transform: none; }
+.wbi-hinweis dt { display: inline; font: 600 var(--s-klein)/1.35 var(--ui); letter-spacing: 0; text-transform: none; }
 .wbi-hinweis dt::after { content: ": "; }
-.wbi-hinweis dd { display: inline; margin: 0; font-size: 13.5px; }
+.wbi-hinweis dd { display: inline; margin: 0; font-size: var(--s-klein); }
 .wbi-hinweis:last-child { margin: 0; color: var(--text); }
 .wbi-hinweis:not(:first-child):last-child { margin-top: 10px; }
-.wbi-hinweis:last-child dt { display: block; margin: 0 0 2px; font: 600 12px/1.2 var(--ui); color: var(--an); }
+.wbi-hinweis:last-child dt { display: block; margin: 0 0 2px; font: 600 var(--s-klein)/1.2 var(--ui); color: var(--an); }
 .wbi-hinweis:last-child dt::after { content: none; }
-.wbi-hinweis:last-child dd { display: block; font-size: 18px; line-height: 1.3; font-weight: 600; }
-.wbi-meldung { min-height: 1.3em; margin: 8px 0 0; font-size: 14px; line-height: 1.3; color: var(--leise); }
+.wbi-hinweis:last-child dd { display: block; font-size: var(--s-gross); line-height: 1.3; font-weight: 600; }
+.wbi-meldung { min-height: 1.3em; margin: 8px 0 0; font-size: var(--s-text); line-height: 1.3; color: var(--leise); }
 .wbi-meldung[data-art="tipp"] { color: var(--an); }
 .wbi-ende { list-style: none; padding: 0; }
 .wbi-ende li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 12px; padding: 7px 0; border-top: 1px solid var(--haar); }
-.wbi-ende em { font: 600 16px/1.25 var(--ui); }
-.wbi-ende span { color: var(--leise); font-size: 14px; }
+.wbi-ende em { font: 600 var(--s-gross)/1.25 var(--ui); }
+.wbi-ende span { color: var(--leise); font-size: var(--s-text); }
 .karte[data-tast^="wbi"] .tast-aktionen { flex-wrap: nowrap; margin-top: 10px; }
 .karte[data-tast^="wbi"] .tast-aktionen button { flex: 1 1 auto; padding-inline: 12px; }
 @media (max-width: 359.98px) {
   .karte[data-tast^="wbi"] { max-height: 52svh; padding: 10px 14px 12px; }
   .karte[data-tast="wbi-frage"] { max-height: 43svh; }
   body:has(#karte[data-tast="wbi-frage"]) .koerperwahl { grid-template-columns: 1fr 1fr; gap: 0; }
-  .karte[data-tast^="wbi"] .tast-aktionen button { padding-inline: 4px; font-size: 14px; }
+  .karte[data-tast^="wbi"] .tast-aktionen button { padding-inline: 4px; font-size: var(--s-text); }
 }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-tast^="wbi"] { max-height: none; flex: 0 1 auto; } }
 @media (orientation: landscape) and (max-height: 500px) {
   .karte[data-tast^="wbi"] { max-height: none; padding: 10px 14px; }
-  .karte[data-tast^="wbi"] h2 { font-size: 19px; }
+  .karte[data-tast^="wbi"] h2 { font-size: var(--s-titel3); }
   .karte[data-tast^="wbi"] .tast-aktionen { gap: 6px; margin-top: 8px; }
-  .karte[data-tast^="wbi"] .tast-aktionen button { padding-inline: 6px; font-size: 13.5px; line-height: 1.15; white-space: normal; }
+  .karte[data-tast^="wbi"] .tast-aktionen button { padding-inline: 6px; font-size: var(--s-klein); line-height: 1.15; white-space: normal; }
   .wbi-meldung { margin-top: 5px; }
 }
 @media (prefers-reduced-motion: reduce) { .wbi-punkte i { transition: none; } }`;

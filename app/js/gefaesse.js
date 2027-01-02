@@ -56,9 +56,9 @@ const STIL = `
 .eintrag[data-typ="vene"]::before, .vorschlaege .ebene[data-ebene="vene"] { color: #8fb6f5; }
 .eintrag:is([data-typ="arterie"], [data-typ="vene"])::before { background: currentColor; }
 .blatt-zusatz { display: flex; align-items: center; justify-content: space-between; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
-.blatt-zusatz label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: 14px; cursor: pointer; }
-.blatt-zusatz output { color: var(--leise); font-size: 14px; }
-.gefaess-quellen { margin-top: 10px; font-size: 13.5px; color: var(--leise); }
+.blatt-zusatz label { display: flex; flex: 1; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: var(--s-text); cursor: pointer; }
+.blatt-zusatz output { color: var(--leise); font-size: var(--s-text); }
+.gefaess-quellen { margin-top: 10px; font-size: var(--s-klein); color: var(--leise); }
 .gefaess-quellen summary { min-height: 44px; display: flex; align-items: center; justify-content: space-between; cursor: pointer; font-weight: 600; color: var(--an); list-style: none; }
 .gefaess-quellen summary::-webkit-details-marker { display: none; }
 .gefaess-quellen summary::after { content: ""; width: 8px; height: 8px; margin-right: 5px; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg) translateY(-3px); }
