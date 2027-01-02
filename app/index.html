@@ -82,8 +82,8 @@ if (!location.hash && !window.__startHaken?.ohneWillkommen) document.documentEle
   --dock-h: calc(var(--dock-bar) + 10px); /* Dock samt Wölbung: darüber stapeln Karte, Tour und Knöpfe */
   --kopf-h: 56px;
 }
-/* Ganz schmale Geräte und Handy quer: dieselbe Leiter eine Stufe kleiner, damit U, A und I auf der Karte ohne Scrollen zu sehen sind */
-@media (max-width: 359.98px), (orientation: landscape) and (max-height: 500px) { :root { --s-klein: 12px; --s-text: 14px; --s-gross: 16px; --s-titel3: 19px; --s-titel2: 21px; --s-titel1: 27px; } }
+/* Schmale Geräte (bis iPhone SE und mini) und Handy quer: dieselbe Leiter eine Stufe kleiner, damit U, A und I auf der Karte ohne Scrollen zu sehen sind */
+@media (max-width: 379.98px), (orientation: landscape) and (max-height: 500px) { :root { --s-klein: 12px; --s-text: 14px; --s-gross: 16px; --s-titel3: 19px; --s-titel2: 21px; --s-titel1: 27px; } }
 @supports (animation-timing-function: linear(0, 1)) {
   :root {
     --feder: linear(0, 0.16, 0.452, 0.715, 0.894, 0.992, 1.032, 1.038, 1.03, 1.019, 1.009, 1.003, 1, 0.999, 0.999, 0.999, 0.999, 1, 1, 1, 1, 1, 1, 1, 1);

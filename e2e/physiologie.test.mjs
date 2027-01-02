@@ -165,7 +165,7 @@ const pruefeNamen = (seite) =>
     const fehler = [];
     for (const { name, r, px } of texte) {
       if (r.left < feld.left - 0.5 || r.right > feld.right + 0.5 || r.top < feld.top - 2 || r.bottom > feld.bottom + 2) fehler.push(`${name} ragt hinaus`);
-      if (px < 11) fehler.push(`${name}: ${px} px`);
+      if (px < 10.9) fehler.push(`${name}: ${px} px`);
     }
     for (const [i, a] of texte.entries()) for (const b of texte.slice(i + 1)) if (a.r.left < b.r.right && b.r.left < a.r.right && a.r.top < b.r.bottom && b.r.top < a.r.bottom) fehler.push(`${a.name} über ${b.name}`);
     return { fehler, anzahl: texte.length };

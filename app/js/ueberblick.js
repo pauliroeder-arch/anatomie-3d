@@ -87,7 +87,10 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
     const ids = teil ? knochenVon(teil, alle) : alle.map((s) => s.id);
     const f = freierTeil(dokument, fenster);
     if (leiste) stelleLeiste(f.oben + RAND);
-    atlas.viewer.passeEin(ids, { frei: f, spalte: leiste ? el("buehne").clientWidth - f.rechts - leiste.offsetLeft : 0, rand: RAND, richtung: blick });
+    // Das 3D-Bild läuft am iPad unter der Glasplatte weiter, die Knöpfe stehen in der schmaleren Bühne davor
+    const randFrei = el("ansicht").getBoundingClientRect().right - f.rechts;
+    const spalte = leiste ? randFrei - el("buehne").getBoundingClientRect().left - leiste.offsetLeft : 0;
+    atlas.viewer.passeEin(ids, { frei: f, spalte, rand: RAND, richtung: blick });
   }
 
   function waehle(id) {

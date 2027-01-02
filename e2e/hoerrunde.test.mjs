@@ -149,9 +149,9 @@ test("Knöpfe: Antwort hören, Saß, Nochmal, Pause und Weiter; am Ende das Erge
 test("Hängt eine Ansage, wird sie abgebrochen, bevor es weitergeht", { timeout: 60_000 }, async (t) => {
   const { seite } = await oeffne(t, { uhr: true });
   await starte(seite);
-  await seite.clock.runFor(44_000);
+  await seite.clock.runFor(35_000); // die Uhr läuft nebenbei echt weiter: Luft lassen
   assert.equal(await seite.evaluate(() => window.speechSynthesis.speaking), true);
-  await seite.clock.runFor(2_000);
+  await seite.clock.runFor(11_000);
   assert.equal(await seite.evaluate(() => window.speechSynthesis.speaking), false, "sonst reihte sich die nächste Ansage dahinter ein");
   assert.equal(await seite.locator(".hoer-lage").innerText(), "Antworte laut.");
   assert.equal((await gesagt(seite)).length, 1);
