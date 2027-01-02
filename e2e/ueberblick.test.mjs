@@ -263,7 +263,7 @@ test("Nerv: nach „Weiß ich nicht“ verrät der Muskel-Schritt nichts; „Fer
 
 // „Üben“ hat eine Startseite mit höchstens zehn Dingen zum Antippen und drei weitere Seiten, je eine Zeile pro Übung.
 const SEITEN = {
-  start: ["Mündliche Prüfung", "Fälle", "Hör-Runde", "Am Modell üben", "Spiele", "Mein Stand"],
+  start: ["Mündliche Prüfung", "Fälle", "Hör-Runde", "Am Modell üben", "Spiele"],
   modell: ["Ursprung & Ansatz", "Bewegungen", "Bewegungskette", "Tasten", "Kennmuskeln", "Antippen und raten"],
   spiele: ["Wer bin ich?", "Körper-Puzzle", "Rechts oder links?"],
 };
@@ -290,7 +290,14 @@ for (const geraet of Object.keys(GERAETE)) {
         assert.ok(mass.filter((m) => m.sichtbar).length >= (OHNE_ROLLEN[geraet] ?? namen.length), `ohne Rollen: ${JSON.stringify(mass)}`);
         // Reihenfolge für Tastatur und Vorlesehilfe
         const reihe = await seite.locator("#heute-inhalt :is(button, summary)").evaluateAll((k) => k.filter((b) => b.checkVisibility()).map((b) => b.dataset.fokus));
-        assert.deepEqual(reihe, ["auswahl", "neu", "kurz", "pruefung", "faelle", "hoeren", "seite-modell", "seite-spiele", "seite-stand"]);
+        assert.deepEqual(reihe, ["auswahl", "neu", "kurz", "pruefung", "faelle", "hoeren", "seite-modell", "seite-spiele"]);
+        // „Mein Stand“ ist nur der Ring oben neben dem ✕: ohne sichtbaren Text, so groß wie das ✕, mit Namen für Vorlesehilfen
+        const ring = await seite.evaluate(() => {
+          const [r, x] = ["heute-ring", "heute-zu"].map((id) => document.getElementById(id).getBoundingClientRect());
+          const k = document.getElementById("heute-ring");
+          return { text: k.innerText.trim(), name: k.getAttribute("aria-label"), gross: r.width >= 44 && r.height >= 44, daneben: r.right <= x.left && Math.abs(r.top - x.top) < 1 };
+        });
+        assert.deepEqual(ring, { text: "", name: "Mein Stand, 0 von 10 heute", gross: true, daneben: true });
       }
     }
     sauber(g);

@@ -28,6 +28,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   const inhalt = el("heute-inhalt");
   const titelzeile = el("heute-titel");
   const zurueckKnopf = el("heute-zurueck");
+  const ringKnopf = el("heute-ring"); // oben auf der Startseite: Tagesziel als Ring, führt zu „Mein Stand“
   const kapitel = kapitelAus(strukturen);
   const alleSchluessel = vorrat(strukturen, ALLE_EBENEN).map((e) => e.schluessel);
   const kontext = { hat: (k) => fortschritt.hat(k), karte: (k) => fortschritt.karte(k) };
@@ -228,11 +229,22 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     blatt.dataset.seite = seite;
     titelzeile.textContent = SEITEN[seite];
     zurueckKnopf.hidden = seite === "start";
+    ringKnopf.hidden = seite !== "start";
+    zeichneRing(d);
     const teile = { start: zeichneStart, modell: zeichneModell, spiele: zeichneSpiele, stand: zeichneStand }[seite](d).filter(Boolean);
     if (fortschritt.status() === "nur-sitzung" && !fortschritt.lokal()) teile.push(bau("p", "heute-hinweis", "Fortschritt wird nur bis zum Schließen gemerkt."));
     inhalt.replaceChildren(...teile);
     inhalt.scrollTop = scroll;
     if (fokusName) inhalt.querySelector(`[data-fokus="${CSS.escape(fokusName)}"]`)?.focus({ preventScroll: true });
+  }
+
+  /** Der Ring bleibt derselbe: Nach einer Runde läuft sein Balken sichtbar vom alten zum neuen Stand. */
+  function zeichneRing({ stand, serie }) {
+    const neu = ring({ anteil: stand.anteil, beschriftung: "", erreicht: stand.erreicht, sichtbar: false });
+    const alt = ringKnopf.firstChild;
+    if (!alt) ringKnopf.append(neu), neu.setAttribute("aria-hidden", "true"), neu.removeAttribute("role"), neu.removeAttribute("aria-label");
+    else alt.style.cssText = neu.style.cssText, (alt.dataset.erreicht = neu.dataset.erreicht);
+    ringKnopf.setAttribute("aria-label", [`${SEITEN.stand}, ${stand.antworten} von ${stand.ziel} heute`, serie.status === "laeuft" && serienText(serie)].filter(Boolean).join(", "));
   }
 
   /** Der eine nächste Schritt, groß; darunter leise der kurze Einstieg. */
@@ -290,8 +302,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       const neue = faelle.filter((f) => !fortschritt.karte(fallSchluessel(f.id))).length;
       return faellig ? `${faellig} fällig` : neue ? `${neue} neu` : "";
     };
-    const zurSeite = (name, sub, extra = {}) => zeile({ titel: bau("strong", "", SEITEN[name]), sub, weiter: true, klasse: "heute-art", name: `seite-${name}`, aktion: () => geheZu(name), ...extra });
-    const heute = `${d.stand.antworten} von ${d.stand.ziel} heute`;
+    const zurSeite = (name, sub) => zeile({ titel: bau("strong", "", SEITEN[name]), sub, weiter: true, klasse: "heute-art", name: `seite-${name}`, aktion: () => geheZu(name) });
     return [
       block("auswahl", auswahlblatt.knoten),
       hauptBlock(d),
@@ -304,9 +315,6 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       liste("seiten", "Mehr", [
         modellUebungen().length && zurSeite("modell", "Zeigen, tasten, bewegen"),
         spiele().length && zurSeite("spiele", "Zwischendurch"),
-        zurSeite("stand", d.serie.status === "laeuft" ? `${heute}, ${serienText(d.serie)}` : heute, {
-          ring: ring({ anteil: d.stand.anteil, beschriftung: "", erreicht: d.stand.erreicht, sichtbar: false }),
-        }),
       ]),
     ];
   }
@@ -559,7 +567,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     vorherErreicht = d.stand.erreicht;
     if (offen) {
       zeichneBlatt(d);
-      if (blatt.dataset.glimmt === "ja") inhalt.querySelector(".ring")?.classList.add("glimmt");
+      if (blatt.dataset.glimmt === "ja") (seite === "start" ? ringKnopf : inhalt).querySelector(".ring")?.classList.add("glimmt");
     }
     blatt.dataset.glimmt = "";
     zeichnung = JSON.stringify([d.faellig.length, d.stand, d.serie]);
@@ -597,7 +605,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     zeichneBlatt(lies());
     inhalt.scrollTop = 0;
     if (!still()) inhalt.animate([{ opacity: 0, transform: `translateX(${neu === "start" ? -20 : 20}px)` }, { opacity: 1, transform: "none" }], { duration: 180, easing: "cubic-bezier(.2, .8, .2, 1)" });
-    (neu === "start" ? inhalt.querySelector(`[data-fokus="seite-${von}"]`) : titelzeile)?.focus({ preventScroll: true });
+    (neu === "start" ? blatt.querySelector(`[data-fokus="seite-${von}"]`) : titelzeile)?.focus({ preventScroll: true });
   }
   function schliesse({ fokus = true } = {}) {
     if (!offen) return;
@@ -615,6 +623,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   el("heute-zu").addEventListener("click", () => schliesse());
   el("heute-griff").addEventListener("click", () => schliesse());
   zurueckKnopf.addEventListener("click", () => geheZu("start"));
+  ringKnopf.addEventListener("click", () => geheZu("stand"));
   dokument.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && offen && !e.defaultPrevented && !dokument.querySelector("dialog[open]")) {
       e.preventDefault();

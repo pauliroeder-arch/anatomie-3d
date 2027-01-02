@@ -169,7 +169,7 @@ test("Alles auf einen Blick (393×852); ohne Stoff in der Auswahl sagt die Zeile
     const unten = document.getElementById("heute-inhalt").getBoundingClientRect().bottom;
     return [...document.querySelectorAll(".heute-artenblock")].map((a) => [a.getAttribute("aria-label"), [...a.querySelectorAll(".heute-art")].map((k) => k.dataset.fokus + (k.getBoundingClientRect().bottom > unten + 1 ? " (verdeckt)" : ""))]);
   });
-  assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle", "hoeren"]], ["Mehr", ["seite-modell", "seite-spiele", "seite-stand"]]]);
+  assert.deepEqual(kacheln, [["Für die Prüfung", ["pruefung", "faelle", "hoeren"]], ["Mehr", ["seite-modell", "seite-spiele"]]]);
   await waehleThemen(seite, "kopf");
   await seite.locator('#heute [data-fokus="seite-spiele"]').click();
   const seiten = seite.locator('.heute-art[data-fokus="seiten"]');

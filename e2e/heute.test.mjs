@@ -111,7 +111,7 @@ test("Wiederkehrende: Chip zeigt Fälliges und Serie; Blatt öffnet und schließ
   await oeffneBlatt(seite);
   assert.equal(await seite.locator("#heute-chip").getAttribute("aria-expanded"), "true");
   assert.equal(await seite.locator("#heute-wiederholen").isVisible(), true);
-  assert.match(await seite.locator('#heute [data-fokus="seite-stand"]').innerText(), /0 von 10 heute, .*3 Tage in Folge/s);
+  assert.match(await seite.locator("#heute-ring").getAttribute("aria-label"), /^Mein Stand, 0 von 10 heute, .*3 Tage in Folge/);
   await zurSeite(seite, "stand");
   assert.match(await seite.locator(".heute-serie").innerText(), /3 Tage in Folge/);
   await zurSeite(seite, "start");
@@ -192,7 +192,7 @@ test("Tagesziel-Ring zählt mit, Ziel lässt sich auf 5 stellen, erreicht → Sa
   assert.equal(await seite.locator('#heute [data-ziel="5"]').getAttribute("aria-pressed"), "true");
   assert.equal(await ringZahl(seite), "Tagesziel: 0 von 5");
   await zurSeite(seite, "start");
-  assert.match(await seite.locator('#heute [data-fokus="seite-stand"]').innerText(), /0 von 5 heute/);
+  assert.match(await seite.locator("#heute-ring").getAttribute("aria-label"), /0 von 5 heute/);
   await seite.locator("#heute-wiederholen").click();
   for (let i = 0; i < 3; i++) {
     await warteFrage(seite);
@@ -442,7 +442,7 @@ test("Hauptknopf, Tagesziel erreicht: „Fertig für heute“ schließt „Heute
   const g = await oeffne(t, { dokument: { version: 1, geschafft: [], karten: karten([[KNOCHEN[0], 2, HEUTE]]), heute: ZIEL_ERREICHT } });
   const { seite } = g;
   await oeffneBlatt(seite);
-  assert.match(await seite.locator('#heute [data-fokus="seite-stand"]').innerText(), /10 von 10 heute/);
+  assert.match(await seite.locator("#heute-ring").getAttribute("aria-label"), /10 von 10 heute/);
   const knopf = seite.locator("#heute-inhalt .heute-haupt");
   assert.equal(await knopf.innerText(), "Fertig für heute");
   assert.equal(await seite.locator("#heute-noch").innerText(), "Noch 1 Frage");
@@ -553,7 +553,7 @@ test("Handy hoch und quer: Lernauswahl, Hauptknopf und „Für die Prüfung“ o
         oben: innerWidth > innerHeight ? 0 : document.getElementById("heute").getBoundingClientRect().top - document.getElementById("heute-chip").getBoundingClientRect().bottom,
       };
     });
-    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 9, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
+    assert.deepEqual({ ...mass, oben: mass.oben >= 0 }, { anzahl: 8, fehlt: [], klein: [], uebereinander: [], oben: true }, `${breite}×${hoehe}: ${JSON.stringify(mass)}`);
     sauber(g);
   }
 });
