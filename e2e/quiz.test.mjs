@@ -431,8 +431,12 @@ test("Runde: ein Fehler kommt wieder, dann Stapel geschafft", { timeout: 120_000
   assert.equal(await stand(seite), `Frage 1 von 10 · 0 von ${N} geschafft`);
   // Vor dem Auflösen steht der Name der Frage nirgends, auch nicht in der Leiste.
   const erste = NACH_ID.get(await aktuelleId(seite));
-  const text = (await alleTexte(seite)).toLowerCase();
-  assert.ok(!text.includes(erste.latein.toLowerCase()) && !text.includes(erste.deutsch.toLowerCase()), "Name steht da");
+  // Nur ganze Wörter: „Elle“ steckt sonst in „Quellen“, „Speiche“ in „speichern“, „Atlas“ in „Lernatlas“.
+  const text = await alleTexte(seite);
+  for (const name of [erste.latein, erste.deutsch]) {
+    const wort = new RegExp(`(?<!\\p{L})${name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(?!\\p{L})`, "iu");
+    assert.doesNotMatch(text, wort, `„${name}“ steht da`);
+  }
   const ersteId = await antworte(seite, { richtig: false });
   for (let i = 2; i <= 10; i++) {
     await warteFrage(seite);
