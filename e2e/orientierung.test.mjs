@@ -64,6 +64,8 @@ test("Gesten-Hilfe: Handy-Texte", { timeout: 90_000 }, async (t) => {
   await zeiten(seite, { erst: 200 });
   await sichtbar(hilfe(seite));
   assert.deepEqual(await hilfe(seite).locator(".geste span").allTextContents(), ["Drehen", "Zoomen, Schieben", "Antippen", "Doppeltippen: wegnehmen"]);
+  const zeilen = await hilfe(seite).locator(".geste-weg > span").evaluate((el) => { const r = document.createRange(); r.selectNodeContents(el); return new Set([...r.getClientRects()].map((c) => Math.round(c.top))).size; });
+  assert.ok(zeilen <= 2, `„Doppeltippen:“ bricht mitten im Wort um (${zeilen} Zeilen)`);
 });
 
 test("Gesten-Hilfe: verschwindet nach der Anzeigezeit, kommt nach Untätigkeit wieder, bis einmal gedreht wurde", { timeout: 90_000 }, async (t) => {

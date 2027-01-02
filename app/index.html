@@ -926,8 +926,8 @@ kbd {
 .geste span { color: var(--text); }
 /* Beschriftung darf umbrechen („Zoomen · Schieben“ läuft sonst in „Antippen“ über) */
 .geste > span { max-width: 6.5em; text-align: center; white-space: normal; line-height: 1.2; }
-.geste-weg { min-width: 96px; }
-.geste-weg > span { max-width: 7.5em; text-align: center; white-space: normal; line-height: 1.2; }
+.geste-weg { min-width: 98px; padding: 0 3px; }
+.geste-weg > span { hyphens: manual; max-width: 7.5em; text-align: center; white-space: normal; line-height: 1.2; }
 /* Vorschlagsliste offen: die Gesten-Hilfe tritt zurück, statt halb durchsichtig darunter zu liegen */
 body:has(#vorschlaege:not([hidden])) .gesten { visibility: hidden; opacity: 0; }
 /* Karte oder Blatt offen: Das Gewählte hat Vorrang, die Hilfe wartet */
