@@ -87,7 +87,7 @@ test("Der Glasrand wölbt sich über aktiven Ebenen: Pfad und clip-path ändern 
   assert.equal(spitzen(zwei), 2, "zwei getrennte Wölbungen (Knochen, Nerven)");
   await schalte(seite, "baender", true);
   await schalte(seite, "muskeln", true);
-  assert.equal(spitzen(await umriss(seite)), 1, "vier benachbarte Ebenen: eine gemeinsame Wölbung");
+  assert.equal(spitzen(await umriss(seite)), 4, "vier benachbarte Ebenen: jede hat ihren eigenen Kreis");
   await schalte(seite, "knochen", false);
   await schalte(seite, "baender", false);
   await schalte(seite, "nerven", false);

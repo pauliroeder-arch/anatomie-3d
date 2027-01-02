@@ -1,31 +1,39 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { profil, umriss } from "../app/js/dock.js";
+import { oberkante, umriss, KREIS } from "../app/js/dock.js";
 
-const wolbung = (mitte, hoehe = 12, halb = 28) => ({ mitte, halb, hoehe });
+const wolbung = (mitte, hoehe = 12) => ({ mitte, hoehe });
+const kante = (woelbungen, laenge = 360, rund = 24) => oberkante({ laenge, rund, woelbungen }).hoehe;
 
-test("Profil: ohne Wölbung flach, auf dem Plateau volle Höhe, außerhalb der Schulter null", () => {
-  assert.equal(profil([], 100), 0);
-  const w = [wolbung(100)];
-  assert.ok(Math.abs(profil(w, 100) - 12) < 0.5);
-  assert.ok(Math.abs(profil(w, 120) - 12) < 0.5);
-  assert.equal(profil(w, 100 + 28 + 16 + 1), 0);
-  assert.equal(profil(w, 100 - 28 - 16 - 1), 0);
-  const flanke = profil(w, 100 + 28 + 8);
-  assert.ok(flanke > 2 && flanke < 10, `Flanke ${flanke}`);
+test("Oberkante: ohne Ebene gerade, über der Ebene ein Kreis, daneben wieder gerade", () => {
+  assert.equal(kante([])(180), 0);
+  const h = kante([wolbung(180)]);
+  assert.ok(Math.abs(h(180) - 12) < 1e-9, "volle Höhe in der Mitte");
+  for (const d of [3, 8, 12]) {
+    assert.ok(Math.abs(Math.hypot(d, h(180 + d) - (12 - KREIS)) - KREIS) < 1e-9, `auf dem Kreis bei ${d}`);
+    assert.ok(Math.abs(h(180 + d) - h(180 - d)) < 1e-9, "links wie rechts");
+  }
+  assert.equal(h(180 + 24), 0);
+  assert.equal(h(180 - 24), 0);
 });
 
-test("Profil: benachbarte Wölbungen verschmelzen zu einer Kappe, getrennte bleiben getrennt", () => {
-  const nachbarn = [wolbung(100), wolbung(160)];
-  for (let u = 100; u <= 160; u += 2) assert.ok(profil(nachbarn, u) > 11, `Delle bei ${u}: ${profil(nachbarn, u)}`);
-  assert.ok(Math.max(...Array.from({ length: 300 }, (_, i) => profil(nachbarn, i))) <= 13.3, "kaum über der Kappe");
-  const getrennt = [wolbung(60), wolbung(260)];
-  assert.equal(profil(getrennt, 160), 0);
+test("Oberkante: jede Ebene behält ihren eigenen Kreis, auch neben einer anderen", () => {
+  const h = kante([60, 120, 180, 240].map((u) => wolbung(u)));
+  for (const u of [60, 120, 180, 240]) assert.ok(Math.abs(h(u) - 12) < 1e-9);
+  for (const u of [90, 150, 210]) assert.equal(h(u), 0, `gerade zwischen zwei Kreisen bei ${u}`);
+  const eng = kante([wolbung(160), wolbung(196)]); // zu nah für ein gerades Stück: ein Gegenbogen verbindet beide
+  assert.ok(eng(178) > 0 && eng(178) < 9, `Tal ${eng(178)}`);
 });
 
-test("Profil: Höhe 0 heißt keine Wölbung (auch bei federnden Werten knapp darüber stetig)", () => {
-  assert.equal(profil([wolbung(50, 0)], 50), 0);
-  assert.ok(profil([wolbung(50, 0.4)], 50) <= 0.41);
+test("Oberkante: Höhe 0 heißt kein Kreis, knapp darüber wächst er stetig aus der Kante", () => {
+  assert.equal(kante([wolbung(180, 0)])(180), 0);
+  assert.ok(Math.abs(kante([wolbung(180, 0.4)])(180) - 0.4) < 1e-9);
+  let vorher = 0;
+  for (let hoehe = 0; hoehe <= 12.5; hoehe += 0.25) {
+    const jetzt = kante([wolbung(33, hoehe)])(16); // in der Eckenrundung, neben dem ersten Kreis
+    assert.ok(Math.abs(jetzt - vorher) < 1.2 || hoehe === 0, `Sprung bei Höhe ${hoehe}: ${vorher} → ${jetzt}`);
+    vorher = jetzt;
+  }
 });
 
 const rahmen = { laenge: 360, tiefe: 70, rund: 24, raum: 12 };
@@ -52,22 +60,17 @@ test("Umriss senkrecht: Wölbung nach rechts über die Leiste hinaus", () => {
   assert.ok(Math.min(...ys) >= 0 && Math.max(...ys) <= 360);
 });
 
-test("Umriss: die Ecken sind rund, der Rand knickt nirgends stärker als 12 Grad", () => {
-  for (const senkrecht of [true, false]) {
-    const { grat } = umriss({ laenge: 372, tiefe: 72, rund: 22, raum: 12, senkrecht, woelbungen: [] });
-    const p = koordinaten(grat);
+test("Umriss: nirgends eine Kante, der Rand knickt nie stärker als 16 Grad (Ecken, Kreise, Nachbarn, halb aufgegangen)", () => {
+  const reihe = (abstand, n, hoehe) => Array.from({ length: n }, (_, i) => wolbung(abstand * (i + 0.5) + 3, hoehe));
+  const faelle = [[], [wolbung(33)], [wolbung(30, 6)], [wolbung(200, 3)], reihe(61, 5), reihe(50, 5), reihe(61, 5, 12.5), [wolbung(339)], [wolbung(160), wolbung(196, 7)]];
+  for (const senkrecht of [true, false]) for (const [nr, woelbungen] of faelle.entries()) {
+    const { grat } = umriss({ laenge: 372, tiefe: 72, rund: 22, raum: 12, senkrecht, woelbungen });
+    const p = koordinaten(grat).filter(([x, y], i, alle) => i === 0 || Math.hypot(x - alle[i - 1][0], y - alle[i - 1][1]) > 0.3); // Rundung der Zahlen
     for (let i = 2; i < p.length; i++) {
       const [a, b, c] = [p[i - 2], p[i - 1], p[i]];
-      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.5 || Math.hypot(c[0] - b[0], c[1] - b[1]) < 0.5) continue; // Rundung der Zahlen
       let knick = Math.abs(Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])) * (180 / Math.PI);
       if (knick > 180) knick = 360 - knick;
-      assert.ok(knick < 12, `${knick.toFixed(1)}° bei ${b}`);
+      assert.ok(knick < 16, `Fall ${nr}: ${knick.toFixed(1)}° bei ${b}`);
     }
   }
-});
-
-test("profil: nebeneinander aktive Ebenen ergeben einen geraden Rand ohne Dellen", () => {
-  const breite = 60;
-  const woelbungen = [0, 1, 2, 3, 4].map((i) => ({ mitte: breite * i + breite / 2, halb: breite / 2, hoehe: 10 }));
-  for (let u = breite / 2; u <= breite * 4.5; u += 1) assert.equal(profil(woelbungen, u), 10, `bei u = ${u}`);
 });

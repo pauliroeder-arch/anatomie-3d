@@ -1,4 +1,5 @@
-// Dock: der Rand des Glases wölbt sich über jeder eingeschalteten Ebene (nach oben; im senkrechten Dock links nach rechts).
+// Dock: über jeder eingeschalteten Ebene schaut ein runder Kreis aus dem Glas (nach oben; im senkrechten Dock links nach
+// rechts). Kleine Gegenbögen führen ihn ohne Kante in die Leiste, auch an den runden Ecken und zwischen zwei Nachbarn.
 // Die Form ist ein Pfad (Glas: clip-path, Lichtkante und Schatten: SVG). Jede Wölbung hat einen Stand 0…1, der wie
 // --feder federt (Dämpfung 0,72, ≈ 4 % Überschwinger); derselbe Stand hebt das Symbol (--stand am Eintrag).
 // Ohne Bewegung (prefers-reduced-motion) springt der Stand sofort.
@@ -6,51 +7,70 @@
 const OMEGA = 32; // Eigenfrequenz in rad/s: setzt sich in ≈ 250 ms wie die Feder-Kurve
 const ZETA = 0.72; // Dämpfung
 const KAPPA = 0.5523; // Viertelkreis als Bézierkurve
-const SCHRITT = 2; // Abstand der Stützpunkte am Rand in px
-const BOGEN = 16; // Stücke je Ecke
-const SCHULTER = 16; // so weit läuft die Wölbung seitlich aus
+const BOGEN = 16; // Stücke je Ecke und je Kreis
+export const KREIS = 19; // Radius des Kreises, der herausschaut
+export const KEHLE = 7; // Radius der Gegenbögen an seinem Fuß
 
-const glatt = (x) => {
-  const t = Math.min(1, Math.max(0, x));
-  return t * t * (3 - 2 * t);
-};
-const zahl = (x) => (Math.round(x * 10) / 10).toString();
+const zahl = (x) => (Math.round(x * 100) / 100).toString();
 
-/** Profil: Höhe des oberen Rands über der Leiste bei u (entlang der Leiste); Wölbungen aus [{mitte, halb, hoehe}]. */
-export function profil(woelbungen, u) {
-  // Höchster Wert statt Summe: Liegen aktive Ebenen nebeneinander, berühren sich ihre Kerne, und der Rand läuft als
-  // gerades Plateau durch (keine Dellen oder Buckel an den Übergängen).
-  let hoch = 0;
-  for (const { mitte, halb, hoehe } of woelbungen) {
-    if (hoehe <= 0) continue;
-    const abstand = Math.abs(u - mitte);
-    hoch = Math.max(hoch, hoehe * (1 - glatt((abstand - halb) / SCHULTER)));
-  }
-  return hoch;
+/** Gegenbogen zwischen zwei Kreisen {x, y, r}: berührt beide von außen (oben). `von`/`bis`: seine Berührpunkte. */
+function kehle(a, b, f = KEHLE) {
+  const ra = a.r + f, rb = b.r + f, dx = b.x - a.x, dy = b.y - a.y, d = Math.hypot(dx, dy);
+  const laengs = (ra * ra - rb * rb + d * d) / (2 * d || 1), quer = ra * ra - laengs * laengs;
+  if (!(quer > 0)) return null;
+  const hoch = Math.sqrt(quer) * (dx < 0 ? -1 : 1);
+  const x = a.x + (dx * laengs - dy * hoch) / d, y = a.y + (dy * laengs + dx * hoch) / d;
+  const u = [x + ((a.x - x) * f) / ra, x + ((b.x - x) * f) / rb].sort((m, n) => m - n);
+  return { x, y, f, von: u[0], bis: u[1] };
 }
 
-/** Umriss als Pfad. Rahmen: Länge `laenge` der Leiste, Tiefe `tiefe`, Eckenradius `rund`, `raum` (Platz für die Wölbung),
- *  `senkrecht` (Wölbung nach rechts statt nach oben). Liefert { rahmen: d des Umrisses, grat: d des Rands mit den Wölbungen }. */
+/** Oberer Rand der Leiste mit ihren Kreisen: { hoehe(u), stellen }. u läuft entlang der Leiste, Höhe 0 ist ihre gerade
+ *  Kante (in den Ecken darunter). Wölbungen: [{ mitte, hoehe }]; `stellen` sind die Stützpunkte, dicht auf den Bögen. */
+export function oberkante({ laenge, rund: r, woelbungen }) {
+  const kreise = woelbungen.filter((w) => w.hoehe > 0).sort((a, b) => a.mitte - b.mitte).map(({ mitte, hoehe }) => {
+    const y = hoehe - KREIS; // Mitte des Kreises: Er steigt beim Einschalten von unten durch die Kante
+    return { x: mitte, y, r: KREIS, fuss: Math.sqrt(Math.max(0, (KREIS + KEHLE) ** 2 - (KEHLE - y) ** 2)) };
+  });
+  const ecken = [{ x: r, y: -r, r }, { x: laenge - r, y: -r, r }];
+  const kehlen = kreise.flatMap((k, i) => [-1, 1].map((seite) => {
+    const nachbar = kreise[i + seite], u = k.x + seite * k.fuss;
+    if (nachbar && seite * (u - (nachbar.x - seite * nachbar.fuss)) > 0) return seite > 0 ? kehle(k, nachbar) : null; // zu nah für ein gerades Stück
+    // An der runden Ecke ein weiterer Bogen, sonst bliebe dort eine Kerbe; er wächst stetig, je weiter der Fuß hineinreicht
+    if (u < r) return kehle(ecken[0], k, KEHLE + r - u);
+    if (u > laenge - r) return kehle(k, ecken[1], KEHLE + u - laenge + r);
+    const am = k.x + (seite * k.fuss * KREIS) / (KREIS + KEHLE);
+    return { x: u, y: KEHLE, f: KEHLE, von: Math.min(u, am), bis: Math.max(u, am) };
+  })).filter(Boolean);
+  const bogen = (k, u) => Math.sqrt(Math.max(0, k * k - u * u));
+  const hoehe = (u) => {
+    let h = u < r ? bogen(r, r - u) - r : u > laenge - r ? bogen(r, u - laenge + r) - r : 0;
+    for (const k of kreise) if (Math.abs(u - k.x) < KREIS) h = Math.max(h, k.y + bogen(KREIS, u - k.x));
+    for (const k of kehlen) if (u >= k.von && u <= k.bis) h = Math.max(h, k.y - bogen(k.f, u - k.x));
+    return h;
+  };
+  // Nach Winkel statt nach Strecke: gleich lange kurze Stücke, sonst sieht man an steilen Stellen Knicke
+  const stellen = [];
+  for (let i = 0; i <= BOGEN; i++) {
+    const t = (i / BOGEN) * (Math.PI / 2);
+    stellen.push(r * (1 - Math.cos(t)), laenge - r + r * Math.sin(t));
+    for (const k of kreise) stellen.push(k.x + KREIS * Math.sin(t), k.x - KREIS * Math.sin(t));
+    for (const k of kehlen) { const u = k.f * Math.sin(t); for (const v of [k.x - u, k.x + u]) if (v > k.von && v < k.bis) stellen.push(v); }
+  }
+  for (const k of kehlen) stellen.push(k.von, k.bis);
+  const sortiert = stellen.filter((u) => u >= 0 && u <= laenge).sort((a, b) => a - b);
+  return { hoehe, stellen: sortiert.filter((u, i) => i === 0 || u === laenge || u - sortiert[i - 1] > 1e-6) };
+}
+
+/** Umriss als Pfad. Rahmen: Länge `laenge` der Leiste, Tiefe `tiefe`, Eckenradius `rund`, `raum` (Platz für die Kreise),
+ *  `senkrecht` (Kreise nach rechts statt nach oben). Liefert { rahmen: d des Umrisses, grat: d des Rands mit den Kreisen }. */
 export function umriss({ laenge, tiefe, rund, raum, senkrecht, woelbungen }) {
   // (u, h): u entlang der Leiste, h senkrecht dazu nach außen, Oberkante der Leiste bei h = 0.
   const abbild = senkrecht ? (u, h) => [tiefe + h, u] : (u, h) => [u, raum - h];
   const p = (u, h) => abbild(u, h).map(zahl).join(" ");
   const r = Math.min(rund, laenge / 2, tiefe / 2);
   const k = r * (1 - KAPPA);
-  const rand = [];
-  // Senkrecht: Die Wölbung beginnt erst unterhalb der Eckenrundung (oben wie unten) und blendet über SCHULTER ein, sonst
-  // schneiden sich Rundung und Wölbung und der Rand knickt an der Ecke.
-  const fenster = (u) => (senkrecht ? glatt((u - r) / SCHULTER) * glatt((laenge - r - u) / SCHULTER) : 1);
-  // In den Ecken nach Winkel statt nach Strecke: gleich lange kurze Stücke, sonst sieht man am steilen Anfang Knicke
-  const stellen = [];
-  for (let i = 0; i < BOGEN; i++) stellen.push(r * (1 - Math.cos((i / BOGEN) * (Math.PI / 2))));
-  for (let u = r; u < laenge - r; u += SCHRITT) stellen.push(u);
-  for (let i = 0; i <= BOGEN; i++) stellen.push(laenge - r + r * Math.sin((i / BOGEN) * (Math.PI / 2)));
-  for (const u of stellen) {
-    const ecke = u < r ? -(r - Math.sqrt(Math.max(0, r * r - (r - u) ** 2))) : u > laenge - r ? -(r - Math.sqrt(Math.max(0, r * r - (u - (laenge - r)) ** 2))) : 0;
-    rand.push([u, ecke + profil(woelbungen, u) * fenster(u)]);
-  }
-  const kante = rand.map(([u, h], i) => `${i ? "L" : "M"}${p(u, h)}`).join("");
+  const { hoehe, stellen } = oberkante({ laenge, rund: r, woelbungen });
+  const kante = stellen.map((u, i) => `${i ? "L" : "M"}${p(u, hoehe(u))}`).join("");
   const rahmen =
     `${kante}L${p(laenge, -tiefe + r)}C${p(laenge, -tiefe + k)} ${p(laenge - k, -tiefe)} ${p(laenge - r, -tiefe)}` +
     `L${p(r, -tiefe)}C${p(k, -tiefe)} ${p(0, -tiefe + k)} ${p(0, -tiefe + r)}Z`;
@@ -95,18 +115,8 @@ export function erstelleDock(dokument) {
     const tiefe = m.senkrecht ? m.breite : m.hoehe;
     const woelbungen = eintraege.map(({ el, stand }) => {
       const mitte = m.senkrecht ? el.offsetTop + el.offsetHeight / 2 : el.offsetLeft + el.offsetWidth / 2;
-      const gross = m.senkrecht ? el.offsetHeight : el.offsetWidth;
-      return { mitte, halb: Math.max(8, gross / 2), hoehe: Math.max(0, stand) * m.raum };
+      return { mitte, hoehe: Math.max(0, stand) * m.raum };
     });
-    // „Durchsicht“ (rechts, keine Ebene) folgt der Ebene daneben: Sind die Ebenen bis ans Ende an, läuft der Rand gerade
-    // bis zum Rand durch statt mit einer Stufe zu enden.
-    const knopf = leiste.querySelector("#ebenen-knopf");
-    const letzte = woelbungen.at(-1);
-    if (knopf && letzte) {
-      const mitte = m.senkrecht ? knopf.offsetTop + knopf.offsetHeight / 2 : knopf.offsetLeft + knopf.offsetWidth / 2;
-      const gross = m.senkrecht ? knopf.offsetHeight : knopf.offsetWidth;
-      woelbungen.push({ mitte, halb: Math.max(8, gross / 2) + SCHULTER, hoehe: letzte.hoehe });
-    }
     const { rahmen, grat } = umriss({ laenge, tiefe, rund: m.rund, raum: m.raum, senkrecht: m.senkrecht, woelbungen });
     // Ebene des Glases: Leiste plus Platz für die Wölbung (oben bzw. rechts)
     form.style.left = "0px";

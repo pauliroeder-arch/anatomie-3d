@@ -353,8 +353,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .ebenen {
   position: fixed; z-index: 8; left: 10px; right: 10px; bottom: var(--sicher-unten); display: grid; justify-items: center;
 }
-/* Das Glas hat keinen eigenen Kasten: js/dock.js zeichnet den Umriss (Wölbung über jeder aktiven Ebene) und setzt ihn als
-   clip-path (Glas), Linie (Lichtkante) und Schatten. --woelb: Höhe der Wölbung, --hub: so weit rückt die aktive Ebene hoch. */
+/* Das Glas hat keinen eigenen Kasten: js/dock.js zeichnet den Umriss (ein Kreis schaut über jeder aktiven Ebene heraus) und setzt ihn als
+   clip-path (Glas), Linie (Lichtkante) und Schatten. --woelb: so weit schaut der Kreis heraus, --hub: so weit rückt die aktive Ebene hoch. */
 .dock-leiste {
   --woelb: 12px; --hub: 9px; --dock-rund: 24px;
   position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); width: min(100%, 30rem); height: var(--dock-bar); padding: 4px 3px;
@@ -385,7 +385,7 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
   width: 36px; height: 36px; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round;
   transition: transform var(--d-feder) var(--feder);
 }
-.dock-item span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; letter-spacing: -.01em; }
+.dock-item span { overflow: hidden; text-overflow: ellipsis; max-width: 100%; padding-bottom: 2px; margin-bottom: -2px; letter-spacing: -.01em; } /* 2 px Luft, sonst fehlt dem g in „Organe“ der Bauch */
 .dock-item:active { transform: scale(.9); transition: transform 100ms var(--aus), background-color var(--d-farbe) var(--aus), color var(--d-farbe) var(--aus); }
 .dock-item:has(:focus-visible) { outline: 2px solid var(--an); outline-offset: -2px; }
 .dock-item:hover { color: var(--text); }
