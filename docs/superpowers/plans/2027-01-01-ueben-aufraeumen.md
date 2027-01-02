@@ -20,4 +20,4 @@
 - [x] **3. „Abfragen“ auf allen Karten**, „Antippen und raten“, Schalter und „Fokus wählen“ weg.
 - [x] **4. Blatt „Üben“ mit Seiten**, Doppeltes weg.
 - [x] **5. „Willkommen“, Spiel am Rundenende, „Nur diese Ebene“ weg.**
-- [ ] **6. Ansehen auf Handy und iPad**, Designregeln, voller Testlauf.
+- [x] **6. Ansehen auf Handy und iPad**, Designregeln, voller Testlauf.

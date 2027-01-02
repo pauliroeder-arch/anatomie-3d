@@ -22,5 +22,5 @@
 - [x] **3. Zeichnung** (`bauplan.js`, `setzeVorhang`, `rahmeBlatt`), Bildvergleich mit dem Film.
 - [x] **4. Startblatt** in HTML und CSS, Rahmen als Ladeanzeige, alle Bildschirmgrößen.
 - [x] **5. Ablauf:** Einflug, Überspringen, Licht aus und an, Blenden, Haus, Bewegung reduzieren, Direktlink.
-- [ ] **6. Jedes zweite Bild ansehen und benoten** (unter 8 wird neu gemacht), Designregeln, voller Testlauf.
+- [x] **6. Jedes zweite Bild ansehen und benoten** (unter 8 wird neu gemacht), Designregeln, voller Testlauf.
 - [x] **7. Kleine Bewegung für die Knöpfe:** „Weiterlernen“ ist beim Einflug nur gezeichnet; sitzt der letzte Knochen, läuft in 290 ms Tinte hinein und stößt „Erklärungen“ sanft an. Bei „Bewegung reduzieren“ steht beides gleich fertig da.
