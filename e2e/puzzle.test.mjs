@@ -238,6 +238,17 @@ async function aufgeraeumt(seite) {
 }
 /** Wie viel Platz das Modell im Bild hat und was die Kamera anschaut. */
 const lage = (seite) => seite.evaluate(() => { const { position, ziel } = window.__atlas.viewer.kameraZustand(); return { ziel, weit: Math.hypot(...position.map((w, i) => w - ziel[i])) }; });
+/** Wie lage, aber erst, wenn die Kamera steht: Ein Vergleichswert mitten im Anflug passt später nie. */
+async function ruhelage(seite) {
+  let alt = await lage(seite);
+  for (let i = 0, gleich = 0; i < 100 && gleich < 3; i += 1) {
+    await seite.waitForTimeout(100);
+    const neu = await lage(seite);
+    gleich = Math.abs(neu.weit - alt.weit) < 1e-4 ? gleich + 1 : 0;
+    alt = neu;
+  }
+  return alt;
+}
 
 test("Aufbauen: Ein Muskel entsteht aus Fasern, sitzt danach am Platz und leuchtet; Knochen sind gleich da", { timeout: 90_000 }, async (t) => {
   const g = await oeffne(t, bewegt);
@@ -245,7 +256,7 @@ test("Aufbauen: Ein Muskel entsteht aus Fasern, sitzt danach am Platz und leucht
   await starte(seite, { spiel: "aufbauen", thema: "huefte", arten: ["knochen", "muskeln"] });
   await sag(seite, "Femur");
   assert.equal(await bau(seite), null);
-  const ganz = await lage(seite);
+  const ganz = await ruhelage(seite);
   await sag(seite, "Gluteus maximus");
   const laeuft = await bau(seite);
   assert.deepEqual([laeuft.ids, laeuft.mit], [["gluteus-maximus-r"], ["gluteus-maximus-l"]]);
