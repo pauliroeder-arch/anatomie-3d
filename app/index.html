@@ -53,6 +53,8 @@ if (!location.hash && !window.__startHaken?.ohneWillkommen) document.documentEle
   --karmin: #ff776b;
   --richtig: #a9e8bd;
   --falsch: #ffb3ab;
+  --muskel-schrift: #fda297; /* derselbe Ton heller, nur für den Namen auf der Karte; Dock, Punkte und Listen bleiben klar rot neben Organ und Falsch */
+  --hof: 0 0 3px rgb(10 16 38 / .6), 0 0 10px rgb(10 16 38 / .6); /* dunkler Saum um farbige Namen: lesbar, auch wenn heller Knochen hinter dem Glas liegt */
   --schatten: 0 18px 48px -12px rgb(5 9 20 / .6), 0 2px 6px rgb(5 9 20 / .35);
   --ui: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, "Helvetica Neue", Arial, sans-serif;
   --rund: 22px;
@@ -447,11 +449,11 @@ body:has(#ebenen-blatt:not([hidden])) .zurueck { visibility: hidden; }
 .karte[data-typ="knochen"], .karte[data-typ="punkt"], .karte[data-typ="teil"] { --ton: var(--knochen); }
 .karte[data-typ="band"], .karte[data-typ="knorpel"] { --ton: var(--band); }
 .karte[data-typ="nerv"] { --ton: var(--nerv); }
-.karte[data-typ="muskel"] { --ton: var(--muskel); }
+.karte[data-typ="muskel"] { --ton: var(--muskel); --ton-schrift: var(--muskel-schrift); }
 .karte[data-typ="organ"] { --ton: var(--organ); }
 .karte-kopf { display: grid; grid-template-columns: minmax(0, 1fr) auto; column-gap: 12px; align-items: start; }
 .karte h2 {
-  grid-column: 1; margin: 0; font: 700 27px/1.12 var(--ui); letter-spacing: -.018em; color: var(--ton);
+  grid-column: 1; margin: 0; font: 700 27px/1.12 var(--ui); letter-spacing: -.018em; color: var(--ton-schrift, var(--ton)); text-shadow: var(--hof);
   text-wrap: balance; overflow-wrap: break-word; hyphens: auto;
 }
 .karte .untertitel { grid-column: 1; margin: 6px 0 0; color: var(--leise); font-size: 15px; }

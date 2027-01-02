@@ -50,7 +50,7 @@ export function gefaessKarte(gefaess, nachId) {
 }
 
 const STIL = `
-.karte:is([data-typ="arterie"], [data-typ="vene"]) { --ton: #ff8a86; }
+.karte[data-typ="arterie"] { --ton: #ff8a86; --ton-schrift: #ff9995; }
 .karte[data-typ="vene"] { --ton: #8fb6f5; }
 .eintrag[data-typ="arterie"]::before, .vorschlaege .ebene[data-ebene="arterie"] { color: #ff8a86; }
 .eintrag[data-typ="vene"]::before, .vorschlaege .ebene[data-ebene="vene"] { color: #8fb6f5; }
