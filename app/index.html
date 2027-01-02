@@ -991,7 +991,7 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
     animation: ort-einblenden var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
   }
   .spalte:not(:has(> .karte:not([hidden]))) { padding-bottom: 14px; } /* ohne Auswahl steht nur der Kopf da */
-  .spalte:has(> .karte:is([data-quiz], [data-tast]):not([hidden])) { --ruhe: 28rem; }
+  .spalte:has(> .karte:is([data-quiz], [data-tast]):not([hidden], [data-quiz="ende"])) { --ruhe: 28rem; }
   .spalte:has(> .karte:is([data-art="schritte"], [data-tast^="seiten"], [data-tast^="wurzel"]):not([hidden])) { --ruhe: 24rem; } /* hier wird keine Karte höher */
   .griff { display: none; }
   .karte h2 { font-size: 32px; }
@@ -1684,7 +1684,7 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
   body:has(#faelle:not([hidden]):not(.weg)) .spalte { visibility: hidden; } /* sonst schiene ihr Inhalt durch das Glas */
   body:has(#faelle:not([hidden]):not(.weg)) .kopf h1 { visibility: visible; }
   .faelle[data-phase], .faelle[data-phase="frage"].sucht { max-height: var(--platte); }
-  .faelle:is([data-phase="frage"], [data-phase="ergebnis"]) { min-height: min(28rem, var(--platte)); }
+  .faelle:is([data-phase="frage"], [data-phase="ergebnis"]) { min-height: min(24rem, var(--platte)); }
   .faelle-klein { display: none; }
 }
 @media (orientation: landscape) and (max-height: 500px) {

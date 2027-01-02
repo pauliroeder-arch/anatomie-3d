@@ -220,7 +220,7 @@ const patellaLage = (seite) =>
   seite.evaluate(() => {
     const viewer = window.__atlas.viewer;
     const mitte = viewer.mitteVon("patella-r");
-    const rahmen = document.getElementById("ansicht").getBoundingClientRect();
+    const rahmen = document.getElementById("buehne").getBoundingClientRect(); // der freie Teil neben dem Panel
     return {
       ziel: viewer.bildschirmPosition(mitte.toArray()),
       ansicht: { x: rahmen.left + rahmen.width / 2, y: rahmen.top + rahmen.height / 2 },
@@ -1411,7 +1411,7 @@ test("Muskeln: Auswahl eines Muskels bei ausgeschalteter Ebene schaltet sie ein 
   assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "Schalter (im zugeklappten Feld) nicht an");
   assert.equal(await auswahl(seite), "soleus-l");
   const p = await position(seite, "soleus-l");
-  const rahmen = await seite.locator("#ansicht").boundingBox();
+  const rahmen = await seite.locator("#buehne").boundingBox();
   assert.ok(p.sichtbar && abstand(p, { x: rahmen.x + rahmen.width / 2, y: rahmen.y + rahmen.height / 2 }) < rahmen.height * 0.2,
     "Kamera nicht beim Muskel");
   assert.deepEqual(konsolenfehler, []);
