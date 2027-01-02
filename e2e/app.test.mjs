@@ -189,11 +189,13 @@ test("Aufteilung: Laptop Glaspanel rechts neben der Bühne, Handy Suche oben üb
   await bereit(laptop);
   const spalte = await laptop.locator("#spalte").boundingBox();
   const modell = await laptop.locator("#ansicht").boundingBox();
+  const frei = await laptop.locator("#buehne").boundingBox();
   assert.equal(Math.round(spalte.width), 404);
   assert.equal(Math.round(spalte.x + spalte.width), 1280 - 16, "Panel schwebt mit 16 px Rand rechts");
   assert.equal(Math.round(modell.x), 0);
-  assert.ok(modell.x + modell.width <= spalte.x, "Bühne reicht nicht unter das Panel");
-  assert.ok(modell.width >= 1280 - 404 - 16 * 2, `Bühne nur ${modell.width} px breit`);
+  assert.equal(Math.round(modell.width), 1280, "das Bild läuft unter dem Panel weiter, ohne Naht");
+  assert.ok(frei.x + frei.width <= spalte.x, "Dock und Knöpfe liegen nicht unter dem Panel");
+  assert.ok(frei.width >= 1280 - 404 - 16 * 2, `freier Teil nur ${frei.width} px breit`);
   assert.equal(Math.round(modell.height), 800, "Bühne füllt die Höhe");
 
   const handy = (await oeffne(t, { breite: 360, hoehe: 740 })).seite;
@@ -218,7 +220,7 @@ const patellaLage = (seite) =>
   seite.evaluate(() => {
     const viewer = window.__atlas.viewer;
     const mitte = viewer.mitteVon("patella-r");
-    const rahmen = document.getElementById("ansicht").getBoundingClientRect();
+    const rahmen = document.getElementById("buehne").getBoundingClientRect(); // der freie Teil neben dem Panel
     return {
       ziel: viewer.bildschirmPosition(mitte.toArray()),
       ansicht: { x: rahmen.left + rahmen.width / 2, y: rahmen.top + rahmen.height / 2 },
@@ -1409,7 +1411,7 @@ test("Muskeln: Auswahl eines Muskels bei ausgeschalteter Ebene schaltet sie ein 
   assert.equal(await seite.locator("#ebene-muskeln").isChecked(), true, "Schalter (im zugeklappten Feld) nicht an");
   assert.equal(await auswahl(seite), "soleus-l");
   const p = await position(seite, "soleus-l");
-  const rahmen = await seite.locator("#ansicht").boundingBox();
+  const rahmen = await seite.locator("#buehne").boundingBox();
   assert.ok(p.sichtbar && abstand(p, { x: rahmen.x + rahmen.width / 2, y: rahmen.y + rahmen.height / 2 }) < rahmen.height * 0.2,
     "Kamera nicht beim Muskel");
   assert.deepEqual(konsolenfehler, []);
