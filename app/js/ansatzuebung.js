@@ -11,6 +11,7 @@ export const RUNDE = 5;
 export const GENAU_CM = 0.5; // so nah an der Fläche gilt als getroffen
 export const NAH_CM = 1.5; // auf dem richtigen Knochen auch noch richtig
 const LADE_HINWEIS = 400; // ms, ab dann steht da, dass geladen wird
+const LAEDT = "Die Übung wird geladen …";
 const ANSAGE_MS = 100; // eine Vorlesehilfe meldet nur Text, der in einen schon stehenden Statusbereich kommt
 const FINGER_PX = 8; // ein Finger trifft kleine Flächen am Knochenrand nicht genauer
 // Blick auf die Gegend der Frage: von der Seite, auf der die gesuchte Stelle zu sehen ist
@@ -95,9 +96,11 @@ export function erstelleKnochenZeiger({ atlas, modell, isoliereZurueck }) {
     const genau = (t) => t && modell.abstand(name, art, t.punkt).cm <= GENAU_CM;
     const mitte = strahl(0, 0);
     if (genau(mitte)) return mitte;
-    for (let i = 0; i < 8; i += 1) {
-      const t = strahl(FINGER_PX * Math.cos((i * Math.PI) / 4), FINGER_PX * Math.sin((i * Math.PI) / 4));
-      if (genau(t)) return t;
+    for (let weit = 2; weit <= FINGER_PX; weit += 2) { // auch die Fläche unter dem Finger, nicht nur ihr Rand
+      for (let i = 0; i < 8; i += 1) {
+        const t = strahl(weit * Math.cos((i * Math.PI) / 4), weit * Math.sin((i * Math.PI) / 4));
+        if (genau(t)) return t;
+      }
     }
     return mitte;
   }
@@ -296,7 +299,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
   async function starte({ muskel = null, aus = null } = {}) {
     if (!atlas.viewer || !liste().length) return false;
     const mein = ++zaehler;
-    const laedt = setTimeout(() => mein === zaehler && ui.zeigeHinweis("Die Übung wird geladen …"), LADE_HINWEIS);
+    const laedt = setTimeout(() => mein === zaehler && ui.zeigeHinweis(LAEDT), LADE_HINWEIS);
     try {
       zeiger = await ladeZeiger();
     } catch (fehler) {
@@ -305,6 +308,7 @@ export function erstelleAnsatzUebung({ atlas, ui, fortschritt, ladeModell, isoli
       return false;
     } finally {
       clearTimeout(laedt);
+      ui.verbirgHinweis(LAEDT); // sonst liegt er am kleinen Handy auf der Hüfte, die man antippen soll
     }
     if (mein !== zaehler) return false;
     const vorrat = muskel ? liste().filter((f) => f.name === muskel) : (aus ?? liste());

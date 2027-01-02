@@ -175,6 +175,7 @@ test("Handy quer und kleines Handy: Karte und Modell passen nebeneinander, die F
     const { seite } = await oeffne(t, { breite, hoehe });
     await uebe(seite, { muskel: "sartorius" });
     await seite.locator("#karte .tast-frage").waitFor();
+    assert.ok(!(await seite.evaluate(() => document.body.innerText)).includes("Die Übung wird geladen"), "der Ladehinweis ist weg, sobald die Frage da ist");
     const k = await karte(seite).boundingBox();
     assert.ok(k.y >= 0 && k.y + k.height <= hoehe + 1 && k.height < hoehe * (breite > hoehe ? 1 : 0.55), JSON.stringify(k));
     const stelle = await tippstelle(seite, { name: "sartorius", art: "u" });
