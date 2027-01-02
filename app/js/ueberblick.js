@@ -71,13 +71,23 @@ export function erstelleUeberblick({ atlas, dokument = document, fenster = windo
 
   const knochen = () => (atlas.daten?.strukturen ?? []).filter((s) => s.typ === "knochen" && atlas.viewer.objekte.has(s.id) && (atlas.regionErlaubt?.(s) ?? true));
 
+  /** Rechts oben steht schon „Männlich | Weiblich“: am Handy rücken die Knöpfe daneben (darunter wäre vor der Karte kein Platz), sonst darunter. */
+  function stelleLeiste(oben) {
+    leiste.style.marginRight = "";
+    const w = dokument.querySelector(".koerper-wahl");
+    const trifft = w?.offsetHeight && leiste.offsetLeft < w.offsetLeft + w.offsetWidth && w.offsetLeft < leiste.offsetLeft + leiste.offsetWidth;
+    const schmal = fenster.innerWidth < 700;
+    if (trifft && schmal) leiste.style.marginRight = `${w.offsetWidth + 8}px`;
+    leiste.style.top = `${trifft && !schmal ? Math.max(oben, w.offsetTop + w.offsetHeight + 8) : oben}px`;
+  }
+
   function fahre() {
     const alle = knochen();
     const teil = TEILE.find((t) => t.id === gewaehlt);
     const ids = teil ? knochenVon(teil, alle) : alle.map((s) => s.id);
     const f = freierTeil(dokument, fenster);
-    if (leiste) leiste.style.top = `${f.oben + RAND}px`;
-    atlas.viewer.passeEin(ids, { frei: f, spalte: leiste ? leiste.offsetWidth + RAND : 0, rand: RAND, richtung: blick });
+    if (leiste) stelleLeiste(f.oben + RAND);
+    atlas.viewer.passeEin(ids, { frei: f, spalte: leiste ? el("buehne").clientWidth - f.rechts - leiste.offsetLeft : 0, rand: RAND, richtung: blick });
   }
 
   function waehle(id) {

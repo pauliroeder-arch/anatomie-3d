@@ -252,3 +252,19 @@ for (const [breite, hoehe] of [[320, 568], [390, 844], [844, 390], [667, 375], [
     await pruefe("Ende");
   });
 }
+
+for (const [breite, hoehe] of [[390, 844], [820, 1180], [1180, 820], [1440, 900]]) {
+  test(`„Näher heran“ und „Männlich | Weiblich“ ${breite} × ${hoehe}: alle Knöpfe frei und groß genug`, { timeout: 60_000 }, async (t) => {
+    const { seite } = await oeffne(t, { breite, hoehe });
+    await starte(seite);
+    await entsperrt(seite);
+    const knoepfe = await seite.evaluate(() =>
+      [...document.querySelectorAll(".koerperwahl button, .koerper-wahl button, #ansicht-zurueck")].filter((b) => b.offsetParent).map((b) => {
+        const r = b.getBoundingClientRect();
+        const ecken = [[0.5, 0.5], [0.2, 0.5], [0.8, 0.5], [0.5, 0.1], [0.5, 0.9]].map(([x, y]) => document.elementFromPoint(r.left + r.width * x, r.top + r.height * y));
+        return { name: b.getAttribute("aria-label") ?? b.textContent, w: r.width, h: r.height, frei: ecken.every((e) => b.contains(e)) };
+      }));
+    for (const name of ["Kopf", "Arm", "Rumpf", "Bein", "Männlich", "Weiblich"]) assert.ok(knoepfe.some((k) => k.name === name), `${name} ist da`);
+    for (const k of knoepfe) assert.ok(k.frei && k.w >= 44 && k.h >= 44, JSON.stringify(k));
+  });
+}
