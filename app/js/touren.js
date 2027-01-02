@@ -30,7 +30,7 @@ export function normalisiereTouren(roh) {
 
 /** Zeilen für die leere Suche: unter der Gruppe „Touren“, die ID trägt das Präfix `tour:`. */
 export function tourTreffer(touren) {
-  return touren.map((tour) => ({ id: KENNUNG + tour.id, latein: tour.titel, deutsch: tour.kurz, gruppe: "Touren", tour: true }));
+  return touren.map((tour) => ({ id: KENNUNG + tour.id, latein: tour.titel, deutsch: tour.kurz, gruppe: "Touren", weg: "tour" }));
 }
 
 /** Tour-ID aus der ID einer Suchzeile; null, wenn die Zeile keine Tour ist. */
@@ -138,7 +138,8 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     abschalten();
   }
 
-  function starte(id) {
+  /** `danach`: nach „Fertig“ und „Beenden“, etwa zurück in die Liste der Touren; nicht, wenn etwas anderes die Tour ablöst. */
+  function starte(id, { danach = null } = {}) {
     const tour = liste.find((eintrag) => eintrag.id === id);
     if (!tour || atlas.quiz?.an()) return false;
     clearTimeout(abschluss);
@@ -153,7 +154,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     atlas.hoeren?.beende({ zurueck: false });
     atlas.viewer?.holeAlleZurueck?.(); // eine weggenommene Struktur wäre im Schritt unsichtbar
     atlas.allesZeigen?.(); // ebenso alles außerhalb einer Isolierung
-    lauf = { tour, i: 0 };
+    lauf = { tour, i: 0, danach };
     // Der Fokus bliebe sonst im Suchfeld, und die Pfeiltasten gingen ins Feld.
     if (dokument.activeElement?.tagName === "INPUT") dokument.activeElement.blur();
     anschalten();
@@ -168,8 +169,14 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
     leiste.classList.add("glimmt");
     abschluss = setTimeout(() => {
       abschluss = null;
-      beende();
+      hoereAuf();
     }, 700);
+  }
+
+  function hoereAuf() {
+    const danach = lauf?.danach;
+    beende();
+    danach?.();
   }
 
   function zurueck() {
@@ -178,7 +185,7 @@ export function erstelleTouren({ atlas, dokument, touren = [], waehle = (id, wah
 
   knopfWeiter.addEventListener("click", weiter);
   knopfZurueck.addEventListener("click", zurueck);
-  knopfEnde.addEventListener("click", beende);
+  knopfEnde.addEventListener("click", hoereAuf);
   // Pfeiltasten (Desktop): nicht in Eingabefeldern, Reglern, offenen Dialogen und mit Zusatztasten.
   dokument.addEventListener("keydown", (ereignis) => {
     if (!lauf || ereignis.defaultPrevented || ereignis.altKey || ereignis.ctrlKey || ereignis.metaKey || ereignis.shiftKey) return;

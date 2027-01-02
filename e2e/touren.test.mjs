@@ -197,3 +197,42 @@ test("Touren: mit dem Quiz endet die Tour, und im Quiz gibt es keine Touren in d
   await seite.locator("#suche").focus();
   await sichtbar(seite.locator("#vorschlaege li.gruppe", { hasText: /touren/i }));
 });
+
+test("Touren stehen auch bei den „Erklärungen“: starten, beenden oder „Fertig“ führt in die Liste zurück, die Ebenen stehen wie vorher", { timeout: 120_000 }, async (t) => {
+  const { seite, konsolenfehler } = await oeffne(t);
+  await seite.evaluate(async () => {
+    await window.__atlas.filme;
+    window.__atlas.physiologie.oeffneListe();
+  });
+  const liste = seite.locator("#physiologie .physio-liste button");
+  assert.equal(await seite.locator('[data-reiter="filme"]').getAttribute("aria-pressed"), "true", "zuerst die Filme");
+  await seite.locator('[data-reiter="touren"]').click();
+  assert.deepEqual(await liste.allInnerTexts(), TOUREN.map((x) => x.titel));
+  const vorher = await ebenen(seite);
+  const zns = tour("zns");
+  const zurueck = async (wie) => {
+    await wie();
+    await sichtbar(seite.locator("#physiologie"));
+    assert.deepEqual(await ebenen(seite), vorher);
+    assert.equal(await auswahl(seite), null);
+    assert.equal(await seite.evaluate(() => document.activeElement.dataset.film), "zns", "der Fokus steht auf ihrer Zeile");
+  };
+  await seite.locator('[data-film="zns"]').click();
+  await schrittFertig(seite, zns, 0);
+  assert.equal(await seite.locator("#physiologie").isVisible(), false);
+  await zurueck(() => seite.locator("#tour-ende").click());
+  await seite.locator('[data-film="zns"]').click();
+  for (let i = 0; i < zns.schritte.length; i += 1) {
+    await schrittFertig(seite, zns, i);
+    if (i < zns.schritte.length - 1) await seite.locator("#tour-weiter").click();
+  }
+  await zurueck(() => seite.locator("#tour-weiter").click());
+  // Löst etwas anderes die Tour ab, kommt die Liste nicht dazwischen
+  await seite.locator('[data-film="zns"]').click();
+  await schrittFertig(seite, zns, 0);
+  await seite.evaluate(() => window.__atlas.heute.uebe("seiten"));
+  await seite.waitForFunction(() => window.__atlas.touren.stand() === null);
+  await seite.waitForTimeout(300);
+  assert.equal(await seite.locator("#physiologie").isVisible(), false);
+  assert.deepEqual(konsolenfehler, []);
+});

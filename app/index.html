@@ -1743,7 +1743,7 @@ body.startseite-offen .spalte, body.startseite-offen .spalte *, body.startseite-
 }
 html[data-blatt]:is(:not([data-start]), [data-start="zeichnet"], [data-start="laedt"]) .startseite[hidden] { display: flex; } /* vom ersten Bild an, noch vor dem Skript */
 .startseite-kopf { position: relative; z-index: 1; display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; padding: 10px 10px 0 var(--feld); pointer-events: none; }
-.startseite-kopf h2 { margin: 2px 0 0; font: 700 25px/1.15 var(--ui); letter-spacing: -.02em; color: inherit; }
+.startseite-kopf h2 { flex: 1 1 auto; margin: 2px 0 0; font: 700 25px/1.15 var(--ui); letter-spacing: -.02em; color: inherit; }
 .startseite-kopf h2 small { display: block; margin-top: 3px; font: 500 13px/1.3 var(--ui); letter-spacing: 0; }
 .startseite-kopf button { flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid rgb(33 55 145 / .55); border-radius: 50%; color: inherit; background: none; box-shadow: none; pointer-events: auto; position: relative; }
 .startseite-kopf button::after { content: ""; position: absolute; inset: -6px; border-radius: 50%; } /* größeres Ziel für den Finger */
@@ -1979,6 +1979,7 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
   <div class="blattrahmen" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
   <div class="startseite-kopf">
     <h2 id="startseite-titel">Lernatlas <small>Bewegungsapparat</small></h2>
+    <button type="button" id="startseite-suche" aria-label="Suche"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><circle cx="8.8" cy="8.8" r="5.4"/><path d="m13 13 4 4"/></svg></button>
     <button type="button" id="startseite-info" aria-label="Hilfe, Quellen und Lizenzen"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="10" cy="10" r="7.6"/><path d="M10 9v5"/><circle cx="10" cy="6.2" r=".4" fill="currentColor"/></svg></button>
   </div>
   <button type="button" id="startseite-modell" class="startseite-modell" aria-label="Skelett: Anatomiemodell öffnen"></button>

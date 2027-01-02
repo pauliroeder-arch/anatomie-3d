@@ -3,7 +3,7 @@ import { zeigeKarte } from "./karte.js";
 import { erstelleDock } from "./dock.js";
 import { erstelleEbenenBlatt } from "./ebenenblatt.js";
 import { meldeZubehoer } from "./zubehoer.js";
-import { wegpunktSymbol } from "./touren.js";
+import { wegSymbol } from "./suchwege.js";
 import { baueSuchKnopf } from "./suchknopf.js";
 import { baueAnzeigePruefung } from "./anzeige.js";
 import { zeigeFrage, zeigeWertung, zeigeStapelEnde, verbergeQuiz } from "./quizkarte.js";
@@ -301,7 +301,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
   element("neu-laden").addEventListener("click", () => dokument.defaultView.location.reload());
   element("suchform").addEventListener("submit", (ereignis) => ereignis.preventDefault());
   const suchfeld = baueSuchfeld(dokument, element("suche"), element("vorschlaege"));
-  baueSuchKnopf(dokument, { feld: element("suche"), form: element("suchform"), knopf: element("suche-knopf"), zu: element("suche-zu"), suchfeld, rueckweg });
+  const suchKnopf = baueSuchKnopf(dokument, { feld: element("suche"), form: element("suchform"), knopf: element("suche-knopf"), zu: element("suche-zu"), suchfeld, rueckweg });
 
   // Escape wirkt wie die Zurück-Geste: es schließt die oberste offene Ebene (Karte, Blatt, Lähmungsbild); ohne Ebene
   // beendet es die Isolierung. Außer ein anderes Element hat die Taste schon verbraucht (Vorschlagsliste, Dialog).
@@ -342,6 +342,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
     ansicht: element("ansicht"),
     /** finde(text) → Treffer[], waehle(id) nach der Auswahl eines Vorschlags. */
     verbindeSuche: suchfeld.verbinde,
+    oeffneSuche: () => suchKnopf.oeffne(),
     zeigeFortschritt(geladen, gesamt) {
       if (!gescheitert) lage.textContent = ladeText(geladen, gesamt);
     },
@@ -675,7 +676,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
   };
 }
 
-const LEER_TEXT = "Keine Struktur gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
+const LEER_TEXT = "Nichts gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
 
 /** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten auf und ab von Zeile zu Zeile, Enter wählt, Escape schließt.
  *  Paarige Strukturen stehen in einer Zeile: Enter oder ein Tipp nimmt die Vorgabe (rechts, bei „Femur links“ links), die
@@ -746,7 +747,7 @@ function baueSuchfeld(dokument, feld, liste) {
   const waehle = (i, seite) => {
     const eintrag = treffer[i];
     if (!eintrag) return;
-    feld.value = eintrag.tour ? "" : eintrag.latein; // eine Tour ist keine Struktur: das Feld bleibt leer
+    feld.value = eintrag.weg ? "" : eintrag.latein; // Film, Tour und Übung sind keine Struktur: das Feld bleibt leer
     schliesse();
     // Auf Touch-Geräten die Tastatur schließen, damit Modell und Karte zu sehen sind.
     if (dokument.defaultView.matchMedia("(pointer: coarse)").matches) feld.blur();
@@ -830,10 +831,10 @@ function vorschlag(dokument, eintrag, i) {
   };
   const option = macheOption(seiten ? "div" : "li", `vorschlag-${i}`, "haupt");
   const latein = dokument.createElement("strong");
-  latein.lang = eintrag.tour ? "de" : "la";
+  latein.lang = eintrag.weg ? "de" : "la";
   latein.textContent = eintrag.latein;
   const art = /^(Aa?|Vv?)\. |^(Fascia|Septum|Nodi) /.test(eintrag.latein) ? "" : ZUSATZART[eintrag.typ]; // Gefäße und Faszien: die Art steht als Wort dabei, wenn der Name sie nicht nennt
-  option.append(eintrag.tour ? wegpunktSymbol(dokument) : ebenenSymbol(dokument, GEFAESSART[eintrag.typ] ? eintrag.typ : eintrag.ebene), latein);
+  option.append(eintrag.weg ? wegSymbol(dokument, eintrag.weg) : ebenenSymbol(dokument, GEFAESSART[eintrag.typ] ? eintrag.typ : eintrag.ebene), latein);
   const zeile = (text, klasse = "") => {
     const knoten = dokument.createElement("span");
     knoten.className = klasse;
@@ -846,6 +847,7 @@ function vorschlag(dokument, eintrag, i) {
   if (seiten) zeile(eintrag.seite, "nur-vorlesen");
   // Führt ein Alltagsbegriff her („Tennisarm“), steht er dabei: Die Struktur heißt nicht so.
   if (eintrag.wegen) zeile(`Passt zu „${eintrag.wegen}“`, "grund");
+  if (eintrag.fund) zeile(`„${eintrag.fund}“`, "grund");
   // Treffer außerhalb der gewählten Region: ausgegraut, ein Tipp wechselt zu „Alle“.
   if (eintrag.ausserhalb) zeile("andere Region, tippen wechselt zu Alle", "region-hinweis");
   if (!seiten) {

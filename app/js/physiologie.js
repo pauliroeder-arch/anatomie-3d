@@ -1,5 +1,5 @@
-// „Erklärungen“: Abläufe als kurze Filme. Jeder läuft von selbst in Schritten am 3D-Modell, dazu eine 2D-Zeichnung und am
-// Schluss eine Übung ohne Wertung. Einstieg ist die Übersicht (Startbildschirm). Die Texte stehen in
+// „Erklärungen“: Filme und, in derselben Übersicht, die Touren durchs Modell (touren.js). Jeder Film läuft von selbst in Schritten
+// am 3D-Modell, dazu eine 2D-Zeichnung und am Schluss eine Übung ohne Wertung. Die Texte stehen in
 // content/physiologie.toml (gebaut nach data/physiologie.json), die Zeichnungen in physiologie-schema.js.
 import { liesJson } from "./eingebettet.js";
 import { VORLAUF_MS, erstelleSchema, zustand } from "./physiologie-schema.js";
@@ -113,6 +113,7 @@ const STIL = `
 .physio[data-phase="liste"] .physio-kopf { min-height: 58px; }
 .physio[data-phase="liste"] :is(.physio-bild, .physio-bogen, .physio-text, .physio-uebung, .physio-fuss, .physio-zahl), .physio:not([data-phase="liste"]) .physio-liste { display: none; }
 .physio-liste { padding: 0 0 6px; }
+.physio-reiter { margin: 0 0 10px; } .physio:not([data-phase="liste"]) .physio-reiter { display: none; }
 .physio-liste { display: grid; gap: 1px; border-radius: 20px; }
 .physio-liste button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; margin: 0; padding: 8px 16px; border-radius: 0; text-align: left; white-space: normal; }
 .physio-liste button:active { transform: none; }
@@ -184,6 +185,7 @@ body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 export function erstellePhysiologie({ atlas, dokument = document, fenster = window }) {
   const still = () => Boolean(fenster.matchMedia?.("(prefers-reduced-motion: reduce)").matches);
   let lektionen = [];
+  let reiter = "filme"; // oder „touren“: was die Liste zeigt
   let drin = false; // Übersicht oder Film offen
   let lektion = null; // laufender Film, null in der Übersicht
   let ausListe = false; // Film aus der Übersicht gewählt: Schließen führt dorthin zurück
@@ -235,7 +237,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     blatt.hidden = true;
     e = {
       titel: bau("h2"), zahl: bau("span", "physio-zahl"), rumpf: bau("div", "physio-rumpf"), bild: bau("div", "physio-bild"), lade: bau("p", "physio-lade"),
-      liste: bau("div", "physio-liste"), bogen: bau("ol", "physio-bogen"), text: bau("div", "physio-text"), uebung: bau("div", "physio-uebung"), wahl: bau("div", "physio-wahl"), meldung: bau("p", "physio-meldung"),
+      reiter: bau("div", "schiene physio-reiter"), liste: bau("div", "physio-liste"), bogen: bau("ol", "physio-bogen"), text: bau("div", "physio-text"), uebung: bau("div", "physio-uebung"), wahl: bau("div", "physio-wahl"), meldung: bau("p", "physio-meldung"),
       zurueck: knopf("physio-rund", symbol(PFADE.zurueck), "Zurück", () => gehe(davor(ort))),
       nochmal: knopf("physio-rund", symbol(PFADE.nochmal), "Schritt noch einmal zeigen", () => gehe(ort)),
       spielen: knopf("physio-rund", symbol(PFADE.los, 20, true), "Von selbst weiterlaufen", () => (setzeSelbst(!selbst), selbst && gehe(ort))),
@@ -254,7 +256,14 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     kopf.append(e.titel, e.zahl, zu);
     e.uebung.append(e.auftrag = bau("p", "physio-satz"), e.wahl, e.meldung);
     e.bild.append(e.lade);
-    e.rumpf.append(e.liste, e.bild, e.bogen, e.text, e.uebung);
+    e.reiter.setAttribute("role", "group");
+    e.reiter.setAttribute("aria-label", "Art der Erklärung");
+    for (const [name, text] of [["filme", "Filme"], ["touren", "Touren"]]) {
+      const b = knopf("", text, "", () => ((reiter = name), fuelleListe(), (e.rumpf.scrollTop = 0)));
+      b.dataset.reiter = name;
+      e.reiter.append(b);
+    }
+    e.rumpf.append(e.reiter, e.liste, e.bild, e.bogen, e.text, e.uebung);
     const mehrUnten = () => e.rumpf.classList.toggle("mehr-unten", e.rumpf.scrollHeight - e.rumpf.scrollTop - e.rumpf.clientHeight > 4);
     e.rumpf.addEventListener("scroll", mehrUnten, { passive: true });
     if (fenster.ResizeObserver) for (const teil of [e.rumpf, e.liste]) new fenster.ResizeObserver(mehrUnten).observe(teil);
@@ -530,14 +539,45 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     atlas.rueckweg?.halte("physiologie", () => schliesse());
   }
 
-  /** Übersicht aller Filme. `beiSchluss`: danach, etwa zurück zum Startbildschirm. */
-  function oeffneListe({ beiSchluss = null } = {}) {
+  /** Übersicht: Filme oder Touren. `beiSchluss`: danach, etwa zurück zum Startbildschirm; `tour`: Der Fokus geht auf ihre Zeile. */
+  function oeffneListe({ beiSchluss = null, tour = null } = {}) {
     if (!lektionen.length || !atlas.viewer) return false;
     betrete();
     danach = beiSchluss;
-    zeigeListe();
-    e.titel.focus({ preventScroll: true });
+    reiter = tour ? "touren" : "filme";
+    zeigeListe(tour);
+    if (!tour) e.titel.focus({ preventScroll: true });
     return true;
+  }
+
+  const zeile = (titel, id, aktion) => {
+    const b = knopf("", bau("strong", "", titel), "", aktion);
+    b.dataset.film = id;
+    return b;
+  };
+  function fuelleListe() {
+    const touren = atlas.touren?.liste() ?? [];
+    e.reiter.hidden = !touren.length;
+    for (const b of e.reiter.children) b.setAttribute("aria-pressed", String(b.dataset.reiter === reiter));
+    e.liste.replaceChildren(
+      ...(reiter === "touren"
+        ? touren.map((t) => zeile(t.titel, t.id, () => starteTour(t.id)))
+        : nachGruppen(lektionen).flatMap(([gruppe, teile]) => [bau("h3", "nur-vorlesen", gruppe), ...teile.map((l) => zeile(l.titel, l.id, () => oeffne(l.id)))])),
+    );
+  }
+
+  /** Tour aus der Liste: Danach stehen die Ebenen wieder wie vorher, und die Liste ist zurück. */
+  function starteTour(id) {
+    const weiter = danach;
+    schliesse({ fokus: false });
+    const { ebenen, auswahl } = { ebenen: { ...atlas.ebenenAn() }, auswahl: atlas.auswahl() };
+    atlas.touren.starte(id, {
+      async danach() {
+        atlas.waehle(auswahl, { fliegen: false });
+        for (const an of [true, false]) for (const [ebene, soll] of Object.entries(ebenen)) if (soll === an && atlas.ebenenAn()[ebene] !== an) await atlas.zeigeEbene(ebene, an); // erst an, dann aus: nie leer
+        oeffneListe({ beiSchluss: weiter, tour: id });
+      },
+    });
   }
 
   function zeigeListe(zuletzt = null) {
@@ -549,16 +589,7 @@ export function erstellePhysiologie({ atlas, dokument = document, fenster = wind
     blatt.setAttribute("aria-label", "Erklärungen");
     e.titel.textContent = "Erklärungen";
     e.zu.setAttribute("aria-label", "Erklärungen schließen");
-    e.liste.replaceChildren(
-      ...nachGruppen(lektionen).flatMap(([gruppe, teile]) => [
-        bau("h3", "nur-vorlesen", gruppe),
-        ...teile.map((l) => {
-          const b = knopf("", bau("strong", "", l.titel), "", () => oeffne(l.id));
-          b.dataset.film = l.id;
-          return b;
-        }),
-      ]),
-    );
+    fuelleListe();
     e.rumpf.scrollTop = 0;
     if (atlas.viewer) { // das ganze Modell, wie es vor der Übersicht aussah
       atlas.viewer.zeigeMarkierung({});

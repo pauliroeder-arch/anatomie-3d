@@ -82,6 +82,12 @@ export function erstelleOeffnen({ dokument = document, fenster = window } = {}) 
       auftritt([["#ebenen", "0 16px"], [".chips"], [".koerper-wahl"]], LICHT.bedienung * 1000, 260); // wenn das Licht an ist
     },
 
+    /** Das Suchfeld ist schon da und hat den Fokus: nur das Blatt weicht, und die Bedienung unten kommt dazu. */
+    suche(seite) {
+      tritt(abbild(seite), [{}, { opacity: 0 }], { duration: 160 });
+      auftritt([["#ebenen", "0 16px"]], 60, 220);
+    },
+
     ueben(seite, knopf) {
       const stapel = { x: knopf.x + knopf.width / 2, y: knopf.y + knopf.height / 2 };
       tritt(abbild(seite), [{}, { transform: "translateY(18px) scale(.94)", opacity: 0 }], { duration: 200, easing: "ease-in" });
@@ -155,7 +161,7 @@ export function erstelleOeffnen({ dokument = document, fenster = window } = {}) 
   return {
     raeume,
     ruhig,
-    /** `weg`: modell, ueben oder erklaerungen; das Ziel ist schon offen. `knopf`: Lage des getippten Knopfs. */
+    /** `weg`: modell, suche, ueben oder erklaerungen; das Ziel ist schon offen. `knopf`: Lage des getippten Knopfs. */
     spiele(weg, seite, knopf) {
       raeume();
       if (!ruhig()) wege[weg]?.(seite, knopf);

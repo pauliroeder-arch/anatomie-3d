@@ -3,7 +3,8 @@ import { DATEIEN_DER_EBENE, MODELLE } from "./modell.js";
 import { eingebetteteDaten, eingebettetesModell, modellUrls } from "./eingebettet.js";
 import { EBENEN_NAMEN, baueOberflaeche } from "./oberflaeche.js";
 import { normalisiereOrgane, organGewebe } from "./organe.js";
-import { baueIndex, sucheZeilen, verbinde } from "./suche.js";
+import { baueIndex, passtGenau, sucheZeilen, verbinde } from "./suche.js";
+import { baueKartentext, kartenTreffer, ordneTreffer, wegTreffer } from "./suchwege.js";
 import { karteModell } from "./karte.js";
 import { AUS, EIGENES_NETZ, sichtbarVon, nachAuswahl, organZum } from "./isolieren.js";
 import { inRegion, gruppeVon, GRUPPEN } from "./region.js";
@@ -536,6 +537,24 @@ function findeAlles(text) {
   return sucheZeilen(gemeinsam.index, text);
 }
 
+/** Filme, Touren und Übungen als Treffer; im Quiz und in der Prüfung nicht, dort lenkten sie nur ab oder verrieten etwas. */
+const FILM = "film:", UEBUNG = "uebung:";
+function suchWege() {
+  return [
+    ...(atlas.physiologie?.liste() ?? []).map((f) => ({ id: FILM + f.id, art: "film", titel: f.titel, satz: "Film", gruppe: "Erklärungen", worte: `${f.gruppe} ${f.ablauf}` })),
+    ...touren.liste().map((t) => ({ id: tourTreffer([t])[0].id, art: "tour", titel: t.titel, satz: t.kurz, gruppe: "Touren" })),
+    ...(atlas.heute?.uebungen() ?? []).map((u) => ({ id: UEBUNG + u.name, art: "uebung", titel: u.titel, satz: u.satz, gruppe: "Üben" })),
+  ];
+}
+let kartentext = null; // { index, text }: einmal vorbereitet, sobald jemand nach etwas sucht, das kein Name ist
+function findeMitWegen(text) {
+  const strukturen = regionTreffer(findeAlles(text));
+  if (ohneZusatz()) return strukturen;
+  const genau = [suchindex, gemeinsam.index].some((index) => passtGenau(index, text));
+  if (!genau && kartentext?.index !== suchindex) kartentext = { index: suchindex, text: baueKartentext(suchindex.eintraege, atlas.struktur) };
+  return ordneTreffer({ strukturen, genau, wege: wegTreffer(suchWege(), text), karten: genau ? [] : kartenTreffer(kartentext.text, text) });
+}
+
 /** Treffer der Suche: Treffer innerhalb der Region zuerst, die außerhalb markiert (ausgegraut mit Hinweis). */
 function regionTreffer(treffer) {
   if (region === "alle") return treffer;
@@ -548,14 +567,17 @@ ui.verbindeSuche({
     text.trim() === ""
       ? [...gemerkteTreffer(), ...(atlas.quiz?.an() ? [] : tourTreffer(touren.liste()))]
       : suchindex
-        ? [...regionTreffer(findeAlles(text)), ...bewegungTreffer(text)]
+        ? [...findeMitWegen(text), ...bewegungTreffer(text)]
         : [],
   waehle: (id) => {
     if (id.startsWith(BEWEGUNG_PRAEFIX)) return bewegung.oeffne(id.slice(BEWEGUNG_PRAEFIX.length));
     if (tourIdAus(id)) return touren.starte(tourIdAus(id));
+    if (id.startsWith(FILM)) return atlas.physiologie.oeffne(id.slice(FILM.length));
+    if (id.startsWith(UEBUNG)) return atlas.heute.starteUebung(id.slice(UEBUNG.length));
     return waehleUeberall(id);
   },
 });
+atlas.oeffneSuche = () => ui.oeffneSuche();
 /** Wählen von außen (Suche, Direktlink, Tour): liegt die Struktur außerhalb der gewählten Region oder der isolierten Ebene, kommt „Alle“ zurück, sonst bliebe sie unsichtbar. */
 function waehleUeberall(id, wahl) {
   if (!passtZurRegion(id)) atlas.setzeRegion("alle");

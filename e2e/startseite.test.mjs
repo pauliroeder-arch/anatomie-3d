@@ -113,6 +113,21 @@ test("Die drei Wege: Tipp aufs Modell, Üben, Erklärungen; Haus-Knopf führt zu
   assert.deepEqual(konsolenfehler, []);
 });
 
+test("Suche vom Startbildschirm: Das Feld steht mit Fokus da, ein Treffer führt zur Karte", { timeout: 100_000 }, async (t) => {
+  for (const groesse of [{ breite: 393, hoehe: 852 }, { breite: 1194, hoehe: 834 }]) {
+    const { seite, konsolenfehler } = await oeffne(t, groesse);
+    const lage = await seite.evaluate(() => ["startseite-suche", "startseite-info"].map((id) => document.getElementById(id).getBoundingClientRect().toJSON()));
+    assert.ok(lage.every((r) => r.width >= 44 && r.height >= 44) && lage[0].right + 4 <= lage[1].left && lage[0].top === lage[1].top, JSON.stringify(lage));
+    await seite.locator("#startseite-suche").click();
+    await seite.waitForFunction(() => document.activeElement?.id === "suche");
+    assert.equal(await offen(seite), false);
+    await seite.keyboard.type("gluteus medius");
+    await seite.keyboard.press("Enter");
+    await seite.waitForFunction(() => window.__atlas.auswahl() === "gluteus-medius-r");
+    assert.deepEqual(konsolenfehler, []);
+  }
+});
+
 test("Filme noch unterwegs: die Knöpfe stehen schon richtig, ein früher Tipp auf „Erklärungen“ kommt an", { timeout: 60_000 }, async (t) => {
   let weiter;
   const halt = new Promise((r) => (weiter = r));

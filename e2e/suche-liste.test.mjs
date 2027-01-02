@@ -218,3 +218,37 @@ test("Gemerkt, Touren und Bewegungen haben keine Seitenknöpfe", { timeout: 120_
   await bewegung.waitFor();
   assert.equal(await bewegung.evaluate((e) => e.tagName), "LI");
 });
+
+test("Die Suche findet auch Filme, Touren, Übungen und Wörter auf den Karten; im Quiz nicht", { timeout: 120_000 }, async (t) => {
+  const geoeffnet = await oeffneApp(browser, server.url, { kontext: { reducedMotion: "reduce" } });
+  t.after(() => geoeffnet.kontext.close());
+  const { seite, konsolenfehler } = geoeffnet;
+  await seite.evaluate(() => Promise.all([window.__atlas.bereit, window.__atlas.filme]).then(() => true));
+  const lies = async (text) => {
+    await seite.locator("#suche").fill(text);
+    return seite.evaluate(() => [...document.querySelectorAll("#vorschlaege > li")].map((li) => (li.className === "gruppe" ? `[${li.textContent}]` : li.querySelector("strong")?.textContent ?? li.textContent)));
+  };
+  assert.deepEqual(await lies("Trendelenburg"), ["[Steht auf der Karte]", "M. gluteus medius", "M. gluteus minimus", "N. gluteus superior"]);
+  assert.equal(await seite.locator("#vorschlaege .grund").first().textContent(), "„Trendelenburg-Zeichen“");
+  await seite.locator("#vorschlaege [data-seite=links]").first().click();
+  assert.equal(await auswahl(seite), "gluteus-medius-l");
+  const puzzle = await lies("Puzzle");
+  assert.deepEqual(puzzle, ["[Üben]", "Körper-Puzzle"]);
+  const niere = await lies("Niere");
+  assert.equal(niere[0], "Ren", "ein passender Name steht vorn");
+  assert.ok(niere.includes("Wie die Niere filtert"));
+  const reflex = await lies("Reflex");
+  assert.deepEqual(reflex.slice(0, 4), ["[Erklärungen]", "Patellarsehnenreflex", "[Üben]", "Kennmuskeln"]);
+  await seite.keyboard.press("Enter");
+  await seite.locator('#physiologie[data-lektion="patellarsehnenreflex"]').waitFor();
+  assert.equal(await seite.locator("#suche").inputValue(), "", "ein Film ist keine Struktur: das Feld bleibt leer");
+  await seite.locator("#physio-zu").click();
+  await seite.locator("#physiologie").waitFor({ state: "hidden" });
+  await lies("Rechts oder links");
+  await seite.keyboard.press("Enter");
+  await seite.waitForFunction(() => window.__atlas.seitenuebung.aktiv());
+  await seite.evaluate(() => { window.__atlas.seitenuebung.beende(); window.__atlas.heute.schliesse(); window.__atlas.setzeQuiz(true); });
+  const imQuiz = await seite.evaluate(() => { const f = document.getElementById("suche"); f.value = "Trendelenburg"; f.dispatchEvent(new Event("input", { bubbles: true })); return [...document.querySelectorAll("#vorschlaege .gruppe")].length; });
+  assert.equal(imQuiz, 0, "im Quiz verriete der Kartentext die Lösung");
+  assert.deepEqual(konsolenfehler, []);
+});

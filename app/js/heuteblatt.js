@@ -313,9 +313,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       hauptBlock(d),
       weiter && block("weiter", weiter),
       liste("pruefung", "Für die Prüfung", [
-        atlas.pruefung && uebungsZeile({ name: "pruefung", titel: "Mündliche Prüfung", satz: "Frei antworten wie am Prüfungstag", klasse: "pruefung-zeile", aktion: () => mitRueckkehr(() => atlas.pruefung.oeffne()) }),
-        faelle.length && uebungsZeile({ name: "faelle", titel: "Fälle", satz: "Beschwerden deuten", klasse: "faelle-zeile", stand: fallStand(), aktion: () => mitRueckkehr(() => atlas.faelle.oeffne()) }),
-        atlas.hoeren?.moeglich() && uebungsZeile({ name: "hoeren", titel: "Hör-Runde", satz: "Fragen anhören, laut antworten", klasse: "hoer-zeile" }),
+        ...pruefungsWege().map((u) => uebungsZeile(u.name === "faelle" ? { ...u, stand: fallStand() } : u)),
       ]),
       liste("seiten", "Mehr", [
         modellUebungen().length && zurSeite("modell", "Zeigen, tasten, bewegen"),
@@ -323,6 +321,12 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
       ]),
     ];
   }
+
+  const pruefungsWege = () => [
+    atlas.pruefung && { name: "pruefung", titel: "Mündliche Prüfung", satz: "Frei antworten wie am Prüfungstag", klasse: "pruefung-zeile", aktion: () => mitRueckkehr(() => atlas.pruefung.oeffne()) },
+    atlas.faelle?.liste().length && { name: "faelle", titel: "Fälle", satz: "Beschwerden deuten", klasse: "faelle-zeile", aktion: () => mitRueckkehr(() => atlas.faelle.oeffne()) },
+    atlas.hoeren?.moeglich() && { name: "hoeren", titel: "Hör-Runde", satz: "Fragen anhören, laut antworten", klasse: "hoer-zeile" },
+  ].filter(Boolean);
 
   // ---------- Seiten „Am Modell üben“ und „Spiele“ ----------
   const modellUebungen = () => [
@@ -338,6 +342,12 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     atlas.puzzle?.bereit() && { name: "puzzle", titel: "Körper-Puzzle", satz: "Namen nennen, Körper aufbauen", klasse: "puzzle-zeile", stand: "" },
     atlas.seitenuebung?.kapitel().length && { name: "seiten", titel: "Rechts oder links?", satz: "Erkenne die Seite eines losen Knochens", klasse: "seiten-zeile" },
   ].filter(Boolean);
+  /** Alle Übungen für die Suche, und eine davon starten wie über ihre Zeile. */
+  const uebungen = () => [...pruefungsWege(), ...modellUebungen(), ...spiele()];
+  const starteUebung = (name) => {
+    const u = uebungen().find((eintrag) => eintrag.name === name);
+    return u && (u.aktion ?? (() => uebe(name)))();
+  };
   const zeichneModell = () => [liste("modell", SEITEN.modell, modellUebungen().map(uebungsZeile))];
   const zeichneSpiele = () => [liste("spiele", SEITEN.spiele, spiele().map(uebungsZeile))];
 
@@ -687,8 +697,8 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
   };
   if (atlas.touren) {
     const starteTour = atlas.touren.starte;
-    atlas.touren.starte = (id) => {
-      const ok = starteTour(id);
+    atlas.touren.starte = (id, wahl) => {
+      const ok = starteTour(id, wahl);
       if (ok) {
         fortschritt.merkeZuletzt("tour", id);
         schliesse({ fokus: false });
@@ -766,5 +776,5 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     const d = lies();
     return { faellig: d.faellig.length, hatDaten: d.hatDaten };
   };
-  return { oeffne, schliesse, offen: () => offen, zeichne, startRunde, stand, uebe };
+  return { oeffne, schliesse, offen: () => offen, zeichne, startRunde, stand, uebe, uebungen, starteUebung };
 }

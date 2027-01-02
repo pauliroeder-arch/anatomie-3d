@@ -60,7 +60,7 @@ test("normalisiereTouren: wirft Kaputtes weg, behält Brauchbares", () => {
 
 test("tourTreffer: Gruppe „Touren“, ID mit Präfix, Kurzsatz als zweite Zeile", () => {
   const [treffer] = tourTreffer([{ id: "a", titel: "Titel", kurz: "Kurz" }]);
-  assert.deepEqual(treffer, { id: "tour:a", latein: "Titel", deutsch: "Kurz", gruppe: "Touren", tour: true });
+  assert.deepEqual(treffer, { id: "tour:a", latein: "Titel", deutsch: "Kurz", gruppe: "Touren", weg: "tour" });
   assert.equal(tourIdAus(treffer.id), "a");
   assert.equal(tourIdAus("femur-r"), null);
   assert.equal(tourIdAus(undefined), null);

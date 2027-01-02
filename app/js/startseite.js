@@ -181,6 +181,7 @@ export function erstelleStartseite({ atlas, beendeAlles, dokument = document, fe
   el("startseite-modell").addEventListener("click", insModell);
   el("startseite-ueben").addEventListener("click", (e) => gehe("ueben", e.currentTarget, () => atlas.heute, () => atlas.heute.oeffne()));
   el("startseite-erklaerungen").addEventListener("click", (e) => gehe("erklaerungen", e.currentTarget, () => atlas.physiologie, () => atlas.physiologie.oeffneListe({ beiSchluss: oeffne }), () => atlas.filme));
+  el("startseite-suche").addEventListener("click", (e) => gehe("suche", e.currentTarget, () => atlas.daten, () => atlas.oeffneSuche()));
   el("startseite-info").addEventListener("click", () => el("quellen-knopf").click());
   // Auch neben dem Skelett (am Rand, zwischen den Knöpfen).
   seite.addEventListener("click", (e) => e.target === seite && insModell());

@@ -343,6 +343,9 @@ export function sucheZeilen(index, eingabe, max = 6) {
   });
 }
 
+/** Passt ein Name wirklich (gleich, Wortanfang oder zusammengesetzt), nicht nur ähnlich geschrieben? */
+export const passtGenau = (index, eingabe) => [eingabe, trenneSeite(eingabe)?.text].some((text) => text && ordne(index, text).hoechster >= ZUSAMMENGESETZT);
+
 /** Höherer Rang zuerst, bei Gleichstand die genaue Schreibweise, dann die bessere Sprache. */
 function vergleiche(a, b) {
   return b.wert - a.wert || a.getauscht - b.getauscht || a.sprache - b.sprache;
