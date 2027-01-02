@@ -782,7 +782,11 @@ body.tastatur .karte[data-quiz="frage"] .karte-kopf:has(.art-feld) { padding-rig
 .karte :is(.quiz-schritte, .antwort-urteil) { flex: none; }
 /* Stapelende: Bilanz, was noch nicht saß (Namen öffnen die Karte), dann der nächste Schritt */
 .karte[data-quiz="ende"] { display: flex; flex-direction: column; overflow: hidden; }
-.karte[data-quiz="ende"] .quiz-gesamt { margin-top: 8px; font-size: 18px; }
+.karte[data-quiz="ende"] .karte-kopf { grid-template-columns: auto minmax(0, 1fr); column-gap: 14px; align-items: center; }
+.karte[data-quiz="ende"] .karte-kopf .ring { grid-area: 1 / 1 / span 2; }
+.karte[data-quiz="ende"] h2 { grid-area: 1 / 2; align-self: end; margin-bottom: 4px; }
+.karte[data-quiz="ende"] h2:last-child { grid-row: 1 / span 2; align-self: center; margin: 0; }
+.karte[data-quiz="ende"] .karte-kopf > .quiz-gesamt { grid-area: 2 / 2; align-self: start; margin: 0; text-wrap: balance; font: 500 15px/1.35 var(--ui); color: var(--leise); }
 .quiz-fehler-titel { margin: 14px 0 6px; font: 600 14px/1.2 var(--ui); color: var(--leise); }
 .quiz-fehler { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
 .quiz-fehler li { max-width: 100%; }
@@ -1057,7 +1061,8 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body.tastatur .karte[data-quiz="frage"][data-liste] h2 { font-size: 15px; }
   .karte[data-quiz="ende"] { padding: 10px 14px; }
   .karte[data-quiz="ende"] h2 { font-size: 20px; }
-  .karte[data-quiz="ende"] .quiz-gesamt { margin-top: 4px; font-size: 14px; }
+  .karte[data-quiz="ende"] .ring { --ring: 48px; }
+  .karte[data-quiz="ende"] .quiz-gesamt { font-size: 14px; }
   .quiz-fehler-titel { margin: 6px 0 4px; }
   .quiz-stand-gesamt { margin-top: 8px; }
   .quiz-ende-runde:not(.haupt) { display: none; } /* „Abfrage beenden“ steht schon in der Leiste darüber */
@@ -1164,6 +1169,9 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 .ring-zahl { position: relative; font: 600 var(--ring-schrift, 15px)/1 var(--ui); font-variant-numeric: tabular-nums; }
 .ring.klein { --ring: 26px; }
 .ring[data-erreicht="ja"] .ring-fuell { stroke: var(--richtig); }
+.ring-rund { stroke: rgb(224 232 253 / .42); stroke-dasharray: calc(var(--b, 0) * 100) 100; transition: stroke-dasharray 700ms var(--feder-ruhig); }
+.ring-haken { stroke: var(--text); stroke-width: 3; stroke-linejoin: round; transform: rotate(90deg); transform-origin: 18px 18px; stroke-dasharray: 100; stroke-dashoffset: calc((1 - var(--b, 0)) * 100); transition: stroke-dashoffset 260ms var(--aus) 420ms; }
+.ring.ende { --ring: 64px; } .ring.ende[data-erreicht="nein"] .ring-fuell { stroke: var(--voll); } /* wie der Balken der Runde */
 .ring.glimmt { animation: heute-glimmen 1100ms var(--aus); border-radius: 50%; }
 @keyframes heute-glimmen { 0% { box-shadow: 0 0 0 0 rgb(127 209 154 / 0); } 30% { box-shadow: 0 0 0 5px rgb(127 209 154 / .4), 0 0 24px rgb(127 209 154 / .45); } 100% { box-shadow: 0 0 0 0 rgb(127 209 154 / 0); } }
 /* Blatt: wie die Tour-Leiste über dem Dock, höchstens 60 % der Höhe; zieht man es nach unten, schließt es */

@@ -3,6 +3,7 @@ import { ART_NAME, frageRichtig } from "./quiz.js";
 import { fettTeile } from "./text.js";
 import { NOTEN } from "./leitner.js";
 import { sperreKurz } from "./antwortblatt.js";
+import { baueRing } from "./ring.js";
 
 const WORT = { ja: "✓ richtig", nein: "✗ falsch", offen: "… offen" };
 const GESAMT = { true: "Richtig", false: "Noch nicht ganz", null: "Selbst bewerten" };
@@ -276,16 +277,19 @@ export function zeigeWertung(element, frage, wertungen, { beiWertung, karteZeile
  *  „Weiter üben (n)“ (n = `weitere`, die echte Anzahl). Ist alles geschafft, gibt es „Von vorn“ mit Rückfrage. */
 export function zeigeStapelEnde(
   element,
-  { ersterVersuchRichtig, anzahl, teile = null, geschafft, gesamt, allesGeschafft, fehler = [], weitere = 0, zielErreicht = false, fokus = "", beendenText = "" },
+  { ersterVersuchRichtig, anzahl, teile = null, geschafft, gesamt, allesGeschafft, fehler = [], weitere = 0, zielErreicht = false, fokus = "", beendenText = "", nochmal = false },
   { beiNaechste, beiFehler, beiStruktur, beiFertig, beiBeenden, beiVonVorn },
 ) {
   const neu = baue(element);
   const kopf = neu("header", "karte-kopf");
   const titel = neu("h2", "", allesGeschafft ? "Alles geschafft" : "Stapel geschafft");
   titel.tabIndex = -1;
-  kopf.append(titel);
+  // Die Runde ist rund; was beim ersten Versuch saß, leuchtet darin heller (`nochmal`: zurück von einer Karte, ohne Auftritt)
+  const [richtig, von] = teile?.gesamt > anzahl ? [teile.richtig, teile.gesamt] : [ersterVersuchRichtig, anzahl];
+  const alles = allesGeschafft || richtig >= von;
+  kopf.append(baueRing({ anteil: alles ? 1 : richtig / von, beschriftung: "", klasse: alles && !nochmal ? "ende glimmt" : "ende", erreicht: alles, sichtbar: !nochmal, rund: true }, element.ownerDocument, element.ownerDocument.defaultView), titel);
   const zeilen = [];
-  if (!allesGeschafft) zeilen.push(neu("p", "quiz-gesamt", teile?.gesamt > anzahl ? `Beim ersten Versuch richtig: ${teile.richtig} von ${teile.gesamt} Antworten` : `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
+  if (!allesGeschafft) kopf.append(neu("p", "quiz-gesamt", teile?.gesamt > anzahl ? `Beim ersten Versuch richtig: ${teile.richtig} von ${teile.gesamt} Antworten` : `Beim ersten Versuch richtig: ${ersterVersuchRichtig} von ${anzahl}`));
   if (fehler.length) {
     const ueberschrift = neu("h3", "quiz-fehler-titel", "Das saß noch nicht:");
     const liste = neu("ul", "quiz-fehler");

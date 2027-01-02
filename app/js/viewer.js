@@ -1293,6 +1293,11 @@ class Viewer {
     this.zeichneBald();
   }
 
+  /** Was gerade gewählt ist (das Objekt selbst): So merkt ein laufendes Aufleuchten, dass etwas anderes dran ist. */
+  get gewaehlt() {
+    return this.#auswahl;
+  }
+
   /** Quiz „Zeigen“: `eis` = getroffene Netze (Eis-Blau), `warm` = Fehltipp (Warnfarbe); leer hebt beides auf. Ändert
    *  weder Auswahl noch Kamera. */
   zeigeMarkierung({ eis = [], warm = [] } = {}) {

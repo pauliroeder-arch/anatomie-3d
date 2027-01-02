@@ -1,6 +1,7 @@
 // Blatt „Üben“: Chip unter der Suche (eingeklappt) und Glasblatt (ausgeklappt) mit vier Seiten: dem Start mit dem nächsten Schritt,
 // „Am Modell üben“, „Spiele“ und „Mein Stand“. Alle Zahlen kommen aus heute.js und dem Fortschritt; hier nur Darstellung und
 // Verdrahtung. Texte nur per textContent.
+import { baueRing } from "./ring.js";
 import { schluesselVon as fallSchluessel } from "./faelle.js";
 import { vorrat } from "./quiz.js";
 import { tagVon } from "./leitner.js";
@@ -56,30 +57,7 @@ export function erstelleHeute({ atlas, fortschritt, strukturen, dokument = docum
     s.append(svg("path", { d: FLAMME }));
     return s;
   }
-  /** Ring mit Anteil 0…1 und optionaler Zahl in der Mitte; `beschriftung` ist der Text für Vorlesehilfen. */
-  function ring({ anteil, mitte, beschriftung, klasse = "", erreicht = false, sichtbar = true }) {
-    const r = bau("span", `ring ${klasse}`.trim());
-    r.setAttribute("role", "img");
-    r.setAttribute("aria-label", beschriftung);
-    r.dataset.erreicht = erreicht ? "ja" : "nein";
-    const s = svg("svg", { viewBox: "0 0 36 36", "aria-hidden": "true", focusable: "false" });
-    const breite = klasse.includes("klein") ? 5 : 3.4;
-    s.append(
-      svg("circle", { class: "ring-spur", cx: 18, cy: 18, r: 15.2, "stroke-width": breite }),
-      svg("circle", { class: "ring-fuell", cx: 18, cy: 18, r: 15.2, "stroke-width": breite, pathLength: 100 }),
-    );
-    r.append(s);
-    if (mitte !== undefined) {
-      const zahl = bau("span", "ring-zahl", mitte);
-      zahl.setAttribute("aria-hidden", "true");
-      r.append(zahl);
-    }
-    const ziel = Math.min(1, Math.max(0, anteil));
-    // Erst leer zeichnen, im nächsten Bild auf den Stand laufen lassen (Übergang im CSS); ohne Bewegung sofort.
-    r.style.setProperty("--a", still() || !sichtbar ? String(ziel) : "0");
-    if (!(still() || !sichtbar)) fenster.requestAnimationFrame(() => fenster.requestAnimationFrame(() => r.style.setProperty("--a", String(ziel))));
-    return r;
-  }
+  const ring = (was) => baueRing(was, dokument, fenster);
 
   // ---------- Daten ----------
   /** Schlüssel des Prüfungsstoffs; ohne Termin alles. Der letzte Umfang wird behalten (gezeichnet wird nach jeder Antwort). */

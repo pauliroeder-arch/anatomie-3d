@@ -27,12 +27,12 @@ const HEUTE = tagVon(FEST);
 const VIER = ["knochen:Femur", "knochen:Tibia", "knochen:Fibula", "knochen:Patella"];
 
 /** `dokument` = gespeicherter Lernstand, `jetzt` = feste Uhr, `tastatur` = Ersatz-visualViewport mit `__tastatur(px)`. */
-async function oeffne(t, { breite = 393, hoehe = 852, antwortart = "frei", dokument, jetzt = FEST, tastatur = false } = {}) {
+async function oeffne(t, { breite = 393, hoehe = 852, antwortart = "frei", dokument, jetzt = FEST, tastatur = false, ruhig = true } = {}) {
   const g = await oeffneApp(browser, server.url, {
     breite,
     hoehe,
     antwortart,
-    kontext: { isMobile: true, hasTouch: true, reducedMotion: "reduce" },
+    kontext: { isMobile: true, hasTouch: true, reducedMotion: ruhig ? "reduce" : "no-preference" },
     vorher: async (s) => {
       await s.addInitScript(({ dokument, jetzt }) => {
         Date.now = () => jetzt;
@@ -485,4 +485,57 @@ test("Im Fokus zeigt die Leiste die Frage im Stapel, der Balken läuft auch beim
   assert.deepEqual([...balken].sort((a, b) => a - b), balken);
   assert.equal(balken.at(-1), 1);
   sauber(g);
+});
+
+test("Rundenende: Der Ring schließt sich, das Geübte steht farbig im blassen Körper und leuchtet einmal auf; die nächste Frage räumt es weg", { timeout: 120_000 }, async (t) => {
+  for (const ruhig of [false, true]) {
+    const g = await oeffne(t, { ruhig });
+    const { seite } = g;
+    await seite.evaluate(() => {
+      const v = window.__atlas.viewer;
+      const alt = v.zeigeMarkierung.bind(v);
+      window.__glut = [];
+      v.zeigeMarkierung = (m = {}) => (window.__glut.push(m.eis?.length ?? 0), alt(m));
+    });
+    await runde(seite, VIER.slice(0, 3));
+    for (let i = 0; i < 3; i++) {
+      await seite.locator('#karte[data-quiz="frage"]').waitFor();
+      await knopf(seite, "Weiß ich nicht").click();
+      await knopf(seite, "Weiter").click();
+    }
+    for (let i = 0; i < 3; i++) {
+      await seite.locator('#karte[data-quiz="frage"]').waitFor();
+      await knopf(seite, "Weiß ich nicht").click();
+      await seite.evaluate(() => (window.__glut = []));
+      await knopf(seite, "Weiter").click();
+    }
+    await seite.locator('#karte[data-quiz="ende"]').waitFor();
+    assert.equal(await karte(seite).locator(".karte-kopf .ring .ring-haken").count(), 1);
+    await seite.waitForFunction(() => document.querySelector("#karte .ring").style.getPropertyValue("--b") === "1");
+    const klar = () => seite.evaluate(() => [...window.__atlas.viewer.objekte].filter(([, n]) => n.visible && n.material.userData.uniforms.uBlass.value === 0).map(([id]) => id.replace(/-[rl]$/, "")).sort());
+    assert.deepEqual(await klar(), ["femur", "fibula", "tibia"], "nur das Geübte ist farbig");
+    if (ruhig) {
+      await seite.waitForTimeout(1500);
+      assert.deepEqual(await seite.evaluate(() => window.__glut.filter(Boolean)), [], "ohne Bewegung kein Aufleuchten");
+    } else {
+      await seite.waitForFunction(() => window.__glut.includes(3) && window.__glut.at(-1) === 0, null, { timeout: 15_000 });
+      assert.deepEqual((await seite.evaluate(() => window.__glut)).filter(Boolean), [1, 2, 3], "nacheinander");
+    }
+    // ganz im freien Teil zwischen Leiste und Karte
+    const [lage, oben, unten] = await seite.evaluate(() => [["femur-r", "tibia-r", "femur-l", "tibia-l"].map((id) => window.__atlas.bildschirmPosition(id)?.y).filter(Boolean), document.getElementById("quizleiste").getBoundingClientRect().bottom, document.getElementById("karte").getBoundingClientRect().top]);
+    assert.ok(lage.every((y) => y > oben && y < unten), JSON.stringify([lage, oben, unten]));
+    // Karte auf und zurück: das Bild bleibt, der Auftritt kommt nicht noch einmal
+    await karte(seite).locator(".quiz-fehler button", { hasText: "Tibia" }).click();
+    await karte(seite).locator("h2", { hasText: "Tibia" }).waitFor();
+    await seite.evaluate(() => (window.__glut = []));
+    await seite.keyboard.press("Escape");
+    await seite.locator('#karte[data-quiz="ende"]').waitFor();
+    assert.equal(await karte(seite).locator(".ring.glimmt").count(), 0);
+    assert.deepEqual(await klar(), ["femur", "fibula", "tibia"]);
+    await seite.waitForTimeout(1200);
+    assert.deepEqual(await seite.evaluate(() => window.__glut.filter(Boolean)), []);
+    await knopf(seite, "Abfrage beenden").click();
+    assert.ok((await klar()).length > 100, "danach ist der Körper wieder wie vorher");
+    assert.deepEqual(g.konsolenfehler, []);
+  }
 });

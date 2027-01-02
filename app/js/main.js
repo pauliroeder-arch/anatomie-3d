@@ -14,7 +14,7 @@ import { erstelleFortschritt } from "./fortschritt.js";
 import { erstelleSicherung } from "./sicherungsblatt.js";
 import { erstelleHeute } from "./heuteblatt.js";
 import { erstelleLernfilter } from "./lernauswahl.js";
-import { erstelleUeberblick } from "./ueberblick.js";
+import { freierTeil, erstelleUeberblick } from "./ueberblick.js";
 import { erstellePruefungsblatt } from "./pruefungsblatt.js";
 import { erstelleFaelleblatt } from "./faelleblatt.js";
 import { erstelleMeldungen } from "./meldungen.js";
@@ -904,9 +904,40 @@ atlas.quizRahme = (struktur) => {
 // Quiz: Knochenfragen zeigen den Knochen isoliert (bei einem Punkt der zugehörige Knochen, der Punkt optimal im Blick).
 // Das ist nur eine Sicht des Viewers: die Isolierung des Nutzers (`isolierung`), Ebenen und Region bleiben unberührt und
 // kommen wieder, sobald `atlas.quizZeige(null)` oder eine Frage zu etwas anderem sie aufhebt (im Fokus: zurück auf den Pool).
+const GEUEBT_START = 520; // erst fliegt die Kamera, dann leuchtet das Geübte auf
+const GEUEBT_MIND = 0.3; // so viel Körper (m) ist um ein einzelnes kleines Stück herum zu sehen
+const GEUEBT_BLICK = [0.18, 0.06, 1];
 let quizIsoliert = false;
 const isoliereWieVorher = () => atlas.viewer?.isoliere(isolierung.an ? isolierung.ids : null, { ganzeEbene: Boolean(isolierung.ebene) });
 atlas.isoliereWieVorher = isoliereWieVorher; // für die Gelenkfragen der mündlichen Prüfung
+/** Ende einer Runde: Das Geübte steht farbig im blassen Körper und leuchtet einmal nacheinander auf, von oben nach unten.
+ *  Die nächste Auswahl (auch keine) hebt es wieder auf. `leuchten`: false zeigt es nur. */
+atlas.zeigeGeuebtes = (ids, { leuchten = true, fliegen = true } = {}) => {
+  const v = atlas.viewer;
+  if (!v) return;
+  const netze = [...new Set(ids.flatMap((id) => sichtbarVon(atlas.struktur(id))))].filter((id) => v.objekte.get(id)?.visible);
+  if (!netze.length) return;
+  const hoehe = new Map(netze.map((id) => [id, v.rahmenVonObjekten([id])?.mitte?.y ?? 0]));
+  netze.sort((a, b) => hoehe.get(b) - hoehe.get(a));
+  v.waehle({ ...atlas.struktur(netze[0]), gebiet: [], gebiet_schwach: [] }, { schild: false, mit: netze.slice(1) });
+  const gewaehlt = v.gewaehlt;
+  if (fliegen) {
+    // Erst wenn die Karte steht: Über ihr ist dann genau so viel Platz, wie das Bild bekommt.
+    let [unten, versuche] = [-1, 0];
+    const fliege = () => {
+      if (v.gewaehlt !== gewaehlt) return;
+      const frei = freierTeil();
+      if (frei.unten !== unten && ++versuche < 30) return (unten = frei.unten), requestAnimationFrame(fliege);
+      v.passeEin(netze, { frei, rand: 18, richtung: GEUEBT_BLICK, mindest: GEUEBT_MIND });
+    };
+    requestAnimationFrame(fliege);
+  }
+  if (!leuchten || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const takt = Math.min(130, 900 / netze.length);
+  const da = (eis) => v.gewaehlt === gewaehlt && v.zeigeMarkierung({ eis });
+  netze.forEach((_, i) => setTimeout(() => da(netze.slice(0, i + 1)), GEUEBT_START + i * takt));
+  setTimeout(() => da([]), GEUEBT_START + netze.length * takt + 700);
+};
 atlas.quizZeige = (struktur) => {
   const knochenArt = struktur && ["knochen", "teil", "punkt"].includes(struktur.typ);
   const ids = knochenArt ? sichtbarVon(struktur).filter((id) => atlas.viewer?.objekte.has(id)) : [];

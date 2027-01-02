@@ -321,7 +321,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
   }
 
   /** Stapelende (oder „alles geschafft“, wenn es nichts Offenes gab): Bilanz, was noch nicht saß, und der nächste Schritt. */
-  function zeigeEnde(alles) {
+  function zeigeEnde(alles, nochmal = false) {
     lauf += 1;
     aktuell = null;
     zurueckZumEnde = null;
@@ -342,6 +342,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
         zielErreicht: tagesStand(fortschritt.heute(), tagVon(fortschritt.jetzt())).erreicht,
         fokus: fokus?.titel ?? "",
         beendenText: zuEnde?.text ?? "",
+        nochmal,
       },
       {
         beiNaechste: () => starteRunde({ behalte: true, ohne: fehler }),
@@ -357,6 +358,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
       },
     );
     zeigeStand();
+    atlas.zeigeGeuebtes?.([...gefragt.values()].map((g) => g.id), { leuchten: !nochmal, fliegen: !fokus });
   }
 
   /** „: Innervation“, wenn bei dieser Karte nur ein Teil offen ist; sonst "". */
@@ -378,7 +380,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     if (!id) return;
     ui.quizKarte.verberge();
     atlas.waehle(id, { quiz: true });
-    zurueckZumEnde = () => zeigeEnde(alles);
+    zurueckZumEnde = () => zeigeEnde(alles, true);
   }
 
   /** Aktuelle Frage des Stapels stellen. Ist ihre Ebene aus, wird sie erst eingeschaltet. */
