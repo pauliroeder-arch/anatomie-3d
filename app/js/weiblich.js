@@ -57,14 +57,14 @@ const STIL = `
 .karte[data-typ="weiblich"], .bei-der-frau { --ton: #f0a3ad; }
 .eintrag[data-typ="weiblich"]::before { background: #f0a3ad; }
 .vorschlaege .ebene[data-ebene="weiblich"] { color: #f0a3ad; }
-.bei-der-frau { margin: 14px 0 4px; padding: 10px 14px 12px; border: 1px solid color-mix(in srgb, var(--ton) 45%, transparent); border-radius: 16px; }
-.bei-der-frau h3 { margin: 0 0 4px; color: color-mix(in srgb, var(--ton) 60%, #fff); font: 600 var(--s-text)/1.3 var(--ui); }
-.bei-der-frau ul { margin-bottom: 6px; }
+.bei-der-frau { margin: var(--a4) 0 var(--a1); padding: var(--a2) var(--a4) var(--a3); border: 1px solid color-mix(in srgb, var(--ton) 45%, transparent); border-radius: 16px; }
+.bei-der-frau h3 { margin: 0 0 var(--a1); color: color-mix(in srgb, var(--ton) 60%, #fff); font: 600 var(--s-text)/1.3 var(--ui); }
+.bei-der-frau ul { margin-bottom: var(--a2); }
 .bei-der-frau p { margin: 0; font-size: var(--s-klein); color: var(--leise); }
 .bei-der-frau a { color: var(--an); }
 .koerper-wahl[hidden] { display: none; }
 .koerper-wahl {
-  position: absolute; z-index: 4; right: 10px; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); display: flex; flex-direction: column; gap: 2px; padding: 2px; border-radius: 999px;
+  position: absolute; z-index: 4; right: var(--saum); top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); display: flex; flex-direction: column; gap: 2px; padding: 2px; border-radius: 999px;
 }
 .koerper-wahl button { display: grid; place-items: center; width: 44px; height: 44px; min-height: 0; padding: 0; color: var(--leise); background: transparent; border-color: transparent; border-radius: 50%; }
 .koerper-wahl button[aria-checked="true"] { color: var(--an); background: var(--an-grund); }
@@ -72,7 +72,7 @@ const STIL = `
 .koerper-wahl svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 899.98px) and (orientation: portrait) { body:has(:is(#isoliert, #region-chip):not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); } } /* unter den Chips „Isoliert“ und „Region“, die bis zum Rand reichen */
 body.tastatur .koerper-wahl, body:has(${WEICHT}) .koerper-wahl { display: none; }
-@media (max-width: 899.98px) and (orientation: portrait) { body:not(.tastatur):not(:has(${WEICHT})) .hinweis { left: 10px; right: 66px; width: auto; max-width: none; transform: none; } } /* neben dem Schalter, nicht darauf */
+@media (max-width: 899.98px) and (orientation: portrait) { body:not(.tastatur):not(:has(${WEICHT})) .hinweis { left: var(--saum); right: 64px; width: auto; max-width: none; transform: none; } } /* neben dem Schalter, nicht darauf */
 @media (min-width: 900px) and (min-height: 501px) { .koerper-wahl { right: var(--rand); top: var(--rand); } }
 @media (orientation: portrait) and (max-height: 640px) { body:has(#karte:not([hidden])) .koerper-wahl { display: none; } } /* niedrig: dort liegt die Karte */
 @media (orientation: portrait) and (max-height: 700px) { body:has(#karte:not([hidden])):has(:is(#isoliert, #region-chip, #weg-chip):not([hidden])) .koerper-wahl { display: none; } } /* unter einem Chip reicht der Platz nicht mehr */
@@ -83,7 +83,7 @@ body.tastatur .koerper-wahl, body:has(${WEICHT}) .koerper-wahl { display: none; 
   body:has(#weg-chip:not([hidden])):has(:is(#isoliert, #region-chip, #zurueck-chip):not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 128px); }
   body:has(#weg-chip:not([hidden])):has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .koerper-wahl { top: calc(var(--sicher-oben) + var(--kopf-h) + 188px); }
 }
-@media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { left: calc(var(--kasten-l) + 10px); right: auto; top: auto; bottom: 10px; } body:has(#gesten:not([hidden])):not(:has(#karte:not([hidden]))) .koerper-wahl { visibility: hidden; } }`;
+@media (orientation: landscape) and (max-height: 500px) { .koerper-wahl { left: calc(var(--kasten-l) + var(--saum)); right: auto; top: auto; bottom: var(--saum); } body:has(#gesten:not([hidden])):not(:has(#karte:not([hidden]))) .koerper-wahl { visibility: hidden; } }`;
 
 const ZEICHEN = {
   maennlich: '<circle cx="10" cy="14" r="5.600"/><path d="M14.200 9.800 20 4M15 4h5v5"/>',

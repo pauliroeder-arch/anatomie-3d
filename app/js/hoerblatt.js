@@ -16,28 +16,28 @@ const STIL = `
 .karte[data-tast^="hoer"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="hoer"] .tast-runde { grid-column: 1; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
 .karte[data-tast^="hoer"] > .hoer-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; }
-.hoer-antwort { margin: 8px 0 0; font-size: var(--s-gross); line-height: 1.4; }
-.hoer-lage { min-height: 1.4em; margin: 10px 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.4; }
-.hoer-zeit { height: 4px; margin-top: 6px; border-radius: 2px; background: var(--glas-hell); overflow: hidden; }
+.hoer-antwort { margin: var(--a2) 0 0; font-size: var(--s-gross); line-height: 1.4; }
+.hoer-lage { min-height: 1.4em; margin: var(--a3) 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.4; }
+.hoer-zeit { height: 4px; margin-top: var(--a2); border-radius: 2px; background: var(--glas-hell); overflow: hidden; }
 .hoer-zeit i { display: block; height: 100%; border-radius: 2px; background: var(--an-grund); transform: scaleX(0); transform-origin: left; }
-.hoer-knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 12px; }
-.hoer-knoepfe button { min-height: 60px; padding-inline: 8px; font-size: var(--s-gross); }
+.hoer-knoepfe { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a2); margin-top: var(--a3); }
+.hoer-knoepfe button { min-height: 60px; padding-inline: var(--a2); font-size: var(--s-gross); }
 .hoer-knoepfe .hoer-pause { min-height: 48px; font-size: var(--s-text); grid-column: 1 / -1; }
 .hoer-knoepfe[data-art="frage"] .hoer-pause { min-height: 60px; font-size: var(--s-gross); grid-column: auto; }
 .hoer-knoepfe[data-art="pause"] .tast-haupt { grid-column: 1 / -1; }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-tast^="hoer"] { max-height: none; flex: 0 1 auto; } }
 @media (orientation: landscape) and (max-height: 500px) {
-  .karte[data-tast^="hoer"] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); padding: 10px 14px; }
+  .karte[data-tast^="hoer"] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); padding: var(--a2) var(--a4); }
   .karte[data-tast^="hoer"] h2 { font-size: var(--s-titel3); }
-  .karte[data-tast^="hoer"] .tast-frage { margin-top: 4px; font-size: var(--s-gross); line-height: 1.25; }
-  .hoer-antwort { margin-top: 4px; font-size: var(--s-text); line-height: 1.35; }
-  .hoer-lage { margin-top: 4px; }
+  .karte[data-tast^="hoer"] .tast-frage { margin-top: var(--a1); font-size: var(--s-gross); line-height: 1.25; }
+  .hoer-antwort { margin-top: var(--a1); font-size: var(--s-text); line-height: 1.35; }
+  .hoer-lage { margin-top: var(--a1); }
   .hoer-lage:empty { min-height: 0; margin: 0; }
-  .hoer-knoepfe { margin-top: 8px; gap: 6px; }
+  .hoer-knoepfe { margin-top: var(--a2); gap: var(--a2); }
   .hoer-knoepfe[data-art="frage"] { grid-template-columns: auto minmax(0, 1fr); }
   .hoer-knoepfe[data-art="antwort"] { grid-template-columns: minmax(44px, 1fr) auto auto; }
   .hoer-knoepfe button, .hoer-knoepfe .hoer-pause, .hoer-knoepfe[data-art="frage"] .hoer-pause { min-height: 46px; font-size: var(--s-text); grid-column: auto; }
-  .hoer-knoepfe[data-art="antwort"] button { padding-inline: 7px; }
+  .hoer-knoepfe[data-art="antwort"] button { padding-inline: var(--a2); }
 }`;
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche. */

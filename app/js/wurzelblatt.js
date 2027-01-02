@@ -13,16 +13,16 @@ const STIL = `
 .karte[data-tast^="wurzel"] > * { flex: none; }
 .karte[data-tast^="wurzel"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="wurzel"] .tast-runde { grid-column: 1; margin: 2px 0 0; font-variant-numeric: tabular-nums; }
-.wurzel-meldung { min-height: 2.5em; margin: 6px 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.25; }
+.wurzel-meldung { min-height: 2.5em; margin: var(--a2) 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.25; }
 .wurzel-meldung[data-art="da"] { color: var(--richtig); }
 .wurzel-meldung[data-art="geloest"] { color: var(--text); }
-.karte[data-tast^="wurzel"] > .wurzel-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: 10px; margin-top: 8px; font-size: var(--s-text); line-height: 1.35; }
+.karte[data-tast^="wurzel"] > .wurzel-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; display: grid; gap: var(--a2); margin-top: var(--a2); font-size: var(--s-text); line-height: 1.35; }
 .wurzel-rolle p { margin: 0; }
 .wurzel-rolle .leise { color: var(--leise); font-size: var(--s-text); }
 .wurzel-rolle a { color: inherit; }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-tast^="wurzel"] { max-height: none; flex: 0 1 auto; } }
 @media (orientation: landscape) and (max-height: 500px) {
-  .karte[data-tast^="wurzel"] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); padding: 10px 14px; }
+  .karte[data-tast^="wurzel"] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); padding: var(--a2) var(--a4); }
   .karte[data-tast^="wurzel"] h2 { font-size: var(--s-titel3); }
 }`;
 

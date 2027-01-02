@@ -17,29 +17,29 @@ const STIL = `
 .karte[data-tast^="kette"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="kette"] .tast-runde { grid-column: 1; margin: 2px 0 0; }
 .karte[data-tast="kette-wahl"] { max-height: min(62svh, 30rem); }
-.kette-glieder { display: grid; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; font-size: var(--s-text); line-height: 1.35; }
-.kette-glieder li { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr) 20px; gap: 0 8px; align-items: baseline; }
+.kette-glieder { display: grid; gap: var(--a2); margin: var(--a3) 0 0; padding: 0; list-style: none; font-size: var(--s-text); line-height: 1.35; }
+.kette-glieder li { display: grid; grid-template-columns: 3.9rem minmax(0, 1fr) 20px; gap: 0 var(--a2); align-items: baseline; }
 .kette-glieder b { color: var(--leise); font-weight: 600; }
 .kette-glieder span { overflow-wrap: break-word; }
 .kette-glieder i { font-style: normal; font-weight: 700; text-align: right; }
 .kette-glieder li[data-richtig="ja"] i { color: var(--richtig); }
 .kette-glieder li[data-richtig="nein"] i { color: var(--falsch); }
-.kette-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 10px; }
+.kette-wahl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a2); margin-top: var(--a3); }
 .kette-wahl[data-lang] { grid-template-columns: minmax(0, 1fr); }
-.kette-wahl button { min-height: 48px; overflow-wrap: normal; hyphens: manual; padding: 7px 12px; text-align: left; white-space: normal; border-radius: 18px; font: 500 var(--s-text)/1.25 var(--ui); }
+.kette-wahl button { min-height: 48px; overflow-wrap: normal; hyphens: manual; padding: var(--a2) var(--a3); text-align: left; white-space: normal; border-radius: 18px; font: 500 var(--s-text)/1.25 var(--ui); }
 .kette-wahl .fuge::after { content: "\\AD"; }
-.kette-wahl .kette-weiss { grid-column: 1 / -1; justify-self: start; min-height: 44px; border-radius: 999px; padding-inline: 16px; }
-.kette-meldung { min-height: 1.3em; margin: 6px 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.3; }
+.kette-wahl .kette-weiss { grid-column: 1 / -1; justify-self: start; min-height: 44px; border-radius: 999px; padding-inline: var(--a4); }
+.kette-meldung { min-height: 1.3em; margin: var(--a2) 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.3; }
 .kette-meldung:empty { min-height: 0; margin: 0; }
 @media (max-width: 359px) { .kette-wahl { grid-template-columns: minmax(0, 1fr); } .kette-wahl button { min-height: 44px; } }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-tast^="kette"] { max-height: none; flex: 0 1 auto; } }
 @media (orientation: landscape) and (max-height: 500px) {
-  .karte[data-tast^="kette"] { max-height: none; padding: 8px 14px; }
+  .karte[data-tast^="kette"] { max-height: none; padding: var(--a2) var(--a4); }
   .karte[data-tast^="kette"] h2 { font-size: var(--s-gross); }
-  .karte[data-tast^="kette"] .tast-frage { margin-top: 4px; font-size: var(--s-gross); line-height: 1.25; }
-  .kette-glieder { margin-top: 6px; gap: 3px; font-size: var(--s-text); }
-  .kette-wahl, .kette-wahl[data-lang] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; margin-top: 6px; }
-  .kette-wahl button { min-height: 44px; padding: 4px 10px; font-size: var(--s-text); }
+  .karte[data-tast^="kette"] .tast-frage { margin-top: var(--a1); font-size: var(--s-gross); line-height: 1.25; }
+  .kette-glieder { margin-top: var(--a2); gap: var(--a1); font-size: var(--s-text); }
+  .kette-wahl, .kette-wahl[data-lang] { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--a1); margin-top: var(--a2); }
+  .kette-wahl button { min-height: 44px; padding: var(--a1) var(--a3); font-size: var(--s-text); }
 }`;
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche. */

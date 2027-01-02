@@ -14,25 +14,25 @@ const UMKREIS = 0.2; // m: so viel Skelett ist nach der Auflösung mindestens um
 const STIL = `
 .karte[data-tast^="seiten"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="seiten"] .tast-runde { grid-column: 1; margin: 2px 0 0; }
-.seiten-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+.seiten-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: var(--a2); margin-top: var(--a3); }
 .seiten-wahl button { min-height: 52px; font: 600 var(--s-gross)/1.2 var(--ui); }
-.seiten-wahl + .tast-aktionen { margin-top: 8px; }
+.seiten-wahl + .tast-aktionen { margin-top: var(--a2); }
 .karte[data-tast="seiten-frage"] .tast-aktionen button { flex: 1 1 auto; }
-@media (max-width: 359.98px) { .karte[data-tast^="seiten"] { padding: 10px 14px 12px; max-height: 47svh; } .karte[data-tast^="seiten"] .tast-leise { font-size: var(--s-klein); } .seiten-wahl { margin-top: 8px; } .seiten-wahl button { min-height: 46px; } }
-@media (orientation: landscape) and (max-height: 500px) { .seiten-wahl button { min-height: 48px; padding-inline: 8px; font-size: var(--s-gross); } }
+@media (max-width: 359.98px) { .karte[data-tast^="seiten"] { padding: var(--a2) var(--a4) var(--a3); max-height: 47svh; } .karte[data-tast^="seiten"] .tast-leise { font-size: var(--s-klein); } .seiten-wahl { margin-top: var(--a2); } .seiten-wahl button { min-height: 46px; } }
+@media (orientation: landscape) and (max-height: 500px) { .seiten-wahl button { min-height: 48px; padding-inline: var(--a2); font-size: var(--s-gross); } }
 @media (orientation: landscape) and (max-height: 350px) { /* SE quer: Name und Knöpfe reichen */
-  .karte[data-tast^="seiten"] { padding: 8px 12px; }
+  .karte[data-tast^="seiten"] { padding: var(--a2) var(--a3); }
   .karte[data-tast^="seiten"] h2 { font-size: var(--s-gross); }
-  .karte[data-tast^="seiten"] .tast-ergebnis { margin-top: 4px; }
+  .karte[data-tast^="seiten"] .tast-ergebnis { margin-top: var(--a1); }
   .karte[data-tast^="seiten"] .tast-ergebnis strong { font-size: var(--s-gross); }
   .karte[data-tast^="seiten"] .tast-ergebnis span { font-size: var(--s-text); }
   .karte[data-tast="seiten-ergebnis"] .tast-leise { font-size: var(--s-klein); line-height: 1.3; }
-  .karte[data-tast="seiten-ergebnis"] .tast-aktionen { margin-top: 8px; }
+  .karte[data-tast="seiten-ergebnis"] .tast-aktionen { margin-top: var(--a2); }
   .karte[data-tast="seiten-frage"] :is(.tast-leise, .tast-frage span) { display: none; }
-  .karte[data-tast^="seiten"] .tast-frage { margin-top: 4px; }
-  .seiten-wahl { margin-top: 6px; }
+  .karte[data-tast^="seiten"] .tast-frage { margin-top: var(--a1); }
+  .seiten-wahl { margin-top: var(--a2); }
   .seiten-wahl button { min-height: 44px; }
-  .seiten-wahl + .tast-aktionen { margin-top: 6px; }
+  .seiten-wahl + .tast-aktionen { margin-top: var(--a2); }
 }`;
 
 /** `atlas` wie in main.js, `ui` = baueOberflaeche, `isoliereZurueck()` stellt die Isolierung der App wieder her. */

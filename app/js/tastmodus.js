@@ -60,7 +60,7 @@ export function blickFuer({ id, region }) {
 }
 
 const STIL = `
-.karte[data-tast] { max-height: min(42svh, 26rem); padding: 14px 16px; border-radius: 24px; --ton: var(--an); hyphens: manual; }
+.karte[data-tast] { max-height: min(42svh, 26rem); padding: var(--a3) var(--a4); border-radius: 24px; --ton: var(--an); hyphens: manual; }
 .tast-ergebnis .tast-statt { flex-basis: 100%; color: var(--text); }
 .karte:is([data-tast="ergebnis"], [data-tast="puls"]) { max-height: min(50svh, 30rem); }
 .karte[data-tast]::before { display: none; }
@@ -68,29 +68,29 @@ const STIL = `
 .karte[data-tast] h2 { font-size: var(--s-titel3); line-height: 1.2; }
 .karte[data-tast] h2:focus-visible { outline: none; }
 .tast-runde { color: var(--leise); font-size: var(--s-klein); margin: 0 0 2px; font-variant-numeric: tabular-nums; }
-.tast-frage { margin: 8px 0 0; font: 600 var(--s-gross)/1.3 var(--ui); }
-.tast-leise { color: var(--leise); font-size: var(--s-text); margin: 4px 0 0; }
-.tast-ergebnis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px 12px; margin: 8px 0 0; }
+.tast-frage { margin: var(--a2) 0 0; font: 600 var(--s-gross)/1.3 var(--ui); }
+.tast-leise { color: var(--leise); font-size: var(--s-text); margin: var(--a1) 0 0; }
+.tast-ergebnis { display: flex; align-items: baseline; flex-wrap: wrap; gap: 2px var(--a3); margin: var(--a2) 0 0; }
 .tast-ergebnis strong { font: 700 var(--s-titel2)/1.1 var(--ui); }
 .tast-ergebnis[data-richtig="ja"] strong { color: var(--richtig); }
 .tast-ergebnis[data-richtig="nein"] strong { color: var(--falsch); }
 .tast-ergebnis span { color: var(--leise); font-size: var(--s-text); font-variant-numeric: tabular-nums; }
-.tast-texte h3 { margin: 10px 0 2px; font: 600 var(--s-text)/1.25 var(--ui); color: var(--leise); }
+.tast-texte h3 { margin: var(--a3) 0 2px; font: 600 var(--s-text)/1.25 var(--ui); color: var(--leise); }
 .tast-texte p { margin: 0; font-size: var(--s-text); }
-.tast-quellen { margin-top: 10px; font-size: var(--s-klein); color: var(--leise); }
+.tast-quellen { margin-top: var(--a3); font-size: var(--s-klein); color: var(--leise); }
 .tast-quellen summary { min-height: 44px; display: flex; align-items: center; cursor: pointer; font-weight: 600; color: var(--text); }
-.tast-quellen ul { margin: 0 0 4px; padding-left: 18px; display: grid; gap: 6px; }
+.tast-quellen ul { margin: 0 0 var(--a1); padding-left: var(--a4); display: grid; gap: var(--a2); }
 .tast-quellen a { color: var(--an); overflow-wrap: anywhere; }
-.tast-aktionen { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+.tast-aktionen { display: flex; flex-wrap: wrap; gap: var(--a2); margin-top: var(--a3); }
 .tast-aktionen button { min-height: 44px; }
 .tast-haupt { color: var(--voll-text); background: var(--voll); border-color: transparent; }
 .tast-haupt:hover { background: var(--voll-2); }
 .tast-haupt:disabled { opacity: .45; background: var(--voll); cursor: default; }
-.tast-karte-abschnitt { margin-top: 16px; padding-top: 10px; border-top: 1px solid var(--haar); }
+.tast-karte-abschnitt { margin-top: var(--a4); padding-top: var(--a2); border-top: 1px solid var(--haar); }
 .tast-karte-abschnitt h3.tast-titel { margin: 0; font: 600 var(--s-text)/1.3 var(--ui); color: var(--an); }
-.blatt-huellen { margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
-.blatt-haut { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: 12px; margin: 0 0 10px; padding: 0 0 6px; border-bottom: 1px solid var(--haar); }
-:is(.blatt-haut, .blatt-huellen) label { display: flex; align-items: center; gap: 10px; min-height: 44px; font-weight: 600; font-size: var(--s-text); cursor: pointer; }
+.blatt-huellen { margin: 0 0 var(--a2); padding: 0 0 var(--a2); border-bottom: 1px solid var(--haar); }
+.blatt-haut { display: grid; grid-template-columns: 1fr auto; align-items: center; column-gap: var(--a3); margin: 0 0 var(--a2); padding: 0 0 var(--a2); border-bottom: 1px solid var(--haar); }
+:is(.blatt-haut, .blatt-huellen) label { display: flex; align-items: center; gap: var(--a2); min-height: 44px; font-weight: 600; font-size: var(--s-text); cursor: pointer; }
 .blatt-haut output { color: var(--leise); font-size: var(--s-text); font-variant-numeric: tabular-nums; }
 .blatt-haut input[type="range"] { grid-column: 1 / -1; }
 .blatt-haut:has(input[type="checkbox"]:not(:checked)) :is(output, input[type="range"]) { display: none; }

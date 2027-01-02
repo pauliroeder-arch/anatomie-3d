@@ -17,7 +17,7 @@ export const meldeZubehoer = (dokument = document) => void dokument.dispatchEven
 const STIL = `
 .zubehoer { position: absolute; z-index: 2; left: 0; bottom: calc(100% + var(--woelb) + 6px); display: flex; flex-wrap: wrap-reverse; gap: ${LUFT}px; pointer-events: none; }
 .zubehoer button {
-  --ton: #fff; display: flex; align-items: center; gap: 9px; min-height: 44px; padding: 0 16px 0 14px; border-radius: 22px;
+  --ton: #fff; display: flex; align-items: center; gap: var(--a2); min-height: 44px; padding: 0 var(--a4) 0 var(--a4); border-radius: 22px;
   color: var(--text); font: 600 var(--s-text)/1 var(--ui); white-space: nowrap; cursor: pointer; pointer-events: auto; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .zubehoer button[hidden] { display: none; }
@@ -30,8 +30,8 @@ body:has(:is(#karte, #heute, #pruefung, #vergleich, #faelle, #tour, #ebenen-blat
 #ebenen-blatt[data-ebene="baender"]:not([data-folgt]) .blatt-huellen { display: block; }
 #ebenen-blatt[data-ebene="nerven"]:not([data-folgt]) :is(.blatt-gefaesse, .blatt-lymphknoten), #ebenen-blatt[data-ebene="muskeln"]:not([data-folgt]) .blatt-faszien { display: flex; }
 #ebenen-blatt[data-ebene="muskeln"]:not([data-folgt]) .blatt-haut { display: grid; }
-@media (max-width: 429.98px) { .zubehoer button { gap: 7px; padding: 0 12px 0 11px; } } /* Handy: drei passen neben „Ansicht zurücksetzen“ */
-@media (max-width: 374.98px) { .zubehoer { gap: 5px; } .zubehoer button { gap: 5px; padding: 0 8px; font-size: var(--s-klein); } .zubehoer i { width: 11px; height: 11px; } }
+@media (max-width: 429.98px) { .zubehoer button { gap: var(--a2); padding: 0 var(--a3) 0 var(--a3); } } /* Handy: drei passen neben „Ansicht zurücksetzen“ */
+@media (max-width: 374.98px) { .zubehoer { gap: var(--a1); } .zubehoer button { gap: var(--a1); padding: 0 var(--a2); font-size: var(--s-klein); } .zubehoer i { width: 11px; height: 11px; } }
 @media (orientation: landscape) and (max-height: 500px) { .zubehoer { left: calc(100% + var(--woelb) + 8px); bottom: auto; flex-flow: column nowrap; align-items: flex-start; } }
 @media (prefers-reduced-motion: reduce) { .zubehoer button { animation: none; } }`;
 

@@ -30,22 +30,22 @@ export function kartenText(struktur, art) {
 
 const STIL = `
 .ansatz-leiste {
-  position: fixed; z-index: 7; left: 10px; right: 10px; top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem; margin: 0 auto; padding: 10px 14px 12px;
+  position: fixed; z-index: 7; left: var(--saum); right: var(--saum); top: calc(var(--sicher-oben, 10px) + var(--kopf-h, 56px) + 64px); max-width: 26rem; margin: 0 auto; padding: var(--a2) var(--a4) var(--a3);
   border-radius: 18px; max-height: 44svh; overflow: auto; overscroll-behavior: contain; color: var(--text, #eee8dc);
   background: var(--glas-flaeche, rgb(20 25 37 / .92)); border: 1px solid var(--haar); box-shadow: var(--schatten-glas, 0 8px 30px rgb(0 0 0 / .5));
 }
-.ansatz-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.ansatz-leiste .kopfzeile { display: flex; align-items: center; justify-content: space-between; gap: var(--a3); }
 .ansatz-leiste h2 { margin: 0; font: 600 var(--s-gross)/1.25 var(--ui); color: var(--an, #fff); }
-.ansatz-leiste button { flex: none; min-height: 44px; padding: 0 16px; border-radius: 22px; font-weight: 600; }
-.ansatz-leiste > button { width: 100%; margin-top: 10px; }
-.ansatz-leiste dl { margin: 6px 0 0; display: grid; gap: 6px; }
-.ansatz-leiste dl > div { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 9px; }
+.ansatz-leiste button { flex: none; min-height: 44px; padding: 0 var(--a4); border-radius: 22px; font-weight: 600; }
+.ansatz-leiste > button { width: 100%; margin-top: var(--a3); }
+.ansatz-leiste dl { margin: var(--a2) 0 0; display: grid; gap: var(--a2); }
+.ansatz-leiste dl > div { display: grid; grid-template-columns: 14px minmax(0, 1fr); gap: 0 var(--a2); }
 .ansatz-leiste dl > div::before { content: ""; width: 14px; height: 14px; margin-top: 2px; border-radius: 4px; background: var(--flaeche); }
 .ansatz-leiste dl > div[data-fehlt]::before { background: none; box-shadow: inset 0 0 0 1.5px var(--flaeche); }
 .ansatz-leiste dt { font: 600 var(--s-text)/1.3 var(--ui, system-ui, sans-serif); }
 .ansatz-leiste dd { grid-column: 2; margin: 0; font-size: var(--s-klein); line-height: 1.35; }
 .ansatz-leiste dd + dd, .ansatz-leiste .stand { color: var(--leise, #9ba2b4); font-size: var(--s-klein); }
-.ansatz-leiste .stand { margin: 6px 0 0; }
+.ansatz-leiste .stand { margin: var(--a2) 0 0; }
 .ansatz-leiste .stand:empty { display: none; }
 body:has(.ansatz-leiste) .gesten { visibility: hidden; } /* die Gesten-Hilfe läge am Handy auf den Flächen */
 @media (min-width: 900px) and (min-height: 501px) { .ansatz-leiste { right: calc(var(--panel, 20rem) + var(--rand, 12px) + 10px); } }

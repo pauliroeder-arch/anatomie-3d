@@ -80,9 +80,9 @@ export const STIL = `
 .winkel-ebene .w-zeiger { stroke: #fff; stroke-width: 2.6; stroke-linecap: round; vector-effect: non-scaling-stroke; filter: drop-shadow(0 0 4px rgb(143 208 245 / .9)); }
 .winkel-ebene .w-nabe { fill: #fff; filter: drop-shadow(0 0 5px rgb(143 208 245 / .9)); }
 .winkel-ebene .w-achse { stroke: #fff; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 16 5 1 5; filter: drop-shadow(0 0 3px rgb(10 13 22 / .8)); }
-.winkel-ebene .w-achse-name { position: absolute; transform: translate(-50%, -50%); padding: 2px 9px; border-radius: 999px; font: 600 var(--s-klein)/1.3 var(--ui); white-space: nowrap; color: var(--text, #eee8dc); background: rgb(24 29 41 / .82); }
-.winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: 3px 9px; border-radius: 999px; font: 700 var(--s-text)/1.2 var(--ui); font-variant-numeric: tabular-nums; color: var(--voll-text, #0d2838); background: var(--voll, #8fd0f5); box-shadow: 0 2px 10px rgb(5 9 20 / .5); white-space: nowrap; }
-.winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px 7px; border-radius: 999px; font: 600 var(--s-klein)/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(23 28 40 / .7); white-space: nowrap; }
+.winkel-ebene .w-achse-name { position: absolute; transform: translate(-50%, -50%); padding: 2px var(--a2); border-radius: 999px; font: 600 var(--s-klein)/1.3 var(--ui); white-space: nowrap; color: var(--text, #eee8dc); background: rgb(24 29 41 / .82); }
+.winkel-ebene .w-ende { position: absolute; transform: translate(-50%, -50%); padding: var(--a1) var(--a2); border-radius: 999px; font: 700 var(--s-text)/1.2 var(--ui); font-variant-numeric: tabular-nums; color: var(--voll-text, #0d2838); background: var(--voll, #8fd0f5); box-shadow: 0 2px 10px rgb(5 9 20 / .5); white-space: nowrap; }
+.winkel-ebene .w-null-text { position: absolute; transform: translate(-50%, -50%); padding: 1px var(--a2); border-radius: 999px; font: 600 var(--s-klein)/1.3 var(--ui); color: var(--text, #eee8dc); background: rgb(23 28 40 / .7); white-space: nowrap; }
 `;
 
 /** Winkelmesser-Overlay im Container des Viewers. `viewer` braucht `container`, `bildschirmPosition(p)`, `seitenRand()` und `beiBildZusatz(f)`.

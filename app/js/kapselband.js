@@ -18,11 +18,11 @@ export function faerbung(zuordnung, { an, ruhen, gewaehlt }) {
 
 const hex = (zahl) => `#${zahl.toString(16).padStart(6, "0")}`;
 const STIL = `
-.kapsel-legende { --kapselband: ${hex(KAPSELBAND)}; display: none; align-items: center; gap: 6px 14px; color: var(--leise); font: 500 var(--s-klein)/1.2 var(--ui); white-space: nowrap; }
-.kapsel-legende span { display: inline-flex; align-items: center; gap: 7px; }
+.kapsel-legende { --kapselband: ${hex(KAPSELBAND)}; display: none; align-items: center; gap: var(--a2) var(--a3); color: var(--leise); font: 500 var(--s-klein)/1.2 var(--ui); white-space: nowrap; }
+.kapsel-legende span { display: inline-flex; align-items: center; gap: var(--a2); }
 .kapsel-legende i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--punkt); box-shadow: 0 0 0 1px rgb(255 255 255 / .28); }
-.blatt-huellen:has(#huellen-an:checked) .kapsel-legende { display: flex; flex-wrap: wrap; padding: 0 0 8px; }
-.dock-leiste > .kapsel-legende { position: absolute; z-index: 2; left: min(var(--legende-links, 0px), calc(100% - 15.5rem)); bottom: calc(100% + var(--woelb) + 14px + var(--zubehoer-hoch, 44px)); min-height: 36px; padding: 0 14px; border-radius: 18px; color: var(--text); pointer-events: none; }
+.blatt-huellen:has(#huellen-an:checked) .kapsel-legende { display: flex; flex-wrap: wrap; padding: 0 0 var(--a2); }
+.dock-leiste > .kapsel-legende { position: absolute; z-index: 2; left: min(var(--legende-links, 0px), calc(100% - 15.5rem)); bottom: calc(100% + var(--woelb) + 14px + var(--zubehoer-hoch, 44px)); min-height: 36px; padding: 0 var(--a4); border-radius: 18px; color: var(--text); pointer-events: none; }
 .dock-leiste:has([id="huellen-chip"][aria-pressed="true"]:not([hidden])) > .kapsel-legende { display: flex; }
 body:has(#gesten.da) .dock-leiste > .kapsel-legende { visibility: hidden; } /* die Bedienhilfe liegt an derselben Stelle */
 @media (orientation: landscape) and (max-height: 500px) { .dock-leiste > .kapsel-legende { left: var(--legende-links, 0px); top: var(--legende-oben, 0px); bottom: auto; } }

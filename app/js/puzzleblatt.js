@@ -17,41 +17,41 @@ const STIL = `
 .karte[data-tast^="puzzle"] { display: flex; flex-direction: column; overflow: hidden; max-height: min(46svh, 27rem); }
 .karte[data-tast^="puzzle"] > * { flex: none; }
 .karte[data-tast="puzzle-wahl"] { max-height: min(74svh, 40rem); }
-.karte[data-tast^="puzzle"] > .puzzle-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: 8px; display: grid; gap: 12px; align-content: start; }
+.karte[data-tast^="puzzle"] > .puzzle-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin-top: var(--a2); display: grid; gap: var(--a3); align-content: start; }
 .karte[data-tast^="puzzle"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .puzzle-stand { grid-column: 1; margin: 2px 0 0; color: var(--leise); font-size: var(--s-klein); font-variant-numeric: tabular-nums; }
-.puzzle-balken { height: 4px; margin: 8px 0 0; border-radius: 2px; background: var(--haar-2); overflow: hidden; }
+.puzzle-balken { height: 4px; margin: var(--a2) 0 0; border-radius: 2px; background: var(--haar-2); overflow: hidden; }
 .puzzle-balken i { display: block; height: 100%; border-radius: inherit; background: var(--voll); transition: width 300ms var(--aus); }
-.puzzle-meldung { min-height: 2.5em; margin: 8px 0; font-size: var(--s-text); line-height: 1.25; color: var(--leise); overflow-wrap: break-word; }
+.puzzle-meldung { min-height: 2.5em; margin: var(--a2) 0; font-size: var(--s-text); line-height: 1.25; color: var(--leise); overflow-wrap: break-word; }
 .puzzle-meldung[data-art="da"] { color: var(--text); }
 .puzzle-meldung[data-art="tipp"] { color: var(--an); }
 .puzzle-meldung em { font: 600 var(--s-gross)/1.25 var(--ui); color: var(--text); }
-.puzzle-eingabe { display: flex; gap: 8px; align-items: center; margin: 0; }
+.puzzle-eingabe { display: flex; gap: var(--a2); align-items: center; margin: 0; }
 .puzzle-eingabe .quiz-feld { flex: 1 1 auto; min-width: 0; }
 .puzzle-eingabe .quiz-feld input { height: 44px; }
 .puzzle-eingabe .pruef-mic { width: 44px; height: 44px; }
 .puzzle-eingabe button[type="submit"] { flex: none; min-height: 44px; }
-.karte[data-tast^="puzzle"] .tast-aktionen { flex-wrap: nowrap; margin-top: 8px; }
-.karte[data-tast^="puzzle"] .tast-aktionen button { flex: 1 1 auto; padding-inline: 12px; }
-.puzzle-rolle h3 { margin: 0 0 6px; font: 600 var(--s-text)/1.25 var(--ui); color: var(--leise); }
+.karte[data-tast^="puzzle"] .tast-aktionen { flex-wrap: nowrap; margin-top: var(--a2); }
+.karte[data-tast^="puzzle"] .tast-aktionen button { flex: 1 1 auto; padding-inline: var(--a3); }
+.puzzle-rolle h3 { margin: 0 0 var(--a1); font: 600 var(--s-text)/1.25 var(--ui); color: var(--leise); }
 .puzzle-rolle p { margin: 0; font-size: var(--s-text); line-height: 1.35; color: var(--leise); }
 .puzzle-rolle .termin-stoff button { min-height: 44px; }
 .puzzle-rolle ul { margin: 0; padding: 0; list-style: none; }
-.puzzle-rolle li { padding: 6px 0; border-top: 1px solid var(--haar); font: 600 var(--s-gross)/1.25 var(--ui); }
+.puzzle-rolle li { padding: var(--a2) 0; border-top: 1px solid var(--haar); font: 600 var(--s-gross)/1.25 var(--ui); }
 /* Handy mit offener Tastatur: Der Platz gehört dem Modell. Die Kopfzeile geht, der Titel ist nur noch zu hören, Schließen steht neben Stand und Meldung. */
 @media (max-width: 899.98px) and (orientation: portrait), (orientation: landscape) and (max-height: 500px) {
   body.tastatur:has(.karte[data-tast="puzzle-spiel"]) .kopf { display: none; }
-  body.tastatur .karte[data-tast="puzzle-spiel"] { padding-block: 10px; }
+  body.tastatur .karte[data-tast="puzzle-spiel"] { padding-block: var(--a2); }
   body.tastatur .karte[data-tast="puzzle-spiel"] h2 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   body.tastatur .karte[data-tast="puzzle-spiel"] .karte-kopf { min-height: 0; }
-  body.tastatur .karte[data-tast="puzzle-spiel"] .schliessen { position: relative; z-index: 1; margin-bottom: -26px; }
+  body.tastatur .karte[data-tast="puzzle-spiel"] .schliessen { position: relative; z-index: 1; margin-bottom: calc(var(--a6) * -1); }
   body.tastatur .karte[data-tast="puzzle-spiel"] .puzzle-stand { margin: 0; }
-  body.tastatur .karte[data-tast="puzzle-spiel"] .puzzle-balken { margin: 6px 56px 0 0; }
-  body.tastatur .karte[data-tast="puzzle-spiel"] .puzzle-meldung { min-height: 1.25em; margin: 6px 56px 6px 0; }
+  body.tastatur .karte[data-tast="puzzle-spiel"] .puzzle-balken { margin: var(--a2) 56px 0 0; }
+  body.tastatur .karte[data-tast="puzzle-spiel"] .puzzle-meldung { min-height: 1.25em; margin: var(--a2) 56px var(--a2) 0; }
 }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-tast^="puzzle"] { max-height: none; flex: 0 1 auto; } }
 @media (orientation: landscape) and (max-height: 500px) {
-  .karte[data-tast^="puzzle"] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); padding: 10px 14px; }
+  .karte[data-tast^="puzzle"] { max-height: calc(100svh - var(--sicher-oben) - var(--sicher-unten) - 24px); padding: var(--a2) var(--a4); }
   .karte[data-tast^="puzzle"] h2 { font-size: var(--s-titel3); }
 }
 @media (prefers-reduced-motion: reduce) { .puzzle-balken i { transition: none; } }`;
