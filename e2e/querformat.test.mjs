@@ -248,13 +248,19 @@ for (const [breite, hoehe] of [[932, 430], [852, 393], [667, 375]]) {
       assert.ok(p.x > e.symbolX, `${e.ebene}: Lichtpunkt rechts neben dem Symbol`);
       assert.ok(p.x + p.b <= e.dockRechts, `${e.ebene}: Lichtpunkt im Dock`);
     }
-    // Rand: überall rechts der Leiste höchstens so weit wie die Wölbung, keine Linie schneidet die Ecke (Grat startet unter der Rundung)
+    // Rand: Die Kreise ragen höchstens --woelb über die Leiste, und er hat nirgends eine Kante, auch nicht dort, wo der
+    // erste Kreis in die runde Ecke läuft (Punkte unter 0,3 px Abstand zählen nicht: Rundung der Zahlen)
     const grat = await seite.locator(".dock-kante .grat").getAttribute("d");
-    const punkte = [...grat.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((m) => [Number(m[1]), Number(m[2])]);
-    const breiteLeiste = (await kasten(seite, "#ebenen-feld")).width;
-    const ersteMitWoelbung = punkte.find(([x]) => x > breiteLeiste + 0.5);
-    const rundung = 22;
-    assert.ok(!ersteMitWoelbung || ersteMitWoelbung[1] >= rundung - 1, `Wölbung beginnt unter der Rundung (y ${ersteMitWoelbung?.[1]})`);
+    const punkte = [...grat.matchAll(/[ML]([\d.-]+) ([\d.-]+)/g)].map((m) => [Number(m[1]), Number(m[2])]).filter(([x, y], i, alle) => i === 0 || Math.hypot(x - alle[i - 1][0], y - alle[i - 1][1]) > 0.3);
+    const { breite: breiteLeiste, raum } = await seite.locator("#ebenen-feld").evaluate((e) => ({ breite: e.offsetWidth, raum: parseFloat(getComputedStyle(e).getPropertyValue("--woelb")) }));
+    const weit = Math.max(...punkte.map(([x]) => x)) - breiteLeiste;
+    assert.ok(Math.abs(weit - raum) < 0.6, `Kreise ragen ${weit.toFixed(1)} px heraus (Platz ${raum})`);
+    for (let i = 2; i < punkte.length; i++) {
+      const [a, b, c] = [punkte[i - 2], punkte[i - 1], punkte[i]];
+      let knick = Math.abs(Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])) * (180 / Math.PI);
+      if (knick > 180) knick = 360 - knick;
+      assert.ok(knick < 16, `Kante von ${knick.toFixed(1)}° bei ${b}`);
+    }
     assert.deepEqual(konsolenfehler, []);
   });
 }
