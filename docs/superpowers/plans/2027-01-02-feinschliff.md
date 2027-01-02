@@ -11,4 +11,4 @@ Entwurf: [2027-01-02-feinschliff-design.md](../specs/2027-01-02-feinschliff-desi
 - [x] **7. Acht Schriftgrößen** (`--s-…` in `:root`). Test: `test-js/schriftgroessen.test.mjs`.
 - [x] **7b. Handy quer** (`app/index.html`, `suchknopf.js`, `viewer.js`, `dock.js`): Skelett frei in der Mitte, Lupe statt Suchfeld, Knöpfe eng rechts oben, „Üben“ neben dem Modell, runde Ecken der Ebenen-Leiste. Tests: `e2e/querformat.test.mjs`, `e2e/kopf-handy.test.mjs`, `test-js/dock.test.mjs`.
 - [x] **8. Alles zusammen:** neue Inhalte abgleichen, Drehen mitten in einer Tour, voller Testlauf, Größe, Tempo, Vorher-Nachher-Bilder.
-- [ ] **9. Live stellen** erst nach ausdrücklichem Ja.
+- [x] **9. Live gestellt** am 02.01.2027 nach ausdrücklichem Ja (Stand 04c8811, `lernatlas` e17bc41).
