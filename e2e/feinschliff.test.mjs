@@ -80,7 +80,7 @@ test("6: Suche ohne Treffer nennt, was zu tun ist; ein Zeichen und Treffer bleib
   assert.equal(await liste.isVisible(), false, "ein Zeichen: noch nichts");
   await feld.fill("qwertzuiop");
   await sichtbar(liste);
-  assert.equal(await liste.locator("li.leer").textContent(), "Nichts gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.");
+  assert.equal(await liste.locator("li.leer").textContent(), "Nichts gefunden. Latein oder Deutsch, z.\u00a0B. ‚Femur‘ oder ‚Oberschenkel‘.");
   assert.equal(await liste.locator("[role=option]").count(), 0);
   await feld.press("Enter");
   assert.equal(await seite.evaluate(() => window.__atlas.auswahl()), null, "Enter wählt nichts");

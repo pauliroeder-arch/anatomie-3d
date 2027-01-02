@@ -325,6 +325,7 @@ export function erstelleQuiz({ atlas, ui, strukturen, gelenke = [], fortschritt,
     lauf += 1;
     aktuell = null;
     zurueckZumEnde = null;
+    atlas.quizZeige?.(null); // ein zuletzt gefragter Knochen steht noch allein da
     atlas.waehle(null, { karte: false });
     const keys = bereichSchluessel();
     const fehler = stapel ? offene(stapel) : [];

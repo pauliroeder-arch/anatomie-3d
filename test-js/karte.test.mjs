@@ -40,6 +40,7 @@ test("fettTeile: **…** wird fett, der Rest bleibt normal", () => {
     { text: "ca. ", fett: false }, { text: "125°", fett: true }, { text: " (Coxa norma)", fett: false },
   ]);
   assert.deepEqual(fettTeile("ohne Auszeichnung"), [{ text: "ohne Auszeichnung", fett: false }]);
+  assert.deepEqual(fettTeile("Coxa vara (z. B. Osteoporose), u. a."), [{ text: "Coxa vara (z.\u00a0B. Osteoporose), u.\u00a0a.", fett: false }], "Abkürzungen brechen nicht um");
   assert.deepEqual(fettTeile("offen ** bleibt"), [{ text: "offen ** bleibt", fett: false }]);
   assert.deepEqual(fettTeile(""), []);
 });

@@ -68,7 +68,7 @@ const quellenwort = (text) => text.replace(/\s*\((?:DC|WP)(?:(?:, |\/)(?:DC|WP))
  *  Ein Stern-Paar ohne Gegenstück bleibt als Text stehen; leere Teile fallen weg. */
 export function fettTeile(text) {
   const teile = [];
-  const quelle = quellenwort(ohneVerweis(String(text ?? "")));
+  const quelle = quellenwort(ohneVerweis(String(text ?? ""))).replace(/\b(z|u|d)\. (B|a|h)\./g, "$1.\u00a0$2."); // „z. B.“ bricht nie mittendurch
   const muster = /\*\*(.+?)\*\*/g;
   let rest = 0;
   for (const treffer of quelle.matchAll(muster)) {

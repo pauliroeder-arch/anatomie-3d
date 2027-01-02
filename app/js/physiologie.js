@@ -116,7 +116,7 @@ const STIL = `
 .physio-reiter { margin: 0 0 10px; } .physio:not([data-phase="liste"]) .physio-reiter { display: none; }
 .physio-liste { display: grid; gap: 1px; border-radius: 20px; }
 .physio-liste button { display: flex; align-items: center; justify-content: space-between; gap: 14px; width: 100%; min-height: 48px; margin: 0; padding: 8px 16px; border-radius: 0; text-align: left; white-space: normal; }
-.physio-liste button:active { transform: none; }
+.physio-liste button:active { transform: none; } .physio-liste strong { text-wrap: balance; }
 .physio[data-phase="liste"] .physio-rumpf.mehr-unten { -webkit-mask-image: linear-gradient(#000 calc(100% - 44px), transparent); mask-image: linear-gradient(#000 calc(100% - 44px), transparent); } /* läuft weich aus, solange weitere Filme folgen */
 .physio-liste button:first-of-type { border-radius: 20px 20px 0 0; } .physio-liste button:last-of-type { border-radius: 0 0 20px 20px; }
 .physio-liste strong { font: 600 var(--s-gross)/1.25 var(--ui); }

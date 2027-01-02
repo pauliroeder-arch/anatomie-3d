@@ -676,7 +676,7 @@ export function baueOberflaeche(dokument, { rueckweg } = {}) {
   };
 }
 
-const LEER_TEXT = "Nichts gefunden. Latein oder Deutsch, z. B. ‚Femur‘ oder ‚Oberschenkel‘.";
+const LEER_TEXT = "Nichts gefunden. Latein oder Deutsch, z.\u00a0B. ‚Femur‘ oder ‚Oberschenkel‘.";
 
 /** Suchfeld als Combobox: Vorschläge beim Tippen, Pfeiltasten auf und ab von Zeile zu Zeile, Enter wählt, Escape schließt.
  *  Paarige Strukturen stehen in einer Zeile: Enter oder ein Tipp nimmt die Vorgabe (rechts, bei „Femur links“ links), die

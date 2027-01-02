@@ -539,3 +539,19 @@ test("Rundenende: Der Ring schließt sich, das Geübte steht farbig im blassen K
     assert.deepEqual(g.konsolenfehler, []);
   }
 });
+
+test("Rundenende nach einer Knochenfrage auf der Karteikarte: der ganze Körper ist wieder da, nicht nur der letzte Knochen", { timeout: 90_000 }, async (t) => {
+  const g = await oeffne(t, { antwortart: "karte" });
+  const { seite } = g;
+  await runde(seite, VIER.slice(0, 3));
+  for (let i = 0; i < 3; i++) {
+    await knopf(seite, "Aufdecken").click();
+    await karte(seite).locator("[data-note=gut]").click();
+  }
+  await seite.locator('#karte[data-quiz="ende"]').waitFor();
+  const netze = await seite.evaluate(() => [...window.__atlas.viewer.objekte.values()].filter((n) => n.visible).map((n) => n.material.userData.uniforms.uBlass.value));
+  assert.ok(netze.length > 100, `${netze.length} Netze zu sehen`);
+  assert.equal(netze.filter((b) => b === 0).length, 3, "die drei Geübten sind farbig");
+  assert.equal(await karte(seite).locator(".ring").getAttribute("data-erreicht"), "ja", "alles saß: der Ring ist grün");
+  assert.deepEqual(g.konsolenfehler, []);
+});
