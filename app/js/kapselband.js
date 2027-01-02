@@ -18,7 +18,7 @@ export function faerbung(zuordnung, { an, ruhen, gewaehlt }) {
 
 const hex = (zahl) => `#${zahl.toString(16).padStart(6, "0")}`;
 const STIL = `
-.kapsel-legende { --kapselband: ${hex(KAPSELBAND)}; display: none; align-items: center; gap: 6px 14px; color: var(--leise); font: 500 13px/1.2 var(--ui); white-space: nowrap; }
+.kapsel-legende { --kapselband: ${hex(KAPSELBAND)}; display: none; align-items: center; gap: 6px 14px; color: var(--leise); font: 500 var(--s-klein)/1.2 var(--ui); white-space: nowrap; }
 .kapsel-legende span { display: inline-flex; align-items: center; gap: 7px; }
 .kapsel-legende i { flex: none; width: 11px; height: 11px; border-radius: 50%; background: var(--punkt); box-shadow: 0 0 0 1px rgb(255 255 255 / .28); }
 .blatt-huellen:has(#huellen-an:checked) .kapsel-legende { display: flex; flex-wrap: wrap; padding: 0 0 8px; }

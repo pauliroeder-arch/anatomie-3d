@@ -14,27 +14,27 @@ const STIL = `
 .karte[data-tast^="kenn"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="kenn"] .tast-runde { grid-column: 1; margin: 2px 0 0; }
 .karte[data-tast^="kenn"] > .kenn-rolle { flex: 0 1 auto; min-height: 0; overflow-y: auto; overscroll-behavior: contain; margin: 10px 0 0; }
-.kenn-rolle dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: 15.5px; line-height: 1.35; }
+.kenn-rolle dl { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: 5px 12px; margin: 0; font-size: var(--s-text); line-height: 1.35; }
 .kenn-rolle dt { color: var(--leise); font-weight: 600; }
 .kenn-rolle dd { margin: 0; overflow-wrap: break-word; }
-.kenn-rolle p { margin: 8px 0 0; color: var(--leise); font-size: 14px; line-height: 1.35; }
+.kenn-rolle p { margin: 8px 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.35; }
 .kenn-rolle a { color: var(--an); display: inline-block; min-height: 32px; margin-right: 12px; }
 .kenn-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.kenn-wahl button { min-height: 48px; font: 600 17px/1.2 var(--ui); font-variant-numeric: tabular-nums; }
-.kenn-wahl .kenn-weiss { grid-column: 1 / -1; justify-self: start; min-height: 44px; font-size: 15px; }
-.kenn-meldung { min-height: 1.3em; margin: 6px 0 0; color: var(--leise); font-size: 14px; line-height: 1.3; }
+.kenn-wahl button { min-height: 48px; font: 600 var(--s-gross)/1.2 var(--ui); font-variant-numeric: tabular-nums; }
+.kenn-wahl .kenn-weiss { grid-column: 1 / -1; justify-self: start; min-height: 44px; font-size: var(--s-text); }
+.kenn-meldung { min-height: 1.3em; margin: 6px 0 0; color: var(--leise); font-size: var(--s-text); line-height: 1.3; }
 .kenn-meldung[data-art="nah"] { color: var(--an); }
-@media (max-width: 359.98px) { .karte[data-tast^="kenn"] { padding: 10px 14px 12px; max-height: 54svh; } .kenn-wahl { margin-top: 8px; } .kenn-wahl button { font-size: 16px; } .karte[data-tast^="kenn"] .tast-aktionen { margin-top: 8px; } }
+@media (max-width: 359.98px) { .karte[data-tast^="kenn"] { padding: 10px 14px 12px; max-height: 54svh; } .kenn-wahl { margin-top: 8px; } .kenn-wahl button { font-size: var(--s-gross); } .karte[data-tast^="kenn"] .tast-aktionen { margin-top: 8px; } }
 @media (min-width: 900px) and (min-height: 501px) { .karte[data-tast^="kenn"] { max-height: none; flex: 0 1 auto; } }
 @media (orientation: landscape) and (max-height: 500px) {
   .karte[data-tast^="kenn"] { max-height: none; padding: 8px 14px; }
-  .karte[data-tast^="kenn"] h2 { font-size: 19px; }
-  .karte[data-tast^="kenn"] .tast-frage { margin-top: 4px; font-size: 16px; line-height: 1.25; }
+  .karte[data-tast^="kenn"] h2 { font-size: var(--s-titel3); }
+  .karte[data-tast^="kenn"] .tast-frage { margin-top: 4px; font-size: var(--s-gross); line-height: 1.25; }
   .kenn-wahl { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; margin-top: 8px; }
   .kenn-wahl .kenn-weiss { grid-column: span 2; justify-self: stretch; }
-  .kenn-rolle dl { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: 14.5px; } /* schmale Spalte: Titel über dem Text, sonst brechen lange Wörter */
+  .kenn-rolle dl { grid-template-columns: minmax(0, 1fr); gap: 0; font-size: var(--s-text); } /* schmale Spalte: Titel über dem Text, sonst brechen lange Wörter */
   .kenn-rolle dd { margin-bottom: 5px; }
-  .kenn-wahl button { min-height: 44px; padding-inline: 6px; font-size: 15px; }
+  .kenn-wahl button { min-height: 44px; padding-inline: 6px; font-size: var(--s-text); }
   .karte[data-tast^="kenn"] .tast-aktionen { margin-top: 8px; }
 }`;
 

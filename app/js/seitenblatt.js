@@ -15,18 +15,18 @@ const STIL = `
 .karte[data-tast^="seiten"] .schliessen { grid-row: 1 / span 2; grid-column: 2; }
 .karte[data-tast^="seiten"] .tast-runde { grid-column: 1; margin: 2px 0 0; }
 .seiten-wahl { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
-.seiten-wahl button { min-height: 52px; font: 600 18px/1.2 var(--ui); }
+.seiten-wahl button { min-height: 52px; font: 600 var(--s-gross)/1.2 var(--ui); }
 .seiten-wahl + .tast-aktionen { margin-top: 8px; }
 .karte[data-tast="seiten-frage"] .tast-aktionen button { flex: 1 1 auto; }
-@media (max-width: 359.98px) { .karte[data-tast^="seiten"] { padding: 10px 14px 12px; max-height: 47svh; } .karte[data-tast^="seiten"] .tast-leise { font-size: 13px; } .seiten-wahl { margin-top: 8px; } .seiten-wahl button { min-height: 46px; } }
-@media (orientation: landscape) and (max-height: 500px) { .seiten-wahl button { min-height: 48px; padding-inline: 8px; font-size: 17px; } }
+@media (max-width: 359.98px) { .karte[data-tast^="seiten"] { padding: 10px 14px 12px; max-height: 47svh; } .karte[data-tast^="seiten"] .tast-leise { font-size: var(--s-klein); } .seiten-wahl { margin-top: 8px; } .seiten-wahl button { min-height: 46px; } }
+@media (orientation: landscape) and (max-height: 500px) { .seiten-wahl button { min-height: 48px; padding-inline: 8px; font-size: var(--s-gross); } }
 @media (orientation: landscape) and (max-height: 350px) { /* SE quer: Name und Knöpfe reichen */
   .karte[data-tast^="seiten"] { padding: 8px 12px; }
-  .karte[data-tast^="seiten"] h2 { font-size: 16px; }
+  .karte[data-tast^="seiten"] h2 { font-size: var(--s-gross); }
   .karte[data-tast^="seiten"] .tast-ergebnis { margin-top: 4px; }
-  .karte[data-tast^="seiten"] .tast-ergebnis strong { font-size: 18px; }
-  .karte[data-tast^="seiten"] .tast-ergebnis span { font-size: 14px; }
-  .karte[data-tast="seiten-ergebnis"] .tast-leise { font-size: 13px; line-height: 1.3; }
+  .karte[data-tast^="seiten"] .tast-ergebnis strong { font-size: var(--s-gross); }
+  .karte[data-tast^="seiten"] .tast-ergebnis span { font-size: var(--s-text); }
+  .karte[data-tast="seiten-ergebnis"] .tast-leise { font-size: var(--s-klein); line-height: 1.3; }
   .karte[data-tast="seiten-ergebnis"] .tast-aktionen { margin-top: 8px; }
   .karte[data-tast="seiten-frage"] :is(.tast-leise, .tast-frage span) { display: none; }
   .karte[data-tast^="seiten"] .tast-frage { margin-top: 4px; }
