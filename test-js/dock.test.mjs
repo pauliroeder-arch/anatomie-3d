@@ -52,6 +52,20 @@ test("Umriss senkrecht: Wölbung nach rechts über die Leiste hinaus", () => {
   assert.ok(Math.min(...ys) >= 0 && Math.max(...ys) <= 360);
 });
 
+test("Umriss: die Ecken sind rund, der Rand knickt nirgends stärker als 12 Grad", () => {
+  for (const senkrecht of [true, false]) {
+    const { grat } = umriss({ laenge: 372, tiefe: 72, rund: 22, raum: 12, senkrecht, woelbungen: [] });
+    const p = koordinaten(grat);
+    for (let i = 2; i < p.length; i++) {
+      const [a, b, c] = [p[i - 2], p[i - 1], p[i]];
+      if (Math.hypot(b[0] - a[0], b[1] - a[1]) < 0.5 || Math.hypot(c[0] - b[0], c[1] - b[1]) < 0.5) continue; // Rundung der Zahlen
+      let knick = Math.abs(Math.atan2(c[1] - b[1], c[0] - b[0]) - Math.atan2(b[1] - a[1], b[0] - a[0])) * (180 / Math.PI);
+      if (knick > 180) knick = 360 - knick;
+      assert.ok(knick < 12, `${knick.toFixed(1)}° bei ${b}`);
+    }
+  }
+});
+
 test("profil: nebeneinander aktive Ebenen ergeben einen geraden Rand ohne Dellen", () => {
   const breite = 60;
   const woelbungen = [0, 1, 2, 3, 4].map((i) => ({ mitte: breite * i + breite / 2, halb: breite / 2, hoehe: 10 }));

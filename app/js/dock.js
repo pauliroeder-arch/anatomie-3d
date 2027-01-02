@@ -7,6 +7,7 @@ const OMEGA = 32; // Eigenfrequenz in rad/s: setzt sich in ≈ 250 ms wie die Fe
 const ZETA = 0.72; // Dämpfung
 const KAPPA = 0.5523; // Viertelkreis als Bézierkurve
 const SCHRITT = 2; // Abstand der Stützpunkte am Rand in px
+const BOGEN = 16; // Stücke je Ecke
 const SCHULTER = 16; // so weit läuft die Wölbung seitlich aus
 
 const glatt = (x) => {
@@ -40,12 +41,15 @@ export function umriss({ laenge, tiefe, rund, raum, senkrecht, woelbungen }) {
   // Senkrecht: Die Wölbung beginnt erst unterhalb der Eckenrundung (oben wie unten) und blendet über SCHULTER ein, sonst
   // schneiden sich Rundung und Wölbung und der Rand knickt an der Ecke.
   const fenster = (u) => (senkrecht ? glatt((u - r) / SCHULTER) * glatt((laenge - r - u) / SCHULTER) : 1);
-  for (let u = 0; u <= laenge + 1e-6; u += SCHRITT) {
+  // In den Ecken nach Winkel statt nach Strecke: gleich lange kurze Stücke, sonst sieht man am steilen Anfang Knicke
+  const stellen = [];
+  for (let i = 0; i < BOGEN; i++) stellen.push(r * (1 - Math.cos((i / BOGEN) * (Math.PI / 2))));
+  for (let u = r; u < laenge - r; u += SCHRITT) stellen.push(u);
+  for (let i = 0; i <= BOGEN; i++) stellen.push(laenge - r + r * Math.sin((i / BOGEN) * (Math.PI / 2)));
+  for (const u of stellen) {
     const ecke = u < r ? -(r - Math.sqrt(Math.max(0, r * r - (r - u) ** 2))) : u > laenge - r ? -(r - Math.sqrt(Math.max(0, r * r - (u - (laenge - r)) ** 2))) : 0;
     rand.push([u, ecke + profil(woelbungen, u) * fenster(u)]);
   }
-  const letzte = rand.at(-1);
-  if (letzte[0] < laenge) rand.push([laenge, -r + profil(woelbungen, laenge) * fenster(laenge)]);
   const kante = rand.map(([u, h], i) => `${i ? "L" : "M"}${p(u, h)}`).join("");
   const rahmen =
     `${kante}L${p(laenge, -tiefe + r)}C${p(laenge, -tiefe + k)} ${p(laenge - k, -tiefe)} ${p(laenge - r, -tiefe)}` +
