@@ -34,6 +34,7 @@ zanatomy = ["Anterior sacro-iliac ligament.r"]
 suchbegriffe = ["Ligg. sacroiliaca", "Ligg. sacroiliaca ventralia"]
 karte = [
   { titel = "Verlauf", text = "von der Vorderseite des 1. und 2. Kreuzbeinwirbels zum Os ilium" },
+  { titel = "Funktion", text = "stabilisieren zusammen mit den hinteren und den interossären Bändern das ISG" },
   { titel = "Lage", text = "begrenzen mit dem ISG das Foramen ischiadicum majus nach oben" },
 ]
 
@@ -163,6 +164,7 @@ kapsel = "innen"
 kapseln = ["capsula-coxae-r"]
 karte = [
   { titel = "Verlauf", text = "vom Unterrand der Fossa acetabuli durch die Gelenkhöhle zur Fovea capitis femoris" },
+  { titel = "Funktion", text = "führt die Arteria capitis femoris zum Hüftkopf (wichtig vor allem bei Kindern); vermutlich auch Propriozeption" },
   { titel = "Kapsel", text = "liegt innerhalb der Gelenkkapsel" },
   { titel = "Klinik", text = "kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen" },
   { titel = "A. obturatoria", text = "ein kleiner Ast im Lig. capitis femoris hilft bei der Versorgung des Femurkopfs" },
@@ -179,6 +181,7 @@ art = "faserknorpel"
 zanatomy = ["Acetabular labrum.r"]
 karte = [
   { titel = "Aufbau", text = "faserknorpeliger Rand, der den Hüftkopf zusammen mit der Pfanne umgreift" },
+  { titel = "Funktion", text = "verstärkt den knöchernen Pfannenrand und umgreift zusammen mit der Pfanne den Hüftkopf" },
   { titel = "Lage", text = "sitzt am knöchernen Limbus acetabuli und geht vorne unten in das Lig. transversum acetabuli über" },
   { titel = "Im Skript", text = "Labrum acetabuli = knorpeliger Pfannenrand" },
 ]
@@ -445,8 +448,9 @@ zanatomy = ["Anterior talofibular ligament.r"]
 kapsel = "verwachsen"
 karte = [
   { titel = "Verlauf", text = "vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus" },
-  { titel = "Klinik", text = "eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub" },
+  { titel = "Funktion", text = "sichert das obere Sprunggelenk in Plantarflexion" },
   { titel = "Kapsel", text = "verstärkt die Kapsel des oberen Sprunggelenks" },
+  { titel = "Klinik", text = "eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub" },
 ]
 suchbegriffe = ["Außenband Sprunggelenk", "Lig. fibulotalare anterius"]
 
@@ -471,6 +475,7 @@ gruppe = "Sprunggelenke"
 zanatomy = ["Calcaneofibular ligament.r"]
 karte = [
   { titel = "Verlauf", text = "von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus" },
+  { titel = "Funktion", text = "hemmt die Supination im unteren Sprunggelenk" },
   { titel = "Lage", text = "wird von den Sehnen der Mm. fibulares longus und brevis bedeckt" },
   { titel = "Kapsel", text = "DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken" },
 ]
@@ -660,6 +665,7 @@ gruppe = "Schulter"
 zanatomy = ["Coraco-acromial ligament.r"]
 karte = [
   { titel = "Verlauf", text = "starkes, dreieckiges Band zwischen Proc. coracoideus und Acromion" },
+  { titel = "Funktion", text = "Überdacht mit Acromion und Proc. coracoideus den Humeruskopf" },
 ]
 
 [[band]]
@@ -671,6 +677,7 @@ kapsel = "verwachsen"
 kapseln = ["capsula-humeri-r"]
 karte = [
   { titel = "Verlauf", text = "vom Proc. coracoideus zum Humerus" },
+  { titel = "Funktion", text = "Stabilisiert und führt das Schultergelenk, sichert die lange Bizepssehne im Sulcus intertubercularis, verhindert das Absinken des Humeruskopfes bei hängendem Arm, begrenzt Flexion und Adduktion" },
   { titel = "Kapsel", text = "oben und vorne mit der Kapsel verwachsen" },
 ]
 
@@ -726,6 +733,7 @@ deutsch = "Pfannenlippe"
 deutsch_quelle = "zusammenfassung"
 karte = [
   { titel = "Gestalt", text = "3–4 mm breite, wulstige Umrahmung der Cavitas glenoidalis der Scapula" },
+  { titel = "Funktion", text = "Vergrößert die Gelenkfläche, positioniert den Humeruskopf besser, stabilisiert das Gelenk und verhindert die Luxation" },
 ]
 suchbegriffe = ["Knorpellippe"]
 
@@ -738,6 +746,7 @@ kapsel = "verwachsen"
 kapseln = ["capsula-sternoclavicularis-r"]
 karte = [
   { titel = "Verlauf", text = "schräg nach unten und medial zum Manubrium sterni" },
+  { titel = "Funktion", text = "stabilisiert das SC-Gelenk" },
   { titel = "Kapsel", text = "verstärkt die vordere Kapsel" },
 ]
 
@@ -750,6 +759,7 @@ kapsel = "verwachsen"
 kapseln = ["capsula-sternoclavicularis-r"]
 karte = [
   { titel = "Verlauf", text = "schräg nach unten und medial zum Manubrium sterni" },
+  { titel = "Funktion", text = "stabilisiert das SC-Gelenk" },
   { titel = "Kapsel", text = "verstärkt die hintere Kapsel" },
 ]
 
@@ -807,8 +817,8 @@ zanatomy = ["Ulnar collateral ligament.r"]
 deutsch = "Ellen-Seitenband"
 deutsch_quelle = "zusammenfassung"
 karte = [
-  { titel = "Funktion", text = "Wichtigstes Band des Ellenbogens" },
   { titel = "Funktion", text = "Stabilisiert gegen Valgusstress" },
+  { titel = "Bedeutung", text = "Wichtigstes Band des Ellenbogens" },
 ]
 hinweis = "Nicht verwechseln mit dem Lig. collaterale ulnare des Handgelenks (Lig. collaterale carpi ulnare)."
 
@@ -991,7 +1001,9 @@ mittig = true
 deutsch = "Nackenband"
 deutsch_quelle = "zusammenfassung"
 karte = [
-  { titel = "Funktion", text = "Fortsetzung des Lig. supraspinale nach kranial" },
+  { titel = "Verlauf", text = "zwischen Protuberantia occipitalis externa (bzw. Linea nuchae superior) und Proc. spinosus des 7. Halswirbels" },
+  { titel = "Verlauf", text = "Fortsetzung des Lig. supraspinale nach kranial" },
+  { titel = "Lage", text = "Septum zwischen rechter und linker Nackenmuskulatur" },
 ]
 
 [[band]]
@@ -1707,6 +1719,7 @@ skript = false
 kapsel = "verwachsen"
 karte = [
   { titel = "Verlauf", text = "unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare" },
+  { titel = "Funktion", text = "hemmt die Supination im unteren Sprunggelenk" },
   { titel = "Kapsel", text = "verstärkt die Kapsel des unteren Sprunggelenks" },
 ]
 

@@ -1,6 +1,7 @@
 """P5: Strukturen außerhalb des Skripts (Schädel, Hals) – Name und Karte brauchen eine Quelle von Flexikon oder Wikipedia."""
 
 from dataclasses import replace
+from pathlib import Path
 
 import pytest
 
@@ -9,6 +10,7 @@ from pipeline.inhalte import Knochen, Punkt, baue_strukturen, lade_inhalte, prue
 from pipeline.muskeln import Muskel, lade_muskeln
 from pipeline.zwillinge import mit_zwillingen
 
+KNOCHEN = Path(__file__).resolve().parent.parent / "content" / "knochen.toml"
 QUELLEN = {
     "zusammenfassung": {"titel": "Z", "url": "https://claude.ai/artifact/x"},
     "dc-x": {"titel": "DocCheck Flexikon: X", "url": "https://flexikon.doccheck.com/de/X"},
@@ -64,6 +66,15 @@ def test_punkt_mit_quelle(zf):
     karten = {s["id"]: s for s in baue_strukturen(inhalte, zf, anker={"p-x": [[0, 0, 0]], "p-x-l": [[0, 0, 0]]})["strukturen"]}
     assert karten["p-x"]["kern"] == ["**Beschreibung:** Ein Fortsatz.", "**Knochen:** Os x"]
     assert karten["p-x"]["quellen"] == ["wp-x"] and karten["p-x"]["im_skript"] is False
+
+
+def test_punkt_des_skripts_beschreibung_nur_woertlich_aus_der_zusammenfassung(zf):
+    """Punkte des Skripts tragen keine eigene Quelle; ihre Beschreibung muss in der Zusammenfassung stehen."""
+    inhalte = lade_inhalte(KNOCHEN)
+    mit = [p for p in inhalte.punkte if p.beschreibung and not p.quelle]
+    assert len(mit) >= 65 and not [f for f in pruefe(inhalte, zf) if "Beschreibung" in f]
+    mit[0].beschreibung = "Steht nirgends."
+    assert any(f.startswith(f"{mit[0].id}: Beschreibung ohne Quelle") for f in pruefe(inhalte, zf))
 
 
 def test_punkt_bekommt_ursprung_und_ansatz_der_zusatzmuskeln():

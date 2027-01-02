@@ -2,7 +2,8 @@
 // was abweicht: { id, zw: 1, ab: {Feld: Wert}, ohne: [Felder] }. Das spart rund ein Fünftel der Seite. Werte, die sich danach noch
 // wiederholen (Quellen, Hinweise, Regionen), stehen einmal in `tafel`, an ihrer Stelle steht die Nummer.
 const RECHTS = /-r$/;
-const paarId = (id) => (id.endsWith("-l") ? `${id.slice(0, -2)}-r` : null);
+/** Die rechte Struktur zu einer linken Kennung; Knochenpunkte heißen rechts ohne „-r“. */
+const paar = (nach, id) => (id.endsWith("-l") ? (nach.get(`${id.slice(0, -2)}-r`) ?? nach.get(id.slice(0, -2))) : undefined);
 
 /** Kopie mit den Kennungen der linken Seite (jeder Text, der auf „-r“ endet). */
 function links(wert) {
@@ -45,7 +46,7 @@ function entpackeTafel({ tafel, zahlen, ...daten }) {
 export function packeZwillinge(daten) {
   const nach = new Map(daten.strukturen.map((s) => [s.id, s]));
   const strukturen = daten.strukturen.map((s) => {
-    const rechts = nach.get(paarId(s.id));
+    const rechts = paar(nach, s.id);
     if (!rechts) return s;
     const ab = Object.fromEntries(Object.entries(s).filter(([k, v]) => k !== "id" && !(k in rechts && JSON.stringify(links(rechts[k])) === JSON.stringify(v))));
     const ohne = Object.keys(rechts).filter((k) => !(k in s));
@@ -61,5 +62,5 @@ export function entpackeZwillinge(daten) {
   if (daten?.tafel) return entpackeZwillinge(entpackeTafel(daten));
   if (!daten?.strukturen?.some((s) => s.zw)) return daten;
   const nach = new Map(daten.strukturen.map((s) => [s.id, s]));
-  return { ...daten, strukturen: daten.strukturen.map((s) => (s.zw ? baue(nach.get(paarId(s.id)), s) : s)) };
+  return { ...daten, strukturen: daten.strukturen.map((s) => (s.zw ? baue(paar(nach, s.id), s) : s)) };
 }

@@ -111,7 +111,7 @@ class Punkt:
     status_links: str = ""  # Status des linken Zwillings
     mittig: bool = False  # auf der Mittellinie: kein Zwilling
     quelle: str = ""  # nur außerhalb des Skripts: Quelle von Name und Beschreibung (Schlüssel in [quellen])
-    beschreibung: str = ""  # Kurzbeschreibung der Karte, nur mit quelle
+    beschreibung: str = ""  # Kurzbeschreibung der Karte, mit quelle oder wörtlich aus der Zusammenfassung
     seite: str = ""
     zwilling_von: str = ""
 
@@ -430,12 +430,12 @@ def _pruefe_anker(e: Teil | Punkt, eigene_knochen: list[str], melde: Callable[[s
             melde(f"{e.id}: unbekannte Ankerart: {a}")
 
 
-def _pruefe_ausserhalb(e: Knochen | Punkt, quellen: dict, melde: Callable[[str], None]) -> None:
-    """Eintrag außerhalb des Skripts: ohne Quelle keine Beschreibung; mit Quelle muss sie zu einer erlaubten Seite
+def _pruefe_ausserhalb(e: Knochen | Punkt, quellen: dict, zf: Zusammenfassung, melde: Callable[[str], None]) -> None:
+    """Eintrag außerhalb des Skripts: ohne Quelle nur eine Beschreibung, die wörtlich in der Zusammenfassung steht; mit Quelle muss sie zu einer erlaubten Seite
     zeigen und die Beschreibung da sein. Name und Beschreibung stammen dann beide aus dieser Quelle."""
     if not e.quelle:
-        if e.beschreibung:
-            melde(f"{e.id}: Beschreibung ohne Quelle")
+        if e.beschreibung and (isinstance(e, Knochen) or not zf.enthaelt(e.beschreibung)):
+            melde(f"{e.id}: Beschreibung ohne Quelle und nicht in der Zusammenfassung")
         return
     if isinstance(e, Knochen) and e.im_skript:
         melde(f"{e.id}: quelle nur für Einträge außerhalb des Skripts (im_skript = false)")
@@ -487,7 +487,7 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
         if k.merke and not k.im_skript:
             melde(f"{k.id}: merke-Zeilen, aber im_skript = false")
         if not k.zwilling_von:
-            _pruefe_ausserhalb(k, quellen, melde)
+            _pruefe_ausserhalb(k, quellen, zf, melde)
             if not k.quelle:
                 _pruefe_namen(k, zf, quellen, melde)
             _pruefe_merke(k, zf, melde)
@@ -523,7 +523,7 @@ def pruefe(inhalte: Inhalte, zf: Zusammenfassung) -> list[str]:
         _pruefe_status_und_radius(p, melde)
         _pruefe_status_links(p, melde)
         if not p.zwilling_von:
-            _pruefe_ausserhalb(p, quellen, melde)
+            _pruefe_ausserhalb(p, quellen, zf, melde)
             if not p.quelle:
                 _pruefe_namen(p, zf, quellen, melde)
         _pruefe_anker(p, p.knochen, melde)
@@ -684,7 +684,7 @@ def baue_strukturen(
         })
 
     for p in punkte:
-        kern = [f"**Beschreibung:** {p.beschreibung}", *_bezugszeilen(p, zf)] if p.quelle else _bezugszeilen(p, zf)
+        kern = [*([f"**Beschreibung:** {p.beschreibung}"] if p.beschreibung else []), *_bezugszeilen(p, zf)]
         if p.tastbar:
             kern.append("**Tastbar:** ja")
         kern.append("**Knochen:** " + ", ".join(knochen[i].latein for i in p.knochen))

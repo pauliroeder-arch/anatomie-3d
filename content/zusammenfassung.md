@@ -727,7 +727,7 @@ Nur Namen, die eine gelesene Quelle nennt. „–“ = kein deutscher Name in de
 Aus Nachschlagewerken zusammengestellt, in eigenen Worten und nur aus gelesenen Seiten des DocCheck Flexikons (DC). Wo eine Quelle nichts nennt, fehlt die Angabe.
 
 ### Iliosakralgelenk (ISG)
-- **Ligg. sacroiliaca anteriora**: **Verlauf:** von der Vorderseite des 1. und 2. Kreuzbeinwirbels zum Os ilium. **Lage:** begrenzen mit dem ISG das Foramen ischiadicum majus nach oben.
+- **Ligg. sacroiliaca anteriora**: **Verlauf:** von der Vorderseite des 1. und 2. Kreuzbeinwirbels zum Os ilium. **Funktion:** stabilisieren zusammen mit den hinteren und den interossären Bändern das ISG. **Lage:** begrenzen mit dem ISG das Foramen ischiadicum majus nach oben.
 - **Ligg. sacroiliaca interossea**: **Verlauf:** kurze, meist quere Fasern von der Tuberositas iliaca zur Tuberositas ossis sacri. **Funktion:** halten Sacrum und Ilium zusammen und lassen im ISG nur wenig Bewegung zu.
 - **Ligg. sacroiliaca posteriora**: **Verlauf:** von der Tuberositas iliaca zum Kreuzbein. **Funktion:** stabilisieren zusammen mit den vorderen und den interossären Bändern das ISG.
 - **Lig. iliolumbale**: **Verlauf:** von den Processus costales des 4. und 5. Lendenwirbels zur Crista iliaca und zu den Ligg. sacroiliaca anteriora. **Funktion:** verbessert die Druckübertragung im ISG und verhindert, dass die Beckenschaufeln unter Last auseinanderweichen. **Lage:** Der M. quadratus lumborum verläuft zwischen seinen beiden Anteilen.
@@ -741,8 +741,8 @@ Quellen: [DC: Ligamentum sacroiliacum anterius](https://flexikon.doccheck.com/de
 - **Lig. pubofemorale**: **Verlauf:** vom Ramus superior ossis pubis zur Linea intertrochanterica, unterhalb des Gelenks. **Kapsel:** bildet einen Teil der Kapsel, seine Fasern vermischen sich mit ihren. **Funktion:** begrenzt die Abduktion.
 - **Lig. ischiofemorale**: **Verlauf:** an der Gelenkrückseite vom Os ischii zur Linea intertrochanterica. **Kapsel:** strahlt in die ringförmigen Kapselfasern (Zona orbicularis) ein. **Funktion:** begrenzt die Innenrotation, hemmt außerdem die extreme Adduktion.
 - **Zona orbicularis**: **Verlauf:** umfasst den Schenkelhals wie eine Schlinge. **Kapsel:** besteht aus Fasern der Gelenkkapsel; Fasern der Ligg. iliofemorale, ischiofemorale und pubofemorale strahlen ein. **Funktion:** sichert den Hüftkopf vor dem Abgleiten aus der Pfanne.
-- **Lig. capitis femoris** (Hüftkopfband): **Verlauf:** vom Unterrand der Fossa acetabuli durch die Gelenkhöhle zur Fovea capitis femoris. **Kapsel:** liegt innerhalb der Gelenkkapsel. **Klinik:** kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen.
-- **Labrum acetabuli**: **Aufbau:** faserknorpeliger Rand, der den Hüftkopf zusammen mit der Pfanne umgreift. **Lage:** sitzt am knöchernen Limbus acetabuli und geht vorne unten in das Lig. transversum acetabuli über.
+- **Lig. capitis femoris** (Hüftkopfband): **Verlauf:** vom Unterrand der Fossa acetabuli durch die Gelenkhöhle zur Fovea capitis femoris. **Funktion:** führt die Arteria capitis femoris zum Hüftkopf (wichtig vor allem bei Kindern); vermutlich auch Propriozeption ([DC](https://flexikon.doccheck.com/de/Ligamentum_capitis_femoris)). **Kapsel:** liegt innerhalb der Gelenkkapsel. **Klinik:** kann bei Frakturen des Hüftkopfs oder des Schenkelhalses reißen.
+- **Labrum acetabuli**: **Aufbau:** faserknorpeliger Rand, der den Hüftkopf zusammen mit der Pfanne umgreift. **Funktion:** verstärkt den knöchernen Pfannenrand und umgreift zusammen mit der Pfanne den Hüftkopf ([DC](https://flexikon.doccheck.com/de/H%C3%BCftgelenk)). **Lage:** sitzt am knöchernen Limbus acetabuli und geht vorne unten in das Lig. transversum acetabuli über.
 
 Quellen: [DC: Ligamentum iliofemorale](https://flexikon.doccheck.com/de/Ligamentum_iliofemorale), [DC: Ligamentum pubofemorale](https://flexikon.doccheck.com/de/Ligamentum_pubofemorale), [DC: Ligamentum ischiofemorale](https://flexikon.doccheck.com/de/Ligamentum_ischiofemorale), [DC: Zona orbicularis](https://flexikon.doccheck.com/de/Zona_orbicularis), [DC: Ligamentum capitis femoris](https://flexikon.doccheck.com/de/Ligamentum_capitis_femoris), [DC: Labrum acetabuli](https://flexikon.doccheck.com/de/Labrum_acetabuli)
 
@@ -766,9 +766,9 @@ Quellen: [DC: Ligamentum patellae](https://flexikon.doccheck.com/de/Ligamentum_p
 ### Unterschenkel, Sprunggelenke und Fuß
 - **Membrana interossea cruris**: **Verlauf:** zwischen den Margines interossei von Tibia und Fibula, die meisten Fasern schräg nach unten außen. **Funktion:** fixiert die Fibula an der Tibia, trennt Flexoren und Extensoren und dient Unterschenkelmuskeln als Ursprung. **Öffnung:** Oben treten Arteria und Vena tibialis anterior durch eine Lücke.
 - **Syndesmosis tibiofibularis**: **Funktion:** stabilisiert die Sprunggelenkgabel. **Klinik:** kann bei Weber-B- und Weber-C-Frakturen reißen.
-- **Lig. talofibulare anterius**: **Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus. **Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks. **Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub.
+- **Lig. talofibulare anterius**: **Verlauf:** vom Vorderrand des Malleolus lateralis nach vorne innen zum Talus. **Funktion:** sichert das obere Sprunggelenk in Plantarflexion ([DC](https://flexikon.doccheck.com/de/Oberes_Sprunggelenk)). **Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks. **Klinik:** eines der am häufigsten verletzten Bänder des Sprunggelenks (Außenbandriss); geprüft mit dem Talusvorschub.
 - **Lig. talofibulare posterius**: **Verlauf:** fast waagrecht von der Fossa malleoli lateralis zum Höcker an der Rückseite des Talus. **Lage:** liegt lateral der Rinne für die Sehne des M. flexor hallucis longus. **Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks.
-- **Lig. calcaneofibulare**: **Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus. **Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt. **Kapsel:** DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken.
+- **Lig. calcaneofibulare**: **Verlauf:** von der Spitze des Malleolus lateralis nach hinten unten zur Außenseite des Calcaneus. **Funktion:** hemmt die Supination im unteren Sprunggelenk ([DC](https://flexikon.doccheck.com/de/Unteres_Sprunggelenk)). **Lage:** wird von den Sehnen der Mm. fibulares longus und brevis bedeckt. **Kapsel:** DC zählt es zu den Bändern, die die Kapseln des oberen und des unteren Sprunggelenks verstärken.
 - **Lig. deltoideum** (Deltaband): **Verlauf:** fächerförmig vom Malleolus medialis zu Os naviculare, Calcaneus und Talus. **Funktion:** verhindert das Einknicken des Fußes in den Valgus und hemmt die Eversion. **Kapsel:** verstärkt die Kapsel des oberen Sprunggelenks, Pars tibiocalcanea und Pars tibionavicularis auch die des unteren. **Anteile:** Pars tibionavicularis, Pars tibiocalcanea, Pars tibiotalaris anterior und posterior.
 - **Lig. calcaneonaviculare plantare** (Pfannenband): **Funktion:** bildet mit Calcaneus und Os naviculare die Pfanne für den Taluskopf und sichert den Talus.
 - **Lig. talocalcaneum interosseum**: **Verlauf:** im Sinus tarsi vom Sulcus tali zum Sulcus calcanei. **Funktion:** wichtigstes Band zwischen Talus und Calcaneus; stabilisiert das untere Sprunggelenk und trennt dessen beide Kammern. **Kapsel:** entsteht aus den vereinigten Kapseln der beiden Kammern des unteren Sprunggelenks.
@@ -857,7 +857,7 @@ Quellen: [DC: Discus interpubicus](https://flexikon.doccheck.com/de/Discus_inter
 - **Lig. popliteofibulare**: **Verlauf:** vom Übergang zwischen Muskel und Sehne des M. popliteus zur Spitze des Fibulakopfs. **Funktion:** stabilisiert das Knie hinten außen.
 - **Lig. capitis fibulae anterius** (vorderes Wadenbeinkopfband): **Verlauf:** von der Vorderseite des Fibulakopfs zur Tibia. **Funktion:** verstärkt die Kapsel des oberen Tibiofibulargelenks, meist kräftiger als das hintere Band. **Kapsel:** verstärkt sie vorne.
 - **Lig. capitis fibulae posterius** (hinteres Wadenbeinkopfband): **Verlauf:** von der Hinterseite des Fibulakopfs zur Tibia. **Funktion:** verstärkt mit dem vorderen Band die Kapsel des oberen Tibiofibulargelenks. **Kapsel:** verstärkt sie hinten.
-- **Lig. talocalcaneum laterale**: **Verlauf:** unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare. **Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks.
+- **Lig. talocalcaneum laterale**: **Verlauf:** unterhalb des Malleolus lateralis von der Außenfläche des Talus zur Außenfläche des Calcaneus, fast parallel zum Lig. calcaneofibulare. **Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks. **Funktion:** hemmt die Supination im unteren Sprunggelenk ([DC](https://flexikon.doccheck.com/de/Unteres_Sprunggelenk)).
 - **Lig. talocalcaneum mediale**: **Verlauf:** vom medialen Höcker an der Rückseite des Talus zum hinteren Teil des Sustentaculum tali. **Kapsel:** verstärkt die Kapsel des unteren Sprunggelenks.
 - **Lig. talocalcaneum posterius**: **Verlauf:** kurz und flach vom lateralen Tuberculum auf der Rückseite des Talus zur hinteren oberen Innenseite des Calcaneus. **Funktion:** stabilisiert das untere Sprunggelenk und begrenzt dort die Dorsalextension.
 - **Lig. talonaviculare**: **Verlauf:** breit und dünn vom Collum tali zur Oberseite des Os naviculare. **Funktion:** verstärkt die Gelenkkapsel von oben. **Kapsel:** verstärkt sie von oben.
@@ -2083,6 +2083,8 @@ Je ein Satz „Klinik:“, nur wo die Quellen etwas hergeben. Muskeln ohne Eintr
 | **N. ischiadicus** | Klinik: Ischialgie (Lasègue-Zeichen), Verletzung bei Hüft-TEP oder tiefer Injektion in den Gluteus maximus, Piriformis-Syndrom, Ischiadikusblockade (DC) |  | [DC](https://flexikon.doccheck.com/de/Nervus_ischiadicus) |
 | **N. tibialis** | Klinik: Ausfall → Zehengang unmöglich, Hackenfuß; Tarsaltunnelsyndrom (Kompression im Canalis malleolaris: Fußsohlenschmerz, Sensibilitätsstörung, selten Parese der kurzen Fußmuskeln) (DC) | Lähmung N. tibialis | [DC](https://flexikon.doccheck.com/de/Nervus_tibialis) |
 | **N. fibularis communis** | Klinik: Druck am Fibulaköpfchen (Beine überschlagen, Gips, Lagerung), auch Fibulafraktur oder Knieluxation → Fußheberschwäche/Steppergang, Spitzklumpfuß, Sensibilitätsstörung lateraler Unterschenkel und Fußrücken (DC) | Fallfuß / Steppergang | [DC](https://flexikon.doccheck.com/de/Nervus_fibularis_communis) |
+| **N. fibularis profundus** | Klinik: Lähmung → Fußspitze und äußerer Fußrand hängen (WP), Steppergang; vorderes Tarsaltunnelsyndrom (selten): Druck unter den Retinacula der Strecker (DC) | Fallfuß / Steppergang | [WP](https://de.wikipedia.org/wiki/Nervus_fibularis_communis), [DC](https://flexikon.doccheck.com/de/Tarsaltunnelsyndrom) |
+| **N. saphenus** | Klinik: Schädigung, z. B. bei einer Sprunggelenksfraktur → Gefühlsstörung am medialen Unterschenkel und am medialen Fußrand (DC) |  | [DC](https://flexikon.doccheck.com/de/Nervus_saphenus) |
 | **N. thoracicus longus** | Klinik: Druckschädigung (schwerer Rucksack) → Scapula alata, Elevation über 90° kaum möglich (DC) | Scapula alata | [DC](https://flexikon.doccheck.com/de/Nervus_thoracicus_longus) |
 | **N. radialis** | Klinik: obere Lähmung (Krückenlähmung, Humerusfraktur) → Fallhand, TSR + RPR abgeschwächt; Supinatortunnel-Syndrom (Lähmung der langen Finger- und Daumenstrecker, vor allem 3. und 4. Finger, Supinator fakultativ; Extensor carpi radialis und Haut bleiben verschont, [DC](https://flexikon.doccheck.com/de/Supinatorsyndrom)); Wartenberg-Syndrom (Ramus superficialis) (DC) | Fallhand | [DC](https://flexikon.doccheck.com/de/Nervus_radialis) |
 | **N. medianus** | Klinik: Schwurhand beim Faustschluss, Karpaltunnelsyndrom mit Thenaratrophie (DC) | Schwurhand | [DC](https://flexikon.doccheck.com/de/Nervus_medianus) |
@@ -2528,3 +2530,79 @@ Lymphknotengruppen für die Ebene „Lymphknoten“ (`content/lymphknoten.toml`)
 - **Nodi lymphatici obturatorii** (Lymphknoten an der A. obturatoria): **Lage:** in der Fossa obturatoria entlang der **A. obturatoria**, zwischen den inneren und äußeren Beckengefäßen. **Zufluss:** kleines Becken, unter anderem Rektum, Prostata oder Cervix uteri. [DC: Nodi lymphatici obturatorii](https://flexikon.doccheck.com/de/Nodi_lymphatici_obturatorii)
 - **Nodi lymphatici inguinales** (Leistenlymphknoten): **Lage:** in der Leiste, eine oberflächliche und eine tiefe Gruppe. **Zufluss:** Bein, äußeres Genitale, Gesäß und Haut der Bauchwand unterhalb des Nabels. **Abfluss:** äußere Beckenlymphknoten. **Tasten:** gehört regelmäßig zur körperlichen Untersuchung. **Klinik:** Der tiefe **Rosenmüller-Lymphknoten** liegt medial der V. femoralis in der Lacuna vasorum unter dem Leistenband; vergrößert wird er manchmal mit einer **Femoralhernie** verwechselt. [DC: Inguinale Lymphknoten](https://flexikon.doccheck.com/de/Inguinale_Lymphknoten), [DC: Nodi lymphatici iliaci externi](https://flexikon.doccheck.com/de/Nodi_lymphatici_iliaci_externi), [DC: Rosenmüller-Lymphknoten](https://flexikon.doccheck.com/de/Rosenm%C3%BCller-Lymphknoten)
 - **Nodi lymphatici poplitei** (Kniekehllymphknoten): **Lage:** in der Kniekehle (**Fossa poplitea**): oberflächliche Gruppe an der Mündung der **V. saphena parva**, tiefe Gruppe unter der Faszie an der **V. poplitea**. **Zufluss:** oberflächlich aus Wade und seitlichem Fuß, tief von der Rückseite des Unterschenkels. [DC: Nodi lymphatici poplitei](https://flexikon.doccheck.com/de/Nodi_lymphatici_poplitei)
+
+## 13. Beinnerven: Segmente, Verlauf und Hautgebiet (Nachtrag 02.01.2027)
+
+Ergänzt Abschnitt 5, aus DocCheck. Ausfälle stehen in Abschnitt 8.
+
+- **N. cutaneus femoris posterior**: **Segmente:** S1–S3. **Verlauf:** unter dem Gluteus maximus und der Fascia lata zur Kniekehle. **Haut:** Haut an der Rückseite des Oberschenkels, dazu unteres Gesäß, hinterer Damm und obere Wade. [DC: Nervus cutaneus femoris posterior](https://flexikon.doccheck.com/de/Nervus_cutaneus_femoris_posterior)
+- **N. tibialis**: **Segmente:** L4–S3. **Verlauf:** mit der A. tibialis posterior zwischen Soleus und tiefen Flexoren nach unten. Teilt sich im Tarsaltunnel in **N. plantaris medialis + lateralis** → kurze Fußsohlenmuskeln. **Haut:** Wade (N. cutaneus surae medialis), Ferse und Fußsohle (Nn. plantares). [DC: Nervus tibialis](https://flexikon.doccheck.com/de/Nervus_tibialis)
+- **N. plantaris medialis**: **Haut:** Fußsohle, dazu Großzehe bis mediale Seite der 4. Zehe. [DC: Nervus plantaris medialis](https://flexikon.doccheck.com/de/Nervus_plantaris_medialis)
+- **N. plantaris lateralis**: **Verlauf:** mit der A. plantaris lateralis zwischen Flexor digitorum brevis und Quadratus plantae zur lateralen Seite des Fußes, dort Teilung in einen oberflächlichen und einen tiefen Ast. **Haut:** 5. Zehe, laterale Hälfte der 4. Zehe und Fußsohle proximal der 5. Zehe. [DC: Nervus plantaris lateralis](https://flexikon.doccheck.com/de/Nervus_plantaris_lateralis)
+- **N. fibularis communis**: **Segmente:** L4–S2. **Haut:** Haut außen am Unterschenkel, zum Teil auch hinten (N. cutaneus surae lateralis). [DC: Nervus fibularis communis](https://flexikon.doccheck.com/de/Nervus_fibularis_communis)
+- **N. fibularis superficialis**: **Segmente:** L5–S1. **Verlauf:** zwischen den Mm. fibulares und dem Extensor digitorum longus nach unten, durchbricht im unteren Drittel des Unterschenkels die **Fascia cruris** und teilt sich in zwei Hautäste. **Haut:** Haut des Fußrückens, außer zwischen 1. und 2. Zehe und am lateralen Fußrand. [DC: Nervus fibularis communis](https://flexikon.doccheck.com/de/Nervus_fibularis_communis), [DC: Nervus fibularis superficialis](https://flexikon.doccheck.com/de/Nervus_fibularis_superficialis)
+- **N. fibularis profundus**: **Segmente:** L4–S1. **Verlauf:** durch das vordere Septum intermusculare cruris, dann vor der **Membrana interossea cruris** mit der A. tibialis anterior nach unten. **Verlauf:** Teilt sich am Sprunggelenk unter dem Retinaculum musculorum extensorum inferius in zwei Endäste. [DC: Nervus fibularis communis](https://flexikon.doccheck.com/de/Nervus_fibularis_communis), [DC: Nervus fibularis profundus](https://flexikon.doccheck.com/de/Nervus_fibularis_profundus)
+- **N. suralis**: **Verlauf:** in der Rinne zwischen den Köpfen des Gastrocnemius nach unten, dann am lateralen Rand der Achillessehne. **Haut:** Ferse und lateraler Fußrand. Rein sensibel. [DC: Nervus suralis](https://flexikon.doccheck.com/de/Nervus_suralis)
+
+## 14. Knochenpunkte: Lage und Form (Nachtrag 02.01.2027)
+
+Ergänzt die Abschnitte 2 und 2b, aus DocCheck.
+
+### Becken
+
+- **Spina iliaca posterior superior**: seitlicher Eckpunkt der Lendenraute, tastbar. [DC: Os ilium](https://flexikon.doccheck.com/de/Os_ilium)
+- **Spina iliaca posterior inferior**: begrenzt die Incisura ischiadica major nach oben. [DC: Incisura ischiadica major](https://flexikon.doccheck.com/de/Incisura_ischiadica_major)
+- **Fossa iliaca**: große, konkave Mulde auf der Innenseite der Darmbeinschaufel, oben von der Crista iliaca, unten von der Linea arcuata begrenzt. [DC: Fossa iliaca](https://flexikon.doccheck.com/de/Fossa_iliaca)
+- **Facies auricularis**: ohrförmige Gelenkfläche des Darmbeins für das ISG, hinter der Fossa iliaca und vor der Tuberositas iliaca. [DC: Facies auricularis ossis ilii](https://flexikon.doccheck.com/de/Facies_auricularis_ossis_ilii)
+- **Tuberositas iliaca**: große Rauheit innen am Darmbein zwischen Facies auricularis, SIPS und Crista iliaca; Ursprung der Ligg. sacroiliaca interossea. [DC: Tuberositas iliaca](https://flexikon.doccheck.com/de/Tuberositas_iliaca)
+- **Linea arcuata**: abgerundete Kante innen am Darmbein unterhalb der Fossa iliaca; Teil der Linea terminalis zwischen großem und kleinem Becken. [DC: Linea arcuata ossis ilii](https://flexikon.doccheck.com/de/Linea_arcuata_ossis_ilii)
+- **Incisura ischiadica major**: Einkerbung am Hinterrand des Hüftbeins zwischen Spina iliaca posterior inferior und Spina ischiadica. [DC: Incisura ischiadica major](https://flexikon.doccheck.com/de/Incisura_ischiadica_major)
+- **Incisura ischiadica minor**: Einkerbung am Hinterrand des Sitzbeinkörpers, unterhalb der Spina ischiadica. [DC: Os ischii](https://flexikon.doccheck.com/de/Os_ischii)
+- **Corpus ossis ischii**: bildet den hinteren Teil der Hüftpfanne. [DC: Os ischii](https://flexikon.doccheck.com/de/Os_ischii)
+- **Ramus ossis ischii**: begrenzt zusammen mit den Schambeinästen das Foramen obturatum. [DC: Ramus ossis ischii](https://flexikon.doccheck.com/de/Ramus_ossis_ischii)
+- **Tuberculum pubicum**: Höcker oben neben der Facies symphysialis, Ansatz des Leistenbands. [DC: Os pubis](https://flexikon.doccheck.com/de/Os_pubis)
+- **Pecten ossis pubis**: scharfe Kante am oberen Schambeinast, setzt die Linea arcuata fort; Teil der Linea terminalis. [DC: Pecten ossis pubis](https://flexikon.doccheck.com/de/Pecten_ossis_pubis)
+- **Facies symphysialis**: Fläche am Schambeinkörper; hier verbindet die Symphyse beide Hüftbeine. [DC: Os pubis](https://flexikon.doccheck.com/de/Os_pubis)
+- **Limbus acetabuli**: umlaufende Knochenkante am Außenrand der Hüftpfanne, unten durch die Incisura acetabuli unterbrochen. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+- **Facies lunata**: halbmondförmige Gelenkfläche der Hüftpfanne, umgibt die Fossa acetabuli. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+- **Fossa acetabuli**: flache Grube in der Mitte der Hüftpfanne, kein Teil der Gelenkfläche. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+- **Incisura acetabuli**: Spalt am unteren Rand der Hüftpfanne, überbrückt vom Lig. transversum acetabuli. [DC: Acetabulum](https://flexikon.doccheck.com/de/Acetabulum)
+
+### Femur und Patella
+
+- **Caput femoris**: zwei Drittel einer Kugel, überknorpelt; bildet mit dem Acetabulum das Hüftgelenk. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Fovea capitis**: kleine Vertiefung im Hüftkopf, Ansatz des Lig. capitis femoris. [DC: Fovea capitis femoris](https://flexikon.doccheck.com/de/Fovea_capitis_femoris)
+- **Trochanter minor**: hinten am unteren Ende des Oberschenkelhalses, weiter distal und medial als der Trochanter major. [DC: Trochanter minor](https://flexikon.doccheck.com/de/Trochanter_minor)
+- **Crista intertrochanterica**: scharfe Knochenleiste auf der Rückseite, verbindet Trochanter major und minor. [DC: Crista intertrochanterica](https://flexikon.doccheck.com/de/Crista_intertrochanterica)
+- **Linea pectinea**: kurze Leiste auf der Rückseite, läuft auf die Basis des Trochanter minor zu. [DC: Linea pectinea](https://flexikon.doccheck.com/de/Linea_pectinea)
+- **Tuberositas glutea**: Rauigkeit zwischen Trochanter major und Linea aspera. [DC: Tuberositas glutea](https://flexikon.doccheck.com/de/Tuberositas_glutea)
+- **Condylus medialis femoris**: innerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Condylus lateralis femoris**: äußerer Gelenkknorren am distalen Ende, artikuliert mit Tibia und Patella. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Epicondylus lateralis**: kleiner Knochenvorsprung an der Außenseite des Condylus lateralis. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Facies patellaris**: überknorpelte Vertiefung vorne zwischen den Kondylen, Gleitlager der Patella. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Fossa intercondylaris**: Einsenkung hinten zwischen den Kondylen. [DC: Femur](https://flexikon.doccheck.com/de/Femur)
+- **Facies articularis patellae**: Rückseite der Patella, obere zwei Drittel; die Crista patellae trennt eine große laterale von einer kleineren medialen Facette. [DC: Patella](https://flexikon.doccheck.com/de/Patella)
+
+### Unterschenkel und Fuß
+
+- **Area intercondylaris anterior**: raue Mulde vor der Eminentia intercondylaris; hier strahlt das vordere Kreuzband ein. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Area intercondylaris posterior**: raue Mulde hinter der Eminentia intercondylaris; hier strahlt das hintere Kreuzband ein. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Eminentia intercondylaris**: Erhebung zwischen den beiden Kondylen der Tibia, aus einem medialen und einem lateralen Höcker. [DC: Eminentia intercondylaris](https://flexikon.doccheck.com/de/Eminentia_intercondylaris)
+- **Facies medialis tibiae**: liegt direkt unter der Haut, bis auf den Pes anserinus nicht von Muskeln bedeckt. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Margo anterior tibiae**: Vorderkante, zieht von der Tuberositas tibiae zum Vorderrand des Malleolus medialis. [DC: Tibia](https://flexikon.doccheck.com/de/Tibia)
+- **Malleolus medialis**: Vorsprung am distalen Ende der Tibia, bildet mit dem Malleolus lateralis die Malleolengabel. [DC: Malleolus medialis](https://flexikon.doccheck.com/de/Malleolus_medialis)
+- **Facies articularis inferior**: untere Gelenkfläche der Tibia für die Trochlea tali. [DC: Talus](https://flexikon.doccheck.com/de/Talus)
+- **Collum fibulae**: verbindet Caput und Corpus fibulae, außen am Knie tastbar. [DC: Fibula](https://flexikon.doccheck.com/de/Fibula)
+- **Malleolus lateralis**: distales Ende der Fibula, reicht 1 bis 1,5 cm weiter nach unten als der Malleolus medialis. [DC: Malleolus lateralis](https://flexikon.doccheck.com/de/Malleolus_lateralis)
+- **Trochlea tali**: überknorpelte Gelenkrolle oben auf dem Talus, vorne breiter als hinten; Teil des oberen Sprunggelenks. [DC: Talus](https://flexikon.doccheck.com/de/Talus)
+- **Sustentaculum tali**: dachförmiger Vorsprung an der medialen Seite des Calcaneus; oben Gelenk mit dem Talus, unten die Rinne für die Sehne des Flexor hallucis longus. [DC: Sustentaculum tali](https://flexikon.doccheck.com/de/Sustentaculum_tali)
+- **Tuberositas ossis navicularis**: Höcker an der medialen Seite des Os naviculare. [DC: Os naviculare](https://flexikon.doccheck.com/de/Os_naviculare)
+
+### Schulter und Arm
+
+- **Fossa supraspinata**: Grube auf der Rückfläche oberhalb der Spina scapulae, die kleinere der beiden. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Fossa infraspinata**: Grube auf der Rückfläche unterhalb der Spina scapulae, die größere der beiden. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Tuberculum supraglenoidale**: Höcker direkt oberhalb der Cavitas glenoidalis. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Tuberculum infraglenoidale**: Höcker direkt unterhalb der Cavitas glenoidalis. [DC: Scapula](https://flexikon.doccheck.com/de/Scapula)
+- **Tuberculum minus**: springt nach vorn vor, medial vom Sulcus intertubercularis. [DC: Humerus](https://flexikon.doccheck.com/de/Humerus)
+- **Crista tuberculi majoris**: Knochenleiste, die vom Tuberculum majus nach distal zieht. [DC: Crista tuberculi majoris](https://flexikon.doccheck.com/de/Crista_tuberculi_majoris)

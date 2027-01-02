@@ -25,7 +25,7 @@ export const ZUGABE_MAX = 3;
 export const LUECKE_AB = 0.25;
 const VERLAUF_AB = 95; // Zeichen; darunter steht auf der Karte nur eine Stelle wie „durch das Foramen infrapiriforme“
 const LAGE = "Lage"; // „Zeigen Sie …“: Den Namen nennt die Frage, gewertet wird die Stelle
-export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
+export const FELD_TITEL = { name: "Name", U: "Ursprung", A: "Ansatz", I: "Innervation", funktion: "Funktion", klinik: "Klinik", beschreibung: "Beschreibung", gebiet: "Versorgungsgebiet", partner: "Gelenkpartner", engstelle: "Engstelle", gruppe: "Aufzählung", knochen: "Zeigen am Knochen", tasten: "Tasten", baender: "Bänder", form: "Gelenkform", teile: "Teilgelenke", vergleich: "Unterschiede", verlauf: "Verlauf", grenzen: "Begrenzung", inhalt: "Inhalt", abschnitt: "Abschnitt", merkmale: "Merkmale", segment: "Bewegungssegment", kennmuskel: "Kennmuskel", reflex: "Reflex", achse: "Ebene und Achse",
   aufbau: "Aufbau", hilfen: "Hilfsstrukturen", gelenkart: "Gelenkart", zeichen: "Unterschied", arten: "Unechte Gelenke", knochenform: "Knochenform", abschnitte: "Abschnitte", schichten: "Schichten", schlinge: "Muskelschlinge", ausfall: "Ausfall",
   muskeln: "Muskeln", insuffizienz: "Insuffizienz", stellung: "Stellung", halten: "Halten", absetzen: "Absetzen", anheben: "Anheben", eigen: "Eigene Frage" };
 /** Felder aus grundfragen.js: Aufzählungen und Entweder-oder. */
@@ -236,6 +236,8 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     for (const f of ["U", "A"]) {
       if (struktur.abfrage?.[f]?.length) schritte.push({ id: f, art: "frei", felder: [f], frage: f === "U" ? "Welche Muskeln entspringen hier?" : "Welche Muskeln setzen hier an?" });
     }
+    const wo = verlauf && schritte.length === 1 ? zeilenVon(struktur, "Beschreibung") : []; // kein Muskel zu nennen: frei beschreiben
+    if (wo.length) schritte.push({ id: "beschreibung", art: "verlauf", feld: "beschreibung", sekunden: SEKUNDEN.funktion, zeilen: wo, frage: "Beschreiben Sie Lage und Form." });
   } else if (struktur.typ === "nerv") {
     const weg = verlauf ? verlaufVon(struktur) : [];
     if (weg.length) schritte.push({ id: "verlauf", art: "verlauf", feld: "verlauf", zeilen: weg, frage: "Beschreiben Sie seinen Verlauf." });
@@ -246,7 +248,8 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
     if (eng.length) schritte.push({ id: "engstelle", art: "liste", feld: "engstelle", erwartet: eng.map((e) => ({ name: e.name, auch: e.name.split(/\s*[()]\s*/).filter(Boolean) })), mindestens: 1, nachfrage: true, frage: "Wo ist er besonders gefährdet, durch welche Engstelle läuft er?" });
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was passiert bei einem Ausfall?" });
   } else if (struktur.typ === "band") {
-    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: `Welche Funktion ${/^Ligg\. /.test(struktur.latein) ? "haben die Bänder" : /^Lig\. /.test(struktur.latein) ? "hat das Band" : "hat diese Struktur"}?` });
+    if (hatBegriffe(struktur, "funktion", kontext)) schritte.push({ id: "funktion", art: "frei", felder: ["funktion"], frage: bandFrage(struktur) });
+    else if (verlauf && zeilenVon(struktur, "Funktion").length) schritte.push({ id: "funktion", art: "verlauf", feld: "funktion", sekunden: SEKUNDEN.funktion, zeilen: zeilenVon(struktur, "Funktion"), frage: bandFrage(struktur) }); // nicht lesbar: selbst beurteilen
     if (hatBegriffe(struktur, "klinik", kontext)) schritte.push({ id: "klinik", art: "frei", felder: ["klinik"], nachfrage: true, frage: "Was ist klinisch wichtig?" });
   } else if (struktur.typ === "knochen") {
     const partner = [...new Map((partnerVon?.(struktur) ?? []).map((s) => [schluessel(s), { name: s.latein }])).values()];
@@ -255,14 +258,21 @@ export function schritteFuer(struktur, { kontext, nachId, engstellen = [], partn
   return schritte;
 }
 
+const bandFrage = ({ latein }) => `Welche Funktion ${/^Ligg\. /.test(latein) ? "haben die Bänder" : /^Lig\. /.test(latein) ? "hat das Band" : "hat diese Struktur"}?`;
+
+/** Alle Zeilen eines Felds („Verlauf“, „Funktion“), wörtlich von der Karte, ohne Quellenkürzel. */
+function zeilenVon(struktur, feld) {
+  return [...(struktur.kern ?? []), ...(struktur.mehr ?? [])]
+    .filter((z) => z.startsWith(`**${feld}:**`))
+    .map((z) => z.slice(feld.length + 5).replace(/\*\*/g, "").replace(/\s*\((?:DC|WP)(?:, (?:DC|WP))*\)/g, "").trim())
+    .map((z) => z.charAt(0).toUpperCase() + z.slice(1));
+}
+
 /** Verlauf eines einzelnen Nervs, wörtlich von der Karte, ohne Quellenkürzel. Leer bei Geflechten und Nervengruppen und wenn die
  *  Karte nur eine einzelne Stelle nennt: Das wäre kein Verlauf zum Erzählen. */
 export function verlaufVon(struktur) {
   if (struktur.typ !== "nerv" || !struktur.latein.startsWith("N. ")) return [];
-  const zeilen = [...(struktur.kern ?? []), ...(struktur.mehr ?? [])]
-    .filter((z) => z.startsWith("**Verlauf:**"))
-    .map((z) => z.slice("**Verlauf:**".length).replace(/\*\*/g, "").replace(/\s*\((?:DC|WP)(?:, (?:DC|WP))*\)/g, "").trim())
-    .map((z) => z.charAt(0).toUpperCase() + z.slice(1));
+  const zeilen = zeilenVon(struktur, "Verlauf");
   return zeilen.join(" ").length >= VERLAUF_AB ? zeilen : [];
 }
 
@@ -710,7 +720,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
     const a = aktuell();
     if (!a || a.schritt.art === "zeigen" || !Object.hasOwn(URTEILE, urteil)) return false;
     const felder = a.schritt.felder ?? [a.schritt.feld];
-    trage({ schritt: a.schritt.id, urteil, felder: [{ feld: felder[0], gemeinsam: felder, titel: felder.map((f) => FELD_TITEL[f]).join(", "), treffer: URTEILE[urteil], gesamt: URTEILE.sass, sicher: urteil === "sass" }] });
+    trage({ schritt: a.schritt.id, urteil, felder: [{ feld: felder[0], gemeinsam: felder, titel: felder.map((f) => FELD_TITEL[f]).join(", "), treffer: URTEILE[urteil], gesamt: URTEILE.sass, sicher: urteil === "sass", ...(a.schritt.art === "verlauf" ? { selbst: true } : {}) }] });
     return true;
   }
 
@@ -816,7 +826,7 @@ export function erstellePruefung({ plan, dauer = STANDARD_DAUER, uhr = () => Dat
       const t = felder.reduce((n, f) => n + f.treffer, 0);
       const g = felder.reduce((n, f) => n + f.gesamt, 0);
       if (!["paar", "eigen"].includes(p.struktur.typ)) { // selbst bewertet: kein gelesener Kernbegriff
-        const gelesen = felder.filter((f) => f.feld !== "verlauf");
+        const gelesen = felder.filter((f) => !f.selbst);
         treffer += gelesen.reduce((n, f) => n + f.treffer, 0);
         gesamt += gelesen.reduce((n, f) => n + f.gesamt, 0);
       }

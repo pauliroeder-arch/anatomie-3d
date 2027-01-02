@@ -30,7 +30,7 @@
         { "id": "n-tibialis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "mittig durch die Fossa poplitea" },
         { "id": "n-fibularis-communis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "windet sich um das Collum fibulae (dort tastbar und druckgefährdet)" },
         { "id": "n-fibularis-profundus-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "Haut zwischen 1. und 2. Zehe" },
-        { "id": "n-suralis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "Haut am lateralen Fußrand" },
+        { "id": "n-suralis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "Ferse und lateraler Fußrand" },
         { "id": "n-plantaris-medialis-r", "ebenen": ["knochen", "nerven", "muskeln"], "text": "kurze Fußsohlenmuskeln" }
       ]
     },
