@@ -625,8 +625,8 @@ test("Am Knochen: Tipp auf die Fläche zählt, danach ist das ganze Modell wiede
     await new Promise((f) => setTimeout(f, 1500)); // Ebene und Kameraflug
     const name = a.struktur.id.replace(/-[rl]$/, "");
     const flaeche = document.getElementById("pruefung").getBoundingClientRect();
-    for (let y = 90; y < flaeche.top - 8; y += 6) {
-      for (let x = 20; x < innerWidth - 20; x += 6) {
+    for (let y = 90; y < flaeche.top - 8; y += 2) { // fein: der Ursprung des Tensor fasciae latae ist nur wenige Pixel groß
+      for (let x = 20; x < innerWidth - 20; x += 2) {
         const tr = atlas.viewer.strahl(x, y)[0];
         if (tr && modell.abstand(name, a.schritt.ansatz, tr.punkt).cm <= 0.3 && document.elementFromPoint(x, y)?.tagName === "CANVAS") return { x, y };
       }

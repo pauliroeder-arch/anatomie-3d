@@ -307,7 +307,7 @@ for (const [von, nach] of [[[390, 844], [844, 390]], [[844, 390], [390, 844]], [
 
 test("Nur die Höhe geändert (Adressleiste): was von Hand unter die Karte geschoben wurde, bleibt dort", { timeout: 90_000 }, async (t) => {
   const { seite } = await oeffne(t, { breite: 390, hoehe: 844 });
-  const kamera = () => seite.evaluate(() => JSON.stringify(window.__atlas.viewer.kameraZustand()));
+  const kamera = () => seite.evaluate(() => JSON.stringify(window.__atlas.viewer.kameraZustand(), (_, w) => (typeof w === "number" ? Number(w.toFixed(9)) : w)));
   await seite.evaluate(() => window.__atlas.waehle("patella-r", { fliegen: true }));
   await seite.waitForTimeout(1200);
   await seite.evaluate(() => {

@@ -223,7 +223,7 @@ html[data-start="ein"] .ebenen { animation: stufe 360ms var(--aus) 480ms both; }
 }
 .chips > * { pointer-events: auto; }
 .isoliert {
-  display: flex; align-items: center; gap: var(--a2); min-width: 0;
+  display: flex; align-items: center; gap: var(--a1); min-width: 0; /* eng: „Isoliert“ und „Region“ passen am Handy nebeneinander */
   padding: var(--a1) var(--a1) var(--a1) var(--a3); border-radius: 999px; animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
 .isoliert[hidden] { display: none; }
@@ -316,7 +316,7 @@ body:has(#quizleiste:not([hidden])) #quellen-knopf { display: none; }
 .quiz-hinweis { grid-column: 1 / -1; grid-row: 3; margin: 0; color: var(--leise); font-size: var(--s-klein); line-height: 1.35; }
 .quizleiste button { min-height: 44px; font-size: var(--s-text); padding: 0 var(--a4); }
 /* Während einer Runde oder offenen Frage: eine Zeile aus Stand, Balken und (in der Runde) „beenden“ – das Modell braucht den Platz */
-body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { display: flex; flex-wrap: nowrap; gap: var(--a2); padding: var(--a2) var(--a2) var(--a2) var(--a4); }
+body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { display: flex; flex-wrap: nowrap; gap: var(--a2); min-height: 60px; padding: var(--a1) var(--a2) var(--a1) var(--a4); }
 body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-hinweis { display: none; }
 .quiz-bereich { min-width: 0; font-size: var(--s-klein); font-weight: 600; line-height: 1.2; color: var(--leise); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 body:has(#quizleiste #quiz-ende:not([hidden])) .quizleiste .quiz-stand:has(.quiz-bereich) { flex-direction: column; gap: 1px; }
@@ -333,11 +333,11 @@ body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"]
 /* Handy im Fokus (zwei Textzeilen) und schmale Geräte (iPhone SE quer, 320 px): der Balken wandert unter den Text, damit „Wiederholung · noch 3“ Platz hat */
 @media (max-width: 480px), (orientation: landscape) and (max-height: 500px) {
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste:has(.quiz-bereich) { position: relative; }
-  body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste:has(.quiz-bereich) .quiz-balken { position: absolute; left: 14px; bottom: 5px; width: 72px; height: 4px; }
+  body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste:has(.quiz-bereich) .quiz-balken { position: absolute; left: var(--a4); bottom: 5px; width: 72px; height: 4px; }
 }
 @media (max-width: 360px), (orientation: landscape) and (max-height: 500px) and (max-width: 760px) {
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste { position: relative; }
-  body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { position: absolute; left: 14px; bottom: 5px; width: 72px; height: 4px; }
+  body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-balken { position: absolute; left: var(--a4); bottom: 5px; width: 72px; height: 4px; }
   body:has(:is(#quizleiste #quiz-ende:not([hidden]), #karte:is([data-quiz="frage"], [data-quiz="wertung"]):not([hidden]))) .quizleiste .quiz-anweisung { font-size: var(--s-text); }
   .karte[data-quiz="frage"]:not([data-liste]) .antwort-zeigen-knoepfe:not(:has(.haupt)) { display: grid; grid-template-columns: 1fr 1fr; gap: var(--a2); }
   .karte[data-quiz="frage"]:not([data-liste]) .antwort-zeigen-knoepfe:not(:has(.haupt)) button { padding: 0 var(--a2); font-size: var(--s-text); white-space: normal; line-height: 1.15; }
@@ -856,7 +856,7 @@ body.tastatur .karte[data-quiz="frage"] { max-height: min(calc(var(--voll-h, 100
 
 /* ---------- Quellen ---------- */
 .quellen {
-  width: min(38rem, calc(100vw - 2 * var(--saum))); max-height: min(85svh, 48rem); padding: var(--a4) var(--a6) var(--a6); color: var(--text);
+  width: min(38rem, calc(100vw - 2 * var(--saum))); max-height: min(88svh, 48rem); padding: var(--a4) var(--a6) var(--a6); color: var(--text);
   background: var(--glas-flaeche); border: 1px solid var(--haar); border-radius: 26px; box-shadow: var(--schatten-glas);
   font: 400 var(--s-gross)/1.55 var(--ui); animation: ort-auftauchen var(--d-feder) var(--feder-ruhig), licht 180ms var(--aus);
 }
@@ -946,7 +946,7 @@ body:has(:is(#karte, #heute, #pruefung, #vergleich):not([hidden])) .gesten { vis
 }
 .zurueck-chip span { flex: none; font-size: var(--s-titel2); line-height: 1; color: var(--an); }
 .zurueck-chip i { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font: 600 var(--s-text)/1.25 var(--ui); }
-body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
+body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 70px); }
 /* Chip „N ausgeblendet“: steht unter Isoliert-Chip und Zurück-Chip (60 px je sichtbarem Chip, keine Überlappung) */
 .weg-chip {
   position: absolute; z-index: 4; top: calc(var(--sicher-oben) + var(--kopf-h) + 8px); left: var(--saum); display: flex; align-items: center; gap: var(--a1);
@@ -955,8 +955,8 @@ body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip { top: calc(v
 .weg-chip span { margin-right: var(--a2); color: var(--leise); font-size: var(--s-klein); font-weight: 600; white-space: nowrap; }
 .weg-chip button { min-height: 44px; padding: 0 var(--a4); color: var(--an); background: transparent; border-color: transparent; }
 .weg-chip button:hover { background: var(--an-grund); }
-body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
-body:has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 68px); }
+body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 70px); }
+body:has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 70px); }
 body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: calc(var(--sicher-oben) + var(--kopf-h) + 128px); }
 body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
 @media (max-width: 359.98px) { .weg-chip { padding-left: var(--a3); } .weg-chip span { margin-right: 0; } .weg-chip button { padding: 0 var(--a2); } }

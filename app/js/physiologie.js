@@ -141,6 +141,7 @@ body.physio-an :is(.kopf, .spalte, .ebenen, .chips, .zurueck, .zurueck-chip, .we
 body.physio-an .buehne { --frei-oben: 10px; --frei-unten: 10px; }
 
 /* Übersicht: höchstens die halbe Höhe, darüber bleibt das ganze Modell; weitere Filme erreicht man durch Scrollen */
+@media (max-width: 359.98px) { .physio { padding-inline: var(--a3); } } /* am kleinsten Handy braucht das Bild jeden Pixel für seine Namen */
 @media (max-width: 899.98px) and (min-height: 501px) { .physio[data-phase="liste"] { max-height: 50svh; } }
 /* iPad hoch: Schema links, Text rechts */
 @media (min-width: 700px) and (max-width: 899.98px) and (min-height: 501px) {
