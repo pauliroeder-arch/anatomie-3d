@@ -32,7 +32,7 @@ test("Querformat: Dock senkrecht links, Bühne in der Mitte, Suche oben rechts",
   const { seite, konsolenfehler } = await oeffne(t);
   const dock = await kasten(seite, "#ebenen-feld");
   const buehne = await kasten(seite, "#buehne");
-  const suche = await kasten(seite, "#suche");
+  const suche = await kasten(seite, "#suche-knopf");
   assert.ok(dock.x < 20 && dock.width < 100, `Dock links und schmal (x ${dock.x}, Breite ${dock.width})`);
   assert.ok(dock.height > dock.width * 3, "Dock steht senkrecht");
   assert.ok(dock.y + dock.height <= HOEHE, "Dock passt in die Höhe");
@@ -47,6 +47,60 @@ test("Querformat: Dock senkrecht links, Bühne in der Mitte, Suche oben rechts",
   assert.deepEqual(konsolenfehler, []);
 });
 
+// Echtes iPhone quer: Aussparung links und rechts 59 px, unten 21 px. Nichts liegt auf dem Modell.
+for (const [breite, hoehe, seitlich, unten] of [[852, 393, 59, 21], [932, 430, 59, 21], [667, 375, 0, 0], [568, 320, 0, 0]]) {
+  test(`Querformat ${breite} × ${hoehe}: Kopf, Arme und Füße bleiben frei von Knöpfen`, { timeout: 90_000 }, async (t) => {
+    const { seite, kontext } = await oeffne(t, { breite, hoehe });
+    const cdp = await kontext.newCDPSession(seite);
+    await cdp.send("Emulation.setSafeAreaInsetsOverride", { insets: { left: seitlich, right: seitlich, top: 0, bottom: unten } });
+    await seite.evaluate(() => { document.getElementById("gesten").remove(); window.__atlas.viewer.groesse(); window.__atlas.viewer.setzeAnsichtZurueck(); });
+    await seite.waitForTimeout(900);
+    const modell = await seite.evaluate(async () => {
+      const { viewer } = window.__atlas;
+      const { strukturen } = await (await fetch("data/strukturen.json")).json();
+      const { min, max } = viewer.kastenVon(strukturen.filter((s) => s.typ === "knochen").map((s) => s.id));
+      const ecken = [min.x, max.x].flatMap((x) => [min.y, max.y].flatMap((y) => [min.z, max.z].map((z) => viewer.bildschirmPosition([x, y, z]))));
+      const [xs, ys] = [ecken.map((e) => e.x), ecken.map((e) => e.y)];
+      return { x: Math.min(...xs), y: Math.min(...ys), width: Math.max(...xs) - Math.min(...xs), height: Math.max(...ys) - Math.min(...ys) };
+    });
+    assert.ok(modell.width > 60 && modell.height > hoehe * 0.6, `Modell zu klein: ${JSON.stringify(modell)}`);
+    assert.ok(modell.y >= 0 && modell.y + modell.height <= hoehe, `Modell ragt aus dem Bild: ${JSON.stringify(modell)}`);
+    for (const wahl of ["#ebenen-feld", "#haus-knopf", "#suche-knopf", "#quellen-knopf", "#heute-chip", ".koerper-wahl"]) {
+      const flaeche = (await seite.locator(wahl).isVisible()) && (await kasten(seite, wahl));
+      assert.ok(!flaeche || !schneidet(modell, flaeche), `${wahl} liegt auf dem Modell: ${JSON.stringify({ modell, flaeche })}`);
+    }
+  });
+}
+
+test("Querformat: „Üben“ geht neben dem Modell auf, das Bild gleitet hin und zurück; neben den Knöpfen bleibt das Modell antippbar", { timeout: 90_000 }, async (t) => {
+  const g = await oeffneApp(browser, server.url, { breite: BREITE, hoehe: HOEHE, kontext: { hasTouch: true, isMobile: true, reducedMotion: "no-preference" } });
+  t.after(() => g.kontext.close());
+  const { seite } = g;
+  await seite.evaluate(() => window.__atlas.bereit.then(() => document.getElementById("gesten")?.remove()));
+  const kopf = () => seite.evaluate(() => window.__atlas.viewer.bildschirmPosition("os-frontale").x);
+  await seite.waitForTimeout(1200);
+  const mitte = await kopf();
+  // Der Kopfbereich links neben den Knöpfen gehört dem Modell
+  const unter = await seite.evaluate(() => { const r = document.getElementById("haus-knopf").getBoundingClientRect(); return document.elementFromPoint(r.left - 30, r.top + 20).tagName; });
+  assert.equal(unter, "CANVAS");
+  // Gleich nach dem Tipp steht das Bild noch, wo es war (es gleitet los); ein Sprung wäre hier schon am Ziel.
+  const gleichDanach = await seite.evaluate(async () => {
+    document.getElementById("heute-chip").click();
+    await Promise.resolve();
+    return window.__atlas.viewer.bildschirmPosition("os-frontale").x;
+  });
+  assert.ok(Math.abs(gleichDanach - mitte) < 2, `das Bild springt von ${mitte.toFixed(0)} auf ${gleichDanach.toFixed(0)}`);
+  await seite.waitForTimeout(1200);
+  const blatt = await kasten(seite, "#heute");
+  const daneben = await kopf();
+  assert.ok(daneben - 60 > blatt.x + blatt.width, `Kopf bei ${daneben.toFixed(0)}, Blatt bis ${(blatt.x + blatt.width).toFixed(0)}`);
+  assert.equal(await seite.locator("#haus-knopf").isVisible(), false, "die Knöpfe lägen auf dem Modell");
+  await seite.locator("#heute-zu").click();
+  await seite.waitForTimeout(1200);
+  assert.ok(Math.abs((await kopf()) - mitte) < 2, "nach dem Schließen steht das Modell wieder in der Mitte");
+  assert.equal(await seite.evaluate(() => document.activeElement.id), "heute-chip");
+});
+
 test("Querformat: Karte rechts als Seitenblatt, nichts überlappt, Modell im freien Bereich", { timeout: 90_000 }, async (t) => {
   const { seite, konsolenfehler } = await oeffne(t);
   await seite.evaluate(() => window.__atlas.waehle("femur-r"));
@@ -55,7 +109,7 @@ test("Querformat: Karte rechts als Seitenblatt, nichts überlappt, Modell im fre
   await seite.waitForFunction(() => !document.getElementById("karte").getAnimations().length, null, { timeout: 5000 });
   const k = await karte.boundingBox();
   const dock = await kasten(seite, "#ebenen-feld");
-  const suche = await kasten(seite, "#suche");
+  const suche = await kasten(seite, "#suche-knopf");
   const buehne = await kasten(seite, "#buehne");
   assert.ok(k.x > BREITE * 0.55, `Karte rechts (x ${k.x})`);
   assert.ok(k.width >= BREITE * 0.3 && k.width <= BREITE * 0.45, `Karte ca. 40 % breit (${k.width})`);

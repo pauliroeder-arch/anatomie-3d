@@ -369,7 +369,8 @@ body:has(#quizleiste:not([hidden])) .hinweis, body:has(#quizleiste:not([hidden])
 .dock-schatten path { fill: #000; stroke: none; filter: url(#dock-schatten-filter); }
 .dock-kante path { fill: none; stroke-linejoin: round; stroke-linecap: round; }
 .dock-kante .umriss { stroke: url(#dock-kante-verlauf); stroke-width: 1.2; }
-.dock-kante .grat { stroke: rgb(255 255 255 / .16); stroke-width: 1.2; }
+.dock-kante .grat { stroke: url(#dock-grat-quer); stroke-width: 1.2; }
+.dock-form[data-form="senkrecht"] .grat { stroke: url(#dock-grat-hoch); }
 .dock-item {
   position: relative; z-index: 1; display: grid; justify-items: center; align-content: center; gap: 2px; min-width: 0; min-height: 48px; margin: 0; padding: 0 0 6px; border-radius: 18px;
   color: var(--leise); font: 600 var(--s-mini)/1.1 var(--ui); white-space: nowrap; cursor: pointer; background: transparent; border: 0;
@@ -1089,10 +1090,12 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:has(:is(#isoliert, #region-chip):not([hidden])) .zurueck-chip, body:has(:is(#isoliert, #region-chip):not([hidden])) .weg-chip, body:has(#zurueck-chip:not([hidden])) .weg-chip { top: 70px; }
   body:has(:is(#isoliert, #region-chip):not([hidden])):has(#zurueck-chip:not([hidden])) .weg-chip { top: 130px; }
   body:has(#quizleiste:not([hidden])) .chips { top: 10px; }
-  .gesten { top: auto; bottom: 10px; left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); max-width: calc(100% - var(--kasten-l) - var(--kasten-r) - 12px); }
+  /* Ohne Karte ist rechts alles frei: Hilfe unter dem Modell, runder Knopf in der Ecke */
+  .gesten { top: auto; bottom: 10px; left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--frei-rechts)) / 2); max-width: calc(100% - var(--kasten-l) - var(--frei-rechts) - 12px); }
   body:has(#gesten:not([hidden])):not(:has(:is(#karte, #heute, #pruefung, #vergleich):not([hidden]))) .zurueck { visibility: hidden; } /* läge auf der Hilfe */
   body:has(#quizleiste:not([hidden])) .buehne { --frei-rechts: var(--kasten-r); }
   .zurueck { right: calc(var(--kasten-r) + 10px); bottom: 10px; }
+  body:not(:has(:is(#karte, #pruefung, #vergleich, #quizleiste, #tour):not([hidden]))) .zurueck { right: var(--sq-rechts); }
 }
 
 /* ---------- Touren: Leiste über dem Dock ---------- */
@@ -1142,14 +1145,14 @@ body:has(#quizleiste:not([hidden])) .weg-chip { display: none; }
   body:not(:has(#karte:not([hidden]))) .vorschlaege { position: static; margin-top: 8px; padding: 0; border: 0; background: none; box-shadow: none; -webkit-backdrop-filter: none; backdrop-filter: none; }
   body:not(:has(#karte:not([hidden]))) .kopf:has(#vorschlaege:not([hidden])) .heute-chip { display: none; }
 }
-/* Handy quer: Tour-Leiste unten in der Bühne, Vorschlagsliste so breit wie die Spalte */
+/* Handy quer: Tour-Leiste unten in der Bühne, Suchfeld und Vorschlagsliste gleich breit */
 @media (orientation: landscape) and (max-height: 500px) {
   .tour { bottom: var(--sq-rand); width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
   body:has(#tour:not([hidden])) .karte, body:has(#tour:not([hidden])) .karte.voll { max-height: none; bottom: auto; }
   body:has(#tour:not([hidden])) .zurueck { bottom: calc(var(--sq-rand) + var(--tour-h) + 8px); }
   body:has(#tour:not([hidden])) .gesten { visibility: hidden; }
-  .suche { position: static; }
-  .vorschlaege { left: auto; right: 0; width: max(100%, 26rem); top: calc(var(--kopf-h) + 4px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
+  .suche { margin-left: min(0px, 100% - 26rem); } /* aufgeklappt so breit wie seine Liste */
+  .vorschlaege { right: 0; width: auto; top: calc(100% + 6px); max-height: calc(100svh - var(--sicher-oben) - 70px); }
 }
 
 /* ===== P2 Heute (Lernzentrale): Chip unter der Suche, Glasblatt, Ringe ===== */
@@ -1372,8 +1375,11 @@ html[data-start="ein"] .heute-chip { animation: stufe 360ms var(--aus) 450ms bot
 /* Handy quer: das Blatt füllt den freien Kasten zwischen Dock und Kartenspalte */
 @media (orientation: landscape) and (max-height: 500px) {
   .heute { top: var(--sicher-oben); bottom: var(--sq-rand); max-height: none; width: calc(100% - var(--kasten-l) - var(--kasten-r) - 20px); left: calc(var(--kasten-l) + (100% - var(--kasten-l) - var(--kasten-r)) / 2); }
-  .heute-faellig { flex-wrap: nowrap; } .heute-faellig button { flex: 1 1 auto; min-width: 0; min-height: 46px; padding-inline: 8px; white-space: normal; line-height: 1.2; hyphens: none; } /* flach: beide Knöpfe nebeneinander */
+  .heute-faellig { flex-wrap: nowrap; } .heute-faellig button { flex: 1 1 auto; min-width: 0; min-height: 46px; padding-inline: 8px; font-size: var(--s-text); white-space: normal; line-height: 1.2; hyphens: none; } /* flach: beide Knöpfe nebeneinander */
   .heute-faellig p { display: none; } /* die Kacheln sollen ohne Rollen da sein */
+  /* Ohne Karte daneben: das Modell rückt ganz neben das Blatt, die Knöpfe oben machen ihm Platz (✕ steht im Blatt) */
+  body:has(#heute.da):not(:has(:is(#karte, #tour):not([hidden]))) .buehne { --frei-links: calc(100% - var(--kasten-r)); }
+  body:has(#heute.da):not(:has(:is(#karte, #tour):not([hidden]))) .kopf { visibility: hidden; }
 }
 /* ===== Ende P2 Heute ===== */
 /* Quiz „Tippe auf …“: Knöpfe zum Heranfahren am rechten Rand des freien Teils (app/js/ueberblick.js setzt die Höhe) */
@@ -1717,12 +1723,16 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
 @media (prefers-reduced-motion: reduce) { .faelle, .faelle-ergebnis { animation: none; transition: none; } }
 /* ===== Ende P4 Fälle ===== */
 
-/* ===== Handy hoch: Suche als Lupe, Heute-Chip in der Kopfzeile ===== */
+/* ===== Handy: Suche als Lupe (hoch und quer), Heute-Chip hoch in der Kopfzeile ===== */
 .suche-knopf, .suche-zu { display: none; }
 @keyframes suche-auf { from { opacity: 0; transform: scaleX(.18); } }
 @media (max-width: 699.98px) and (min-height: 501px) {
   .buehne { --frei-oben: 64px; }
   .kopf { grid-template: "lupe heute info" var(--kopf-h) "leiste leiste leiste" auto / 48px minmax(0, 1fr) auto; column-gap: 6px; row-gap: 8px; }
+  .heute-chip { grid-area: heute; justify-self: start; min-width: 0; }
+  .vorschlaege { top: calc(100% + 6px); }
+}
+@media (max-width: 699.98px) and (min-height: 501px), (orientation: landscape) and (max-height: 500px) {
   .suche-knopf { display: grid; grid-area: lupe; width: 48px; height: 48px; border-radius: 50%; color: var(--text); }
   .suche { display: none; }
   body.suche-offen .suche { display: block; grid-area: 1 / 1 / 2 / -1; z-index: 2; transform-origin: left center; animation: suche-auf 240ms var(--aus); }
@@ -1730,8 +1740,6 @@ body:has(#faelle:not([hidden]):not(.weg)) .gesten { visibility: hidden; }
   body.suche-offen .suche input { padding-right: 52px; }
   .suche input::-webkit-search-cancel-button { display: none; }
   .suche-zu { position: absolute; right: 2px; top: 2px; width: 44px; height: 44px; display: grid; place-items: center; border: 0; border-radius: 50%; background: none; color: var(--leise); }
-  .heute-chip { grid-area: heute; justify-self: start; min-width: 0; }
-  .vorschlaege { top: calc(100% + 6px); }
 }
 /* ===== Startbildschirm und Haus-Knopf ===== */
 .haus-knopf { grid-area: haus; width: 48px; height: 48px; border-radius: 50%; color: var(--text); }
@@ -1742,9 +1750,12 @@ body:has(:is(#quizleiste, #pruefung, #tour):not([hidden])) .haus-knopf, body.tas
   .kopf { grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "haus suche info" "leiste leiste leiste"; }
   body.suche-offen .haus-knopf { visibility: hidden; }
 }
-@media (orientation: landscape) and (max-height: 500px) { .haus-knopf { width: 44px; height: 44px; } }
-@media (orientation: landscape) and (max-height: 500px) and (max-width: 640px) {
-  .suche input { padding: 0 6px 0 40px; }
+/* Quer: Haus, Lupe und Hilfe eng rechts oben, „Üben“ darunter; so steht das Modell frei in der Mitte */
+@media (orientation: landscape) and (max-height: 500px) {
+  .kopf { grid-template-columns: minmax(0, 1fr) auto auto; grid-template-areas: "haus lupe info" "leiste leiste leiste"; }
+  .haus-knopf, .suche-knopf { width: 44px; height: 44px; }
+  .haus-knopf, .heute-chip { justify-self: end; }
+  .kopf { pointer-events: none; } .kopf > * { pointer-events: auto; } /* links daneben steht das Modell: antippbar bis an die Knöpfe */
 }
 @media (max-width: 699.98px) and (min-height: 501px) {
   .kopf { grid-template-columns: auto auto minmax(0, 1fr) auto; grid-template-areas: "haus lupe heute info" "leiste leiste leiste leiste"; column-gap: 5px; }
@@ -1980,7 +1991,7 @@ html[data-start="fertig"] .startseite:not([hidden]) { animation: blatt-ein 300ms
       <div class="dock-form" aria-hidden="true">
         <svg class="dock-schatten" focusable="false"><defs><filter id="dock-schatten-filter" x="-20%" y="-150%" width="140%" height="400%" color-interpolation-filters="sRGB"><feGaussianBlur in="SourceAlpha" stdDeviation="16" result="weit"/><feOffset in="weit" dy="16" result="weitVersetzt"/><feGaussianBlur in="SourceAlpha" stdDeviation="3" result="eng"/><feOffset in="eng" dy="2" result="engVersetzt"/><feComponentTransfer in="weitVersetzt" result="weitDunkel"><feFuncA type="linear" slope=".62"/></feComponentTransfer><feComponentTransfer in="engVersetzt" result="engDunkel"><feFuncA type="linear" slope=".4"/></feComponentTransfer><feMerge result="summe"><feMergeNode in="weitDunkel"/><feMergeNode in="engDunkel"/></feMerge><feFlood flood-color="#050914" result="farbe"/><feComposite in="farbe" in2="summe" operator="in" result="tonig"/><feComposite in="tonig" in2="SourceAlpha" operator="out"/></filter></defs><path data-teil="rahmen" d=""/></svg>
         <div class="dock-glas"></div>
-        <svg class="dock-kante" focusable="false"><defs><linearGradient id="dock-kante-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dfe7fb" stop-opacity=".08"/></linearGradient></defs><path class="umriss" data-teil="rahmen" d=""/><path class="grat" data-teil="grat" d=""/></svg>
+        <svg class="dock-kante" focusable="false"><defs><linearGradient id="dock-kante-verlauf" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".3"/><stop offset=".4" stop-color="#fff" stop-opacity=".1"/><stop offset="1" stop-color="#dfe7fb" stop-opacity=".08"/></linearGradient><linearGradient id="dock-grat-quer"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".08" stop-color="#fff" stop-opacity=".16"/><stop offset=".92" stop-color="#fff" stop-opacity=".16"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient><linearGradient id="dock-grat-hoch" x2="0" y2="1" href="#dock-grat-quer"/></defs><path class="umriss" data-teil="rahmen" d=""/><path class="grat" data-teil="grat" d=""/></svg>
       </div>
       <label class="dock-item" data-ebene="knochen"><input type="checkbox" role="switch" id="ebene-knochen" aria-haspopup="dialog" checked><svg viewBox="0 0 32 32" aria-hidden="true"><circle cx="11.2" cy="6.4" r="2.7"/><path d="M13.4 8.1 16.6 10c.5-1.5 2.4-2.1 3.6-1.1 1.1.9 1 2.6-.2 3.3l-1.3 12.3c1.2 0 2.3.8 2.4 2 .2 1.5-1.2 2.6-2.7 2.3-.7-.1-1.2-.6-1.5-1.1-.4.6-1.1.9-1.9.9-1.5-.1-2.5-1.5-2-2.9.3-.8 1-1.3 1.8-1.4l1.1-11.6-3.1-1.8"/></svg><span>Knochen</span></label>
       <label class="dock-item" data-ebene="baender"><input type="checkbox" role="switch" id="ebene-baender" aria-haspopup="dialog"><svg viewBox="0 0 32 32" aria-hidden="true"><path d="M9 3.5v7c0 2.4 1.7 3.7 3.4 3.7.9 0 1.8-.5 2.4-1.2.3-.4.8-.6 1.2-.6s.9.2 1.2.6c.6.7 1.5 1.2 2.4 1.2 1.7 0 3.4-1.3 3.4-3.7v-7"/><path d="M8.5 28.5v-6.3c0-1.5 1.2-2.7 2.7-2.7h9.6c1.5 0 2.7 1.2 2.7 2.7v6.3"/><path d="M13 14.3l5.6 5.2M19 14.3l-5.6 5.2"/></svg><span>Bänder</span></label>

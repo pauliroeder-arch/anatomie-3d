@@ -1,10 +1,10 @@
-// Handy hoch: die Kopfleiste zeigt statt des Suchfelds nur eine Lupe; ein Tipp klappt das Feld über die Kopfzeile auf.
-// Zu: Escape, Zurück-Geste, Tipp daneben, Schließen-Knopf, Wahl eines Vorschlags. Desktop/iPad/Querformat: Feld wie immer.
-export const HANDY_HOCH = "(max-width: 699.98px) and (min-height: 501px)";
+// Handy (hoch und quer): die Kopfleiste zeigt statt des Suchfelds nur eine Lupe; ein Tipp klappt das Feld über die Kopfzeile auf.
+// Zu: Escape, Zurück-Geste, Tipp daneben, Schließen-Knopf, Wahl eines Vorschlags. Desktop/iPad: Feld wie immer.
+export const HANDY = "(max-width: 699.98px) and (min-height: 501px), (orientation: landscape) and (max-height: 500px)";
 
 export function baueSuchKnopf(dokument, { feld, form, knopf, zu, suchfeld, rueckweg }) {
   const fenster = dokument.defaultView;
-  const handy = fenster.matchMedia?.(HANDY_HOCH);
+  const handy = fenster.matchMedia?.(HANDY);
   const offen = () => dokument.body.classList.contains("suche-offen");
   const setze = (an) => {
     dokument.body.classList.toggle("suche-offen", an);

@@ -93,6 +93,8 @@ const ROLLEN_LOOK = {
   synergist: { farbe: "#a9d8f2", st: 0.34, muster: 0 },
   antagonist: { farbe: "#d99a5b", st: 0.6, muster: 1 },
 };
+const HANDY_QUER = "(orientation: landscape) and (max-height: 500px)";
+const GLEITZEIT = 320; // ms: das Bild rückt neben das Blatt „Üben“
 const PRUEFBLAETTER = ["pruefung", "vergleich"]; // Blätter in der Form der mündlichen Prüfung: das Modell bleibt darüber frei
 const SCHWACH = 0.5; // Blässe der Muskeln, die ein Nerv nur über seine Äste versorgt
 const KARMIN = 0xc1121f;
@@ -426,6 +428,9 @@ class Viewer {
       }).observe(blattEl, { attributes: true, attributeFilter: ["hidden"] });
     }
     if (karteEl) new MutationObserver(() => this.aktualisiereRand()).observe(karteEl, { attributes: true, attributeFilter: ["hidden"] });
+    // Handy quer: „Üben“ geht neben dem Modell auf, das Bild gleitet in den freien Teil (und zurück).
+    const ueben = document.getElementById("heute");
+    if (ueben) new MutationObserver(() => window.matchMedia(HANDY_QUER).matches && this.gleiteInsFreie()).observe(ueben, { attributes: true, attributeFilter: ["class"] });
     // Prüfungsblatt auf, zu, höher (Rückmeldung) oder über der Tastatur: das Gefragte bleibt ganz im freien Teil darüber.
     for (const pruefung of PRUEFBLAETTER.map((id) => document.getElementById(id)).filter(Boolean)) {
       const folge = () => this.#folgePruefung();
@@ -617,6 +622,15 @@ class Viewer {
   aktualisiereFrei() {
     this.#frei = this.#freiBereich();
     this.aktualisiereRand();
+  }
+
+  /** Wie aktualisiereFrei, aber das Bild gleitet, statt zu springen. Läuft schon ein Flug, führt der es ans Ziel. */
+  gleiteInsFreie() {
+    if (this.#blattVersatz) return; // Startbildschirm: sein Blatt bestimmt den Ausschnitt
+    const unterwegs = this.#flug && !this.#flug.zoom;
+    const von = this.zoomStart();
+    this.aktualisiereFrei();
+    if (!unterwegs && Math.abs(this.zoomStart().versatz.x - von.versatz.x) > 1) this.zoomeAuf(von, { zeit: GLEITZEIT });
   }
 
   /** Ein Blatt ist zu, es ist mehr Platz: das zuletzt Angeflogene neu einpassen, wenn seither niemand die Kamera bewegt hat. */
