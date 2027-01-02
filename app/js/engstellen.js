@@ -233,7 +233,7 @@ export function erstelleEngstellen({ atlas, ui, dokument }) {
         continue;
       }
       const p = viewer.bildschirmPosition(m.punkt);
-      const sichtbar = p.sichtbar && viewer.modell.visible;
+      const sichtbar = p.sichtbar && viewer.modell.visible && !(p.x > viewer.buehne?.().right); // unter dem Panel: kein halber Name daneben
       m.knopf.hidden = !sichtbar;
       if (!sichtbar) continue;
       const x = p.x - rahmen.left;

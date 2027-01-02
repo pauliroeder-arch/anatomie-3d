@@ -77,3 +77,22 @@ for (const [breite, hoehe] of [[1194, 834], [1280, 720]]) {
     assert.ok(Math.max(...hoehen) - Math.min(...hoehen) <= 24, `springt: ${hoehen}`);
   });
 }
+
+test("iPad quer: Was unter die Platte rutscht, zeigt daneben keinen halben Namen", { timeout: 90_000 }, async (t) => {
+  const { seite, kontext } = await oeffneApp(browser, server.url, { breite: 1194, hoehe: 834, kontext: { reducedMotion: "reduce" } });
+  t.after(() => kontext.close());
+  await seite.evaluate(() => window.__atlas.bereit.then(() => true));
+  const ort = (wahl) => seite.locator(wahl).last().evaluate((e) => (e.matches(".schild") ? +document.querySelector(".schildlinie circle").getAttribute("cx") : new DOMMatrix(e.style.transform).e));
+  for (const [id, wahl] of [["n-ulnaris-l", ".engstelle-marker"], ["trochanter-major", ".schild"]]) {
+    await seite.evaluate((i) => window.__atlas.waehle(i), id);
+    await seite.locator(wahl).last().waitFor({ state: "visible" });
+    const weg = 940 - (await ort(wahl)); // mit der rechten Taste das Modell so weit nach rechts, dass der Punkt mitten unter der Platte liegt
+    await seite.mouse.move(60, 300);
+    await seite.mouse.down({ button: "right" });
+    await seite.mouse.move(60 + weg, 300, { steps: 8 });
+    await seite.mouse.up({ button: "right" });
+    await seite.waitForFunction((w) => !document.querySelectorAll(w)[document.querySelectorAll(w).length - 1].checkVisibility({ visibilityProperty: true }), wahl, { timeout: 8000 });
+    const x = await seite.evaluate((i) => window.__atlas.bildschirmPosition(i)?.x, id);
+    assert.ok(x < 1194, `${id} bei ${x}: noch im Bild, nur verdeckt`);
+  }
+});

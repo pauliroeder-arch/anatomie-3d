@@ -492,7 +492,7 @@ class Viewer {
   }
 
   /** Rahmen der Bühne ohne das Panel: Ab 900 px läuft das Bild (`container`) darunter weiter, sonst ist beides gleich. */
-  #buehne() {
+  buehne() {
     return (this.container.closest(".buehne") ?? this.container).getBoundingClientRect();
   }
 
@@ -500,7 +500,7 @@ class Viewer {
   #legende() {
     const rahmen = document.querySelector(".ansatz-leiste")?.getBoundingClientRect();
     if (!rahmen) return null;
-    const flaeche = this.#buehne();
+    const flaeche = this.buehne();
     return { rahmen, daneben: rahmen.left > flaeche.left + flaeche.width / 2, unten: rahmen.bottom - flaeche.top + 8 };
   }
 
@@ -515,7 +515,7 @@ class Viewer {
       const blatt = document.getElementById(id);
       if (!blatt || blatt.hidden || !blatt.offsetHeight || blatt.inert) continue; // inert: gleitet gerade hinaus oder weicht dem Modell
       // iPad quer: Das Fall-Blatt liegt in der Spalte neben der Bühne und deckt nichts ab.
-      if (blatt.getBoundingClientRect().left < this.#buehne().right - 1) return blatt;
+      if (blatt.getBoundingClientRect().left < this.buehne().right - 1) return blatt;
     }
     return null;
   }
@@ -2560,7 +2560,7 @@ class Viewer {
   #setzeSchild() {
     if (!this.#schildAnker) return;
     const p = this.bildschirmPosition(this.#schildAnker);
-    const rahmen = this.#buehne();
+    const rahmen = this.buehne();
     p.sichtbar &&= this.modell.visible && p.x <= rahmen.right; // unter dem Panel zeigt das Schild nichts
     this.schildEbene.style.visibility = p.sichtbar ? "" : "hidden";
     if (!p.sichtbar) return;
