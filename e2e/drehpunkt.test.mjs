@@ -46,7 +46,7 @@ test("Zoom auf den Fuß, dann Drehen: der Fuß bleibt im Bild, die Hüfte nicht"
   const vorher = await pos(seite, "calcaneus-r");
   assert.ok(vorher.sichtbar, "Fuß nach dem Zoomen im Bild");
   const mitte = await seite.evaluate(() => {
-    const r = window.__atlas.viewer.renderer.domElement.getBoundingClientRect();
+    const r = document.getElementById("buehne").getBoundingClientRect(); // der freie Teil neben dem Panel
     return { x: r.left + r.width / 2, y: r.top + r.height / 2 };
   });
   // Verschieben: rechte Maustaste zieht den Fuß in die Bildmitte; der Drehpunkt folgt auf den Fuß
